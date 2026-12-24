@@ -10,12 +10,12 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.24-3">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.24-3">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.24-3">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.24-3">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.24-3">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.24-3">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.24-4">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.24-4">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.24-4">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.24-4">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.24-4">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.24-4">
 </head>
 <body>
 <header>
@@ -70,13 +70,13 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.24-3"></script>
-<script src="js/data/events.js?v=2026.12.24-3"></script>
-<script src="js/data/names.js?v=2026.12.24-3"></script>
-<script src="js/data/soundscapes.js?v=2026.12.24-3"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.24-3"></script>
-<script src="js/systems/audio.js?v=2026.12.24-3"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.24-3"></script>
+<script src="js/data/vehicles.js?v=2026.12.24-4"></script>
+<script src="js/data/events.js?v=2026.12.24-4"></script>
+<script src="js/data/names.js?v=2026.12.24-4"></script>
+<script src="js/data/soundscapes.js?v=2026.12.24-4"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.24-4"></script>
+<script src="js/systems/audio.js?v=2026.12.24-4"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.24-4"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -815,7 +815,7 @@ function renderRaceSetup(i){
     let diff=diffInfo(c), tyre=tyreInfo(c);
     launchControls=`<label class="small muted">Auto launch mode</label><select class="select" id="launchStyle" onchange="updateAutoLaunchHelp()"><option value="brake stall">Brake stall converter</option><option value="normal">Normal idle launch</option></select><div class="rangeWrap"><div class="row"><label class="small muted">Stall-up RPM</label><span class="bigStat" id="autoStallReadout">${suggested} rpm</span></div><input type="range" id="autoStallRpm" min="${idle}" max="${stall}" step="50" value="${suggested}" onchange="updateAutoLaunchHelp()" oninput="updateAutoLaunchHelp()"><p class="small muted">You can only load the engine up to the converter stall limit.</p></div><div class="gauge"><div class="muted">Converter / grip</div><div class="value">${stall} rpm</div><p class="small muted">${diff.label}. ${tyre.label}.</p></div><p class="small muted" id="autoLaunchHelp">Brake stall: choose how hard to load the converter before launch. More RPM can improve the hit, or overwhelm available grip and spin the tyres.</p>`;
   }
-  document.getElementById('screen').innerHTML=`<section class="card"><h2>Stage against ${opp.name}</h2><p class="muted">Set the launch, then run the quarter mile in real time. Manual and auto-manual cars shift with <b>spacebar</b>. Auto D shifts itself.</p><div class="grid"><div class="listing"><h3>Your car</h3><p><b>${c.name}</b></p><p>${Math.round(c.power)} hp / ${Math.round(c.weight)} kg / ${c.drive}</p><p>Transmission: ${c.trans.toUpperCase()} ${c.trans==='auto'?c.shiftMode:''}</p><p class="small muted">${c.trans==='manual'?'Suggested launch: about '+ideal+' rpm.':'Stock converter behaviour: idle '+idle+' rpm, stall '+stall+' rpm.'}</p></div><div class="listing"><h3>Opponent</h3><p><b>${opp.name}</b></p><p>${opp.type} / ${opp.drive}</p><p class="clue">Visible clues: ${opp.visible}</p></div><div class="listing"><h3>Launch setup</h3>${launchControls}</div></div><div class="hr"></div><div class="btns"><button class="btn" onclick="startLiveRace(${i})">Stage and launch</button><button class="btn secondary" onclick="show('currentEvent')">Back out</button></div></section>`;
+  document.getElementById('screen').innerHTML=`<section class="card rnSetup"><h2>Stage against ${opp.name}</h2><p class="muted rnSetupIntro">Set the launch, then run the quarter mile in real time. Manual and auto-manual cars shift with <b>spacebar</b>. Auto D shifts itself.</p><div class="grid"><div class="listing rnSetupCar"><h3>Your car</h3><p><b>${c.name}</b></p><p>${Math.round(c.power)} hp / ${Math.round(c.weight)} kg / ${c.drive}</p><p>Transmission: ${c.trans.toUpperCase()} ${c.trans==='auto'?c.shiftMode:''}</p><p class="small muted">${c.trans==='manual'?'Suggested launch: about '+ideal+' rpm.':'Stock converter behaviour: idle '+idle+' rpm, stall '+stall+' rpm.'}</p></div><div class="listing rnSetupCar"><h3>Opponent</h3><p><b>${opp.name}</b></p><p>${opp.type} / ${opp.drive}</p><p class="clue">Visible clues: ${opp.visible}</p></div><div class="listing rnSetupLaunch"><h3>Launch setup</h3>${launchControls}</div></div><div class="btns rnSetupGo"><button class="btn" onclick="startLiveRace(${i})">Stage and launch</button><button class="btn secondary" onclick="show('currentEvent')">Back out</button></div></section>`;
   topStats();currentPanel();restoreLaunchSetup(c);setRaceFocus(true);revealScreen(true);
 }
 // The last launch settings are offered again while the car and its converter are unchanged. In memory only.

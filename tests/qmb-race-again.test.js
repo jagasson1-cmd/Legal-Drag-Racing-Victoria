@@ -29,6 +29,7 @@ for (const seed of [2, 9, 31]) {
 
   ctx.evaluate(`rematchRace(${i})`);
   assert.match(screen(ctx), /Stage and launch/, 'one tap back to staging');
+  assert.match(screen(ctx), /class="btns rnSetupGo"><button class="btn" onclick="startLiveRace\(/, 'staging keeps its launch button in the always-visible bar');
   assert.equal(ctx.evaluate('currentLineupEntry().type+currentLineupEntry().opponentIndex'), 'player' + i, 'same opponent');
   assert.equal(ctx.evaluate('state.lastEvent.runsLeft'), 2, 'staging itself costs nothing');
   race(ctx);
