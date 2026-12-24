@@ -217,3 +217,9 @@ The shared test loader (`tests/helpers/game-source.js`) reads every file with LF
   - **Restoring a save is silent:** `loadGame` (startup and the Load button) and `cloudLoad` run inside `whileRestoring`, which sets `restoringState`. Loading re-runs `normaliseState()`, which can complete a due workshop job or announce migrated badges; `milestoneCue` plays nothing while the flag is set, even with audio already unlocked. The same job completed by normal calendar progression plays one installation cue. The flag is released in a `finally`, so a failed load can't leave the game silent.
   - **Safety:** cues use the audio module's private random generator. `tests/qmb-milestone-sounds.test.js` proves identical gameplay random draws and identical game state with and without audio, and that no square-wave oscillator is created for money.
   - **Version:** release version `2026.11.01-8` on every tag. No golden was regenerated.
+
+- **Release `2026.12.24-1` (`next-version`):**
+  - **Launch rule:** automatics are judged against the lower of the engine target and the fitted converter's stall limit (`autoDriverTarget`). `race-baseline.json` was regenerated in its own commit. Peak-torque matching and a choice of stall speed are planned separately.
+  - **Phone race view:** at the end of `race-night.css`, scoped to `#rnStage`. The launch and shift controls share one position.
+  - **Race focus:** `raceFocus` holds notices from staging until the report closes. It is in memory only.
+  - **Home Screen install:** `manifest.webmanifest` and `assets/icons/`. There is deliberately no service worker, so players can't be left on an old cached version.

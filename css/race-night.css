@@ -144,3 +144,57 @@
       .rnStage *,.rnSlip{animation:none!important;transition:none!important}
       .rnStage .touchShiftBtn.ready{filter:none}
     }
+
+    /* PHONE RACE VIEW: from staging lights to the finish, the live race fills the screen with nothing to scroll and the
+       launch/shift control always in the same place. Presentation only; the race and its timing are unchanged. */
+    .rnNext{margin:12px 0 6px}
+    .rnBadges{margin:12px 0 0;border:1px solid rgba(110,231,165,.65);border-radius:12px;padding:4px 12px;background:#15251d}
+    .screen,#opponentList{scroll-margin-top:92px}
+    @media(max-width:860px),(max-height:500px) and (hover:none){
+      .screen,#opponentList{scroll-margin-top:8px}
+      body:has(#rnStage){overflow:hidden}
+      #rnStage{position:fixed;inset:0;z-index:60;width:100%;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;
+        display:flex;flex-direction:column;gap:clamp(4px,1.2vh,12px);touch-action:manipulation;user-select:none;-webkit-user-select:none;
+        padding:max(8px,env(safe-area-inset-top,0px)) max(10px,env(safe-area-inset-right,0px)) max(12px,env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+      #rnStage>*{margin-top:0;margin-bottom:0;flex:0 0 auto}
+      #rnStage .rnTower{flex:1 1 auto;min-height:0}
+      #rnStage .rnTreeCol,#rnStage .treeBox{align-items:center}
+      #rnStage .treeBox{zoom:1}
+      #rnStage .treeBulb{width:clamp(13px,2.7vh,30px);height:clamp(13px,2.7vh,30px);margin:clamp(2px,.45vh,6px) auto}
+      #rnStage .treeBulb.small{width:clamp(9px,1.7vh,18px);height:clamp(9px,1.7vh,18px)}
+      #rnStage .rnLanes{justify-content:space-evenly;gap:4px}
+      #rnStage .rnSpark{display:none}
+      #rnStage .rnFoot{order:8;grid-template-columns:1fr}
+      #rnStage .raceNote{min-height:2.6em;display:grid;align-items:center;text-align:center}
+      #rnStage .rnLaunchBtn,#rnStage .touchShiftBtn,#rnStage .rnAutoBar{order:9;position:static;width:100%;height:clamp(64px,13vh,110px);min-height:64px;margin:0}
+      #rnStage .touchShiftBtn.hidden{display:none}
+    }
+    @media(max-height:500px) and (min-width:560px) and (hover:none){
+      #rnStage{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto 64px;gap:5px 12px}
+      #rnStage .rnHead{grid-column:1/-1;margin:0}
+      #rnStage .rnTower{grid-column:1;grid-row:2/5;padding:6px 10px}
+      #rnStage .rnCluster{grid-column:2;grid-row:2;align-self:center}
+      #rnStage .tachWrap{grid-column:2;grid-row:3}
+      #rnStage .rnFoot{grid-column:2;grid-row:4}
+      #rnStage .raceNote{min-height:1.4em}
+      #rnStage .rnStrip,#rnStage .rnEyebrow{display:none}
+      #rnStage .rnTachBox .yyTachWrap{max-width:140px;margin:auto}
+      #rnStage .rnLaunchBtn,#rnStage .touchShiftBtn,#rnStage .rnAutoBar{grid-column:1/-1;grid-row:5;height:64px}
+    }
+    @media(max-width:860px) and (min-height:740px){
+      #rnStage .treeBulb{width:min(3.5vh,34px);height:min(3.5vh,34px);margin:.6vh auto}
+      #rnStage .treeBulb.small{width:min(2.2vh,20px);height:min(2.2vh,20px)}
+    }
+    @media(max-width:559px) and (max-height:739px){
+      #rnStage .rnStrip,#rnStage .rnEyebrow{display:none}
+      #rnStage .rnSpeedNum{font-size:44px}
+      #rnStage .rnTachBox .yyTachWrap{max-width:130px;margin:auto}
+      #rnStage .rnLaunchBtn,#rnStage .touchShiftBtn,#rnStage .rnAutoBar{height:72px}
+    }
+    @media(max-width:740px) and (max-height:500px) and (min-width:560px) and (hover:none){
+      #rnStage .rnBeamLabels{display:none}
+      #rnStage .rnGap{white-space:nowrap;font-size:12px}
+      #rnStage .rnCluster{grid-template-columns:minmax(0,1fr) 112px minmax(62px,.8fr);gap:6px}
+      #rnStage .rnSpeedNum{font-size:46px}
+      #rnStage .shiftLight{font-size:11px;padding:6px 5px;letter-spacing:.02em}
+    }
