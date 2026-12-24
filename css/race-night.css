@@ -149,9 +149,9 @@
        launch/shift control always in the same place. Presentation only; the race and its timing are unchanged. */
     .rnNext{margin:12px 0 6px}
     .rnBadges{margin:12px 0 0;border:1px solid rgba(110,231,165,.65);border-radius:12px;padding:4px 12px;background:#15251d}
-    .screen,#opponentList{scroll-margin-top:92px}
+    .screen,#opponentList,#raceCard{scroll-margin-top:92px}
     @media(max-width:860px),(max-height:500px) and (hover:none){
-      .screen,#opponentList{scroll-margin-top:8px}
+      .screen,#opponentList,#raceCard{scroll-margin-top:8px}
       body:has(#rnStage){overflow:hidden}
       #rnStage{position:fixed;inset:0;z-index:60;width:100%;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;
         display:flex;flex-direction:column;gap:clamp(4px,1.2vh,12px);touch-action:manipulation;user-select:none;-webkit-user-select:none;
