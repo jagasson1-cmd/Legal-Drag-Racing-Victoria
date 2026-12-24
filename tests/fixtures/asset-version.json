@@ -1,9 +1,9 @@
 {
- "version": "2026.12.24-4",
+ "version": "2026.12.25-1",
  "files": {
   "css/base.css": "e50dfa7ee188f4f9cc866599c51fdbef38e5a20bce1694ae35a481d4235f516e",
   "css/you-yangs.css": "d4f79097c8d27a7997844f8a888c6a54b44b52ac45778c2cf01b3e37716792f2",
-  "css/race-night.css": "c4a2fd193113f2a6b23b959241909cab6e3109de1c870f080d0ff74c42803a05",
+  "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",

@@ -73,6 +73,20 @@ for (const seed of [2, 9, 31]) {
   ctx.evaluate("clearRaceCard();state.lastEvent.watchesLeft=0;show('currentEvent')"); assert.match(screen(ctx), /No runs or watch chances remain/);
   ctx.evaluate("state.lastEvent.runsLeft=1;state.lastEvent.watchesLeft=5;show('currentEvent')"); assert.match(screen(ctx), /id="opponentList"/, 'with a run left, choosing an opponent still comes first');
 }
+{ // Choosing an opponent: every call-up has one row, one Race button, honest labels, and rematches owed stand out.
+  const ctx = atEvent(21, 3); ctx.evaluate("show('currentEvent')");
+  const slots = json(ctx, 'state.lastEvent.raceSlots');
+  assert.equal((screen(ctx).match(/class="opponent oppRow/g) || []).length, slots.length);
+  for (const i of slots) {
+    const o = json(ctx, `state.lastEvent.opponents[${i}]`), row = ctx.evaluate(`raceSlotCard(${i})`);
+    assert.equal(row.split(`chooseRoundOpponent(${i})`).length - 1, 1, 'one way to queue'); assert.match(row, new RegExp(`<button[^>]*onclick="chooseRoundOpponent\\(${i}\\)"`));
+    for (const text of [o.name, o.driver, o.visible, o.drive, o.trans === 'auto' ? 'Auto' : 'Manual', ctx.evaluate(`opponentPaceLabel(state.lastEvent.opponents[${i}])`).replace(' on paper', '')]) assert.ok(row.includes(text), `${o.id} row shows ${text}`);
+    assert.doesNotMatch(row, /oppOwed|oppHistory/);
+  }
+  const record = (w, l) => { ctx.evaluate(`Object.assign(getEventRaceRecord(state.lastEvent.opponents[${slots[0]}]),{attempts:${w + l},wins:${w},losses:${l}})`); return ctx.evaluate(`raceSlotCard(${slots[0]})`); };
+  assert.match(record(0, 2), /oppOwed.*Rematch owed\.<\/b> Revenge bonus if you win\. Record 0-2/s); assert.match(record(1, 1), /Beaten tonight/); assert.doesNotMatch(record(1, 1), /oppOwed/);
+  ctx.evaluate(`state.lastEvent.opponents[${slots[0]}].driver='<img src=x>'`); assert.doesNotMatch(ctx.evaluate(`raceSlotCard(${slots[0]})`), /<img/);
+}
 { // Did not leave: same buttons; then an offer that arrives mid-focus waits.
   const ctx = atEvent(4);
   ctx.evaluate('chooseRoundOpponent(state.lastEvent.raceSlots[0]);goToMyRace()');
