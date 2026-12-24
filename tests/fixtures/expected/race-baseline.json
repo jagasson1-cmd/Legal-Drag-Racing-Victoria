@@ -612,7 +612,7 @@
     {
      "id": "monaro",
      "trans": "manual",
-     "power": 367.3099066368032,
+     "power": 340.5406758675724,
      "weight": 1692,
      "grip": 0.8785412923863622,
      "label": "local car",
@@ -623,7 +623,7 @@
     {
      "id": "suprana",
      "trans": "manual",
-     "power": 226.17065656606968,
+     "power": 208.93988733530045,
      "weight": 1490,
      "grip": 0.8993526704027317,
      "label": "local car",
@@ -634,29 +634,29 @@
     {
      "id": "gqpatrol",
      "trans": "auto",
-     "power": 207.05021306018557,
+     "power": 179.222756225748,
      "weight": 2100,
      "grip": 0.880094977687113,
      "label": "local car",
      "driver": "Nia",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "good street tyres"
     },
     {
      "id": "i30n",
      "trans": "auto",
-     "power": 310.5036629731523,
+     "power": 289.65750912699843,
      "weight": 1450,
      "grip": 0.8921356006059795,
      "label": "local car",
      "driver": "Kaz",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, possible intercooler"
     },
     {
      "id": "gu",
      "trans": "auto",
-     "power": 244.49885797254169,
+     "power": 225.65270412638782,
      "weight": 2350,
      "grip": 0.9775444140634499,
      "label": "local car",
@@ -667,7 +667,7 @@
     {
      "id": "vtcommodoresho",
      "trans": "manual",
-     "power": 289.39664068753615,
+     "power": 266.70433299522847,
      "weight": 1645,
      "grip": 0.8073456474288833,
      "label": "local car",
@@ -678,18 +678,18 @@
     {
      "id": "silvia",
      "trans": "auto",
-     "power": 280.6885433193855,
+     "power": 261.6885433193855,
      "weight": 1260,
      "grip": 0.9184984539053402,
      "label": "local car",
      "driver": "Emre",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, possible intercooler"
     },
     {
      "id": "soarer",
      "trans": "auto",
-     "power": 321.4692517234098,
+     "power": 300.23848249264057,
      "weight": 1544.176783048315,
      "grip": 0.8775327269756235,
      "label": "local car",
@@ -702,7 +702,7 @@
     {
      "id": "300csrt",
      "trans": "auto",
-     "power": 442.86598148132464,
+     "power": 410.1736737890169,
      "weight": 1995,
      "grip": 0.8455004355113488,
      "label": "local car",
@@ -713,7 +713,7 @@
     {
      "id": "focusxr5",
      "trans": "manual",
-     "power": 260.7017820084496,
+     "power": 243.62485893152655,
      "weight": 1390,
      "grip": 0.8186507882073055,
      "label": "local car",
@@ -724,7 +724,7 @@
     {
      "id": "lc80",
      "trans": "auto",
-     "power": 231.6479531069859,
+     "power": 215.0328474705573,
      "weight": 2220,
      "grip": 0.8947399482224137,
      "label": "local car",
@@ -735,7 +735,7 @@
     {
      "id": "falconv8",
      "trans": "manual",
-     "power": 376.5840754993976,
+     "power": 349.6609985763207,
      "weight": 1740,
      "grip": 0.7972904706606642,
      "label": "local car",
@@ -746,7 +746,7 @@
     {
      "id": "territoryturbo",
      "trans": "auto",
-     "power": 343.06769359945537,
+     "power": 317.76000129176305,
      "weight": 2110,
      "grip": 0.9893582197162323,
      "label": "local car",
@@ -757,7 +757,7 @@
     {
      "id": "vncommodorev6",
      "trans": "auto",
-     "power": 169.26404686692817,
+     "power": 156.34096994385123,
      "weight": 1310,
      "grip": 0.812322349215392,
      "label": "local car",
@@ -768,7 +768,7 @@
     {
      "id": "effalconxr6",
      "trans": "auto",
-     "power": 230.79837242688697,
+     "power": 213.87529550381004,
      "weight": 1530,
      "grip": 0.8929777124198154,
      "label": "local car",
@@ -779,7 +779,7 @@
     {
      "id": "civic",
      "trans": "manual",
-     "power": 160.33371170507027,
+     "power": 148.02601939737795,
      "weight": 1080,
      "grip": 0.8278135306970216,
      "label": "local car",
@@ -790,7 +790,7 @@
     {
      "id": "territoryturbo",
      "trans": "auto",
-     "power": 342.7398794620599,
+     "power": 317.43218715436757,
      "weight": 2110,
      "grip": 0.9749017879564781,
      "label": "local car",
@@ -801,51 +801,51 @@
     {
      "id": "lancer",
      "trans": "auto",
-     "power": 129.6234586607378,
+     "power": 120.11780682899057,
      "weight": 1290,
      "grip": 0.8867510464589576,
      "label": "local car",
      "driver": "Jun",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "good street tyres"
     },
     {
      "id": "bafairmontv8",
      "trans": "auto",
-     "power": 333.7536433638145,
+     "power": 311.0613356715068,
      "weight": 1785,
      "grip": 0.8232835854054429,
      "label": "local car",
      "driver": "Anjali",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust"
+     "visible": "street tyres"
     },
     {
      "id": "vesv6",
      "trans": "manual",
-     "power": 312.6119860521589,
+     "power": 287.35180701591077,
      "weight": 1715,
      "grip": 0.9046601085446309,
      "label": "local car",
      "driver": "Lei",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "good street tyres"
     },
     {
      "id": "soarer",
      "trans": "auto",
-     "power": 311.6421224017154,
+     "power": 290.4113531709462,
      "weight": 1570,
      "grip": 0.9075826505501754,
      "label": "local car",
      "driver": "Jin",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, possible intercooler"
     },
     {
      "id": "volvos60t5",
      "trans": "auto",
-     "power": 273.9444812241297,
+     "power": 254.1752504548989,
      "weight": 1545,
      "grip": 0.8047722109931055,
      "label": "local car",
@@ -856,7 +856,7 @@
     {
      "id": "falconxr6t",
      "trans": "manual",
-     "power": 394.8331030668719,
+     "power": 369.7561799899488,
      "weight": 1725,
      "grip": 0.8235424653941299,
      "label": "local car",
@@ -867,7 +867,7 @@
     {
      "id": "vesv6",
      "trans": "auto",
-     "power": 333.89057126263873,
+     "power": 300.1189581421986,
      "weight": 1672.3790838837158,
      "grip": 0.8726823560881893,
      "label": "local car",
@@ -875,12 +875,12 @@
      "mods": [
       "Light interior strip"
      ],
-     "visible": "good street tyres, non-factory exhaust, looks stripped"
+     "visible": "good street tyres, looks stripped"
     },
     {
      "id": "vtcommodoresho",
      "trans": "auto",
-     "power": 343.12515057391266,
+     "power": 320.43284288160504,
      "weight": 1645,
      "grip": 0.8308435163984541,
      "label": "serious local",
@@ -891,7 +891,7 @@
     {
      "id": "wrx",
      "trans": "auto",
-     "power": 270.6626015288683,
+     "power": 253.35490922117606,
      "weight": 1450,
      "grip": 1.0089940228604246,
      "label": "serious local",
@@ -902,7 +902,7 @@
     {
      "id": "300csrt",
      "trans": "auto",
-     "power": 506.7001123809559,
+     "power": 474.00780468864826,
      "weight": 1995,
      "grip": 0.8904760237608571,
      "label": "serious local",
@@ -913,40 +913,40 @@
     {
      "id": "c63",
      "trans": "auto",
-     "power": 495.52054429340427,
+     "power": 460.82823660109665,
      "weight": 1730,
      "grip": 0.9231806898245122,
      "label": "serious local",
      "driver": "Mia",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "good street tyres"
     },
     {
      "id": "mr2sw20t",
      "trans": "auto",
-     "power": 269.3652324484425,
+     "power": 250.74984783305788,
      "weight": 1270,
      "grip": 0.8783900886820629,
      "label": "serious local",
      "driver": "Macca",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, possible intercooler"
     },
     {
      "id": "gu",
      "trans": "auto",
-     "power": 290.73517661018184,
+     "power": 253.0667068292084,
      "weight": 2350,
      "grip": 0.9985548218979966,
      "label": "serious local",
      "driver": "Burak",
      "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
+     "visible": "serious tyres"
     },
     {
      "id": "falconxr6t",
      "trans": "auto",
-     "power": 417.8254890306788,
+     "power": 392.74856595375576,
      "weight": 1725,
      "grip": 0.8219298417703248,
      "label": "quick regular",
@@ -957,18 +957,18 @@
     {
      "id": "mx5",
      "trans": "auto",
-     "power": 178.2196779592249,
+     "power": 148.23513415699827,
      "weight": 1060,
      "grip": 0.9530338692944497,
      "label": "quick regular",
      "driver": "Harpreet",
      "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
+     "visible": "serious tyres"
     },
     {
      "id": "bmw335i",
      "trans": "manual",
-     "power": 352.5210758864034,
+     "power": 329.2903066556342,
      "weight": 1600,
      "grip": 0.8315648863627575,
      "label": "quick regular",
@@ -979,13 +979,13 @@
     {
      "id": "lc100",
      "trans": "auto",
-     "power": 265.49578757586175,
+     "power": 240.75642858045083,
      "weight": 2260,
      "grip": 0.9200882232550066,
      "label": "quick regular",
      "driver": "Kosta",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "good street tyres"
     }
    ],
    "rngCalls": 272
@@ -1010,21 +1010,21 @@
    ],
    "field": [
     {
-     "id": "evo8",
+     "id": "silvia",
      "trans": "auto",
-     "power": 328.5964582471263,
-     "weight": 1410,
-     "grip": 0.999769612760283,
+     "power": 275.0700187936239,
+     "weight": 1260,
+     "grip": 0.909769612760283,
      "label": "local car",
      "driver": "Amina",
      "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "commodoresho",
+     "id": "vtcommodoresho",
      "trans": "manual",
-     "power": 342.7694639513126,
-     "weight": 1590,
+     "power": 293.2982918878086,
+     "weight": 1645,
      "grip": 0.8513796451792587,
      "label": "local car",
      "driver": "Lan",
@@ -1032,43 +1032,43 @@
      "visible": "street tyres"
     },
     {
-     "id": "nissan350z",
+     "id": "monaro",
      "trans": "manual",
-     "power": 336.83905484844854,
-     "weight": 1515,
-     "grip": 0.8818631775386165,
+     "power": 397.9408818657696,
+     "weight": 1692,
+     "grip": 0.8418631775386165,
      "label": "local car",
      "driver": "Chidi",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "m3",
+     "trans": "auto",
+     "power": 369.16887431220715,
+     "weight": 1570,
+     "grip": 0.9199113305541686,
+     "label": "local car",
+     "driver": "Callum",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
     {
-     "id": "volvos60t5",
+     "id": "golfgti",
      "trans": "auto",
-     "power": 323.2927577874351,
-     "weight": 1545,
-     "grip": 0.8899113305541686,
-     "label": "local car",
-     "driver": "Callum",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "lancer",
-     "trans": "auto",
-     "power": 147.91077634056026,
-     "weight": 1290,
-     "grip": 0.8702874384145252,
+     "power": 227.6663450052403,
+     "weight": 1403,
+     "grip": 0.8902874384145252,
      "label": "local car",
      "driver": "Nia",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
     {
-     "id": "commodoresho",
+     "id": "vtcommodoresho",
      "trans": "manual",
-     "power": 394.72059597464704,
-     "weight": 1559.3055022298358,
+     "power": 341.1907417218201,
+     "weight": 1614.3055022298358,
      "grip": 0.8755822411680129,
      "label": "local car",
      "driver": "Oscar",
@@ -1078,352 +1078,348 @@
      "visible": "good street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "lc100",
-     "trans": "auto",
-     "power": 260.0750735111277,
-     "weight": 2260,
-     "grip": 0.9864761121373158,
-     "label": "local car",
-     "driver": "Tony",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "bmw130i",
-     "trans": "auto",
-     "power": 306.8120862368337,
-     "weight": 1414.0015716245398,
-     "grip": 0.9395381054177414,
-     "label": "local car",
-     "driver": "Rob",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "serious tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "falconxr6",
+     "id": "r33gtst",
      "trans": "manual",
-     "power": 293.3571812508542,
-     "weight": 1690,
-     "grip": 0.8491536170442122,
+     "power": 294.72883142000063,
+     "weight": 1370,
+     "grip": 0.9072351463907398,
      "label": "local car",
      "driver": "Hui",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "soarer",
-     "trans": "auto",
-     "power": 341.67893164438124,
-     "weight": 1570,
-     "grip": 0.8224636055598966,
-     "label": "local car",
-     "driver": "Macca",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "civic",
-     "trans": "manual",
-     "power": 202.53118162797048,
-     "weight": 1080,
-     "grip": 0.8306624758767429,
-     "label": "local car",
-     "driver": "Vikram",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconv8",
-     "trans": "manual",
-     "power": 371.6500635511027,
-     "weight": 1740,
-     "grip": 0.7827107689867262,
-     "label": "local car",
-     "driver": "Makur",
-     "mods": [],
-     "visible": "street tyres"
-    },
-    {
-     "id": "gu",
-     "trans": "auto",
-     "power": 269.9737927700894,
-     "weight": 2312.3712389415596,
-     "grip": 0.9195431862119585,
-     "label": "local car",
-     "driver": "Tao",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "golfrmk6",
-     "trans": "auto",
-     "power": 295.3382782895748,
-     "weight": 1521,
-     "grip": 0.9973639340617227,
-     "label": "local car",
-     "driver": "Karan",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "nissan350z",
-     "trans": "manual",
-     "power": 305.76570330475386,
-     "weight": 1515,
-     "grip": 0.9052445032750256,
-     "label": "local car",
-     "driver": "Lucia",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "vesv6",
-     "trans": "auto",
-     "power": 353.9424678856765,
-     "weight": 1715,
-     "grip": 0.874318309755763,
-     "label": "local car",
-     "driver": "Anjali",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "rx8",
-     "trans": "manual",
-     "power": 272.5854011725577,
-     "weight": 1370,
-     "grip": 0.9318482420034706,
-     "label": "local car",
-     "driver": "Loz",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "volvos60t5",
-     "trans": "auto",
-     "power": 319.3930768860418,
-     "weight": 1545,
-     "grip": 0.909452097157482,
-     "label": "local car",
-     "driver": "Robbo",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
      "id": "300csrt",
      "trans": "auto",
-     "power": 510.5677025297728,
-     "weight": 1995,
-     "grip": 0.8076798010210041,
+     "power": 466.90591702284297,
+     "weight": 1959.0015716245398,
+     "grip": 0.8995381054177415,
      "label": "local car",
-     "driver": "Sam",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
+     "driver": "Rob",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "good street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "corolla",
-     "trans": "auto",
-     "power": 135.33324405353946,
-     "weight": 1120,
-     "grip": 0.8026566254813223,
+     "id": "focusxr5",
+     "trans": "manual",
+     "power": 254.7402711438015,
+     "weight": 1390,
+     "grip": 0.8811252358299679,
      "label": "local car",
-     "driver": "Ayen",
+     "driver": "Ryan",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust"
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "wrx",
-     "trans": "auto",
-     "power": 250.43772635487122,
-     "weight": 1450,
-     "grip": 0.9828982666181401,
+     "id": "evo8",
+     "trans": "manual",
+     "power": 320.448162413612,
+     "weight": 1410,
+     "grip": 0.9324636055598966,
      "label": "local car",
-     "driver": "Despina",
+     "driver": "Macca",
      "mods": [],
      "visible": "serious tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "vncommodorev6",
+     "id": "corolla",
      "trans": "auto",
-     "power": 191.1158761346684,
-     "weight": 1310,
-     "grip": 0.8529649952985346,
+     "power": 125.3476982631255,
+     "weight": 1120,
+     "grip": 0.8680195941962301,
      "label": "local car",
-     "driver": "Jay",
+     "driver": "Shirin",
+     "mods": [],
+     "visible": "street tyres"
+    },
+    {
+     "id": "meganers250",
+     "trans": "manual",
+     "power": 243.27875913463535,
+     "weight": 1390,
+     "grip": 0.8527107689867262,
+     "label": "local car",
+     "driver": "Makur",
+     "mods": [],
+     "visible": "street tyres, possible intercooler"
+    },
+    {
+     "id": "adventrav8",
+     "trans": "auto",
+     "power": 348.5229397533462,
+     "weight": 1947,
+     "grip": 0.9088597766240127,
+     "label": "local car",
+     "driver": "Simmo",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust"
+    },
+    {
+     "id": "audis3_8p",
+     "trans": "manual",
+     "power": 297.15092812573533,
+     "weight": 1455,
+     "grip": 0.9897618056670763,
+     "label": "local car",
+     "driver": "Omar",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "chaserjzx100",
+     "trans": "auto",
+     "power": 298.326902635172,
+     "weight": 1480,
+     "grip": 0.8648210596945136,
+     "label": "local car",
+     "driver": "Malia",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "falconv8",
+     "trans": "manual",
+     "power": 409.42355366796255,
+     "weight": 1740,
+     "grip": 0.8191164329240564,
+     "label": "local car",
+     "driver": "Luke",
      "mods": [],
      "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "m3",
-     "trans": "auto",
-     "power": 414.09783973547127,
-     "weight": 1540.1421228284016,
-     "grip": 0.8528901041892822,
+     "id": "focusxr5",
+     "trans": "manual",
+     "power": 256.6816424014047,
+     "weight": 1390,
+     "grip": 0.810975151763996,
      "label": "local car",
-     "driver": "Kaz",
+     "driver": "Kofi",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "chaserjzx100",
+     "trans": "manual",
+     "power": 325.98945818312467,
+     "weight": 1480,
+     "grip": 0.8856073358107823,
+     "label": "local car",
+     "driver": "Sophia",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "golfrmk6",
+     "trans": "manual",
+     "power": 277.238670129776,
+     "weight": 1521,
+     "grip": 0.9266977107338606,
+     "label": "local car",
+     "driver": "Aroha",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "vscommodoresho",
+     "trans": "manual",
+     "power": 242.94857102595267,
+     "weight": 1470,
+     "grip": 0.8370056006009691,
+     "label": "local car",
+     "driver": "Tayla",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "bafairmontv8",
+     "trans": "auto",
+     "power": 293.1502622360363,
+     "weight": 1785,
+     "grip": 0.8939684316632338,
+     "label": "local car",
+     "driver": "Ciara",
+     "mods": [],
+     "visible": "good street tyres"
+    },
+    {
+     "id": "m3",
+     "trans": "manual",
+     "power": 353.74619612765684,
+     "weight": 1570,
+     "grip": 0.9071148974064271,
+     "label": "local car",
+     "driver": "Gianni",
+     "mods": [],
+     "visible": "good street tyres"
+    },
+    {
+     "id": "monaro",
+     "trans": "manual",
+     "power": 372.443113585487,
+     "weight": 1692,
+     "grip": 0.8706267840135842,
+     "label": "local car",
+     "driver": "Stavros",
+     "mods": [],
+     "visible": "good street tyres"
+    },
+    {
+     "id": "commodorev6",
+     "trans": "manual",
+     "power": 214.320647620216,
+     "weight": 1522,
+     "grip": 0.8137431243923492,
+     "label": "local car",
+     "driver": "Ethan",
+     "mods": [],
+     "visible": "street tyres"
+    },
+    {
+     "id": "vncommodorev6",
+     "trans": "manual",
+     "power": 176.80300722393392,
+     "weight": 1310,
+     "grip": 0.7935248070431408,
+     "label": "local car",
+     "driver": "Chris",
+     "mods": [],
+     "visible": "street tyres"
+    },
+    {
+     "id": "300csrt",
+     "trans": "auto",
+     "power": 487.06946544349194,
+     "weight": 1995,
+     "grip": 0.7904956303013023,
+     "label": "local car",
+     "driver": "Ben",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "aufalconxr6",
+     "trans": "manual",
+     "power": 221.18159749872984,
+     "weight": 1565,
+     "grip": 0.8598172229796182,
+     "label": "local car",
+     "driver": "Alessia",
+     "mods": [],
+     "visible": "street tyres"
+    },
+    {
+     "id": "soarer",
+     "trans": "auto",
+     "power": 315.5041926055402,
+     "weight": 1570,
+     "grip": 0.8523006508836988,
+     "label": "local car",
+     "driver": "Nadia",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "vncommodorev6",
+     "trans": "manual",
+     "power": 183.62275267463923,
+     "weight": 1260.4796588327736,
+     "grip": 0.8305821838299744,
+     "label": "local car",
+     "driver": "Lagi",
      "mods": [
       "Light interior strip"
      ],
      "visible": "street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "is200",
-     "trans": "auto",
-     "power": 163.8889298407834,
-     "weight": 1380,
-     "grip": 0.8166992147522978,
+     "id": "r33gtst",
+     "trans": "manual",
+     "power": 265.69879556111994,
+     "weight": 1370,
+     "grip": 0.8402719885413534,
      "label": "local car",
-     "driver": "Tayla",
-     "mods": [],
-     "visible": "street tyres"
-    },
-    {
-     "id": "soarer",
-     "trans": "auto",
-     "power": 295.2199274505388,
-     "weight": 1570,
-     "grip": 0.8409339479182381,
-     "label": "local car",
-     "driver": "Lauren",
+     "driver": "Stefan",
      "mods": [],
      "visible": "street tyres, possible intercooler"
     },
     {
-     "id": "focusxr5",
-     "trans": "manual",
-     "power": 238.5235382981627,
-     "weight": 1332.3243533319328,
-     "grip": 0.8446989428938831,
-     "label": "local car",
-     "driver": "Dylan",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, possible intercooler, looks stripped"
-    },
-    {
-     "id": "vncommodorev6",
+     "id": "mr2sw20t",
      "trans": "auto",
-     "power": 202.97474067631822,
-     "weight": 1310,
-     "grip": 0.8135214264481329,
+     "power": 238.63508583672348,
+     "weight": 1270,
+     "grip": 0.9460414795891847,
      "label": "local car",
-     "driver": "Priya",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconv8",
-     "trans": "auto",
-     "power": 370.74718730158816,
-     "weight": 1740,
-     "grip": 0.8268257200892549,
-     "label": "local car",
-     "driver": "Ruby",
-     "mods": [],
-     "visible": "street tyres"
-    },
-    {
-     "id": "i30n",
-     "trans": "manual",
-     "power": 331.5989359228814,
-     "weight": 1370.438366146991,
-     "grip": 0.8784761353919748,
-     "label": "local car",
-     "driver": "Ivan",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "300csrt",
-     "trans": "auto",
-     "power": 492.386515051413,
-     "weight": 1995,
-     "grip": 0.8707264143798966,
-     "label": "local car",
-     "driver": "Bilal",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "evo8",
-     "trans": "auto",
-     "power": 289.3435371940297,
-     "weight": 1410,
-     "grip": 1.0281967436231207,
-     "label": "local car",
-     "driver": "Rahul",
+     "driver": "Riley",
      "mods": [],
      "visible": "serious tyres, possible intercooler"
     },
     {
-     "id": "i30n",
+     "id": "m3",
      "trans": "manual",
-     "power": 306.83205714526946,
-     "weight": 1364.7812459617853,
-     "grip": 0.8791677886794786,
+     "power": 337.1049774270058,
+     "weight": 1570,
+     "grip": 0.8354429274215363,
      "label": "local car",
-     "driver": "Yan",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "territoryturbo",
-     "trans": "auto",
-     "power": 381.16112613815096,
-     "weight": 2110,
-     "grip": 0.9462785291450564,
-     "label": "local car",
-     "driver": "Luke",
+     "driver": "Franco",
      "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+     "visible": "street tyres"
     },
     {
-     "id": "adventrav8",
-     "trans": "auto",
-     "power": 371.1642889062587,
-     "weight": 1947,
-     "grip": 0.9048601122922264,
-     "label": "local car",
-     "driver": "Lagi",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "monaro",
+     "id": "r33gtst",
      "trans": "manual",
-     "power": 406.441517667948,
-     "weight": 1692,
-     "grip": 0.8239894736581481,
+     "power": 294.6108530391008,
+     "weight": 1370,
+     "grip": 0.8118280183477327,
      "label": "local car",
-     "driver": "Jia",
+     "driver": "Con",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust"
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "falconxr6t",
+     "trans": "manual",
+     "power": 381.49644998822356,
+     "weight": 1725,
+     "grip": 0.9099835193739272,
+     "label": "local car",
+     "driver": "Kwame",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
      "id": "soarer",
      "trans": "auto",
-     "power": 293.0710280696016,
-     "weight": 1570,
-     "grip": 0.8306261705071665,
+     "power": 326.5432068378478,
+     "weight": 1507.5015503063332,
+     "grip": 0.8517598517134319,
      "label": "local car",
-     "driver": "Josh",
-     "mods": [],
-     "visible": "street tyres, possible intercooler"
+     "driver": "Karim",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
     },
     {
-     "id": "bafairmontv8",
+     "id": "golfrmk6",
+     "trans": "manual",
+     "power": 258.5769366645813,
+     "weight": 1482.6743913362734,
+     "grip": 0.9987044310849159,
+     "label": "local car",
+     "driver": "Kosta",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "serious tyres, possible intercooler, looks stripped"
+    },
+    {
+     "id": "commodoresho",
      "trans": "auto",
-     "power": 374.7317291155529,
-     "weight": 1785,
+     "power": 381.8732706964016,
+     "weight": 1590,
      "grip": 0.8094490588468034,
      "label": "local car",
      "driver": "Nikhil",
@@ -1431,232 +1427,230 @@
      "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "volvos60t5",
+     "id": "m3",
      "trans": "auto",
-     "power": 276.7326944662917,
-     "weight": 1545,
-     "grip": 0.9106643284484743,
+     "power": 332.95265918724243,
+     "weight": 1570,
+     "grip": 0.9406643284484744,
      "label": "local car",
      "driver": "Rohan",
      "mods": [],
-     "visible": "good street tyres, possible intercooler"
+     "visible": "serious tyres"
     },
     {
      "id": "audis3_8p",
      "trans": "manual",
-     "power": 294.08016005758486,
+     "power": 274.0032369806617,
      "weight": 1455,
      "grip": 0.904502498927759,
      "label": "local car",
      "driver": "Selin",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, possible intercooler"
     },
     {
-     "id": "300csrt",
-     "trans": "auto",
-     "power": 513.5728590305035,
-     "weight": 1995,
-     "grip": 0.8261194454447832,
+     "id": "meganers250",
+     "trans": "manual",
+     "power": 279.47646160125737,
+     "weight": 1390,
+     "grip": 0.8961194454447832,
      "label": "local car",
-     "driver": "Simmo",
+     "driver": "Loz",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bafairmontv8",
-     "trans": "auto",
-     "power": 371.4751335653548,
-     "weight": 1785,
-     "grip": 0.8031392330944073,
-     "label": "serious local",
-     "driver": "Shirin",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
      "id": "bmw335i",
      "trans": "manual",
-     "power": 315.7180850389686,
+     "power": 306.2362529174611,
      "weight": 1600,
-     "grip": 0.8280161868676077,
+     "grip": 0.9222768414835445,
      "label": "serious local",
-     "driver": "Tegan",
-     "mods": [],
-     "visible": "street tyres, possible intercooler"
-    },
-    {
-     "id": "mr2sw20t",
-     "trans": "auto",
-     "power": 255.74072716581134,
-     "weight": 1270,
-     "grip": 0.8707935083354823,
-     "label": "serious local",
-     "driver": "Malia",
+     "driver": "Farah",
      "mods": [],
      "visible": "good street tyres, possible intercooler"
     },
     {
-     "id": "evo8",
-     "trans": "auto",
-     "power": 355.7017577390645,
-     "weight": 1410,
-     "grip": 1.005763512655394,
+     "id": "vesv6",
+     "trans": "manual",
+     "power": 282.7091305305585,
+     "weight": 1715,
+     "grip": 0.9128804327792022,
      "label": "serious local",
-     "driver": "Reza",
+     "driver": "Miguel",
+     "mods": [],
+     "visible": "good street tyres"
+    },
+    {
+     "id": "evo8",
+     "trans": "manual",
+     "power": 278.62849593713884,
+     "weight": 1410,
+     "grip": 0.9550968144240323,
+     "label": "serious local",
+     "driver": "Jia",
+     "mods": [],
+     "visible": "serious tyres, possible intercooler"
+    },
+    {
+     "id": "silvia",
+     "trans": "manual",
+     "power": 296.1802348032547,
+     "weight": 1260,
+     "grip": 0.9371070413268171,
+     "label": "serious local",
+     "driver": "Davo",
      "mods": [],
      "visible": "serious tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "gu",
+     "id": "c63",
      "trans": "auto",
-     "power": 283.4022758602434,
-     "weight": 2350,
-     "grip": 0.8989305451547261,
+     "power": 486.99922868716067,
+     "weight": 1730,
+     "grip": 0.8289305451547261,
      "label": "serious local",
      "driver": "Simran",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "street tyres"
     },
     {
-     "id": "silvia",
+     "id": "falconxr6",
      "trans": "auto",
-     "power": 320.7125496104499,
-     "weight": 1180.6974252033979,
-     "grip": 0.8775523621239699,
+     "power": 276.42881482983756,
+     "weight": 1610.6974252033979,
+     "grip": 0.8375523621239699,
      "label": "serious local",
-     "driver": "Kofi",
+     "driver": "Lauren",
      "mods": [
       "Light interior strip"
      ],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler, looks stripped"
+     "visible": "street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "commodoresho",
+     "id": "vtcommodoresho",
      "trans": "auto",
-     "power": 385.4659326413503,
-     "weight": 1590,
+     "power": 332.65909896143717,
+     "weight": 1645,
      "grip": 0.8511098795395811,
      "label": "serious local",
-     "driver": "Miguel",
+     "driver": "Mila",
      "mods": [],
      "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "silvia",
+     "id": "falconxr6",
      "trans": "auto",
-     "power": 326.52089813116936,
-     "weight": 1220.4889543517493,
-     "grip": 0.8598968616803176,
+     "power": 279.87149589636925,
+     "weight": 1650.4889543517493,
+     "grip": 0.8198968616803176,
      "label": "serious local",
      "driver": "Mehmet",
      "mods": [
       "Light interior strip"
      ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
+     "visible": "street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "falconxr6",
-     "trans": "manual",
-     "power": 297.14534584627563,
-     "weight": 1690,
-     "grip": 0.862803442638833,
+     "id": "bafairmontv8",
+     "trans": "auto",
+     "power": 308.6648331023985,
+     "weight": 1785,
+     "grip": 0.9175427527341526,
      "label": "serious local",
-     "driver": "Jono",
+     "driver": "Katerina",
+     "mods": [],
+     "visible": "good street tyres"
+    },
+    {
+     "id": "300csrt",
+     "trans": "auto",
+     "power": 534.4960544384085,
+     "weight": 1995,
+     "grip": 0.8031313728250098,
+     "label": "serious local",
+     "driver": "Vince",
      "mods": [],
      "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "rx8",
+     "id": "c63",
      "trans": "auto",
-     "power": 264.69285650394283,
-     "weight": 1281.7391283623874,
-     "grip": 0.9581233570096083,
-     "label": "serious local",
-     "driver": "Ethan",
+     "power": 545.5359328188933,
+     "weight": 1669.61723036482,
+     "grip": 0.8520559958927333,
+     "label": "quick regular",
+     "driver": "Panos",
      "mods": [
       "Light interior strip"
      ],
-     "visible": "serious tyres, non-factory exhaust, looks stripped"
+     "visible": "street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "soarer",
+     "id": "vtcommodoresho",
      "trans": "auto",
-     "power": 309.49115191771585,
-     "weight": 1570,
-     "grip": 0.9236523944255896,
+     "power": 307.9654683264438,
+     "weight": 1645,
+     "grip": 0.8561512105923612,
      "label": "quick regular",
-     "driver": "Deng",
+     "driver": "Kaz",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "street tyres"
     },
     {
-     "id": "r33gtst",
+     "id": "nissan350z",
+     "trans": "auto",
+     "power": 306.03682165562736,
+     "weight": 1515,
+     "grip": 0.9607333152904175,
+     "label": "quick regular",
+     "driver": "Ari",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust"
+    },
+    {
+     "id": "chaserjzx100",
      "trans": "manual",
-     "power": 308.4429300551675,
-     "weight": 1370,
-     "grip": 0.8334271998447366,
+     "power": 331.1540503899939,
+     "weight": 1480,
+     "grip": 0.9440337853285018,
      "label": "quick regular",
-     "driver": "Kenji",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "wrx",
-     "trans": "auto",
-     "power": 304.1623712300251,
-     "weight": 1450,
-     "grip": 0.9392005507706199,
-     "label": "quick regular",
-     "driver": "Joy",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "mr2sw20t",
-     "trans": "auto",
-     "power": 317.94153518351226,
-     "weight": 1270,
-     "grip": 0.9860613076353911,
-     "label": "quick regular",
-     "driver": "Tez",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "evo8",
-     "trans": "auto",
-     "power": 355.159630784196,
-     "weight": 1410,
-     "grip": 0.9590502854238729,
-     "label": "quick regular",
-     "driver": "Mick",
+     "driver": "Vasili",
      "mods": [],
      "visible": "serious tyres, non-factory exhaust, possible intercooler"
     },
     {
      "id": "lc80",
-     "trans": "auto",
-     "power": 248.07787955776936,
-     "weight": 2193.251262597041,
-     "grip": 0.9115112683654297,
+     "trans": "manual",
+     "power": 227.11143876756776,
+     "weight": 2220,
+     "grip": 0.9846645307703875,
      "label": "quick regular",
-     "driver": "Ahmed",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, looks stripped"
+     "driver": "Mia",
+     "mods": [],
+     "visible": "serious tyres"
+    },
+    {
+     "id": "mx5",
+     "trans": "auto",
+     "power": 150.3908805732336,
+     "weight": 1060,
+     "grip": 0.8582628305535763,
+     "label": "quick regular",
+     "driver": "Eli",
+     "mods": [],
+     "visible": "street tyres"
     }
    ],
-   "rngCalls": 459
+   "rngCalls": 456
   },
   "bend_open": {
    "busy": {
-    "name": "Packed night",
-    "runs": 2,
-    "raceSlots": 10,
-    "cars": 100,
-    "watch": 78
+    "name": "Quiet night",
+    "runs": 10,
+    "raceSlots": 6,
+    "cars": 24,
+    "watch": 24
    },
    "slots": [
     0,
@@ -1664,1153 +1658,281 @@
     2,
     3,
     4,
-    5,
-    6,
-    7,
-    8,
-    9
+    5
    ],
    "field": [
     {
-     "id": "golfrmk6",
-     "trans": "manual",
-     "power": 294.1086157853787,
-     "weight": 1521,
-     "grip": 0.9590773998072836,
-     "label": "local car",
-     "driver": "Joon",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "suprana",
-     "trans": "manual",
-     "power": 298.803985353158,
-     "weight": 1490,
-     "grip": 0.8508385654306039,
-     "label": "local car",
-     "driver": "Brooke",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "is200",
-     "trans": "manual",
-     "power": 195.78258572156608,
-     "weight": 1380,
-     "grip": 0.9248006043559871,
-     "label": "local car",
-     "driver": "Jun",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "vesv6",
-     "trans": "auto",
-     "power": 336.44665244034275,
-     "weight": 1715,
-     "grip": 0.8141371136752422,
-     "label": "local car",
-     "driver": "Yianni",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bmw130i",
-     "trans": "auto",
-     "power": 335.9004328849568,
-     "weight": 1450,
-     "grip": 0.8759020466799847,
-     "label": "local car",
-     "driver": "Zoe",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "starletgt",
-     "trans": "auto",
-     "power": 161.31854102468978,
-     "weight": 890,
-     "grip": 0.8681474924925714,
-     "label": "local car",
-     "driver": "Lei",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "audis3_8p",
-     "trans": "manual",
-     "power": 351.88515903199374,
-     "weight": 1455,
-     "grip": 1.0083639484178275,
-     "label": "local car",
-     "driver": "Nathan",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "bmw335i",
-     "trans": "manual",
-     "power": 349.3610631342318,
-     "weight": 1600,
-     "grip": 0.8391222694260068,
-     "label": "local car",
-     "driver": "Jono",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "silvia",
-     "trans": "manual",
-     "power": 288.25517336431886,
-     "weight": 1260,
-     "grip": 0.9257746352697722,
-     "label": "local car",
-     "driver": "Carla",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "corolla",
-     "trans": "manual",
-     "power": 162.37111412257383,
-     "weight": 1120,
-     "grip": 0.8292922276270109,
-     "label": "local car",
-     "driver": "Gianni",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "vncommodorev6",
-     "trans": "auto",
-     "power": 206.6004827544437,
-     "weight": 1310,
-     "grip": 0.8600640093069524,
-     "label": "local car",
-     "driver": "George",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconv8",
-     "trans": "manual",
-     "power": 400.3142301534087,
-     "weight": 1740,
-     "grip": 0.8729878076177556,
-     "label": "local car",
-     "driver": "Achol",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "golfgti",
-     "trans": "auto",
-     "power": 239.20231671019096,
-     "weight": 1403,
-     "grip": 0.8832998060749377,
-     "label": "local car",
-     "driver": "Lagi",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
      "id": "wrx",
-     "trans": "auto",
-     "power": 256.0596340109522,
+     "trans": "manual",
+     "power": 290.082562435884,
      "weight": 1450,
-     "grip": 0.9187793117994443,
+     "grip": 0.9513652715354692,
      "label": "local car",
-     "driver": "Hui",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "commodorev6",
-     "trans": "manual",
-     "power": 266.03283010004805,
-     "weight": 1522,
-     "grip": 0.8996657759964,
-     "label": "local car",
-     "driver": "Giulia",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconxr6",
-     "trans": "auto",
-     "power": 296.8407303466189,
-     "weight": 1690,
-     "grip": 0.8956031549861654,
-     "label": "local car",
-     "driver": "Rhea",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bafairmontv8",
-     "trans": "auto",
-     "power": 385.93397560977155,
-     "weight": 1785,
-     "grip": 0.8755322927085217,
-     "label": "local car",
-     "driver": "Ahmed",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "chaserjzx100",
-     "trans": "auto",
-     "power": 350.9291658227604,
-     "weight": 1480,
-     "grip": 0.8297970185882877,
-     "label": "local car",
-     "driver": "Tony",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "bafairmontv8",
-     "trans": "auto",
-     "power": 398.65566641297903,
-     "weight": 1698.0724553205073,
-     "grip": 0.7917802577780094,
-     "label": "local car",
-     "driver": "Benno",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "nissan350z",
-     "trans": "manual",
-     "power": 329.19204146896413,
-     "weight": 1515,
-     "grip": 0.8793240178085397,
-     "label": "local car",
-     "driver": "Rohan",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "evo8",
-     "trans": "manual",
-     "power": 373.3982078052025,
-     "weight": 1410,
-     "grip": 0.9386154842714313,
-     "label": "local car",
-     "driver": "Minh",
+     "driver": "Simmo",
      "mods": [],
      "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "volvos60t5",
-     "trans": "auto",
-     "power": 308.38085121874764,
-     "weight": 1545,
-     "grip": 0.9174505135905928,
-     "label": "local car",
-     "driver": "Lan",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "gu",
-     "trans": "auto",
-     "power": 324.8574252103025,
-     "weight": 2350,
-     "grip": 0.9490328595950268,
-     "label": "local car",
-     "driver": "Lauren",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "focusxr5",
-     "trans": "manual",
-     "power": 261.0774331291048,
-     "weight": 1390,
-     "grip": 0.8006074346939567,
-     "label": "local car",
-     "driver": "Xin",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "silvia",
-     "trans": "auto",
-     "power": 338.46915347235273,
-     "weight": 1260,
-     "grip": 0.8475138391251675,
-     "label": "local car",
-     "driver": "Burak",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "audis3_8p",
-     "trans": "manual",
-     "power": 313.640264964032,
-     "weight": 1455,
-     "grip": 0.9058418619784061,
-     "label": "local car",
-     "driver": "Nadia",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "territoryturbo",
-     "trans": "auto",
-     "power": 442.0281230293887,
-     "weight": 2110,
-     "grip": 0.9072364325891249,
-     "label": "local car",
-     "driver": "Ayen",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "lc100",
-     "trans": "auto",
-     "power": 271.28220851802485,
-     "weight": 2260,
-     "grip": 0.9847998513525817,
-     "label": "local car",
-     "driver": "Callum",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "nissan350z",
-     "trans": "manual",
-     "power": 373.5696969756197,
-     "weight": 1515,
-     "grip": 0.8433359897928312,
-     "label": "local car",
-     "driver": "Jamal",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bmw335i",
-     "trans": "auto",
-     "power": 365.85170761779807,
-     "weight": 1600,
-     "grip": 0.842476504134247,
-     "label": "local car",
-     "driver": "Rosa",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "meganers250",
-     "trans": "manual",
-     "power": 295.6864250817895,
-     "weight": 1390,
-     "grip": 0.8973830445308704,
-     "label": "local car",
-     "driver": "Yan",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "falconv8",
-     "trans": "manual",
-     "power": 433.8949957788707,
-     "weight": 1740,
-     "grip": 0.7949879542051349,
-     "label": "local car",
-     "driver": "Karan",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "corolla",
-     "trans": "manual",
-     "power": 152.2310181431329,
-     "weight": 1120,
-     "grip": 0.7856307925214059,
-     "label": "local car",
-     "driver": "Declan",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "commodorev6",
-     "trans": "manual",
-     "power": 256.2593861862157,
-     "weight": 1522,
-     "grip": 0.8004644344293046,
-     "label": "local car",
-     "driver": "Nia",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "lancer",
-     "trans": "manual",
-     "power": 147.23402273689325,
-     "weight": 1290,
-     "grip": 0.845058021423174,
-     "label": "local car",
-     "driver": "Simran",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "audis3_8p",
-     "trans": "manual",
-     "power": 322.7019762865855,
-     "weight": 1424.8510460415855,
-     "grip": 0.9558027985144872,
-     "label": "local car",
-     "driver": "Layla",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "silvia",
-     "trans": "auto",
-     "power": 338.1868437038548,
-     "weight": 1260,
-     "grip": 0.8947971988702192,
-     "label": "local car",
-     "driver": "Raj",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
      "id": "mr2sw20t",
      "trans": "manual",
-     "power": 331.1452566378047,
-     "weight": 1184.5277620712295,
-     "grip": 0.8493145442614332,
+     "power": 268.19967916429044,
+     "weight": 1270,
+     "grip": 0.8594730139290914,
      "label": "local car",
-     "driver": "Camila",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "wrx",
-     "trans": "auto",
-     "power": 297.9283733807432,
-     "weight": 1450,
-     "grip": 0.9513961479056161,
-     "label": "local car",
-     "driver": "Wei",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "civic",
-     "trans": "manual",
-     "power": 205.56722188637804,
-     "weight": 990.0034235662315,
-     "grip": 0.8190192024118732,
-     "label": "local car",
-     "driver": "Ruby",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "effalconxr6",
-     "trans": "manual",
-     "power": 262.6953432573722,
-     "weight": 1503.0491975485347,
-     "grip": 0.8561066586466041,
-     "label": "local car",
-     "driver": "Aroha",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "nissan350z",
-     "trans": "auto",
-     "power": 320.60227324840537,
-     "weight": 1515,
-     "grip": 0.8729865582019556,
-     "label": "local car",
-     "driver": "Yohannes",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "vtcommodoresho",
-     "trans": "auto",
-     "power": 363.48877777318256,
-     "weight": 1645,
-     "grip": 0.7756991484260652,
-     "label": "local car",
-     "driver": "Priya",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "golfrmk6",
-     "trans": "manual",
-     "power": 292.01649050785943,
-     "weight": 1521,
-     "grip": 0.9252631003630812,
-     "label": "local car",
-     "driver": "Hao",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "meganers250",
-     "trans": "manual",
-     "power": 294.0337359092571,
-     "weight": 1390,
-     "grip": 0.9255069666821509,
-     "label": "local car",
-     "driver": "Macca",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "gqpatrol",
-     "trans": "auto",
-     "power": 232.2897534266601,
-     "weight": 2100,
-     "grip": 0.8681965979142114,
-     "label": "local car",
-     "driver": "Ioane",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "effalconxr6",
-     "trans": "auto",
-     "power": 262.2068188412831,
-     "weight": 1530,
-     "grip": 0.7801055087242276,
-     "label": "local car",
-     "driver": "Alessia",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bmw130i",
-     "trans": "manual",
-     "power": 349.05456681737957,
-     "weight": 1387.329261553241,
-     "grip": 0.8164783215301576,
-     "label": "local car",
-     "driver": "Tommo",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "bmw130i",
-     "trans": "auto",
-     "power": 337.8633491787529,
-     "weight": 1450,
-     "grip": 0.8619921949552372,
-     "label": "local car",
-     "driver": "Noah",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "suprana",
-     "trans": "auto",
-     "power": 264.9716358429652,
-     "weight": 1490,
-     "grip": 0.8574667083041276,
-     "label": "local car",
-     "driver": "Eleni",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconxr6",
-     "trans": "manual",
-     "power": 298.05641992512227,
-     "weight": 1690,
-     "grip": 0.8420916394644882,
-     "label": "local car",
-     "driver": "Sophia",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "is200",
-     "trans": "auto",
-     "power": 197.14136293356378,
-     "weight": 1380,
-     "grip": 0.8658692658424842,
-     "label": "local car",
-     "driver": "Ishaan",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "golfgti",
-     "trans": "auto",
-     "power": 233.70228320373792,
-     "weight": 1403,
-     "grip": 0.8700447763036936,
-     "label": "local car",
-     "driver": "Tendai",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "falconxr6t",
-     "trans": "manual",
-     "power": 386.2751814724161,
-     "weight": 1725,
-     "grip": 0.8345465746498666,
-     "label": "local car",
-     "driver": "Deepa",
+     "driver": "Samir",
      "mods": [],
      "visible": "street tyres, non-factory exhaust, possible intercooler"
     },
     {
+     "id": "r33gtst",
+     "trans": "manual",
+     "power": 275.85673787169156,
+     "weight": 1370,
+     "grip": 0.817016877066344,
+     "label": "local car",
+     "driver": "Lan",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "golfrmk6",
+     "trans": "manual",
+     "power": 311.7756087493896,
+     "weight": 1521,
+     "grip": 1.0090267284261063,
+     "label": "local car",
+     "driver": "Amina",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "silvia",
+     "trans": "auto",
+     "power": 313.68769483927633,
+     "weight": 1260,
+     "grip": 0.9397446390532422,
+     "label": "local car",
+     "driver": "Luca",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "300csrt",
+     "trans": "auto",
+     "power": 485.7639842359349,
+     "weight": 1995,
+     "grip": 0.8598881192796398,
+     "label": "local car",
+     "driver": "Hiba",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
      "id": "monaro",
-     "trans": "manual",
-     "power": 400.41231638039534,
+     "trans": "auto",
+     "power": 450.5868869168311,
      "weight": 1692,
-     "grip": 0.8334254955372307,
-     "label": "local car",
-     "driver": "Charlie",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconv8",
-     "trans": "auto",
-     "power": 399.1553350920574,
-     "weight": 1740,
-     "grip": 0.7973513306700625,
-     "label": "local car",
-     "driver": "Daniela",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bafairmontv8",
-     "trans": "auto",
-     "power": 405.2818759441447,
-     "weight": 1722.6425386650953,
-     "grip": 0.863941558089573,
-     "label": "local car",
-     "driver": "Gazza",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "audis3_8p",
-     "trans": "manual",
-     "power": 312.9778643802023,
-     "weight": 1386.3933632499538,
-     "grip": 0.8958774193411227,
-     "label": "local car",
-     "driver": "Elif",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "soarer",
-     "trans": "auto",
-     "power": 355.1947385561179,
-     "weight": 1535.6523267971352,
-     "grip": 0.833312855225522,
-     "label": "local car",
-     "driver": "Chidi",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "falconv8",
-     "trans": "manual",
-     "power": 459.1756773507939,
-     "weight": 1689.9354633991607,
-     "grip": 0.8583683387318161,
-     "label": "local car",
-     "driver": "Neha",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "vtcommodoresho",
-     "trans": "manual",
-     "power": 390.04217974320767,
-     "weight": 1645,
-     "grip": 0.7791888968553394,
-     "label": "local car",
-     "driver": "Mele",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "aufalconxr6",
-     "trans": "manual",
-     "power": 269.43258485298315,
-     "weight": 1479.0917863929644,
-     "grip": 0.8429478043946437,
-     "label": "local car",
-     "driver": "Jamie",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "focusxr5",
-     "trans": "manual",
-     "power": 269.5619639924942,
-     "weight": 1355.8732629800215,
-     "grip": 0.855985166725004,
-     "label": "local car",
-     "driver": "Tayla",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "effalconxr6",
-     "trans": "auto",
-     "power": 272.9553098938212,
-     "weight": 1530,
-     "grip": 0.885419056029059,
+     "grip": 0.8946909466141368,
      "label": "local car",
      "driver": "Josh",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
     {
-     "id": "aufalconxr6",
+     "id": "evo8",
      "trans": "manual",
-     "power": 261.31349210913936,
-     "weight": 1565,
-     "grip": 0.8756216593575663,
+     "power": 357.8248832358419,
+     "weight": 1410,
+     "grip": 1.0199325066851452,
      "label": "local car",
-     "driver": "Emre",
+     "driver": "Duc",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "bmw130i",
+     "trans": "auto",
+     "power": 271.4775638698116,
+     "weight": 1450,
+     "grip": 0.8370257661712821,
+     "label": "local car",
+     "driver": "Raj",
+     "mods": [],
+     "visible": "street tyres"
+    },
+    {
+     "id": "audis3_8p",
+     "trans": "auto",
+     "power": 296.4776475352049,
+     "weight": 1371.365761619527,
+     "grip": 0.8976020400691778,
+     "label": "local car",
+     "driver": "Miguel",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler, looks stripped"
+    },
+    {
+     "id": "c63",
+     "trans": "auto",
+     "power": 492.48602724527933,
+     "weight": 1730,
+     "grip": 0.8703805655695032,
+     "label": "local car",
+     "driver": "Joy",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
     {
-     "id": "r33gtst",
+     "id": "300csrt",
      "trans": "auto",
-     "power": 317.86278360225253,
-     "weight": 1370,
-     "grip": 0.9221097436745185,
+     "power": 492.9975254144519,
+     "weight": 1995,
+     "grip": 0.8133977756137029,
      "label": "local car",
-     "driver": "Sione",
+     "driver": "Robbo",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "vncommodorev6",
+     "trans": "auto",
+     "power": 179.25031917884945,
+     "weight": 1231.239410029957,
+     "grip": 0.8104743259469979,
+     "label": "local car",
+     "driver": "Ahmed",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "street tyres, looks stripped"
+    },
+    {
+     "id": "monaro",
+     "trans": "manual",
+     "power": 428.8690261761099,
+     "weight": 1692,
+     "grip": 0.8027076396066695,
+     "label": "local car",
+     "driver": "Liam",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "territoryturbo",
+     "trans": "auto",
+     "power": 384.930529075861,
+     "weight": 2110,
+     "grip": 0.927733178648632,
+     "label": "local car",
+     "driver": "Ari",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "falconxr6t",
+     "id": "silvia",
      "trans": "auto",
-     "power": 409.7939847089751,
-     "weight": 1725,
-     "grip": 0.8052664180542342,
+     "power": 286.5774934022687,
+     "weight": 1260,
+     "grip": 0.8641629816440399,
+     "label": "local car",
+     "driver": "Kosta",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "chaserjzx100",
+     "trans": "auto",
+     "power": 345.3017296667397,
+     "weight": 1480,
+     "grip": 0.8252935690176673,
      "label": "local car",
      "driver": "Jia",
      "mods": [],
      "visible": "street tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "meganers250",
-     "trans": "manual",
-     "power": 299.69809224231165,
-     "weight": 1390,
-     "grip": 0.8731211225665174,
-     "label": "local car",
-     "driver": "Mia",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "corolla",
-     "trans": "manual",
-     "power": 151.43260416843427,
-     "weight": 1120,
-     "grip": 0.8207103251444641,
-     "label": "local car",
-     "driver": "Deng",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "golfrmk6",
-     "trans": "manual",
-     "power": 347.2402994973842,
-     "weight": 1493.6791152253281,
-     "grip": 1.00657787182834,
-     "label": "local car",
-     "driver": "Tegan",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "mx5",
-     "trans": "manual",
-     "power": 175.58040968033555,
-     "weight": 982.8503820090555,
-     "grip": 0.8590097370790317,
-     "label": "local car",
-     "driver": "Stavros",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "r34gtt",
-     "trans": "manual",
-     "power": 369.5601409076612,
-     "weight": 1344.8791964899283,
-     "grip": 0.8428951656655408,
-     "label": "serious local",
-     "driver": "Hyun",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "r33gtst",
-     "trans": "manual",
-     "power": 300.31454241013154,
-     "weight": 1370,
-     "grip": 0.9161633204272948,
-     "label": "serious local",
-     "driver": "Tez",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "commodorev6",
-     "trans": "manual",
-     "power": 242.9874219620113,
-     "weight": 1522,
-     "grip": 0.7853976871958002,
-     "label": "serious local",
-     "driver": "Harpreet",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconxr6t",
-     "trans": "manual",
-     "power": 389.2931418911024,
-     "weight": 1725,
-     "grip": 0.904544971094001,
-     "label": "serious local",
-     "driver": "Katerina",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "corolla",
-     "trans": "manual",
-     "power": 150.18988406554294,
-     "weight": 1120,
-     "grip": 0.7875208958250004,
-     "label": "serious local",
-     "driver": "Anjali",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "mr2sw20t",
-     "trans": "manual",
-     "power": 310.7798688081602,
-     "weight": 1270,
-     "grip": 0.9175352714129258,
-     "label": "serious local",
-     "driver": "Ryan",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "soarer",
+     "id": "audis3_8p",
      "trans": "auto",
-     "power": 368.0373531681571,
-     "weight": 1570,
-     "grip": 0.9117168100038543,
+     "power": 292.0487295733765,
+     "weight": 1455,
+     "grip": 0.9839024127973244,
      "label": "serious local",
-     "driver": "Viliami",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "chaserjzx100",
-     "trans": "auto",
-     "power": 392.4857256108794,
-     "weight": 1480,
-     "grip": 0.8618075975519605,
-     "label": "serious local",
-     "driver": "Joy",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "vscommodoresho",
-     "trans": "manual",
-     "power": 286.4318263321835,
-     "weight": 1470,
-     "grip": 0.8332116667996161,
-     "label": "serious local",
-     "driver": "Charlotte",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "corolla",
-     "trans": "auto",
-     "power": 170.20405919385104,
-     "weight": 1120,
-     "grip": 0.8240703422657679,
-     "label": "serious local",
-     "driver": "Marco",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "bafairmontv8",
-     "trans": "auto",
-     "power": 348.04259158564514,
-     "weight": 1785,
-     "grip": 0.8287183370965068,
-     "label": "serious local",
-     "driver": "Rania",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "mr2sw20t",
-     "trans": "manual",
-     "power": 307.5070605935478,
-     "weight": 1270,
-     "grip": 0.8855461537069641,
-     "label": "serious local",
-     "driver": "Robbo",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "bmw335i",
-     "trans": "manual",
-     "power": 409.05062427597977,
-     "weight": 1600,
-     "grip": 0.9065100735006854,
-     "label": "serious local",
-     "driver": "Tevita",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "volvos60t5",
-     "trans": "auto",
-     "power": 330.17527452731105,
-     "weight": 1545,
-     "grip": 0.8415085200616158,
-     "label": "serious local",
-     "driver": "Sefa",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "monaro",
-     "trans": "manual",
-     "power": 512.4222891956854,
-     "weight": 1665.067307836609,
-     "grip": 0.8650836573820561,
-     "label": "serious local",
-     "driver": "Zainab",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "bmw130i",
-     "trans": "auto",
-     "power": 372.47140284601414,
-     "weight": 1450,
-     "grip": 0.9460485404159408,
-     "label": "serious local",
-     "driver": "Stefan",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "gqpatrol",
-     "trans": "auto",
-     "power": 215.4951486454413,
-     "weight": 2100,
-     "grip": 0.9380156834819354,
-     "label": "serious local",
-     "driver": "Hammo",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "volvos60t5",
-     "trans": "auto",
-     "power": 333.2713542408782,
-     "weight": 1545,
-     "grip": 0.8838736783585045,
-     "label": "serious local",
-     "driver": "Farah",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "mx5",
-     "trans": "auto",
-     "power": 203.61874161756666,
-     "weight": 1060,
-     "grip": 0.854270002420526,
-     "label": "quick regular",
-     "driver": "Nick",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "gu",
-     "trans": "manual",
-     "power": 302.090937981828,
-     "weight": 2313.7764991703443,
-     "grip": 0.9236937968386337,
-     "label": "quick regular",
-     "driver": "Hannah",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "vesv6",
-     "trans": "manual",
-     "power": 341.7230565061212,
-     "weight": 1715,
-     "grip": 0.9117780564632266,
-     "label": "quick regular",
-     "driver": "Amani",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "r33gtst",
-     "trans": "auto",
-     "power": 335.2355688618822,
-     "weight": 1343.6667172634043,
-     "grip": 0.9546360079094302,
-     "label": "quick regular",
-     "driver": "Chloe",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "wrx",
-     "trans": "manual",
-     "power": 265.32099675754296,
-     "weight": 1450,
-     "grip": 1.0399705849867313,
-     "label": "quick regular",
-     "driver": "Kenji",
+     "driver": "Despina",
      "mods": [],
      "visible": "serious tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "golfgti",
+     "id": "soarer",
+     "trans": "auto",
+     "power": 352.7951674159616,
+     "weight": 1570,
+     "grip": 0.9049979642219841,
+     "label": "serious local",
+     "driver": "Hui",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "vesv6",
      "trans": "manual",
-     "power": 248.41510911292502,
-     "weight": 1403,
-     "grip": 0.8669504936097655,
-     "label": "quick regular",
-     "driver": "Davo",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "starletgt",
-     "trans": "auto",
-     "power": 189.27508658874706,
-     "weight": 890,
-     "grip": 0.8376730572804808,
-     "label": "quick regular",
-     "driver": "Thanh",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "mx5",
-     "trans": "auto",
-     "power": 191.86106536288813,
-     "weight": 1060,
-     "grip": 0.8946190489165019,
-     "label": "quick regular",
-     "driver": "Harry",
+     "power": 309.27329807391015,
+     "weight": 1715,
+     "grip": 0.9183612673589959,
+     "label": "serious local",
+     "driver": "Tao",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
     {
-     "id": "suprana",
-     "trans": "manual",
-     "power": 314.8881811550718,
-     "weight": 1413.4071366128046,
-     "grip": 0.8608068635454401,
-     "label": "quick regular",
-     "driver": "Samir",
+     "id": "i30n",
+     "trans": "auto",
+     "power": 332.4001476763468,
+     "weight": 1450,
+     "grip": 0.9170901463890914,
+     "label": "serious local",
+     "driver": "Tharindu",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "territoryturbo",
+     "trans": "auto",
+     "power": 406.44277849392967,
+     "weight": 2067.9368461540435,
+     "grip": 1.0047546933020932,
+     "label": "serious local",
+     "driver": "Yohannes",
      "mods": [
       "Light interior strip"
      ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
+     "visible": "serious tyres, non-factory exhaust, possible intercooler, looks stripped"
     },
     {
-     "id": "is200",
-     "trans": "auto",
-     "power": 203.74210524167006,
-     "weight": 1380,
-     "grip": 0.8428823315317276,
-     "label": "quick regular",
-     "driver": "Huy",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "mx5",
+     "id": "mr2sw20t",
      "trans": "manual",
-     "power": 169.36211782547716,
-     "weight": 1060,
-     "grip": 0.9529699483187869,
+     "power": 328.74214135077784,
+     "weight": 1270,
+     "grip": 0.9684508319816086,
      "label": "quick regular",
-     "driver": "Makur",
+     "driver": "Rahul",
      "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "rx8",
+     "trans": "manual",
+     "power": 249.2033583386168,
+     "weight": 1370,
+     "grip": 0.9089555634744465,
+     "label": "quick regular",
+     "driver": "Zainab",
+     "mods": [],
+     "visible": "good street tyres"
     }
    ],
-   "rngCalls": 830
+   "rngCalls": 195
   }
  }
 }
