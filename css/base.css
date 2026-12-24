@@ -87,3 +87,12 @@
       .profileModal{padding:12px;border-radius:14px}
       .profileMetric,.compareChip{padding:8px}
     }
+    /* Phones: notices sit in the page above the screen instead of floating over its buttons. */
+    @media(max-width:860px){
+      body{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+      header{padding-top:max(9px,env(safe-area-inset-top,0px))}
+      .marketToast,.guidanceToast{position:static;order:0;width:100%;margin:0;box-shadow:none;transform:none;transition:none;display:none}
+      .marketToast.show{display:flex;transform:none}
+      .marketToastClose{min-width:44px;min-height:44px}
+    }
+    .installCard{margin-top:12px}.installCard ol{margin:8px 0 12px;padding-left:20px;line-height:1.6}.installCard .driverLink{padding:0;min-height:0}
