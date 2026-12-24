@@ -42,6 +42,24 @@ for (const seed of [2, 9, 31]) {
   ctx.evaluate(`rematchRace(${i})`);
   assert.equal(ctx.evaluate('state.lastEvent.runsLeft'), 0, 'no rematch without a run');
 }
+{ // Watching and betting stay in front of the player on the report.
+  const ctx = atEvent(12, 1); ctx.evaluate('state.respect=60;state.money=9000;chooseRoundOpponent(state.lastEvent.raceSlots[0]);goToMyRace()');
+  ctx.evaluate("state.lastEvent.lineup.push({type:'npc',aIdx:0,bIdx:1,done:false,label:'Race X'})"); race(ctx);
+  const actions = () => screen(ctx).match(/<div class="btns rnNext">.*?<\/div>/)[0];
+  assert.match(actions(), /^<div class="btns rnNext"><button class="btn" onclick="watchOrBet\(\)">Watch or bet/, 'with no runs left, watching comes before leaving');
+  assert.match(actions(), /class="btn secondary" onclick="endEvent/);
+  ctx.evaluate('watchOrBet()'); assert.match(screen(ctx), /id="raceCard"/); assert.match(screen(ctx), /onclick="betNextLineupRace\(\)" >/); assert.match(screen(ctx), /onclick="watchNextLineupRace\(false\)" >/);
+  const left = ctx.evaluate('state.lastEvent.watchesLeft');
+  // The card is finished: one tap still brings up another race, and it costs nothing until watched.
+  ctx.evaluate('clearRaceCard();watchOrBet()'); assert.match(screen(ctx), /id="raceCard"/); assert.equal(ctx.evaluate('state.lastEvent.watchesLeft'), left);
+  ctx.evaluate('betNextLineupRace()'); assert.match(screen(ctx), /Side bet: next queued race/);
+  // No watch chances either: only leaving is offered as the main action.
+  ctx.evaluate('state.lastEvent.watchesLeft=0;clearRaceCard()'); assert.doesNotMatch(ctx.evaluate('raceNextActions()'), /watchOrBet/);
+  // Runs and races both left: rematch first, watching next, and skipping is spelled out.
+  ctx.evaluate("state.lastEvent.runsLeft=2;state.lastEvent.watchesLeft=5;state.lastEvent.lineup=[{type:'npc',aIdx:0,bIdx:1,done:false,label:'Race 1'}];state.lastEvent.queueIndex=0");
+  assert.match(ctx.evaluate('raceNextActions()'), /watchOrBet/); assert.match(ctx.evaluate('raceNextActions()'), /Racing again skips the last 1 race on the card/);
+  ctx.evaluate('state.respect=5'); assert.match(ctx.evaluate('raceNextActions()'), />Watch the next race</, 'no betting offer below 10 Respect');
+}
 { // Did not leave: same buttons; then an offer that arrives mid-focus waits.
   const ctx = atEvent(4);
   ctx.evaluate('chooseRoundOpponent(state.lastEvent.raceSlots[0]);goToMyRace()');
