@@ -46,7 +46,7 @@
         <label class="soundRow" for="volAmbience"><span>Ambience</span><input id="volAmbience" type="range" min="0" max="100" step="5" value="50" aria-valuetext="50%" oninput="setAudioLevel('ambience',this.value)"><output id="volAmbienceOut" for="volAmbience">50</output></label>
         <label class="soundRow" for="volEngine"><span>Engine</span><input id="volEngine" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('engine',this.value)"><output id="volEngineOut" for="volEngine">80</output></label>
       </div>
-      <p class="footerNote">Local backup plus online sync with a recovery code.</p>
+      <p class="footerNote" id="autosaveNote">Saves automatically on this device. Tap Save to sync online.</p>
     </section>
     <section class="card multiplayerCard">
       <h3>Multiplayer</h3>
@@ -267,7 +267,20 @@ function rotateClassifieds(day=state.day){let selected=[],used=new Set();for(let
 function refreshListings(){return rotateClassifieds(state.day)}
 function advanceGameDays(days=1){let amount=Math.max(0,Math.floor(Number(days)||0));if(!amount)return false;state.day+=amount;state.workshopDayUsed=null;rotateClassifieds(state.day);completeWorkshopJob();return true}
 function carById(id){return CARS.find(c=>c.id===id)}
-function topStats(){document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span><span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span><span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
+/* AUTOSAVE (this device only; the save key, shape and online sync are unchanged). Every screen refresh asks for a save, which
+   runs once the whole action has finished, and leaving the page saves at once. A race, dyno pull or You Yangs run in progress
+   is never saved half-done: the game stays as it was before it started. Unchanged games are not rewritten, so an old
+   background tab cannot overwrite newer progress. */
+let autosaveTimer=null,autosaveLast=null,autosaveOn=false;
+function autosaveBlocked(){return !autosaveOn||restoringState||watchRaceActive||!!(liveRun&&!liveRun.finished)||!!(yyRun&&!yyRun.finished)||!!(dynoSession&&dynoSession.running)}
+function scheduleAutosave(){if(autosaveOn&&autosaveTimer===null)autosaveTimer=setTimeout(()=>{autosaveTimer=null;autosaveNow()},0)}
+function autosaveNow(){if(autosaveBlocked())return false;let data=JSON.stringify(state);if(data===autosaveLast)return false;let note=document.getElementById('autosaveNote');
+  try{localStorage.setItem('qmb_mvp_save',data)}catch(err){console.warn('Autosave failed',err);if(note)note.innerHTML='<b class="badText">This device could not save your game.</b> Free up some storage, or tap Save to sync online.';return false}
+  if(note)note.textContent=AUTOSAVE_NOTE;autosaveLast=data;return true}
+const AUTOSAVE_NOTE='Saves automatically on this device. Tap Save to sync online.';
+// Started after the saved game has loaded, so nothing is written before then.
+function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true}
+function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span><span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span><span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
 function nav(){let items=['home','classifieds','garage','badges','event'],yy=youYangsState();if(yy.invited)items.push('youYangs');if(hasEventSession())items.push('currentEvent');items.push('upgrades','work','social','season','log');let labels={home:'Start Line',classifieds:'Trading Post',garage:'Shed',badges:'Trophies',event:'Calendar',youYangs:yy.visits>0?'You Yangs':'Private Invitation',currentEvent:'Race Night',upgrades:'Speed Shop',work:'Earn Cash',social:'Car Club',season:'The Books',log:'Race Journal'};let unread=unreadMarketOfferCount();document.getElementById('nav').innerHTML=items.map(s=>`<button data-screen="${s}" class="${state.screen===s?'active':''}" onclick="show('${s}')">${labels[s]}${s==='classifieds'&&unread?`<span class="marketBadge" aria-label="${unread} unread offer${unread===1?'':'s'}">✉ ${unread}</span>`:''}</button>`).join('')}
@@ -1571,9 +1584,10 @@ function loadGame(manual=false){if(manual&&socialData&&socialData.save)return cl
 function resetGame(){if(confirm('Reset the game?')){localStorage.removeItem('qmb_mvp_save');state=freshState();refreshListings();render();}}
 document.addEventListener('click',e=>{let button=e.target.closest&&e.target.closest('button');if(button&&!button.disabled&&button.id!=='soundMute')playSfx('click')});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeDriverProfile();if(e.code==='Space'&&!document.getElementById('driverProfileOverlay')&&rtSpaceIsRaceInput(e)){e.preventDefault();if(e.repeat)return;if(yyRun)handleYouYangsInput();else handleRaceInput(e.timeStamp);}});
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){localStorage.setItem(SPLASH_LAST_SEEN,String(Date.now()));syncPublicStats(false,true)}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){autosaveNow();localStorage.setItem(SPLASH_LAST_SEEN,String(Date.now()));syncPublicStats(false,true)}});
+window.addEventListener('pagehide',()=>autosaveNow());
 window.addEventListener('beforeunload',()=>localStorage.setItem(SPLASH_LAST_SEEN,String(Date.now())));
-refreshListings();loadGame(false);render();showSplashIfDue();remindDailyBriefing(true);initSocial();refreshPresence();setInterval(refreshPresence,60000);setInterval(()=>syncPublicStats(false),60000);setInterval(()=>{if(state.screen==='social')refreshCompetitiveData()},30000);setInterval(()=>remindDailyBriefing(false),300000);
+refreshListings();loadGame(false);render();startAutosave();showSplashIfDue();remindDailyBriefing(true);initSocial();refreshPresence();setInterval(refreshPresence,60000);setInterval(()=>syncPublicStats(false),60000);setInterval(()=>{if(state.screen==='social')refreshCompetitiveData()},30000);setInterval(()=>remindDailyBriefing(false),300000);
 </script>
 </body>
 </html>
