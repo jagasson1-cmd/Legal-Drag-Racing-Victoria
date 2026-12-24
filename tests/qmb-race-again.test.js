@@ -60,6 +60,18 @@ for (const seed of [2, 9, 31]) {
   assert.match(ctx.evaluate('raceNextActions()'), /watchOrBet/); assert.match(ctx.evaluate('raceNextActions()'), /Racing again skips the last 1 race on the card/);
   ctx.evaluate('state.respect=5'); assert.match(ctx.evaluate('raceNextActions()'), />Watch the next race</, 'no betting offer below 10 Respect');
 }
+{ // A finished card is never a dead end: watching or skipping the last race brings up the next one, with betting.
+  const ctx = atEvent(12, 0); ctx.evaluate('state.respect=60;state.money=9000');
+  const ready = label => { assert.match(screen(ctx), /id="raceCard"/, label); assert.match(screen(ctx), /onclick="betNextLineupRace\(\)" >/, label); };
+  const left = ctx.evaluate('state.lastEvent.watchesLeft');
+  ctx.evaluate("show('currentEvent')"); ready('opening the event');
+  ctx.evaluate("clearRaceCard();show('currentEvent')"); ready('back from the last board');
+  ctx.evaluate("while(state.lastEvent.lineup.filter(r=>!r.done).length>1)skipNextLineupRace();skipNextLineupRace()"); ready('skipping the last race');
+  assert.equal(ctx.evaluate('state.lastEvent.watchesLeft'), left, 'a new card costs no watch chances');
+  const round = ctx.evaluate('state.lastEvent.roundNo'); ctx.evaluate("show('home');show('currentEvent')"); assert.equal(ctx.evaluate('state.lastEvent.roundNo'), round, 'a waiting card is kept');
+  ctx.evaluate("clearRaceCard();state.lastEvent.watchesLeft=0;show('currentEvent')"); assert.match(screen(ctx), /No runs or watch chances remain/);
+  ctx.evaluate("state.lastEvent.runsLeft=1;state.lastEvent.watchesLeft=5;show('currentEvent')"); assert.match(screen(ctx), /id="opponentList"/, 'with a run left, choosing an opponent still comes first');
+}
 { // Did not leave: same buttons; then an offer that arrives mid-focus waits.
   const ctx = atEvent(4);
   ctx.evaluate('chooseRoundOpponent(state.lastEvent.raceSlots[0]);goToMyRace()');
