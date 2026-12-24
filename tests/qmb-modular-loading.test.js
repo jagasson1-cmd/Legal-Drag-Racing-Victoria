@@ -79,12 +79,12 @@ assert.equal(namesOnly.evaluate("NPC_GIVEN_NAMES.every(n=>typeof n==='string')&&
 assert.equal(namesOnly.evaluate('Math.calls'), 0, 'name data draws no random numbers');
 assert.equal(namesOnly.evaluate('typeof pickDriverName'), 'undefined', 'names.js holds data only; selection lives in opponent-generation.js');
 
-// ---------- Opponent generation defines exactly its eight functions and does nothing at load ----------
+// ---------- Opponent generation defines exactly its twelve functions and does nothing at load ----------
 // js/systems/opponent-generation.js holds only top-level function declarations. Loaded on its own it runs no code
 // (no random draws, no reads of CARS, EVENT_CALENDAR or state), and its functions are global, as they were inline.
-const OPPONENT_FUNCTIONS = ['eventProfile', 'pickDriverName', 'makeOpponents', 'perfIndex', 'pickRaceSlots', 'visibleClues', 'shuffleIndexes', 'buildNpcPairIndexes'];
+const OPPONENT_FUNCTIONS = ['eventProfile', 'pickDriverName', 'npcCarClass', 'npcPowerLevel', 'npcSleeper', 'pickFieldCar', 'makeOpponents', 'perfIndex', 'pickRaceSlots', 'visibleClues', 'shuffleIndexes', 'buildNpcPairIndexes'];
 const opponentSource = src.scripts.find(s => s.name === 'js/systems/opponent-generation.js').source;
-assert.deepEqual([...opponentSource.matchAll(/^function (\w+)\(/gm)].map(m => m[1]), OPPONENT_FUNCTIONS, 'opponent-generation.js declares exactly its eight functions, in source order');
+assert.deepEqual([...opponentSource.matchAll(/^function (\w+)\(/gm)].map(m => m[1]), OPPONENT_FUNCTIONS, 'opponent-generation.js declares exactly its twelve functions, in source order');
 assert.ok(opponentSource.split('\n').every(l => l === '' || l.startsWith('//') || l.startsWith('function ') || l.startsWith('  ') || l === '}'), 'opponent-generation.js has no top-level statements besides function declarations');
 const opponentsOnly = createSandbox({ seed: 3 });
 vm.runInContext(opponentSource, opponentsOnly.context, { filename: 'js/systems/opponent-generation.js' });

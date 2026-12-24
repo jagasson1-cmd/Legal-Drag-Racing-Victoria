@@ -223,3 +223,4 @@ The shared test loader (`tests/helpers/game-source.js`) reads every file with LF
   - **Phone race view:** at the end of `race-night.css`, scoped to `#rnStage`. The launch and shift controls share one position.
   - **Race focus:** `raceFocus` holds notices from staging until the report closes. It is in memory only.
   - **Home Screen install:** `manifest.webmanifest` and `assets/icons/`. There is deliberately no service worker, so players can't be left on an old cached version.
+  - **Fair opponents (`feature/fair-opponents`):** opponent power no longer grows with the player's Respect. `npcPowerLevel` limits it by type of car, `fieldPace` in `events.js` sets how strongly an event attracts quicker cars, and `npcSleeper` marks the rare built 4WD or economy car. There is still one car draw per opponent. `opponent-generation.json` and `race-baseline.json` were regenerated in a separate commit; at Heathcote only power, weight, mods and clues can change.
