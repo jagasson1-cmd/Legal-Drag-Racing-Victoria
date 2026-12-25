@@ -877,8 +877,10 @@ const UPGRADE_PATHS={
   ecu:{label:'ECU / Control',stages:[
     {name:'Stock ECU'},
     {name:'Piggyback ECU',cost:950,day:1,desc:'Adds control without replacing the factory ECU. Tune-sensitive until dyno tuned.',hpMult:1.025,tuneSensitive:true,variance:.025,scene:0.45,resale:.45,tag:'Piggyback ECU'},
-    {name:'Flash Tune',cost:1300,day:1,desc:'Factory ECU reflash. Not available for Toyota/Lexus platforms in this build.',hpMult:1.045,tuneSensitive:true,variance:.018,scene:0.6,resale:.55,tag:'Flash tune',blockedBrands:['Toyota','Lexus']},
-    {name:'Haltech Standalone ECU',cost:3200,day:2,desc:'Serious standalone ECU. Powerful, but very tune-sensitive until dyno tuned.',hpMult:1.065,tuneSensitive:true,unstable:true,variance:.045,scene:1.15,resale:.6,tag:'Haltech standalone'}
+    {name:'Flash Tune',cost:1300,day:1,desc:'Factory ECU reflash.',hpMult:1.045,tuneSensitive:true,variance:.018,scene:0.6,resale:.55,tag:'Flash tune',
+      forLockedEcu:{name:'Interceptor ECU',cost:1700,desc:'More control than a piggyback.',hpMult:1.035,resale:.5,tag:'Interceptor ECU'}},
+    {name:'Haltech Standalone ECU',cost:3200,day:2,desc:'Serious standalone ECU. Powerful, but very tune-sensitive until dyno tuned.',hpMult:1.065,tuneSensitive:true,unstable:true,variance:.045,scene:1.15,resale:.6,tag:'Haltech standalone',
+      forLockedEcu:{name:'Wire-in Haltech ECU',cost:3600,day:3,desc:'Serious standalone ECU.'}}
   ]},
   transmission:{label:'Transmission',stages:[
     {name:'Stock Transmission'},
@@ -897,4 +899,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100'];

@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-6">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-6">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-6">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-6">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-6">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-6">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-7">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-7">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-7">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-7">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-7">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-7">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-7">
 </head>
 <body>
 <header>
@@ -68,15 +68,15 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-6"></script>
-<script src="js/data/events.js?v=2026.12.25-6"></script>
-<script src="js/data/names.js?v=2026.12.25-6"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-6"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-6"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-6"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-6"></script>
-<script src="js/systems/audio.js?v=2026.12.25-6"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-6"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-7"></script>
+<script src="js/data/events.js?v=2026.12.25-7"></script>
+<script src="js/data/names.js?v=2026.12.25-7"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-7"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-7"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-7"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-7"></script>
+<script src="js/systems/audio.js?v=2026.12.25-7"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-7"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -85,17 +85,18 @@ const QMB_RECOVERY_STORAGE='qmb_recovery_code';
 function platformBrand(c){return TOYOTA_LEXUS_IDS.includes(c.id)?(c.id==='is200'?'Lexus':'Toyota'):'Other'}
 function upgradeStageDef(path,stage){let p=UPGRADE_PATHS[path];return p&&p.stages[stage]?p.stages[stage]:null}
 function upgradeStageName(path,stage,c=null){let d=upgradeStageDef(path,stage);return d?partFor(d,c).name:'Stock'}
-// Gearbox parts are named for the car they go on: a clutch for a manual, a shift kit or converter for an auto. Same stage, IDs and effects.
-function partFor(d,c){let own=c&&(c.trans==='manual'?d.forManual:d.forAuto);return own?{...d,...own}:d}
+// Some parts depend on the car. Gearbox parts take their name from the gearbox (same effects). Toyota and Lexus lock their ECUs, so
+// they get their own steps 2 and 3; a car that already carries the ordinary part (saved in c.mods) keeps it, effects included.
+function partFor(d,c){if(!d||!c)return d;if(d.forLockedEcu)return platformBrand(c)==='Other'||(c.mods||[]).includes(d.name)?d:{...d,...d.forLockedEcu};let own=c.trans==='manual'?d.forManual:d.forAuto;return own?{...d,...own}:d}
 function upgradeStageId(path,stage){return path+':'+stage}
 function totalUpgradeStageCount(c){return Object.values(c.upgradeStages||{}).reduce((s,v)=>s+(Number(v)||0),0)}
 function buildSignature(c){return Object.entries(c.upgradeStages||{}).sort().map(([k,v])=>k+':'+v).join('|')}
-function tuneSensitiveCount(c){let count=0;for(const [path,stage] of Object.entries(c.upgradeStages||{})){for(let i=1;i<=stage;i++){let d=upgradeStageDef(path,i);if(d&&d.tuneSensitive)count++;}}return count}
+function tuneSensitiveCount(c){let count=0;for(const [path,stage] of Object.entries(c.upgradeStages||{})){for(let i=1;i<=stage;i++){let d=partFor(upgradeStageDef(path,i),c);if(d&&d.tuneSensitive)count++;}}return count}
 function normaliseBuild(c){if(!c)return;c.basePower=c.basePower||c.power||carById(c.id)?.power||100;c.baseWeight=c.baseWeight||c.weight||carById(c.id)?.weight||1200;c.baseGrip=c.baseGrip||c.grip||c.baseGrip||carById(c.id)?.baseGrip||.82;c.basePeak=c.basePeak||c.peak||carById(c.id)?.peak||5500;c.baseReliability=c.baseReliability||c.reliability||88;if(!c.upgradeStages)c.upgradeStages={intake:0,exhaust:0,tyres:0,diff:0,ecu:0,transmission:0,weight:0};for(const k of Object.keys(UPGRADE_PATHS)){if(c.upgradeStages[k]===undefined)c.upgradeStages[k]=0;}if(c.tuneFresh===undefined)c.tuneFresh=false;if(c.tuneVariance===undefined)c.tuneVariance=0;if(c.tuneSignature===undefined)c.tuneSignature='';if(c.dynoQuality===undefined)c.dynoQuality=0;if(!c.dynoCurve)c.dynoCurve=null;if(!c.buildTags)c.buildTags=[];if(!c.installed)c.installed=[];if(!c.mods)c.mods=[];}
-function rollTuneVariance(c){let sens=tuneSensitiveCount(c);if(!sens){c.tuneVariance=0;return;}let unstable=0;for(const [path,stage] of Object.entries(c.upgradeStages||{})){for(let i=1;i<=stage;i++){let d=upgradeStageDef(path,i);if(d&&d.unstable)unstable++;}}
+function rollTuneVariance(c){let sens=tuneSensitiveCount(c);if(!sens){c.tuneVariance=0;return;}let unstable=0;for(const [path,stage] of Object.entries(c.upgradeStages||{})){for(let i=1;i<=stage;i++){let d=partFor(upgradeStageDef(path,i),c);if(d&&d.unstable)unstable++;}}
   let spread=.012+(sens*.008)+(unstable*.012);c.tuneVariance=rand(-spread,spread*.55);
 }
-function calculateBuildEffects(c){normaliseBuild(c);let base=carById(c.id)||c;let hpMult=1,gripAdd=0,weightAdd=0,launchAdd=0,stallBonus=0,reliabilityAdd=0,scene=0,modValue=0,spent=0,tuneSensitive=false,tags=[];for(const [path,stage] of Object.entries(c.upgradeStages||{})){for(let i=1;i<=stage;i++){let d=upgradeStageDef(path,i);if(!d)continue;if(d.hpMult)hpMult*=d.hpMult;if(d.grip)gripAdd+=d.grip;if(d.weight)weightAdd+=d.weight;if(d.launchBonus)launchAdd+=d.launchBonus;if(d.stallBonus)stallBonus+=d.stallBonus;if(d.reliability)reliabilityAdd+=d.reliability;if(d.scene)scene+=d.scene;if(d.cost){spent+=d.cost;modValue+=d.cost*(d.resale===undefined?.35:d.resale);}if(d.tuneSensitive)tuneSensitive=true;if(d.tag)tags.push(d.tag);}}
+function calculateBuildEffects(c){normaliseBuild(c);let base=carById(c.id)||c;let hpMult=1,gripAdd=0,weightAdd=0,launchAdd=0,stallBonus=0,reliabilityAdd=0,scene=0,modValue=0,spent=0,tuneSensitive=false,tags=[];for(const [path,stage] of Object.entries(c.upgradeStages||{})){for(let i=1;i<=stage;i++){let d=partFor(upgradeStageDef(path,i),c);if(!d)continue;if(d.hpMult)hpMult*=d.hpMult;if(d.grip)gripAdd+=d.grip;if(d.weight)weightAdd+=d.weight;if(d.launchBonus)launchAdd+=d.launchBonus;if(d.stallBonus)stallBonus+=d.stallBonus;if(d.reliability)reliabilityAdd+=d.reliability;if(d.scene)scene+=d.scene;if(d.cost){spent+=d.cost;modValue+=d.cost*(d.resale===undefined?.35:d.resale);}if(d.tuneSensitive)tuneSensitive=true;if(d.tag)tags.push(d.tag);}}
   let sig=buildSignature(c);let freshDyno=c.tuneFresh&&c.tuneSignature===sig;if(tuneSensitive&&!freshDyno){hpMult*=1+(c.tuneVariance||0);reliabilityAdd-=1.2;tags.push((c.tuneVariance||0)<-.012?'Needs tune':'Untuned combo');}
   if(freshDyno&&tuneSensitive){let quality=Math.max(.75,Math.min(1.18,c.dynoQuality||1));let synergy=Math.min(.065,.012*tuneSensitiveCount(c))*quality;hpMult*=1+synergy;launchAdd+=.008*quality;scene+=.55+(.35*quality);tags.push(quality>=1.08?'Dyno tuned - strong curve':'Dyno tuned');}
   if((c.upgradeStages.tyres||0)>=3&&(c.upgradeStages.diff||0)>=1)tags.push('Grip build');
@@ -104,7 +105,7 @@ function calculateBuildEffects(c){normaliseBuild(c);let base=carById(c.id)||c;le
   if((c.upgradeStages.weight||0)>=2)tags.push('Stripped build');
   if(tuneSensitive&&!freshDyno&&((c.upgradeStages.ecu||0)>=3||(c.upgradeStages.intake||0)>=3))tags.push('Rough build');
   c.power=(c.basePower||base.power)*hpMult;c.weight=Math.max(700,(c.baseWeight||base.weight)+weightAdd);c.grip=Math.max(.55,Math.min(1.12,(c.baseGrip||base.baseGrip||.82)+gripAdd));c.launchBonus=launchAdd;c.stallBonus=stallBonus;c.reliability=Math.max(25,Math.min(100,(c.baseReliability||88)+reliabilityAdd));c.peak=(c.basePeak||base.peak||c.peak||5500);c.buildTags=[...new Set(tags)];c.modSpend=spent;c.modMarketValue=modValue;c.sceneValue=(c.sceneValueBase||0)+scene+(c.wins||0)*.18;return {hpMult,gripAdd,weightAdd,launchAdd,stallBonus,modValue,spent,tuneSensitive,freshDyno,tags:c.buildTags};}
-function currentUpgradeOptions(c){normaliseBuild(c);let out=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;let next=stage+1;if(next>=p.stages.length)continue;let d=p.stages[next];if(d.blockedBrands&&d.blockedBrands.includes(platformBrand(c)))continue;out.push({...partFor(d,c),id:upgradeStageId(path,next),path,stage:next,pathLabel:p.label});}
+function currentUpgradeOptions(c){normaliseBuild(c);let out=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;let next=stage+1;if(next>=p.stages.length)continue;let d=p.stages[next];out.push({...partFor(d,c),id:upgradeStageId(path,next),path,stage:next,pathLabel:p.label});}
   let sens=tuneSensitiveCount(c);let sig=buildSignature(c);let dynoNeeded=sens>0&&(!c.tuneFresh||c.tuneSignature!==sig);if(dynoNeeded)out.push({...DYNO_TUNE,path:'dyno',stage:0,pathLabel:'Tuning Service',tuneService:true});return out;}
 function applyUpgradeToCar(c,u,dynoResult=null){normaliseBuild(c);if(u.tuneService){c.tuneFresh=true;c.tuneSignature=buildSignature(c);c.tuneVariance=0;c.dynoQuality=dynoResult&&dynoResult.quality?dynoResult.quality:1;c.dynoCurve=dynoResult&&dynoResult.curve?dynoResult.curve:null;c.mods.push('Dyno tune');calculateBuildEffects(c);return;}c.upgradeStages[u.path]=u.stage;c.installed.push(u.id);c.mods.push(u.name);if(u.tuneSensitive){c.tuneFresh=false;rollTuneVariance(c);}else if(tuneSensitiveCount(c)>0){c.tuneFresh=false;}calculateBuildEffects(c);}
 function installedUpgradeSummary(c){normaliseBuild(c);let rows=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;if(stage>0)rows.push(p.label+': '+upgradeStageName(path,stage,c));}let tune=tuneSensitiveCount(c)>0?(c.tuneFresh&&c.tuneSignature===buildSignature(c)?'Dyno tune: fresh':'Dyno tune: needed'):'Dyno tune: not needed yet';rows.push(tune);return rows;}
@@ -359,7 +360,7 @@ function toggleAutoMode(uid){let c=findOwnedCar(uid)||state.car;c.shiftMode=c.sh
 function workshopUsedToday(){return state.workshopDayUsed===state.day}
 function workshopBlockedByEvent(){return hasEventSession()&&state.lastEvent&&!state.lastEvent.over}
 function workshopCar(){return state.workshopJob&&findOwnedCar(state.workshopJob.vehicleId)}
-function completeWorkshopJob(){let job=state.workshopJob;if(!job||state.day<job.completeDay)return false;state.workshopJob=null;let c=findOwnedCar(job.vehicleId);if(c){let u=currentUpgradeOptions(c).find(x=>x.id===job.upgradeId);if(u){applyUpgradeToCar(c,u);c.performanceModified=true;milestoneCue('upgradeInstalled');checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}))}c.inWorkshop=false;c.unavailableUntilDay=null;log(`${job.upgradeName} completed on ${c.name}.`,'money',[`Workshop job completed Day ${state.day}`])}return true}
+function completeWorkshopJob(){let job=state.workshopJob;if(!job||state.day<job.completeDay)return false;state.workshopJob=null;let c=findOwnedCar(job.vehicleId);if(c){let u=currentUpgradeOptions(c).find(x=>x.id===job.upgradeId);if(u){let booked=upgradeStageDef(u.path,u.stage);if(booked.name===job.upgradeName)u={...u,...booked};applyUpgradeToCar(c,u);c.performanceModified=true;milestoneCue('upgradeInstalled');checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}))}c.inWorkshop=false;c.unavailableUntilDay=null;log(`${job.upgradeName} completed on ${c.name}.`,'money',[`Workshop job completed Day ${state.day}`])}return true}
 function workshopStatusText(){let job=state.workshopJob,c=workshopCar();if(workshopBlockedByEvent())return '<p class="warning"><b>Workshop closed while you are at an event.</b></p>';if(job)return `<p class="warning"><b>Workshop occupied:</b> ${esc(job.upgradeName)} on ${esc(c?c.name:'vehicle')} is ready Day ${job.completeDay}.</p>`;return workshopUsedToday()?'<p class="warning"><b>Workshop used for today.</b></p>':''}
 
 function estimateCarValue(c){
@@ -483,9 +484,9 @@ market=function(){let html=selectableMarketBase(),c=selectedSaleCar(),eventCar=c
 
 // Speed Shop: one row per part of the car, showing what is fitted and the next step. Tapping a row opens it (partHtml).
 function shopBlock(u){return workshopBlockedByEvent()?'At an event':state.workshopJob?'Workshop busy':u.day===0&&workshopUsedToday()?'Workshop used today':u.tuneService&&workshopUsedToday()?'Workshop used today':state.money<u.cost?`${fmt(u.cost-state.money)} short`:''}
-function shopRow(path,c,options){let p=UPGRADE_PATHS[path],stage=c.upgradeStages[path]||0,u=options.find(x=>x.path===path),top=stage>=p.stages.length-1,now=esc(upgradeStageName(path,stage,c)),pips=p.stages.slice(1).map((x,i)=>`<i class="${i<stage?'on':''}"></i>`).join('');
+function shopRow(path,c,options){let p=UPGRADE_PATHS[path],stage=c.upgradeStages[path]||0,u=options.find(x=>x.path===path),now=esc(upgradeStageName(path,stage,c)),pips=p.stages.slice(1).map((x,i)=>`<i class="${i<stage?'on':''}"></i>`).join('');
   let head=`<span class="slimHead"><b>${p.label}</b><span class="pips" aria-label="Step ${stage} of ${p.stages.length-1}">${pips}</span>`;
-  if(!u)return `<div class="slimRow slimDone">${head}<span class="slimPrice muted">${top?'Top spec':'No more for this car'}</span></span><span class="slimLine">${now}</span></div>`;
+  if(!u)return `<div class="slimRow slimDone">${head}<span class="slimPrice muted">Top spec</span></span><span class="slimLine">${now}</span></div>`;
   return `<button type="button" class="slimRow${shopBlock(u)?' slimWait':''}" onclick="openPart('${u.id}')" aria-haspopup="dialog">${head}<span class="slimPrice ${state.money<u.cost?'expensive':'price'}">${fmt(u.cost)}</span></span><span class="slimLine">${now} → <span class="slimNext">${esc(u.name)}</span></span></button>`}
 function upgrades(){if(!state.car)return `<section class="card"><h2>Speed Shop</h2><p>Buy a car first.</p></section>`;normaliseState();let c=state.car;calculateBuildEffects(c);let options=currentUpgradeOptions(c),dyno=options.find(u=>u.tuneService),status=workshopStatusText();
   return `<section class="slim shop${dyno?' shopDyno':''}${status?' slimNote':''}" aria-label="Speed Shop"><h2 class="srOnly">Speed Shop</h2><div class="shopCar">${carThumb(c.id)}<div><b>${esc(c.name)}</b><span>${Math.round(c.power)} hp · ${Math.round(c.weight).toLocaleString('en-AU')} kg · ${Math.round(c.grip*100)}% grip</span></div></div>${status}${dyno?`<button type="button" class="slimRow slimHot${shopBlock(dyno)?' slimWait':''}" onclick="openPart('${dyno.id}')" aria-haspopup="dialog"><span class="slimHead"><b>Dyno tune needed</b><span class="slimPrice ${state.money<dyno.cost?'expensive':'price'}">${fmt(dyno.cost)}</span></span><span class="slimLine">Your new parts aren't set up yet</span></button>`:''}${Object.keys(UPGRADE_PATHS).map(k=>shopRow(k,c,options)).join('')}</section>`}

@@ -39,9 +39,9 @@ const gearbox = ctx => json(ctx, "currentUpgradeOptions(state.car).find(u=>u.pat
   ctx.evaluate('state.money=100'); assert.match(part('diff'), /disabled>\$1,350 short/);
   ctx.evaluate("state.money=9000;state.workshopJob={vehicleId:'x',upgradeName:'LSD',completeDay:9}"); assert.match(part('diff'), /disabled>Workshop busy/);
 }
-{ // A tune-sensitive part puts the dyno first; a platform that can't take the next step says so.
+{ // A tune-sensitive part puts the dyno first.
   const ctx = setup('auto', 'corolla'); ctx.evaluate("applyUpgradeToCar(state.car,currentUpgradeOptions(state.car).find(u=>u.path==='ecu'))");
-  const html = ctx.evaluate('upgrades()'); assert.match(html, /Dyno tune needed/); assert.match(html, /No more for this car[\s\S]{0,80}Piggyback ECU/);
+  assert.match(ctx.evaluate('upgrades()'), /Dyno tune needed/);
 }
 { // Calendar: soonest first, six rows, and only today's event can be entered.
   const ctx = setup('manual'); ctx.evaluate('state.day=5');
