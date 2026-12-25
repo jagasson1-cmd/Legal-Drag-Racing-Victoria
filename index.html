@@ -1633,7 +1633,7 @@ function season(){normaliseAccounting();let seasons=[...new Set(state.accounting
 function logScreen(){return `<section class="card"><h2>Log</h2><div class="log">${state.log.length?state.log.map(renderLogEntry).join(''):'<div class="muted">No log entries yet.</div>'}</div></section>`}
 const dailySetActiveCarBase=setActiveCar,dailyListCarForSaleBase=listCarForSale,dailyWorkTyreShopWeekBase=workTyreShopWeek;
 setActiveCar=function(vehicleId){let before=state.activeCarId,result=dailySetActiveCarBase(vehicleId);if(result&&state.activeCarId!==before)dailyProgress('switch');return result}
-listCarForSale=function(mode='fair'){let before=!!(state.car&&state.car.listedForSale);dailyListCarForSaleBase(mode);if(!before&&state.car&&state.car.listedForSale)dailyProgress('advertise')}
+listCarForSale=function(mode='fair'){let before=!!listedCar();dailyListCarForSaleBase(mode);if(!before&&listedCar())dailyProgress('advertise')}
 workTyreShopWeek=function(){let before=state.day;dailyWorkTyreShopWeekBase();if(state.day>=before+7)dailyProgress('work')}
 function saveGame(){localStorage.setItem('qmb_mvp_save',JSON.stringify(state));log('Local backup saved.');cloudSave(true);}
 function loadGame(manual=false){if(manual&&socialData&&socialData.save)return cloudLoad();whileRestoring(()=>{let s=localStorage.getItem('qmb_mvp_save');if(s){state=migrateGameState(mergeBadgeCareer(JSON.parse(s),state));if(manual)log('Local backup loaded.')}else if(manual)alert('No local or cloud save found.');render();});}
