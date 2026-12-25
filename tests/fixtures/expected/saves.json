@@ -11,95 +11,83 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_cc5ecdca",
+    "id": "volvos60t5_bb6cc2ca",
     "carId": "volvos60t5",
-    "trans": "manual",
-    "issues": [],
-    "price": 9056,
-    "inspected": false
-   },
-   {
-    "id": "is200_147bc3b1",
-    "carId": "is200",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Rough idle",
-      "discount": 500,
-      "effect": {
-       "power": -0.02
-      },
-      "note": "Slight power consistency issue."
-     }
-    ],
-    "price": 7994,
-    "inspected": false
-   },
-   {
-    "id": "commodorev6_c650d268",
-    "carId": "commodorev6",
-    "trans": "manual",
-    "issues": [],
-    "price": 7071,
-    "inspected": false
-   },
-   {
-    "id": "falconv8_40574c86",
-    "carId": "falconv8",
-    "trans": "manual",
-    "issues": [],
-    "price": 14979,
-    "inspected": false
-   },
-   {
-    "id": "lc80_676f0bc5",
-    "carId": "lc80",
     "trans": "auto",
     "issues": [],
-    "price": 14546,
+    "price": 8836,
     "inspected": false
    },
    {
-    "id": "lc100_4b12bde",
-    "carId": "lc100",
+    "id": "camrysxv20_ed1a870d",
+    "carId": "camrysxv20",
     "trans": "auto",
     "issues": [
      {
-      "name": "Rough idle",
-      "discount": 500,
-      "effect": {
-       "power": -0.02
-      },
-      "note": "Slight power consistency issue."
-     }
-    ],
-    "price": 24346,
-    "inspected": false
-   },
-   {
-    "id": "r33gtst_fc6d1cb7",
-    "carId": "r33gtst",
-    "trans": "auto",
-    "issues": [],
-    "price": 24996,
-    "inspected": false
-   },
-   {
-    "id": "xyfalcongt_8cf7b331",
-    "carId": "xyfalcongt",
-    "trans": "auto",
-    "issues": [
-     {
-      "name": "Old auto fluid",
+      "name": "Worn tyres",
       "discount": 450,
       "effect": {
-       "shift": -0.02
+       "grip": -0.08
       },
-      "autoOnly": true,
-      "note": "Auto shifts feel a little lazy."
+      "note": "Immediate traction penalty."
      }
     ],
-    "price": 104246,
+    "price": 4046,
+    "inspected": false
+   },
+   {
+    "id": "magnatj_39fca28e",
+    "carId": "magnatj",
+    "trans": "auto",
+    "issues": [],
+    "price": 6704,
+    "inspected": false
+   },
+   {
+    "id": "bmw335i_641ec61e",
+    "carId": "bmw335i",
+    "trans": "auto",
+    "issues": [],
+    "price": 17234,
+    "inspected": false
+   },
+   {
+    "id": "bmw130i_b9bbf042",
+    "carId": "bmw130i",
+    "trans": "auto",
+    "issues": [],
+    "price": 14085,
+    "inspected": false
+   },
+   {
+    "id": "wrx_23cb620a",
+    "carId": "wrx",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Minor body damage",
+      "discount": 350,
+      "effect": {},
+      "note": "Mostly cosmetic."
+     }
+    ],
+    "price": 14118,
+    "inspected": false
+   },
+   {
+    "id": "m5_8d221fc5",
+    "carId": "m5",
+    "trans": "auto",
+    "issues": [],
+    "price": 34349,
+    "inspected": false
+   },
+   {
+    "id": "toranaslr5000_273e5cc1",
+    "carId": "toranaslr5000",
+    "trans": "manual",
+    "issues": [],
+    "price": 89808,
     "inspected": false
    }
   ],
