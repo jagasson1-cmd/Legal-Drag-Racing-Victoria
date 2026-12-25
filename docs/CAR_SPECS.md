@@ -1,4 +1,6 @@
-# Specs for the everyday cars
+# Car specs and where they come from
+
+## The eight everyday cars
 
 What the figures for the eight cars added in December 2026 rest on. Gear speeds are worked out in `js/data/vehicles.js`
 from `GEARING`, the redline and the tyre size. "Confirmed" means a published source for that model; "closest" means a
@@ -23,3 +25,30 @@ Still estimates for all eight: redline, power band, grip, tuning value, reliabil
 Published performance used as a sense check, not as an input: Camry CSi manual 0-100 in 11.2 s (carexpert); 2002 Magna
 Executive automatic 15.6 s quarter mile and 1995 Accent 1.5 GLS 17.8 to 18.1 s (automobile-catalog.com simulations);
 1971 Super Beetle 0-60 mph in 16.4 s (junkyardmob.com).
+
+## Gearing for the common older cars
+
+Only the gearing changed for these cars. Their power, weight, redline, tyre size and quarter-mile times are as before.
+
+| Car | Manual | Automatic |
+|---|---|---|
+| Commodore V6 (VY) | Confirmed: Getrag 260 (HandWiki, vaber.au), 3.08 diff | Confirmed: 4L60-E (vaber.au), 3.08 diff |
+| Commodore VN V6 | Confirmed (uniquecarsandparts.com), 3.08 diff | Confirmed (same) |
+| Commodore VS SS 5.0 | Closest: VN SS V8 five-speed and 3.45 diff (uniquecarsandparts.com) | Closest: VN automatic and 3.08 diff |
+| Commodore VT SS LS1 | Confirmed: T56, 3.46 diff (vaber.au) | Confirmed: 4L60-E, 3.07 diff (vaber.au) |
+| Commodore SS LS1 | Closest: VT T56; 3.46 diff from owners (justcommodores.com.au) | Closest: VT 4L60-E; 3.08 diff from owners |
+| Commodore VE SV6 | Aisin AY6 as listed for Holden (Wikipedia), 3.27 diff for all V6s (goauto.com.au) | Closest: 6L50 in the 2010 Camaro (camaro5.com), 3.27 diff |
+| Falcon EF XR6 | Closest: EL XR6 T5 (aussiev8.com.au), 3.23 diff from owners (fordforums.com) | BTR four-speed (pcmtec.com), 3.08 diff from owners |
+| Falcon AU XR6 | As the EF | As the EF |
+| Falcon BA XR6 | Closest: EL XR6 T5; 3.45 diff from owners (fordxr6turbo.com) | BTR four-speed; 3.45 diff from owners |
+| Falcon XR6 Turbo | T56 ratios from owners (fordxr6turbo.com), 3.73 diff confirmed (goauto.com.au) | Confirmed: ZF six-speed, 2.73 diff (Ford launch details, nextcar.com.au) |
+| Falcon V8 Boss 260 | Confirmed: TR-3650 (Transmission Digest), 3.23 diff (goauto.com.au) | BTR four-speed; 3.23 diff assumed to match the manual |
+| Corolla 1.8 | 2003 on, 1ZZ-FE C59 (spyderchat.com) | 2005 Corolla (ecomodder.com) |
+| Civic B16A2 | Confirmed by several sources: S4C (goo-net-exchange.com, honda-tech.com) | Not sold in the game |
+| Lancer 2.0 | US Lancer F5M42 from owners (evolutionm.net) | Confirmed: 2004 US Lancer 2.0 (thecarconnection.com) |
+| WRX EJ205 | Confirmed (cars101.com, oakos.com) | Confirmed (same) |
+
+Check: the VN manual works out at 67, 109, 168 and 217 km/h in the first four gears. Published figures are 64, 105, 162
+and 208 km/h (uniquecarsandparts.com).
+
+The other cars still use the original gear speeds, which have no source recorded.
