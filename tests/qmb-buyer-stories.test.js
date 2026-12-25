@@ -14,9 +14,12 @@ const offerFrom = (box, id) => box.evaluate(`(()=>{let o=null;for(let i=0;i<4000
 // Data is sound.
 {
   const box = game(), all = json(box, 'BUYER_STORIES'), cars = json(box, 'CARS');
-  assert.equal(new Set(all.map(s => s.id)).size, all.length, 'unique IDs');
+  assert.equal(new Set(all.map(s => s.id)).size, all.length, 'unique IDs'); assert.equal(all.length, 24);
   for (const s of all) {
-    assert.ok(s.buyer && s.line && s.news.includes('{car}') && s.pays >= .8 && s.pays <= 1.2, s.id);
+    assert.ok(s.buyer && s.line && s.pays >= .8 && s.pays <= 1.2, s.id);
+    assert.ok(!!s.news !== !!s.regular, `${s.id}: news or a regular, not both`);
+    if (s.news) assert.ok(s.news.includes('{car}'), s.id);
+    else { for (const k of ['first', 'beat', 'quicker', 'slower', 'sell']) assert.ok(s.regular[k], `${s.id}.${k}`); assert.ok(s.regular.drivers.length); for (const d of s.regular.drivers) assert.ok(!json(box, 'NPC_GIVEN_NAMES.concat(NPC_NICKNAMES)').includes(d), `${d} is also a random driver`); }
     for (const id of (s.for && s.for.ids) || []) assert.ok(cars.some(c => c.id === id), `${s.id}: ${id}`);
     for (const c of (s.for && s.for.cats) || []) assert.ok(cars.some(x => x.cat === c), `${s.id}: ${c}`);
   }
@@ -72,5 +75,86 @@ const offerFrom = (box, id) => box.evaluate(`(()=>{let o=null;for(let i=0;i<4000
   assert.match(box.element('screen').innerHTML, /onclick="acceptCarOffer\('old'\)/);
   box.evaluate("state.pendingSale={vehicleId:state.car.uid,amount:9000,buyer:'Cash buyer'};processMarketDay()");
   assert.equal(box.evaluate("state.owned.length+state.notifications.filter(n=>n.type==='buyerNews').length"), 0);
+}
+// Museum plaque uses the real best time, and only for a car that has one.
+{
+  const box = game('toranaslr5000'); assert.equal(fits(box, 'museum'), false); box.evaluate('state.car.bestET=13.418'); assert.equal(fits(box, 'museum'), true);
+  box.evaluate("completePendingSale(90000,'Museum in Bendigo',state.car.uid,'accepted','museum')");
+  assert.match(box.evaluate("state.notifications.find(n=>n.type==='buyerNews').message"), /It says 13\.42 s\./);
+}
+// ---------- Regulars ----------
+const dialogs = box => { const d = box.element('carSheet'); d.showModal = () => { d.open = true; }; d.close = () => { d.open = false; }; };
+// Sells the current car to a regular, then buys a runabout so the player can still race.
+function sellTo(id, car = 'is200') {
+  const box = game(car, 11); dialogs(box);
+  box.evaluate(`state.respect=400;normaliseGarageState();state.car.bestET=99;state.car.upgradeStages.exhaust=2;state.car.mods.push('High-flow Exhaust');calculateBuildEffects(state.car);globalThis.__hp=state.car.power;completePendingSale(9000,'x',state.car.uid,'accepted','${id}');state.money=500000;let c=makeOwned(carById('mx5'),'manual','manual');state.owned=[c];state.car=c;state.activeCarId=c.uid`);
+  return box;
+}
+// One night at an event, the regular always turning up unless told otherwise.
+function night(box, kind = 'race') {
+  box.evaluate(`(()=>{REGULARS.turnUp=1;state.lastEvent=null;let ev=eventById('heathcote_legal');do{advanceGameDays(1)}while(daysUntil(ev)!==0);travelToEvent(ev.id);finishTravel();confirmArrival('${kind}')})()`);
+  return json(box, 'state.lastEvent.hello||null');
+}
+{
+  const box = sellTo('nurse');
+  assert.equal(box.evaluate("state.notifications.some(n=>n.type==='buyerNews')"), false, 'a regular is met, not written about');
+  assert.ok(Math.abs(box.evaluate('circuitCar(state.circuit[0]).power') - box.evaluate('__hp')) < 1e-6, 'they drive the car as it was built');
+  const h = night(box), e = 'state.lastEvent';
+  assert.equal(h.driver, 'Shaz'); assert.equal(h.part, null); assert.equal(h.seen, true);
+  assert.match(box.element('carSheetBody').innerHTML, /in your old Lexus IS200/);
+  assert.equal(box.evaluate(`${e}.opponents[${h.index}].regular`), 'nurse');
+  assert.equal(box.evaluate(`${e}.raceSlots[0]`), h.index, 'first in the race list');
+  assert.equal(box.evaluate(`new Set(${e}.raceSlots).size===${e}.raceSlots.length`), true);
+  assert.equal(box.evaluate(`${e}.opponents.length===${e}.totalCars`), true, 'the field stays the same size');
+  assert.match(box.evaluate(`raceSlotCard(${h.index})`), /Your old car/);
+  box.evaluate(`chooseRoundOpponent(${h.index})`); assert.equal(box.evaluate(`${e}.selectedOpponentIndex`), h.index);
+  box.evaluate('REGULARS.sellBack=0');
+  const power = [], parts = [];
+  for (let i = 0; i < 9; i++) { const x = night(box); if (x.part) parts.push(x.part); power.push(box.evaluate('circuitCar(state.circuit[0]).weight/circuitCar(state.circuit[0]).power')); assert.ok(Number.isFinite(x.et) && x.et > 8 && x.et < 25); assert.ok(x.says); }
+  assert.equal(parts.length, 5, 'never more than the limit of added parts');
+  assert.equal(box.evaluate('state.circuit[0].parts'), 5);
+  for (const p of parts) assert.ok(box.evaluate(`circuitCar(state.circuit[0]).mods.includes(${JSON.stringify(p)})`), 'the part is really on the car');
+  assert.ok(power[8] <= power[0]);
+  // Survives a save and load.
+  box.evaluate("localStorage.setItem('qmb_mvp_save',JSON.stringify(state))");
+  const again = makeGameContext({ seed: 2, storage: { qmb_mvp_save: box.storage.get('qmb_mvp_save') } });
+  again.evaluate('refreshListings();loadGame(false)');
+  assert.deepEqual(json(again, 'state.circuit'), json(box, 'state.circuit'));
+}
+{ // Every line matches what happened.
+  for (const id of ['apprentice', 'nurse', 'retired', 'rival', 'twins', 'mum', 'overconfident']) {
+    const box = sellTo(id); box.evaluate('state.circuit[0].car.bestET=null;REGULARS.sellBack=0'); const g = json(box, `buyerStory('${id}').regular`); let best = null;
+    for (let i = 0; i < 6; i++) { const h = night(box); assert.equal(h.says, i === 0 ? g.first : h.et < best ? g.quicker : g.slower, id); best = best === null ? h.et : Math.min(best, h.et); if (g.loop) assert.equal(h.driver, g.drivers[i % 2]); else assert.equal(h.driver, g.drivers[Math.min(i, g.drivers.length - 1)]); }
+    box.evaluate('state.circuit[0].car.bestET=99'); assert.equal(night(box).says, g.beat); assert.notEqual(night(box).says, g.beat, 'only said once');
+  }
+}
+{ // Expensive cars say hello but stay out of the field, as ordinary opponents do.
+  const box = sellTo('nurse', 'toranaslr5000'), h = night(box);
+  assert.equal(h.index, null); assert.equal(box.evaluate('state.lastEvent.opponents.some(o=>o.regular||carById(o.id).price>=34000)'), false);
+  assert.doesNotMatch(box.element('carSheetBody').innerHTML, /chooseRoundOpponent/);
+  const w = sellTo('nurse'); assert.ok(night(w, 'spectate')); assert.doesNotMatch(w.element('carSheetBody').innerHTML, /chooseRoundOpponent/, 'a spectator is not offered a race');
+}
+{ // Selling it back.
+  const box = sellTo('mum'); box.evaluate('REGULARS.sellBack=1'); night(box); assert.equal(night(box).ask, null, 'not this early');
+  const h = night(box); assert.ok(h.ask > 0); assert.equal(h.says, json(box, "buyerStory('mum').regular.sell"));
+  assert.equal(box.evaluate('circuitAds().length'), 0, 'not while at the event');
+  box.evaluate("state.lastEvent=null;show('classifieds')"); assert.match(box.element('screen').innerHTML, /Your old Lexus IS200/);
+  box.evaluate("openBuyBack('mum')"); assert.match(box.element('carSheetBody').innerHTML, /buyBack\('mum'\)/);
+  const keep = box.storage.get('qmb_mvp_save');
+  // Refused when broke or full; nothing changes.
+  box.evaluate("globalThis.__m=state.money;state.money=1;buyBack('mum')"); assert.equal(box.evaluate('state.owned.length'), 1);
+  box.evaluate("state.money=__m;state.garageCapacity=1;state.respect=0;buyBack('mum')"); assert.equal(box.evaluate('state.owned.length'), 1);
+  box.evaluate("state.respect=400;normaliseGarageState();buyBack('mum')");
+  assert.equal(box.evaluate('state.owned.length'), 2); assert.equal(box.evaluate('state.money'), box.evaluate('__m') - h.ask);
+  assert.equal(box.evaluate('state.car.id'), 'is200'); assert.equal(box.evaluate('state.car.bestET'), 99, 'your history with it is kept'); assert.ok(box.evaluate('state.car.upgradeStages.exhaust') >= 2);
+  assert.equal(box.evaluate('state.circuit.length'), 0); box.evaluate("buyBack('mum')"); assert.equal(box.evaluate('state.owned.length'), 2);
+  // Or left too long.
+  const late = sellTo('mum'); late.evaluate('REGULARS.sellBack=1'); night(late); night(late); night(late); late.evaluate('state.lastEvent=null;advanceGameDays(15)');
+  assert.equal(late.evaluate('circuitAds().length'), 0); assert.ok(night(late), 'back at the track');
+}
+{ // A save from before this feature.
+  const box = game(); box.evaluate("delete state.circuit;localStorage.setItem('qmb_mvp_save',JSON.stringify(state))");
+  const old = makeGameContext({ seed: 5, storage: { qmb_mvp_save: box.storage.get('qmb_mvp_save') } });
+  old.evaluate("refreshListings();loadGame(false)"); dialogs(old); assert.equal(night(old), null); assert.equal(old.evaluate('state.circuit.length'), 0);
 }
 console.log('Buyer story checks passed.');

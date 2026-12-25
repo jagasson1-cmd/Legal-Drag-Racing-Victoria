@@ -10,9 +10,16 @@ const { SAVE_FIXTURES, readInput, loadAndResave, saveCases, cloudCase, readExpec
 // ---------- Golden load-and-resave, per top-level save field ----------
 const actual = saveCases(), expected = readExpected('saves');
 assert.deepEqual(Object.keys(actual), Object.keys(expected), 'same set of save cases');
+// Fields added since the baseline: an old save must gain exactly this default, and nothing else may differ.
+const ADDED = { circuit: [] };
 for (const name of Object.keys(expected)) {
-  assert.deepEqual(Object.keys(actual[name]).sort(), Object.keys(expected[name]).sort(), `${name}: same top-level save fields`);
-  for (const key of Object.keys(expected[name])) assert.deepEqual(actual[name][key], expected[name][key], `${name}: state.${key} changed`);
+  const got = { ...actual[name] };
+  for (const [field, value] of Object.entries(ADDED)) if (!(field in expected[name])) {
+    assert.deepEqual(got[field], value, `${name}.${field}: safe default for an old save`);
+    delete got[field];
+  }
+  assert.deepEqual(Object.keys(got).sort(), Object.keys(expected[name]).sort(), `${name}: same top-level save fields`);
+  for (const key of Object.keys(expected[name])) assert.deepEqual(got[key], expected[name][key], `${name}: state.${key} changed`);
 }
 
 // ---------- Explicit contracts (independent of the goldens) ----------
@@ -76,7 +83,11 @@ for (const [sound, music] of [[null, null], ['false', 'true'], ['true', 'false']
 
 // ---------- Cloud save serialisation (fetch is stubbed; nothing leaves the test) ----------
 (async () => {
-  assert.deepEqual(await cloudCase(), readExpected('cloud'), 'cloud save requests and payload unchanged');
+  const cloud = await cloudCase(), cloudExpected = readExpected('cloud');
+  const added = JSON.stringify(cloud).split('"circuit"').length - 1;
+  assert.ok(added > 0, 'the added field reaches the cloud copy');
+  const strip = v => Array.isArray(v) ? v.filter(x => typeof x !== 'string' || !(x in ADDED)).map(strip) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, strip(x)])) : v;
+  assert.deepEqual(strip(cloud), cloudExpected, 'cloud save requests and payload otherwise unchanged');
   // Without a recovery code nothing is sent at all.
   const { ctx } = loadAndResave(readInput('v2-garage'));
   assert.equal(ctx.requests.length, 0, 'no network request without a recovery code');
