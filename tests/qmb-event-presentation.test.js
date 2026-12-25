@@ -144,17 +144,17 @@ for (const eventId of Object.keys(EXPECTED_MS)) {
   const mid = makeContext(5); setup(mid, 'mildura_regional');
   mid.evaluate(`travelToEvent('mildura_regional')`); mid.clock.t += 1000;
   assert.match(mid.evaluate('travel()'), /--tv-delay:-1000ms/);
-  // Navigating away pauses the trip: timer, ticker and clock cleared, nothing charged; returning shows a held route.
-  const money = mid.evaluate('state.money');
+  // Navigating away turns back: trip, timer, ticker and clock cleared, nothing charged.
+  const money = mid.evaluate('state.money'), saved = mid.evaluate('JSON.stringify(state)');
   mid.evaluate(`show('garage')`);
   assert.equal(mid.evaluate('travelTimer'), null); assert.equal(mid.intervals.size, 0); assert.equal(mid.evaluate('travelClock'), null);
   assert.equal(mid.evaluate('state.money'), money);
-  assert.match(mid.evaluate('travel()'), /tvRouteHeld[\s\S]*Trip paused[\s\S]*Arrive now/);
+  assert.equal(mid.evaluate('state.pendingArrival'), null);
   // Reload mid-trip: the saved trip restores as paused, with no timer, no charge; Arrive now still works.
-  const saved = mid.evaluate('JSON.stringify(state)');
   const re = makeContext(9); re.evaluate(`state=migrateGameState(mergeBadgeCareer(JSON.parse(${JSON.stringify(saved)}),state));state.screen='travel';render()`);
   const timersBefore = re.timers.length;
-  assert.match(re.element('screen').innerHTML, /Trip paused/);
+  assert.match(re.element('screen').innerHTML, /tvRouteHeld[\s\S]*Trip paused/);
+  assert.match(re.element('screen').innerHTML, /Arrive now/);
   assert.equal(re.timers.length, timersBefore); assert.equal(re.intervals.size, 0);
   assert.equal(re.evaluate('state.money'), money);
   re.evaluate('finishTravel()'); assert.equal(re.evaluate('state.screen'), 'arrival');

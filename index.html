@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-15">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-15">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-15">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-15">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-15">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-15">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-16">
 </head>
 <body>
 <header>
@@ -68,16 +68,16 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-15"></script>
-<script src="js/data/events.js?v=2026.12.25-15"></script>
-<script src="js/data/names.js?v=2026.12.25-15"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-15"></script>
-<script src="js/data/buyers.js?v=2026.12.25-15"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-15"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-15"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-15"></script>
-<script src="js/systems/audio.js?v=2026.12.25-15"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-15"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-16"></script>
+<script src="js/data/events.js?v=2026.12.25-16"></script>
+<script src="js/data/names.js?v=2026.12.25-16"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-16"></script>
+<script src="js/data/buyers.js?v=2026.12.25-16"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-16"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-16"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-16"></script>
+<script src="js/systems/audio.js?v=2026.12.25-16"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-16"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -295,7 +295,10 @@ function nav(){let yy=youYangsState(),items=[...(hasEventSession()?['currentEven
 let navScreen=null;
 function keepTabInView(){if(navScreen===state.screen)return;navScreen=state.screen;let box=document.getElementById('nav'),tab=box&&box.querySelector&&box.querySelector('.active');if(!tab||!tab.getBoundingClientRect||!box.scrollBy)return;let b=box.getBoundingClientRect(),t=tab.getBoundingClientRect();if(t.right>b.right)box.scrollBy(t.right-b.right+4,0);else if(t.left<b.left)box.scrollBy(t.left-b.left-4,0)}
 function currentPanel(){let el=document.getElementById('currentCarPanel'); if(!state.car){el.innerHTML='No car yet.<br><span class="small">Buy one or attend as a spectator.</span>';return} let c=state.car;calculateBuildEffects(c);let tune=tuneSensitiveCount(c)>0?(c.tuneFresh&&c.tuneSignature===buildSignature(c)?'Dyno tuned':'Needs dyno tune'):'Stock tune ok';el.innerHTML=`<b>${c.name}</b><br><span class="muted">${c.type} / ${c.drive}</span><br>Power: ${Math.round(c.power)} hp<br>Weight: ${Math.round(c.weight)} kg<br>Tyres/grip: ${Math.round(c.grip*100)}%<br>Trans: ${c.trans.toUpperCase()} ${c.trans==='auto'?'/ '+c.shiftMode:''}<br>Reliability: ${Math.round(c.reliability)}%<br><span class="small muted">${tune}</span><br>Gear max: ${(gearMaxes(c)||[]).map(x=>Math.round(x)).join('/')} km/h`;}
-function render(){raceFocus=false;normaliseState();if(state.screen==='watch')state.screen='home';if(state.screen==='market'){state.screen='classifieds';tradingPostTab='sell'}if(state.screen==='classifieds'&&tradingPostTab==='sell')(state.marketOffers||[]).forEach(o=>o.unread=false);topStats();nav();currentPanel();let screensMap={home,classifieds,garage,badges,event,youYangs,yyTravel,currentEvent,travel,arrival,upgrades,work,watch,social,season,log:logScreen};let fn=screensMap[state.screen]||home;document.getElementById('screen').innerHTML=fn();renderSocialPanel();updateSoundPanel();updateSoundscape();enhanceSocialGarage();setRaceFocus(false);updateGarageExpansion();}
+// Nothing is paid until the player chooses to race or watch, so opening any other page is turning back. A trip left waiting
+// with no way back to it would lock the calendar, the job and car swaps; this also frees saves caught that way.
+function dropAbandonedTrip(){if(state.pendingArrival&&!['travel','arrival'].includes(state.screen))state.pendingArrival=null}
+function render(){raceFocus=false;normaliseState();dropAbandonedTrip();if(state.screen==='watch')state.screen='home';if(state.screen==='market'){state.screen='classifieds';tradingPostTab='sell'}if(state.screen==='classifieds'&&tradingPostTab==='sell')(state.marketOffers||[]).forEach(o=>o.unread=false);topStats();nav();currentPanel();let screensMap={home,classifieds,garage,badges,event,youYangs,yyTravel,currentEvent,travel,arrival,upgrades,work,watch,social,season,log:logScreen};let fn=screensMap[state.screen]||home;document.getElementById('screen').innerHTML=fn();renderSocialPanel();updateSoundPanel();updateSoundscape();enhanceSocialGarage();setRaceFocus(false);updateGarageExpansion();}
 function show(s){if(s!=='currentEvent'){keepWatch=null;keepWatchNote=''}if(yyRun){if(yyRun.raf)cancelAnimationFrame(yyRun.raf);yyRun=null;stopEngineAudio()}if(liveRun){if(liveRun.raf)cancelAnimationFrame(liveRun.raf);liveRun=null;stopEngineAudio()}if(dynoSession){if(dynoSession.raf)cancelAnimationFrame(dynoSession.raf);dynoSession=null;stopEngineAudio()}cancelWatchRun();if(travelTimer){clearTimeout(travelTimer);travelTimer=null;}stopTravelFx();travelClock=null;if(s==='market'){s='classifieds';tradingPostTab='sell'}else if(s==='classifieds')tradingPostTab='buy';if(s==='classifieds'&&tradingPostTab==='sell')(state.marketOffers||[]).forEach(o=>o.unread=false);state.screen=s;if(s==='garage')shedBay=null;if(s==='currentEvent')ensureWatchCard();render();if(s==='currentEvent'&&(document.getElementById('raceCard')||document.getElementById('opponentList')))revealRaceCard();else revealScreen();if(s==='social')refreshCompetitiveData()}
 const showScreenBase=show;
 show=function(s){if(s==='home')markDailyBriefingRead();if(s==='youYangs'&&yyNeedsIntroJourney()){showScreenBase('home');return yyStartJourney()}return showScreenBase(s)}
@@ -540,7 +543,7 @@ function partHtml(u,c){let block=shopBlock(u),time=u.tuneService?'Uses today\'s 
   return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(u.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="adLine"><span class="muted">${esc(u.pathLabel)}</span><b class="${state.money<u.cost?'expensive':'price'}">${fmt(u.cost)}</b></p><p>${esc(u.desc)}</p><dl class="carSpecs">${u.tuneService?'':`<div><dt>Fitted now</dt><dd>${esc(upgradeStageName(u.path,u.stage-1,c))}</dd></div>`}<div><dt>Time</dt><dd>${time}</dd></div>${u.tuneSensitive?'<div class="adFault"><dt>Dyno tune</dt><dd>Result can vary until tuned</dd></div>':''}</dl><div class="adDo adOne"><button class="btn" onclick="fitPart('${u.id}')" ${block?'disabled':''}>${block||(u.tuneService?'Book dyno tune':'Install')}</button></div>`}
 function openPart(id){let c=state.car,u=c&&currentUpgradeOptions(c).find(x=>x.id===id);if(u)openSheet(partHtml(u,c))}
 function fitPart(id){closeCarSheet();buyUpgrade(id)}
-function buyUpgrade(id){normaliseState();let c=state.car;if(!c)return;let u=currentUpgradeOptions(c).find(x=>x.id===id);if(!u||state.money<u.cost)return;if(workshopBlockedByEvent()){log('You are still at an event. Finish or leave the event before buying or fitting mods.','event',['Upgrade blocked while participating in event']);return}if(state.workshopJob){alert('The workshop is already occupied. Wait until the current job is complete.');return}if(u.day===0&&workshopUsedToday()){log('The workshop slot has already been used today. Wait until tomorrow before installing another same-day mod.','event',['Same-day mod blocked']);return}if(u.tuneService){renderDynoTune(u);return}let before=snapshot();state.money-=u.cost;let extra=[];if(u.tuneSensitive&&!u.tuneService)extra.push('A dyno tune may be required after installation');if(u.day===0){applyUpgradeToCar(c,u);c.performanceModified=true;milestoneCue('upgradeInstalled');state.workshopDayUsed=state.day;checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}));logChange('Installed '+u.name+' on '+c.name+'. That used your workshop slot for today.',before,'money',[`Upgrade ${u.name}`,'Time same-day',...extra])}else{c.inWorkshop=true;c.unavailableUntilDay=state.day+u.day;state.workshopJob={vehicleId:c.uid,upgradeId:u.id,upgradeName:u.name,startDay:state.day,completeDay:state.day+u.day,cost:u.cost};logChange('Booked '+c.name+' into the workshop for '+u.name+'.',before,'money',[`Upgrade ${u.name}`,`Due Day ${state.workshopJob.completeDay}`,'The calendar has not advanced',...extra]);let replacement=(state.owned||[]).find(x=>x.uid!==c.uid&&!x.inWorkshop&&!x.listedForSale);if(replacement){state.activeCarId=replacement.uid;state.car=replacement}state.screen='garage';render()}}
+function buyUpgrade(id){normaliseState();let c=state.car;if(!c)return;let u=currentUpgradeOptions(c).find(x=>x.id===id);if(!u||state.money<u.cost)return;if(workshopBlockedByEvent()){log('You are still at an event. Finish or leave the event before buying or fitting mods.','event',['Upgrade blocked while participating in event']);return}if(state.workshopJob){alert('The workshop is already occupied. Wait until the current job is complete.');return}if(u.day===0&&workshopUsedToday()){log('The workshop slot has already been used today. Wait until tomorrow before installing another same-day mod.','event',['Same-day mod blocked']);return}if(u.tuneService){renderDynoTune(u);return}let before=snapshot();state.money-=u.cost;let extra=[];if(u.tuneSensitive&&!u.tuneService)extra.push('A dyno tune may be required after installation');if(u.day===0){applyUpgradeToCar(c,u);c.performanceModified=true;milestoneCue('upgradeInstalled');state.workshopDayUsed=state.day;checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}));logChange('Installed '+u.name+' on '+c.name+'. That used your workshop slot for today.',before,'money',[`Upgrade ${u.name}`,'Time same-day',...extra])}else{c.inWorkshop=true;c.unavailableUntilDay=state.day+u.day;state.workshopJob={vehicleId:c.uid,upgradeId:u.id,upgradeName:u.name,startDay:state.day,completeDay:state.day+u.day,cost:u.cost};logChange('Booked '+c.name+' into the workshop for '+u.name+'.',before,'money',[`Upgrade ${u.name}`,`Due Day ${state.workshopJob.completeDay}`,'The calendar has not advanced',...extra]);let ready=(state.owned||[]).filter(x=>x.uid!==c.uid&&!carListingBlocked(x)),replacement=ready.find(x=>!x.listedForSale)||ready[0];if(replacement){state.activeCarId=replacement.uid;state.car=replacement}state.screen='garage';render()}}
 const queuedBuyUpgradeBase=buyUpgrade;
 buyUpgrade=function(id){let c=state.car,u=c&&currentUpgradeOptions(c).find(x=>x.id===id);if(u&&u.tuneService&&workshopUsedToday()){log('The workshop slot has already been used today. Return tomorrow for dyno time.','event',['Dyno booking blocked']);return}return queuedBuyUpgradeBase(id)}
 let dynoSession=null;
@@ -676,8 +679,8 @@ function canEnterEvent(ev,kind){
 function eventWhen(ev){let d=daysUntil(ev);return d===0?'Today':d===1?'Tomorrow':`In ${d} days`}
 function calendarCard(ev){let today=daysUntil(ev)===0,locked=state.respect<ev.reqRespect,first=onboardingStage()===2&&recommendedRacerEvent().id===ev.id;
   return `<button type="button" class="slimRow${today?' slimHot':''}" onclick="openEvent('${ev.id}')" aria-haspopup="dialog"><span class="slimHead"><b>${esc(ev.name)}</b><span class="slimPrice ${today?'price':'muted'}">${eventWhen(ev)}</span></span><span class="slimLine">Race ${fmt(eventTotalCost(ev,'race'))} · Win pays ${fmt(ev.winPayout)}</span>${first?'<span class="slimTag goodText">Recommended first event</span>':locked?`<span class="slimTag">Racing needs ${ev.reqRespect} Respect</span>`:''}</button>`}
-function eventHtml(ev){let today=daysUntil(ev)===0,locked=state.respect<ev.reqRespect,busy=hasEventSession()||!!state.pendingArrival,done=(state.completedEvents||{})[ev.id]||0,travel=ev.travelCost||0,rows=[['Next',eventWhen(ev)],['Runs every',ev.interval+' days'],['Race',fmt(eventTotalCost(ev,'race'))],['Watch',fmt(eventTotalCost(ev,'spectate'))],...(travel?[['Travel, included above',fmt(travel)]]:[]),['Win pays',fmt(ev.winPayout)],...(done?[['Nights completed',done]]:[])];
-  return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(ev.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="muted small">${esc(ev.venue)} · ${esc(ev.tier)}</p><p>${esc(ev.desc)}</p><dl class="carSpecs">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}${ev.reqRespect?`<div${locked?' class="adFault"':''}><dt>Respect to race</dt><dd>${ev.reqRespect}${locked?' (spectator entry only until then)':''}</dd></div>`:''}</dl><div class="adDo adOne"><button class="btn" onclick="goToEvent('${ev.id}')" ${today&&!busy?'':'disabled'}>${busy?'Already at an event':!today?eventWhen(ev):locked?'Attend · spectator entry only':'Head to the track'}</button></div>`}
+function eventHtml(ev){let today=daysUntil(ev)===0,locked=state.respect<ev.reqRespect,busy=hasEventSession()||!!state.pendingArrival,shop=!!state.car&&carListingBlocked(state.car),done=(state.completedEvents||{})[ev.id]||0,travel=ev.travelCost||0,rows=[['Next',eventWhen(ev)],['Runs every',ev.interval+' days'],['Race',fmt(eventTotalCost(ev,'race'))],['Watch',fmt(eventTotalCost(ev,'spectate'))],...(travel?[['Travel, included above',fmt(travel)]]:[]),['Win pays',fmt(ev.winPayout)],...(done?[['Nights completed',done]]:[])];
+  return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(ev.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="muted small">${esc(ev.venue)} · ${esc(ev.tier)}</p><p>${esc(ev.desc)}</p><dl class="carSpecs">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}${ev.reqRespect?`<div${locked?' class="adFault"':''}><dt>Respect to race</dt><dd>${ev.reqRespect}${locked?' (spectator entry only until then)':''}</dd></div>`:''}${shop?`<div class="adFault"><dt>${esc(state.car.name)}</dt><dd>In the workshop</dd></div>`:''}</dl><div class="adDo adOne"><button class="btn" onclick="goToEvent('${ev.id}')" ${today&&!busy?'':'disabled'}>${busy?'Already at an event':!today?eventWhen(ev):locked||shop?'Attend · spectator entry only':'Head to the track'}</button></div>`}
 function openEvent(id){let ev=eventById(id);if(ev)openSheet(eventHtml(ev))}
 function goToEvent(id){closeCarSheet();travelToEvent(id)}
 // The You Yangs is always the last row, and only once invited: it isn't on the public calendar.
