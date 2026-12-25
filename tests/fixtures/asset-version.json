@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-3",
+ "version": "2026.12.26-5",
  "files": {
   "css/base.css": "95f57ff3d273d8500ddee315a9af0f6ff2d6c35133f9361f5f50f67262f1da1c",
   "css/you-yangs.css": "66a3949ea75f63513519e5354541398e1d2a346dee396d59a2948cc672ce34cf",
@@ -8,7 +8,7 @@
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",
   "css/shed.css": "3ffd4888aa2c00534764ae01a324d25c1846886a92ea94a506f4866804afcfeb",
-  "js/data/vehicles.js": "5933a13f2a2f6ae8935bea2abf78fbe256a0d3eee0faf333d3b5dc38df291f33",
+  "js/data/vehicles.js": "f7631f45f1cc23ba8450a4b5ee394698b9a2396c828ca0173b17db5189cef71f",
   "js/data/events.js": "8d72a4f17b09bf384c8fbd4aa885cc7fc939b86b62ab3897d6e5934bf84b785b",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "6758b1fadfbcfb154a623c7c87bc683143fa38e5c4d1e06058bc4902c6c162dc",
