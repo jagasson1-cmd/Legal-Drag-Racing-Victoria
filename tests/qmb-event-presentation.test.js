@@ -492,7 +492,7 @@ function spectatorFlow(search) {
     assert.equal(ctx.evaluate('state.screen'), 'youYangs');
     assert.equal(yy(ctx).introJourneyDone, true);
     assert.equal(running(audio), 0, 'journey audio stopped on arrival');
-    assert.match(ctx.element('screen').innerHTML, /Pay entry and begin session/);
+    assert.match(ctx.element('screen').innerHTML, /Through the gate/);
     assert.equal(JSON.parse(ctx.storage.get('qmb_mvp_save')).specialEventPrestige.youYangs.introJourneyDone, true, 'arrival is saved');
     ctx.evaluate('yyPayEntry()');
     assert.equal(ctx.evaluate('state.money'), 6000, 'standard entry fee only');
@@ -520,7 +520,7 @@ function spectatorFlow(search) {
     assert.deepEqual(yy(ctx), before, 'You Yangs state untouched');
     assert.equal(ctx.evaluate('state.money'), 9000);
     assert.equal(ctx.evaluate('travelTimer'), null); assert.equal(ctx.intervals.size, 0);
-    assert.match(ctx.element('nav').innerHTML, /show\('youYangs'\)">Private Invitation</, 'invitation still available');
+    assert.match(ctx.evaluate('event()'), /show\('youYangs'\)[\s\S]*You\'re invited</, 'invitation still available in the Calendar');
     ctx.evaluate(`show('youYangs')`);
     assert.equal(ctx.evaluate('state.screen'), 'yyTravel');
     // Navigating away mid-journey stops it without completing it.

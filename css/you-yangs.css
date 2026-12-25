@@ -2,24 +2,45 @@
 /* You Yangs special event. Moved verbatim from index.html lines 95-117 at 55b5307; see docs/MODULARISATION.md. Link order matters: base, you-yangs, race-night, event-presentation. */
 
     /* YOU YANGS SPECIAL EVENT */
-    .specialInvite{border:1px solid var(--accent);background:linear-gradient(180deg,#2b2415,#171b22);border-radius:16px;padding:16px}
-    .yyHubGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
-    .yyChallenge{border:1px solid var(--line);border-radius:15px;padding:14px;background:linear-gradient(180deg,#202630,#171b22)}
-    .yyChallenge.complete{border-color:rgba(110,231,165,.55)}
-    .telemetryStage{background:radial-gradient(circle at 50% 20%,#202936,#080b10 70%);border:1px solid var(--line);border-radius:18px;padding:14px;overflow:hidden}
-    .telemetryTop{display:grid;grid-template-columns:minmax(180px,1.15fr) minmax(220px,1fr);gap:14px;align-items:center}
-    .digitalSpeed{font-family:ui-monospace,Consolas,monospace;text-align:center;font-size:clamp(72px,14vw,150px);font-weight:900;line-height:.82;letter-spacing:-.08em;font-variant-numeric:tabular-nums;color:var(--text);text-shadow:0 0 28px rgba(142,202,230,.22)}
-    .digitalSpeed small{display:block;font:700 16px system-ui;letter-spacing:.12em;color:var(--muted);margin-top:16px}
+    .yy{display:grid;gap:8px;max-width:760px}
+    .yyView{position:relative;flex:1 1 190px;min-height:96px;overflow:hidden;border-radius:14px;background:linear-gradient(180deg,#1a2140,#7a4a58 45%,#e39a5b 66%)}
+    .yyHero{position:relative;overflow:hidden;height:clamp(150px,calc(100dvh - 520px),320px);border:1px solid #6b5140;border-radius:16px}
+    .yySign{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+    .yySign h2{margin:0;font-size:24px;line-height:1.1}.yySign p{margin:3px 0 0;font-size:13.5px}
+    .yyTag{flex:none;max-width:46%;padding:5px 10px;border:1px solid rgba(255,214,140,.7);border-radius:999px;background:rgba(20,18,26,.6);color:#ffd68c;font-size:12px;font-weight:700;text-align:center}
+    .yySays{margin:2px 4px;font-size:15px;line-height:1.35}.yySays span{display:block;margin-top:2px;font-size:12px;color:var(--muted)}
+    .yyMedal{display:inline-block;flex:none;box-sizing:border-box;width:22px;height:22px;border:2px dashed #55606d;border-radius:50%}
+    .yyMedal.gold{border:0;background:radial-gradient(circle at 35% 30%,#fff0b8,#e5a921 65%,#a87408)}.yyMedal.silver{border:0;background:radial-gradient(circle at 35% 30%,#fff,#b9c2cc 65%,#7d8791)}.yyMedal.bronze{border:0;background:radial-gradient(circle at 35% 30%,#ffd9b5,#b9713a 65%,#7d4519)}
+    .yyBoardRow{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:4px 12px;box-sizing:border-box;width:100%;min-height:68px;padding:9px 14px;border:1px solid var(--line);border-radius:14px;background:linear-gradient(180deg,#202630,#171b22);color:var(--text);font:inherit;text-align:left}
+    button.yyBoardRow{grid-template-columns:22px minmax(0,1fr) auto 10px;cursor:pointer;border-color:#6b5140}button.yyBoardRow:not(:disabled):hover{border-color:var(--accent)}button.yyBoardRow:focus-visible{outline:2px solid var(--accent);outline-offset:2px}button.yyBoardRow:disabled{cursor:default;border-color:var(--line);opacity:.72}
+    .yyWhat b{display:block;font-size:15.5px}.yyWhat span,.yyBest span{display:block;font-size:12.5px;color:var(--muted)}.yyBest{text-align:right}.yyBest b{font-size:17px;font-variant-numeric:tabular-nums}
+    .yyPips{display:grid;gap:5px}.yyPips i{width:9px;height:9px;box-sizing:border-box;border:1.5px solid #6b7683;border-radius:50%}.yyPips .on{border-color:var(--accent);background:var(--accent)}
+    .yyList{display:grid;gap:0;margin:0;padding:0 4px;list-style:none}.yyList li{display:flex;align-items:center;gap:12px;min-height:38px;border-bottom:1px solid #2b323c;font-size:14.5px}.yyList li:last-child{border:0}.yyList li b{flex:1;font-weight:600}.yyList li span{font-weight:700;font-variant-numeric:tabular-nums}
+    .yy>.btn{width:100%;min-height:50px}.yyFord{margin:-2px 0 0;text-align:center;font-size:13px}.yyGate .yyHero{height:clamp(140px,calc(100dvh - 590px),320px)}
+    .yyRow{border-color:#6b5140;background:linear-gradient(90deg,#2a2230,#171b22)}
+    .yyCars{display:grid;gap:8px;margin-top:8px}.yyCar{display:grid;grid-template-columns:64px minmax(0,1fr);align-items:center;gap:2px 12px;padding:8px 10px;border:1px solid var(--line);border-radius:12px}.yyCar .carThumb{width:64px}.yyCar b{display:block;font-size:14px}.yyCar span{font-size:12px;color:var(--muted)}.yyCar dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);margin:4px 0 0}.yyCar dt{font-size:11px;color:var(--muted)}.yyCar dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+    .yyResult{display:grid;justify-items:center;gap:2px;margin:10px 0 12px;padding:18px 10px 14px;border:1px solid var(--line);border-radius:14px;background:radial-gradient(circle at 50% 0,#2a3240,#12161d 75%)}.yyResult b{font-size:46px;line-height:1;font-variant-numeric:tabular-nums}.yyResult span{font-size:14px;font-weight:700;color:var(--muted)}
+    .yyResult.gold{border-color:#e5a921;background:radial-gradient(circle at 50% 0,#5a4413,#17130b 75%)}.yyResult.gold span{color:#ffd76a}.yyResult.silver{border-color:#b9c2cc;background:radial-gradient(circle at 50% 0,#4a525c,#14171b 75%)}.yyResult.silver span{color:#dfe5ea}.yyResult.bronze{border-color:#b9713a;background:radial-gradient(circle at 50% 0,#54331b,#17110c 75%)}.yyResult.bronze span{color:#f0b07c}
+    .yyPhoto{height:150px;margin-bottom:8px}.yyTitle{margin:10px 0;text-align:center;font-size:17px;font-weight:800;color:#ffd68c}
+
+    /* The run */
+    .telemetryStage{display:flex;flex-direction:column;gap:10px;box-sizing:border-box;max-width:760px;padding:12px;border:1px solid var(--line);border-radius:18px;background:#0b0e13;overflow:hidden}
+    .yyRunHead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.yyRunHead b{display:block;font-size:18px}.yyRunHead div span{font-size:13.5px;color:var(--muted)}.telemetryStage [hidden]{display:none}
+    .yyFar{position:absolute;left:0;bottom:34%;width:200%;height:42%}.yyFar svg{display:block;width:100%;height:100%}
+    .yyRoad{position:absolute;inset:66% 0 0;background:repeating-linear-gradient(90deg,#cfc9b0 0 60px,transparent 60px 180px) 0 78%/180px 3px repeat-x,linear-gradient(180deg,#23241f 0 16%,#d8d2b8 16% 19%,#2c2f36 19%)}
+    .yyView .carArt{position:absolute;left:50%;bottom:9%;width:min(66%,320px);transform:translateX(-50%)}
+    .yyGoal{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px;font-variant-numeric:tabular-nums}.yyGoal div{grid-column:1/-1;height:8px;border-radius:999px;background:#232a33;overflow:hidden}.yyGoal i{display:block;width:0;height:100%;background:var(--accent)}.yyGoal span:last-child{color:#ffd68c}
+    .telemetryTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
+    .digitalSpeed{text-align:center;font:900 clamp(56px,19vw,104px)/.85 ui-monospace,Consolas,monospace;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:var(--text)}
+    .digitalSpeed small{display:block;margin-top:12px;font:700 14px system-ui;letter-spacing:.1em;color:var(--muted)}
     .yyTachWrap{width:100%;max-width:500px;margin:auto;text-align:center}.yyTach{width:100%;display:block}.yyTachReadout{margin-top:-8px}.yyTachReadout b{display:block;font-size:24px}.yyTachReadout span{display:block;color:var(--muted);font-size:12px;line-height:1.45}
-    .yyTelemetryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-    .yyMetric{background:#0b0f14;border:1px solid var(--line);border-radius:12px;padding:9px;text-align:center;min-width:0}
-    .yyMetric b{display:block;font-size:20px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}
-    .yyMetric span{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
-    .yyShiftBar{width:100%;min-height:66px;margin-top:12px;border-radius:15px;font-size:19px;font-weight:900;touch-action:manipulation}
-    .yyShiftBar.ready{box-shadow:0 0 22px rgba(255,176,46,.5)}
-    .yyRoad{height:10px;margin-top:10px;border-radius:999px;background:repeating-linear-gradient(90deg,#1b2028 0 38px,#c8a451 38px 52px);background-size:90px 100%;opacity:.6}
-    .yyRoad.moving{animation:yyRoadMove .35s linear infinite}
+    .telemetryStage .yyTachReadout span{display:none}.telemetryStage .yyTachReadout b{font-size:14px;white-space:nowrap}.telemetryStage .yyTach text{font-size:22px;font-weight:700}.telemetryStage .yyTachWrap{max-width:250px}
+    .yyTelemetryGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .yyMetric{padding:7px 4px;border:1px solid var(--line);border-radius:12px;background:#11161d;text-align:center;min-width:0}.yyMetric b{display:block;font-size:17px;color:var(--accent);font-variant-numeric:tabular-nums;white-space:nowrap}.yyMetric span{font-size:11.5px;color:var(--muted)}
+    .yyThumb{display:grid;gap:4px}.yyLaunch{display:grid;font-size:14px}.yyLaunch input{width:100%;height:40px;margin:0;accent-color:var(--accent)}.yyLaunch.yyGone{visibility:hidden}
+    .yyShiftBar{width:100%;min-height:72px;border-radius:16px;font-size:20px;font-weight:900;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+    @media(max-width:860px){.telemetryStage{position:fixed;inset:0;z-index:30;max-width:none;border:0;border-radius:0;padding:max(10px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}}
+    @media(min-width:861px){.yyView{flex-basis:220px}.yyThumb{grid-template-columns:1fr 1fr;align-items:center;gap:14px}.yyThumb>button:only-child{grid-column:1/-1}}
+    @media(max-height:640px){.yyBoardRow{min-height:58px;padding:6px 12px}.yyShiftBar{min-height:58px}.telemetryStage{gap:7px}.digitalSpeed small{margin-top:7px}}
     .splashScreen{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#05070a;opacity:1;transition:opacity .45s ease}.splashScreen.hidden{display:none}.splashScreen.leaving{opacity:0;pointer-events:none}.splashArt{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.78}.splashShade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,7,15,.28),rgba(3,7,15,.05) 48%,rgba(3,7,15,.84))}.splashContent{position:relative;z-index:1;text-align:center;padding:24px;text-shadow:0 4px 18px #000}.splashContent h2{margin:0;color:#fff;font-size:clamp(40px,8vw,94px);letter-spacing:.035em;text-transform:uppercase}.splashContent p{margin:8px 0 22px;color:#d9e6f2;font-weight:800;letter-spacing:.13em;text-transform:uppercase}.splashSkip{background:rgba(13,18,24,.75);color:#fff;border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:9px 16px;cursor:pointer}
     .onboardingCard{border-color:rgba(142,202,230,.68);background:linear-gradient(135deg,#17242e,#171b22)}.onboardingSteps{display:flex;gap:7px;margin:10px 0 14px}.onboardingStep{height:6px;flex:1;border-radius:999px;background:#34404c}.onboardingStep.done{background:var(--good)}.onboardingStep.active{background:var(--blue);box-shadow:0 0 10px rgba(142,202,230,.45)}.onboardingHint{border-left:3px solid var(--blue);padding-left:11px}.onboardingDismiss{border:0;background:transparent;color:var(--muted);cursor:pointer;text-decoration:underline}
-    @keyframes yyRoadMove{to{background-position:-90px 0}}
-    @media(max-width:700px){.telemetryTop{grid-template-columns:1fr}.digitalSpeed{font-size:82px}.yyTelemetryGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.yyShiftBar{position:sticky;bottom:7px;z-index:7}.yyTach{max-height:220px}}
