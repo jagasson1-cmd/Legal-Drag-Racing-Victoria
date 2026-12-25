@@ -848,6 +848,8 @@ const ISSUES=[
 {name:'Minor body damage',discount:350,effect:{},note:'Mostly cosmetic.'},
 {name:'Cheap previous mods',discount:500,effect:{power:.02,reliability:-4},note:'A tiny gain with a reliability question.'}
 ];
+// launchGain: share of the quarter mile time a part saves on an average car (tractionNeed in index.html scales it). shiftBenefit: share saved by quicker shifts, the same on any car.
+// grip and launchBonus still decide wheelspin, forgiveness on a rough launch, and You Yangs runs.
 const UPGRADE_PATHS={
   intake:{label:'Intake',stages:[
     {name:'Stock Intake'},
@@ -863,16 +865,16 @@ const UPGRADE_PATHS={
   ]},
   tyres:{label:'Tyres',stages:[
     {name:'Basic Street Tyres'},
-    {name:'Good Street Tyres',cost:900,day:0,desc:'Better street tyre. Improves launches without becoming too specialised.',grip:.06,scene:0.25,resale:.2,tag:'Good street tyres'},
-    {name:'Performance Street Tyres',cost:1300,day:0,desc:'More grip and better repeatability on a street-style setup.',grip:.085,scene:0.4,resale:.25,tag:'Performance street tyres'},
-    {name:'Semi Slicks',cost:2100,day:0,desc:'Strong dry grip. More serious buyers notice them.',grip:.12,launchBonus:.015,scene:0.7,resale:.3,tag:'Semi slicks'},
-    {name:'Drag Radials',cost:2900,day:0,desc:'Drag-focused tyre. Big launch gain, higher driveline stress.',grip:.16,launchBonus:.035,reliability:-1.5,scene:1.0,resale:.35,tag:'Drag radials'}
+    {name:'Good Street Tyres',cost:900,day:0,desc:'Better street tyre. Improves launches without becoming too specialised.',launchGain:.009,grip:.06,scene:0.25,resale:.2,tag:'Good street tyres'},
+    {name:'Performance Street Tyres',cost:1300,day:0,desc:'More grip and better repeatability on a street-style setup.',launchGain:.009,grip:.085,scene:0.4,resale:.25,tag:'Performance street tyres'},
+    {name:'Semi Slicks',cost:2100,day:0,desc:'Strong dry grip. More serious buyers notice them.',launchGain:.009,grip:.12,launchBonus:.015,scene:0.7,resale:.3,tag:'Semi slicks'},
+    {name:'Drag Radials',cost:2900,day:0,desc:'Drag-focused tyre. Big launch gain, higher driveline stress.',launchGain:.009,grip:.16,launchBonus:.035,reliability:-1.5,scene:1.0,resale:.35,tag:'Drag radials'}
   ]},
   diff:{label:'Diff',stages:[
     {name:'Open Diff'},
-    {name:'LSD',cost:1450,day:1,desc:'Balanced traction upgrade. Big improvement over an open diff.',grip:.045,launchBonus:.025,scene:0.65,resale:.7,tag:'LSD'},
-    {name:'Mini Spool',cost:950,day:1,desc:'Cheap, drag-focused lock-up. Stronger launches, harsher driveline behaviour.',grip:.07,launchBonus:.05,reliability:-2.5,scene:0.75,resale:.35,tag:'Mini spool'},
-    {name:'Full Spool',cost:1850,day:2,desc:'Maximum consistency for launches. Great at the strip, rough on street manners.',grip:.09,launchBonus:.075,reliability:-4,scene:1.05,resale:.45,tag:'Spool'}
+    {name:'LSD',cost:1450,day:1,desc:'Balanced traction upgrade. Big improvement over an open diff.',launchGain:.008,grip:.045,launchBonus:.025,scene:0.65,resale:.7,tag:'LSD'},
+    {name:'Mini Spool',cost:950,day:1,desc:'Cheap, drag-focused lock-up. Stronger launches, harsher driveline behaviour.',launchGain:.005,grip:.07,launchBonus:.05,reliability:-2.5,scene:0.75,resale:.35,tag:'Mini spool'},
+    {name:'Full Spool',cost:1850,day:2,desc:'Maximum consistency for launches. Great at the strip, rough on street manners.',launchGain:.006,grip:.09,launchBonus:.075,reliability:-4,scene:1.05,resale:.45,tag:'Spool'}
   ]},
   ecu:{label:'ECU / Control',stages:[
     {name:'Stock ECU'},
@@ -884,18 +886,18 @@ const UPGRADE_PATHS={
   ]},
   transmission:{label:'Transmission',stages:[
     {name:'Stock Transmission'},
-    {name:'HD Clutch / Shift Kit',cost:1200,day:1,desc:'Manual cars get an HD clutch; autos get a shift kit. Improves consistency.',launchBonus:.025,shiftBenefit:.01,scene:0.35,resale:.45,tag:'Transmission support',
-      forManual:{name:'HD Clutch',desc:'Holds on when you leave the line hard. The sensible first step.'},forAuto:{name:'Shift Kit',desc:'A firmer auto that leaves the line harder. The sensible first step.'}},
+    {name:'HD Clutch / Shift Kit',cost:1200,day:1,desc:'Manual cars get an HD clutch; autos get a shift kit. Improves consistency.',launchBonus:.025,scene:0.35,resale:.45,tag:'Transmission support',
+      forManual:{name:'HD Clutch',launchGain:.006,desc:'Holds on when you leave the line hard. The sensible first step.'},forAuto:{name:'Shift Kit',shiftBenefit:.007,desc:'A firmer auto that leaves the line harder. The sensible first step.'}},
     {name:'Performance Clutch / Mild Stall',cost:1800,day:1,desc:'Manuals get a stronger clutch; autos get a mild stall converter.',launchBonus:.055,stallBonus:350,scene:0.65,resale:.5,tag:'Launch transmission',
-      forManual:{name:'Performance Clutch',desc:'More bite off the line, with a heavier pedal.'},forAuto:{name:'Mild Stall Converter',desc:'Lets the engine sit higher in the revs before launch.'}},
+      forManual:{name:'Performance Clutch',launchGain:.009,desc:'More bite off the line, with a heavier pedal.'},forAuto:{name:'Mild Stall Converter',launchGain:.003,desc:'Lets the engine sit higher in the revs before launch.'}},
     {name:'Twin Plate / High Stall',cost:2800,day:2,desc:'Serious launch setup. Strong results, more driveline harshness.',launchBonus:.085,stallBonus:700,reliability:-2.5,scene:0.95,resale:.45,tag:'Serious transmission',
-      forManual:{name:'Twin Plate Clutch',desc:'Race clutch. Savage launches, and harder on the driveline.'},forAuto:{name:'High Stall Converter',desc:'Launches right up in the revs. Hard on the driveline.'}}
+      forManual:{name:'Twin Plate Clutch',launchGain:.013,desc:'Race clutch. Savage launches, and harder on the driveline.'},forAuto:{name:'High Stall Converter',launchGain:.004,desc:'Launches right up in the revs. Hard on the driveline.'}}
   ]},
   weight:{label:'Weight Reduction',stages:[
     {name:'Full Interior'},
-    {name:'Stage 1 Weight Reduction',cost:600,day:0,desc:'Remove easy weight. Cheap ET improvement with low resale value.',weight:-45,scene:0.25,resale:.15,tag:'Light interior strip'},
-    {name:'Rear Seat Delete',cost:900,day:0,desc:'More weight removed. More obvious to buyers and other racers.',weight:-85,scene:0.45,resale:.1,tag:'Rear seat delete'},
-    {name:'Full Interior Strip',cost:1600,day:1,desc:'Drag-minded weight reduction. Faster, louder, and less daily-friendly.',weight:-145,scene:0.8,resale:.08,tag:'Stripped interior'}
+    {name:'Stage 1 Weight Reduction',cost:600,day:0,desc:'Remove easy weight. Cheap ET improvement with low resale value.',weight:-25,scene:0.25,resale:.15,tag:'Light interior strip'},
+    {name:'Rear Seat Delete',cost:900,day:0,desc:'More weight removed. More obvious to buyers and other racers.',weight:-35,scene:0.45,resale:.1,tag:'Rear seat delete'},
+    {name:'Full Interior Strip',cost:1600,day:1,desc:'Drag-minded weight reduction. Faster, louder, and less daily-friendly.',weight:-60,scene:0.8,resale:.08,tag:'Stripped interior'}
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};

@@ -1,5 +1,5 @@
 {
- "version": "2026.12.25-10",
+ "version": "2026.12.25-11",
  "files": {
   "css/base.css": "f119b098e2b6398003e6339889b8eecebcb2512fabe8e341d972b1eb3288c1fd",
   "css/you-yangs.css": "d4f79097c8d27a7997844f8a888c6a54b44b52ac45778c2cf01b3e37716792f2",
@@ -8,13 +8,13 @@
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",
   "css/shed.css": "96ed6045d3d61a365e43ac8997e3552755c21d985b9b8173b487e8eb36785f0b",
-  "js/data/vehicles.js": "a96a1d9e6fc80ca1f38c5cf24f962300a04874ff72e6028d1e013f4b77444bbd",
+  "js/data/vehicles.js": "c96e65ed333e71992c0219ee12fcc74a6dee5f58303acd55d5fad4ffc88afc32",
   "js/data/events.js": "8d72a4f17b09bf384c8fbd4aa885cc7fc939b86b62ab3897d6e5934bf84b785b",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "f30b2a114b16b889f05165111de8f26e55f70e73c1b1e0b356ddae9d9960847a",
   "js/data/buyers.js": "7afb9a9d2a751f1be0b721595da0054bd788825abdad21fe1e46f4e9a8db71f9",
   "js/data/soundscapes.js": "ec3d9ea3b798fa76fd133a0f1c489a97059d92153ffd7598c72bfb6806c6afe7",
-  "js/systems/opponent-generation.js": "4a09669142897bc90b0c58b0170f251406598b3f25f91bb8b7d154c7e1a522e5",
+  "js/systems/opponent-generation.js": "a7f2d32eb9bb40c2cbe0c285c534f87c3afa991d62907fa7b797d18526ebaa98",
   "js/systems/car-art.js": "d2af05d3024058df5c92725ff8e1217ea8e7f303b71c4434ad61cd213fd1f9fd",
   "js/systems/audio.js": "626c4b43222a121f338e37d2f9c37f1dee868618a39e969e10bce0cb92c66411",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a"
