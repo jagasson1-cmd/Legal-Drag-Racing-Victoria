@@ -22,7 +22,7 @@ for (const [id, boxes] of Object.entries(gearing)) {
 // Published speeds in gear for the VN Commodore S V6 manual: 64, 105, 162 and 208 km/h.
 cars.find(c => c.id === 'vncommodorev6').manualMax.slice(0, 4).forEach((v, i) => assert.ok(Math.abs(v / [64, 105, 162, 208][i] - 1) < .08, `VN gear ${i + 1}: ${v}`));
 // A 1972 road test ran the Charger E49 to 40, 61 and 85 mph in the gears at 5,500 rpm.
-// The ratios were worked back from that test, so this only checks the diff, tyre size and sums.
+// The ratios come from a separate specification, so this checks the whole sum.
 { const c = cars.find(x => x.id === 'chargere49'); c.manualMax.slice(0, 3).forEach((v, i) => assert.ok(Math.abs(v * 5500 / c.red / ([40, 61, 85][i] * 1.609) - 1) < .04, `E49 gear ${i + 1}`)); }
 // A car bought before this change uses the new gearing, and its save is left as it was.
 const old = json(`(()=>{let c=makeOwned(carById('commodorev6'),'manual');c.manualMax=[60,105,155,215,285];return {gears:gearMaxes(c),saved:c.manualMax,now:carById('commodorev6').manualMax}})()`);
