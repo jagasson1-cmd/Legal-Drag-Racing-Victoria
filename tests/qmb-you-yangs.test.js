@@ -45,10 +45,21 @@ assert.equal(evaluate(`evaluateBadgeCandidates('you_yangs_speed',{peakSpeed:250}
 assert.equal(evaluate(`evaluateBadgeCandidates('you_yangs_speed',{peakSpeed:300}).includes('proving_ground_300')`), true);
 assert.equal(evaluate(`evaluateBadgeCandidates('you_yangs_speed',{peakSpeed:350}).includes('proving_ground_350')`), true);
 
-evaluate(`state=freshState();youYangsState().invited=true;nav()`);
-assert.match(elements.get('nav').innerHTML, /Private Invitation/);
-evaluate(`youYangsState().visits=1;nav()`);
-assert.match(elements.get('nav').innerHTML, />You Yangs</);
+// The You Yangs lives in the Calendar, and leads the menu only while a session is open.
+const navHtml = () => { evaluate('nav()'); return elements.get('nav').innerHTML; };
+const yyRow = () => (evaluate('event()').match(/<button type="button" class="slimRow[^>]*show\('youYangs'\)[\s\S]*?<\/button>/) || [''])[0];
+const firstRow = () => evaluate('event()').match(/<button type="button" class="slimRow[\s\S]*?<\/button>/)[0];
+evaluate(`state=freshState()`);
+assert.equal(yyRow(), '', 'no row before the invitation'); assert.doesNotMatch(navHtml(), /youYangs|private invitation/);
+evaluate(`youYangsState().invited=true`);
+assert.match(yyRow(), /slimHot[\s\S]*Invitation</); assert.equal(firstRow(), yyRow(), 'a new invitation is first');
+assert.doesNotMatch(navHtml(), /data-screen="youYangs"/); assert.match(navHtml(), /Calendar<span class="navDot">/, 'the Calendar tab carries a dot');
+evaluate(`Object.assign(youYangsState(),{visits:1,entered:true,introJourneyDone:true,nextEligibleDay:8})`);
+assert.match(yyRow(), /Session open/); assert.match(navHtml(), /^<button data-screen="youYangs"/, 'an open session leads the menu'); assert.doesNotMatch(navHtml(), /private invitation/);
+evaluate(`youYangsState().entered=false`);
+assert.match(yyRow(), /In 7 days/); assert.doesNotMatch(yyRow(), /slimHot/); assert.doesNotMatch(navHtml(), /data-screen="youYangs"/);
+evaluate(`state.day=8;state.screen='youYangs'`);
+assert.match(yyRow(), /Open</); assert.match(navHtml(), /data-screen="event" class="active"/, 'the Calendar tab is lit while there');
 
 assert.equal(evaluate(`yyEntryFee(CARS.find(c=>c.id==='aufalconxr6'))`), 2000);
 assert.equal(evaluate(`yyEntryFee(CARS.find(c=>c.id==='is200'))`), 3000);

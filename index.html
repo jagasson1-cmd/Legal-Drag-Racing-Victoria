@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-12">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-12">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-12">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-12">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-12">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-12">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-12">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-13">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-13">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-13">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-13">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-13">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-13">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-13">
 </head>
 <body>
 <header>
@@ -68,16 +68,16 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-12"></script>
-<script src="js/data/events.js?v=2026.12.25-12"></script>
-<script src="js/data/names.js?v=2026.12.25-12"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-12"></script>
-<script src="js/data/buyers.js?v=2026.12.25-12"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-12"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-12"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-12"></script>
-<script src="js/systems/audio.js?v=2026.12.25-12"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-12"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-13"></script>
+<script src="js/data/events.js?v=2026.12.25-13"></script>
+<script src="js/data/names.js?v=2026.12.25-13"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-13"></script>
+<script src="js/data/buyers.js?v=2026.12.25-13"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-13"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-13"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-13"></script>
+<script src="js/systems/audio.js?v=2026.12.25-13"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-13"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -289,8 +289,8 @@ function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true}
 function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span><span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span><span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
-// Most used first, the same on every screen size. Race Night leads while an event is on.
-function nav(){let yy=youYangsState(),items=[...(hasEventSession()?['currentEvent']:[]),'home','event',...(yy.invited?['youYangs']:[]),'garage','upgrades','classifieds','work','badges','social','log','season'];let labels={home:'Start Line',classifieds:'Trading Post',garage:'Shed',badges:'Trophies',event:'Calendar',youYangs:yy.visits>0?'You Yangs':'Private Invitation',currentEvent:'Race Night',upgrades:'Speed Shop',work:'Earn Cash',social:'Car Club',season:'The Books',log:'Race Journal'};let unread=unreadMarketOfferCount(),dot=briefingDot();document.getElementById('nav').innerHTML=items.map(s=>`<button data-screen="${s}" class="${state.screen===s?'active':''}" onclick="show('${s}')">${labels[s]}${s==='classifieds'&&unread?`<span class="marketBadge" aria-label="${unread} unread offer${unread===1?'':'s'}">✉ ${unread}</span>`:''}${s==='home'&&dot?'<span class="navDot"><span class="srOnly">, garage briefing waiting</span></span>':''}</button>`).join('');keepTabInView()}
+// Most used first, the same on every screen size. Race Night or the You Yangs leads while a session is on; otherwise the You Yangs lives in the Calendar.
+function nav(){let yy=youYangsState(),items=[...(hasEventSession()?['currentEvent']:[]),...(yy.entered?['youYangs']:[]),'home','event','garage','upgrades','classifieds','work','badges','social','log','season'];let labels={home:'Start Line',classifieds:'Trading Post',garage:'Shed',badges:'Trophies',event:'Calendar',youYangs:'You Yangs',currentEvent:'Race Night',upgrades:'Speed Shop',work:'Earn Cash',social:'Car Club',season:'The Books',log:'Race Journal'};let unread=unreadMarketOfferCount(),dot=briefingDot(),invite=yyNeedsIntroJourney(),here=['youYangs','yyTravel'].includes(state.screen)&&!yy.entered?'event':state.screen;document.getElementById('nav').innerHTML=items.map(s=>`<button data-screen="${s}" class="${here===s?'active':''}" onclick="show('${s}')">${labels[s]}${s==='event'&&invite?'<span class="navDot"><span class="srOnly">, private invitation waiting</span></span>':''}${s==='classifieds'&&unread?`<span class="marketBadge" aria-label="${unread} unread offer${unread===1?'':'s'}">✉ ${unread}</span>`:''}${s==='home'&&dot?'<span class="navDot"><span class="srOnly">, garage briefing waiting</span></span>':''}</button>`).join('');keepTabInView()}
 // Phones scroll the menu sideways: when the screen changes, bring its tab into view.
 let navScreen=null;
 function keepTabInView(){if(navScreen===state.screen)return;navScreen=state.screen;let box=document.getElementById('nav'),tab=box&&box.querySelector&&box.querySelector('.active');if(!tab||!tab.getBoundingClientRect||!box.scrollBy)return;let b=box.getBoundingClientRect(),t=tab.getBoundingClientRect();if(t.right>b.right)box.scrollBy(t.right-b.right+4,0);else if(t.left<b.left)box.scrollBy(t.left-b.left-4,0)}
@@ -581,13 +581,11 @@ function tickDynoRun(now){
   let t=Math.max(0,Math.min(1,(rpm-idle)/(c.red-idle)));
   let last=dynoSession.samples[dynoSession.samples.length-1];
   let swing=last?Math.abs(throttle-last.throttle):0;
-  let idealThrottle=92;
-  let throttleScore=Math.max(.55,1-Math.abs(throttle-idealThrottle)/115);
-  let smoothPenalty=Math.min(.16,swing/420);
-  // Read from this build's own power, and never above it.
-  let hp=Math.max(0,c.power*dynoBaseCurve(c,rpm)*Math.min(1,.84+throttleScore*.16-smoothPenalty));
+  // The power this pull's tune would give so far, so the line can be compared with the best one as it is drawn.
+  dynoSession.samples.push({rpm,throttle,hp:0,torque:0,swing,elapsed});
+  let hp=dynoPowerAt(dynoQuality(dynoSession.samples,dynoSession.runs.length+1))*dynoBaseCurve(c,rpm)*Math.min(1,.35+throttle01);
   let torque=hp*7127/Math.max(900,rpm);
-  dynoSession.samples.push({rpm,throttle,hp,torque,swing,elapsed});
+  Object.assign(dynoSession.samples[dynoSession.samples.length-1],{hp,torque});
   updateDynoHud(rpm,throttle,hp,elapsed,minDur/1000);
   drawDynoGraph(dynoSession.samples);
   let completeByRpm=rpm>=softLimit-20;
@@ -608,14 +606,15 @@ function updateDynoHud(rpm,throttle,hp,elapsed=0,target=12.5){
 }
 // The power this car makes if a tune of this quality is fitted: the same figure the Shed shows afterwards.
 function dynoPowerAt(quality){let c=clone(state.car);c.tuneFresh=true;c.tuneSignature=buildSignature(c);c.tuneVariance=0;c.dynoQuality=quality;calculateBuildEffects(c);return c.power}
-function finishDynoRun(){dynoSession.running=false;let samples=dynoSession.samples;let runNo=(dynoSession.runs?dynoSession.runs.length:0)+1;let avgThrottle=samples.reduce((s,x)=>s+x.throttle,0)/Math.max(1,samples.length);let smooth=samples.reduce((s,x)=>s+x.swing,0)/Math.max(1,samples.length);let throttleQuality=Math.max(.75,1-Math.abs(avgThrottle-92)/140);let smoothQuality=Math.max(.82,1-smooth/95);let quality=Math.max(.72,Math.min(1.18,throttleQuality*smoothQuality+0.11));if(runNo===1){quality=Math.min(.98,quality);}else{let tuneProgress=Math.min(.10,.035*(runNo-1));quality=Math.min(1.18,quality+tuneProgress);}let peakHp=dynoPowerAt(quality),scale=peakHp/Math.max(1,...samples.map(x=>x.hp)),peakTorque=Math.max(...samples.map(x=>x.torque))*scale;let result={runNo,baseline:runNo===1,quality,peakHp,peakTorque,curve:samples.filter((x,i)=>i%3===0).map(x=>({rpm:Math.round(x.rpm),hp:Math.round(x.hp*scale),torque:Math.round(x.torque*scale)}))};dynoSession.last=result;if(!dynoSession.runs)dynoSession.runs=[];dynoSession.runs.push(result);if(!dynoSession.best||result.quality>dynoSession.best.quality)dynoSession.best=result;dynoButtons();renderDynoResults();drawDynoGraph(result.curve)}
+function dynoQuality(samples,runNo){let avgThrottle=samples.reduce((s,x)=>s+x.throttle,0)/Math.max(1,samples.length);let smooth=samples.reduce((s,x)=>s+x.swing,0)/Math.max(1,samples.length);let throttleQuality=Math.max(.75,1-Math.abs(avgThrottle-92)/140);let smoothQuality=Math.max(.82,1-smooth/95);let quality=Math.max(.72,Math.min(1.18,throttleQuality*smoothQuality+0.11));if(runNo===1){quality=Math.min(.98,quality);}else{let tuneProgress=Math.min(.10,.035*(runNo-1));quality=Math.min(1.18,quality+tuneProgress);}return quality}
+function finishDynoRun(){dynoSession.running=false;let samples=dynoSession.samples;let runNo=(dynoSession.runs?dynoSession.runs.length:0)+1;let quality=dynoQuality(samples,runNo);let peakHp=dynoPowerAt(quality),scale=peakHp/Math.max(1,...samples.map(x=>x.hp)),peakTorque=Math.max(...samples.map(x=>x.torque))*scale;let result={runNo,baseline:runNo===1,quality,peakHp,peakTorque,curve:samples.filter((x,i)=>i%3===0).map(x=>({rpm:Math.round(x.rpm),hp:Math.round(x.hp*scale),torque:Math.round(x.torque*scale)}))};dynoSession.last=result;if(!dynoSession.runs)dynoSession.runs=[];dynoSession.runs.push(result);if(!dynoSession.best||result.quality>dynoSession.best.quality)dynoSession.best=result;dynoButtons();renderDynoResults();drawDynoGraph(result.curve)}
 function renderDynoResults(){let put=(id,x)=>{let el=document.getElementById(id);if(el&&x)el.textContent=`${Math.round(x.peakHp)} hp · Tune ${Math.round(x.quality*100)}%`};if(!dynoSession)return;put('dynoLast',dynoSession.last);put('dynoBest',dynoSession.best);let box=document.getElementById('dynoResults');if(box&&box.classList)box.classList.toggle('dynoNewBest',!!dynoSession.last&&dynoSession.last===dynoSession.best)}
 // Fixed axes for the whole session, with the best pull so far drawn faintly behind the current one.
 function drawDynoGraph(samples){let canvas=document.getElementById('dynoCanvas'),c=state.car;if(!canvas||!c||!canvas.getContext)return;let d=window.devicePixelRatio||1,w=canvas.clientWidth||320,h=canvas.clientHeight||200;canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);let ctx=canvas.getContext('2d');ctx.scale(d,d);ctx.fillStyle='#05070a';ctx.fillRect(0,0,w,h);
   let idle=idleRpm(c),top=dynoPowerAt(1.18)*1.12,most=(stock=>Math.max(c.torque||0,stock.torque||0))(carById(c.id)||c)*(top/(carById(c.id)||c).power),X=r=>(r-idle)/Math.max(1,c.red-idle)*w,Y=(v,m)=>h-18-(v/m)*(h-40);
   ctx.strokeStyle='rgba(255,255,255,.1)';ctx.lineWidth=1;ctx.fillStyle='rgba(255,255,255,.5)';ctx.font='11px Inter,system-ui,sans-serif';ctx.textAlign='center';for(let k=Math.ceil(idle/1000);k*1000<c.red;k++){let x=X(k*1000);ctx.beginPath();ctx.moveTo(x,24);ctx.lineTo(x,h-18);ctx.stroke();if(x>8&&x<w-8)ctx.fillText(k,x,h-5)}
   let line=(pts,key,max,colour,width,alpha)=>{ctx.globalAlpha=alpha;ctx.strokeStyle=colour;ctx.lineWidth=width;ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(X(p.rpm),Y(p[key],max)):ctx.moveTo(X(p.rpm),Y(p[key],max)));ctx.stroke();ctx.globalAlpha=1};
-  let best=dynoSession&&dynoSession.best;if(best&&best.curve!==samples)line(best.curve,'hp',top,'#ffb02e',2,.35);if(samples&&samples.length>1){line(samples,'torque',most,'#8ecae6',2,1);line(samples,'hp',top,'#ffb02e',3,1)}
+  let best=dynoSession&&dynoSession.best;if(best&&best.curve!==samples){line(best.curve,'torque',most,'#8ecae6',1.5,.4);line(best.curve,'hp',top,'#ffb02e',2,.4)}if(samples&&samples.length>1){line(samples,'torque',most,'#8ecae6',2,1);line(samples,'hp',top,'#ffb02e',3,1)}
   ctx.textAlign='left';ctx.font='600 12px Inter,system-ui,sans-serif';ctx.fillStyle='#ffb02e';ctx.fillText('Power',10,16);ctx.fillStyle='#8ecae6';ctx.fillText('Torque',56,16);ctx.textAlign='right';ctx.fillStyle='rgba(255,255,255,.5)';ctx.fillText('rpm ×1000',w-10,16)}
 function acceptDynoTune(which='best'){if(!dynoSession||!state.car||workshopBlockedByEvent()||state.workshopJob)return;let chosen=which==='last'?dynoSession.last:dynoSession.best;if(!chosen)return;let u=dynoSession.upgrade,c=state.car;if(state.money<u.cost){alert('Not enough money to pay for the dyno tune.');return}let before=snapshot();state.money-=u.cost;applyUpgradeToCar(c,u,chosen);c.performanceModified=true;milestoneCue('upgradeInstalled');state.workshopDayUsed=state.day;checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}));let chosenLabel=which==='last'?'this dyno run':'the best dyno run';logChange('Applied '+chosenLabel+' to '+c.name+'. The tune-sensitive build is now sorted and the curve has been saved.',before,'money',[`Dyno tune ${fmt(u.cost)}`,`Run ${chosen.runNo}${chosen.baseline?' baseline':''}`,`Tune quality ${Math.round((c.dynoQuality||1)*100)}%`,`Peak dyno pull ${Math.round(chosen.peakHp)} hp`,'Workshop slot used today','The calendar has not advanced']);dynoSession=null;state.screen='garage';render()}
 
@@ -681,7 +680,10 @@ function eventHtml(ev){let today=daysUntil(ev)===0,locked=state.respect<ev.reqRe
   return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(ev.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="muted small">${esc(ev.venue)} · ${esc(ev.tier)}</p><p>${esc(ev.desc)}</p><dl class="carSpecs">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}${ev.reqRespect?`<div${locked?' class="adFault"':''}><dt>Respect to race</dt><dd>${ev.reqRespect}${locked?' (spectator entry only until then)':''}</dd></div>`:''}</dl><div class="adDo adOne"><button class="btn" onclick="goToEvent('${ev.id}')" ${today&&!busy?'':'disabled'}>${busy?'Already at an event':!today?eventWhen(ev):locked?'Attend · spectator entry only':'Head to the track'}</button></div>`}
 function openEvent(id){let ev=eventById(id);if(ev)openSheet(eventHtml(ev))}
 function goToEvent(id){closeCarSheet();travelToEvent(id)}
-function event(){normaliseState();let active=hasEventSession(),order=[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)),quiet=daysUntil(order[0])>0;return `<section class="slim cal" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${order.map(calendarCard).join('')}</section>`}
+// The You Yangs row appears once invited. Days until it can be entered; an open session or a new invitation goes first.
+function yyDays(){let y=youYangsState();return y.entered||yyNeedsIntroJourney()?-1:Math.max(0,Number(y.nextEligibleDay||0)-state.day)}
+function yyCalendarRow(){let y=youYangsState(),d=yyDays(),E=SPECIAL_EVENTS.youYangs,when=y.entered?'Session open':d<0?'Invitation':d===0?'Open':d===1?'Tomorrow':`In ${d} days`;return `<button type="button" class="slimRow${d<=0?' slimHot':''}" onclick="show('youYangs')"><span class="slimHead"><b>You Yangs Proving Ground</b><span class="slimPrice ${d<=0?'price':'muted'}">${when}</span></span><span class="slimLine">${y.entered?'Entry paid':`Entry ${fmt(E.standardEntryFee)} · Ford ${fmt(E.fordEntryFee)}`}</span></button>`}
+function event(){normaliseState();let active=hasEventSession(),yy=youYangsState().invited,rows=EVENT_CALENDAR.map(ev=>({days:daysUntil(ev),html:calendarCard(ev)})).concat(yy?[{days:yyDays(),html:yyCalendarRow()}]:[]).sort((a,b)=>a.days-b.days),quiet=rows[0].days>0;return `<section class="slim cal${yy?' calYY':''}" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${rows.map(x=>x.html).join('')}</section>`}
 function skipCalendarDay(){normaliseState();if(hasEventSession()||state.pendingArrival)return;advanceGameDays(1);log('Skipped ahead one day on the event calendar.','event',[`Calendar now Day ${state.day}`]);processMarketDay();if(state.screen==='event')render()}
 function currentEvent(){normaliseState();let e=state.lastEvent;if(!e)return `<section class="card"><h2>Current Event</h2><p class="muted">You have not entered an event today.</p><button class="btn" onclick="show('event')">Open event calendar</button></section>`;let leaveTop=(!e.over&&!e.dayAdvanced)?`<button class="btn danger" onclick="endEvent()">Leave event</button>`:'';return `<section class="card"><div class="row"><h2>Current Event</h2><div class="btns compactMobileActions"><button class="btn secondary" onclick="show('event')">Back to calendar</button>${leaveTop}</div></div>${eventPanel()}</section>`}
 const onboardingClassifiedsBase=classifieds,onboardingEventBase=event,onboardingCurrentEventBase=currentEvent;

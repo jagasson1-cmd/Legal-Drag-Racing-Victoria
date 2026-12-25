@@ -21,6 +21,16 @@ const stock = json("carById('r34gtt').torque"); for (const r of [first, second])
 box.evaluate('acceptDynoTune()');
 assert.ok(Math.abs(box.evaluate('state.car.power') - second.peakHp) < 1e-6, 'the car makes the power the dyno showed');
 assert.equal(box.evaluate('state.car.dynoQuality'), second.quality); assert.equal(box.evaluate('state.money'), 18800);
+// A better pull is never drawn under a worse one: what is on screen during a pull is what the finished curve says.
+{
+  const b2 = makeGameContext({ seed: 3 });
+  b2.evaluate(`refreshListings();loadGame(false);(()=>{state.money=20000;let c=makeOwned(carById('r34gtt'),'manual','manual');Object.assign(c.upgradeStages,{intake:2,exhaust:2,ecu:1});calculateBuildEffects(c);state.owned=[c];state.car=c;state.activeCarId=c.uid})();globalThis.clock=0;performance.now=()=>clock;requestAnimationFrame=()=>1;globalThis.pull=t=>{startDynoRun();dynoSession.targetDuration=12000;let el=document.getElementById('dynoThrottle');for(let i=0;i<2000&&dynoSession.running;i++){el.value=t;clock+=16;tickDynoRun(clock)}return dynoSession.last};renderDynoTune(currentUpgradeOptions(state.car).find(x=>x.tuneService))`);
+  const j2 = e => JSON.parse(b2.evaluate(`JSON.stringify(${e})`));
+  const worse = j2('pull(70)'), better = j2('pull(92)'), live = j2('dynoSession.samples');
+  assert.ok(better.quality > worse.quality);
+  const at = (pts, rpm) => pts.reduce((a, p) => Math.abs(p.rpm - rpm) < Math.abs(a.rpm - rpm) ? p : a).hp;
+  for (let rpm = 1500; rpm < 6900; rpm += 300) { assert.ok(at(live, rpm) >= at(worse.curve, rpm) - 2.5, `${rpm}: live ${at(live, rpm)} under ${at(worse.curve, rpm)}`); assert.ok(Math.abs(at(live, rpm) - at(better.curve, rpm)) < 2.5, `${rpm}: no jump when the pull ends`); }
+}
 // Every car draws a sensible curve that peaks at its power.
 assert.equal(box.evaluate(`CARS.filter(c=>{let v=[];for(let r=850;r<=c.red;r+=25)v.push(dynoBaseCurve(c,r));let top=Math.max(...v);return !(v.every(x=>x>0&&x<=1)&&top>.99&&v[0]<.35)}).map(c=>c.id).join()`), '');
 

@@ -520,7 +520,7 @@ function spectatorFlow(search) {
     assert.deepEqual(yy(ctx), before, 'You Yangs state untouched');
     assert.equal(ctx.evaluate('state.money'), 9000);
     assert.equal(ctx.evaluate('travelTimer'), null); assert.equal(ctx.intervals.size, 0);
-    assert.match(ctx.element('nav').innerHTML, /show\('youYangs'\)">Private Invitation</, 'invitation still available');
+    assert.match(ctx.evaluate('event()'), /show\('youYangs'\)[\s\S]*Invitation</, 'invitation still available in the Calendar');
     ctx.evaluate(`show('youYangs')`);
     assert.equal(ctx.evaluate('state.screen'), 'yyTravel');
     // Navigating away mid-journey stops it without completing it.
