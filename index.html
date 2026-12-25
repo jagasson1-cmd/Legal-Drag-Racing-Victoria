@@ -10,18 +10,20 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-2">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-2">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-3">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-3">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-3">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-3">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-3">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-3">
 </head>
 <body>
 <header>
   <div><h1>Street to Strip</h1><div class="tagline">Buy cheap. Build smart. Race the quarter.</div></div>
   <div class="stats" id="topStats"></div>
+  <button class="gearBtn" type="button" onclick="openSettings()" aria-label="Settings" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M10.3 3h3.4l.5 2.6 1.9 1.1 2.5-.9 1.7 2.9-2 1.8v2.9l2 1.8-1.7 2.9-2.5-.9-1.9 1.1-.5 2.7h-3.4l-.5-2.7-1.9-1.1-2.5.9-1.7-2.9 2-1.8v-2.9l-2-1.8 1.7-2.9 2.5.9 1.9-1.1z"/></svg></button>
 </header>
+<div class="saveAlert" id="saveAlert" role="alert" hidden></div>
 <main>
   <aside class="sidebar">
     <section class="card menuCard">
@@ -31,26 +33,6 @@
     <section class="card carCard">
       <h3>Current Car</h3>
       <div id="currentCarPanel" class="muted">No car yet.</div>
-    </section>
-    <section class="card progressCard">
-      <h3>Progress</h3>
-      <div class="btns">
-        <button class="btn secondary" onclick="saveGame()">Save</button>
-        <button class="btn secondary" onclick="loadGame(true)">Load</button>
-        <button class="btn danger" onclick="resetGame()">Reset</button>
-      </div>
-      <div class="soundPanel" id="soundPanel" role="group" aria-labelledby="soundPanelTitle">
-        <div class="soundHead"><span class="soundTitle" id="soundPanelTitle">Sound</span><button id="soundMute" class="btn secondary soundMute" type="button" aria-pressed="false" onclick="toggleAudioMute()">Mute</button></div>
-        <label class="soundRow" for="volMaster"><span>Master</span><input id="volMaster" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('master',this.value)"><output id="volMasterOut" for="volMaster">80</output></label>
-        <label class="soundRow" for="volMusic"><span>Music</span><input id="volMusic" type="range" min="0" max="100" step="5" value="60" aria-valuetext="60%" oninput="setAudioLevel('music',this.value)"><output id="volMusicOut" for="volMusic">60</output></label>
-        <label class="soundRow" for="volAmbience"><span>Ambience</span><input id="volAmbience" type="range" min="0" max="100" step="5" value="50" aria-valuetext="50%" oninput="setAudioLevel('ambience',this.value)"><output id="volAmbienceOut" for="volAmbience">50</output></label>
-        <label class="soundRow" for="volEngine"><span>Engine</span><input id="volEngine" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('engine',this.value)"><output id="volEngineOut" for="volEngine">80</output></label>
-      </div>
-      <p class="footerNote" id="autosaveNote">Saves automatically on this device. Tap Save to sync online.</p>
-    </section>
-    <section class="card multiplayerCard">
-      <h3>Multiplayer</h3>
-      <div id="socialPanel" class="muted small">Connecting to the paddock...</div>
     </section>
   </aside>
   <div class="marketToast" id="marketToast" role="status" aria-live="polite" onclick="openMarketNotification()">
@@ -65,18 +47,32 @@
   </div>
   <section id="screen" class="screen"></section>
 </main>
+<dialog class="settings" id="settings" aria-labelledby="settingsTitle" onclick="if(event.target===this)closeSettings()">
+  <div class="settingsBody">
+    <div class="settingsHead"><h2 id="settingsTitle">Settings</h2><button class="gearBtn" type="button" onclick="closeSettings()" aria-label="Close settings" autofocus>×</button></div>
+    <div class="soundPanel" id="soundPanel" role="group" aria-labelledby="soundPanelTitle">
+      <div class="soundHead"><span class="soundTitle" id="soundPanelTitle">Sound</span><button id="soundMute" class="btn secondary soundMute" type="button" aria-pressed="false" onclick="toggleAudioMute()">Mute</button></div>
+      <label class="soundRow" for="volMaster"><span>Master</span><input id="volMaster" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('master',this.value)"><output id="volMasterOut" for="volMaster">80</output></label>
+      <label class="soundRow" for="volMusic"><span>Music</span><input id="volMusic" type="range" min="0" max="100" step="5" value="60" aria-valuetext="60%" oninput="setAudioLevel('music',this.value)"><output id="volMusicOut" for="volMusic">60</output></label>
+      <label class="soundRow" for="volAmbience"><span>Ambience</span><input id="volAmbience" type="range" min="0" max="100" step="5" value="50" aria-valuetext="50%" oninput="setAudioLevel('ambience',this.value)"><output id="volAmbienceOut" for="volAmbience">50</output></label>
+      <label class="soundRow" for="volEngine"><span>Engine</span><input id="volEngine" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('engine',this.value)"><output id="volEngineOut" for="volEngine">80</output></label>
+    </div>
+    <div class="settingsSaves"><h3>Saves</h3><p class="small muted" id="autosaveNote">Saves automatically on this device.</p><div id="socialPanel" class="small">Connecting to the paddock...</div></div>
+    <button class="settingsReset" id="settingsReset" type="button" onclick="resetGame()">Reset career</button>
+  </div>
+</dialog>
 <div class="splashScreen hidden" id="splashScreen" role="dialog" aria-modal="true" aria-label="Street to Strip opening screen">
   <img class="splashArt" src="assets/street-to-strip-splash.webp?v=2" alt="Two performance cars staged at a Victorian drag strip at dusk">
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-2"></script>
-<script src="js/data/events.js?v=2026.12.25-2"></script>
-<script src="js/data/names.js?v=2026.12.25-2"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-2"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-2"></script>
-<script src="js/systems/audio.js?v=2026.12.25-2"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-2"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-3"></script>
+<script src="js/data/events.js?v=2026.12.25-3"></script>
+<script src="js/data/names.js?v=2026.12.25-3"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-3"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-3"></script>
+<script src="js/systems/audio.js?v=2026.12.25-3"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-3"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -275,9 +271,9 @@ let autosaveTimer=null,autosaveLast=null,autosaveOn=false;
 function autosaveBlocked(){return !autosaveOn||restoringState||watchRaceActive||!!(liveRun&&!liveRun.finished)||!!(yyRun&&!yyRun.finished)||!!(dynoSession&&dynoSession.running)}
 function scheduleAutosave(){if(autosaveOn&&autosaveTimer===null)autosaveTimer=setTimeout(()=>{autosaveTimer=null;autosaveNow()},0)}
 function autosaveNow(){if(autosaveBlocked())return false;let data=JSON.stringify(state);if(data===autosaveLast)return false;let note=document.getElementById('autosaveNote');
-  try{localStorage.setItem('qmb_mvp_save',data)}catch(err){console.warn('Autosave failed',err);if(note)note.innerHTML='<b class="badText">This device could not save your game.</b> Free up some storage, or tap Save to sync online.';return false}
-  if(note)note.textContent=AUTOSAVE_NOTE;autosaveLast=data;return true}
-const AUTOSAVE_NOTE='Saves automatically on this device. Tap Save to sync online.';
+  try{localStorage.setItem('qmb_mvp_save',data)}catch(err){console.warn('Autosave failed',err);let warn='<b class="badText">This device could not save your game.</b> Free up some storage, or sync online from Settings.',bar=document.getElementById('saveAlert');if(note)note.innerHTML=warn;if(bar){bar.innerHTML=warn;bar.hidden=false}return false}
+  let bar=document.getElementById('saveAlert');if(bar)bar.hidden=true;if(note)note.textContent=AUTOSAVE_NOTE;autosaveLast=data;return true}
+const AUTOSAVE_NOTE='Saves automatically on this device.';
 // Started after the saved game has loaded, so nothing is written before then.
 function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true}
 function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span><span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span><span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
@@ -325,7 +321,7 @@ function garage(){
   let guide=onboardingStage()===2?onboardingHtml():'',capacity=`<div class="row shedHead"><h2>Shed</h2><span class="pill">Capacity <b>${state.owned.length}/${state.garageCapacity}</b>${garageBayNextRespect()!==null?` · Next bay at <b>${garageBayNextRespect()}</b> Respect`:''}</span></div>`;
   if(!state.owned.length)return `<section class="card">${capacity}<p class="muted">No car yet.</p></section>`;
   let c=state.car;normaliseState();let saleStatus=c.listedForSale?`<p class="warning"><b>Listed for sale</b> - ${c.saleMode||'Fair Price'} listing.</p>`:'<p class="muted">Not listed for sale.</p>';let value=estimateCarValue(c);
-  return guide+`<section class="card">${capacity}<div class="grid">${state.owned.map(garageVehicleCard).join('')}</div><div class="hr"></div><h3>Active vehicle details</h3><div class="grid"><div class="listing"><h3>${c.name}</h3><p class="muted">${c.type} / ${c.cat}</p><p><b>${Math.round(c.power)} hp</b> / ${Math.round(c.torque)} Nm / ${Math.round(c.weight)} kg</p><p>Drive: ${c.drive} | Aspiration: ${c.asp} | Redline: ${c.red} rpm</p><p>Issues: ${c.issueNames.length?c.issueNames.map(x=>`<span class="issue">${x}</span>`).join(''):'<span class="goodText">None declared</span>'}</p><p>Build: ${installedUpgradeSummary(c).join('<br>')}</p><p>Tags: ${c.buildTags&&c.buildTags.length?c.buildTags.map(t=>`<span class="issue">${t}</span>`).join(''):'<span class="muted">Stock / unproven</span>'}</p></div><div class="listing"><h3>Transmission</h3><p>Current: ${c.trans.toUpperCase()} ${c.trans==='auto'?c.shiftMode:''}</p>${c.trans==='auto'?`<button class="btn secondary" onclick="toggleAutoMode()">Toggle D / Manual shift mode</button>`:''}</div><div class="listing"><h3>Sell this car</h3>${saleStatus}<p>Estimated private value: <b>${fmt(value.privateValue)}</b></p><p>Instant wholesaler: <b>${fmt(value.wholesaleValue)}</b></p><button class="btn secondary" onclick="openTradingPost('sell')">Open Trading Post</button></div></div></section>`}
+  return guide+`<section class="card">${capacity}<div class="grid">${state.owned.map(garageVehicleCard).join('')}</div><div class="hr"></div><h3>Active vehicle details</h3><div class="grid"><div class="listing"><h3>${c.name}</h3><p class="muted">${c.type} / ${c.cat}</p><p><b>${Math.round(c.power)} hp</b> / ${Math.round(c.torque)} Nm / ${Math.round(c.weight)} kg</p><p>Drive: ${c.drive} | Aspiration: ${c.asp} | Redline: ${c.red} rpm</p><p>Grip: ${Math.round(c.grip*100)}% | Gears: ${(gearMaxes(c)||[]).map(x=>Math.round(x)).join('/')} km/h</p><p>Issues: ${c.issueNames.length?c.issueNames.map(x=>`<span class="issue">${x}</span>`).join(''):'<span class="goodText">None declared</span>'}</p><p>Build: ${installedUpgradeSummary(c).join('<br>')}</p><p>Tags: ${c.buildTags&&c.buildTags.length?c.buildTags.map(t=>`<span class="issue">${t}</span>`).join(''):'<span class="muted">Stock / unproven</span>'}</p></div><div class="listing"><h3>Transmission</h3><p>Current: ${c.trans.toUpperCase()} ${c.trans==='auto'?c.shiftMode:''}</p>${c.trans==='auto'?`<button class="btn secondary" onclick="toggleAutoMode()">Toggle D / Manual shift mode</button>`:''}</div><div class="listing"><h3>Sell this car</h3>${saleStatus}<p>Estimated private value: <b>${fmt(value.privateValue)}</b></p><p>Instant wholesaler: <b>${fmt(value.wholesaleValue)}</b></p><button class="btn secondary" onclick="openTradingPost('sell')">Open Trading Post</button></div></div></section>`}
 function toggleAutoMode(){state.car.shiftMode=state.car.shiftMode==='D'?'Manual':'D';log('Set automatic shift mode to '+state.car.shiftMode+'.');}
 function workshopUsedToday(){return state.workshopDayUsed===state.day}
 function workshopBlockedByEvent(){return hasEventSession()&&state.lastEvent&&!state.lastEvent.over}
@@ -1495,11 +1491,14 @@ function openDriverProfile(group,index){let row=profileSource(group)[index];if(!
 function closeDriverProfile(){let overlay=document.getElementById('driverProfileOverlay');if(overlay)overlay.remove()}
 function rivalCards(rows){if(!rows||!rows.length)return '<p class="muted">Add a friend to start comparing garages.</p>';return `<div class="grid">${rows.map((r,i)=>`<article class="listing rivalCard" tabindex="0" role="button" onclick="openDriverProfile('friendProfiles',${i})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDriverProfile('friendProfiles',${i})}"><div class="row"><h3>${esc(r.display_name)}</h3><span class="profileBadge">${Math.round(Number(r.respect)||0)} Respect</span></div><p><b>${socialStat(r.car_name,'No car')}</b></p><p class="muted small">${r.power?Math.round(r.power)+' hp':'No power data'} · ${Math.round(Number(r.mods_count)||0)} mods · ${fmt(Number(r.money)||0)}</p><p class="small">View driver profile →</p></article>`).join('')}</div>`}
 function enhanceSocialGarage(){if(state.screen!=='social'||!socialData)return;let screen=document.getElementById('screen');if(!screen||document.getElementById('rivalSnapshots'))return;let heading=[...screen.querySelectorAll('h3')].find(h=>h.textContent==='Friends leaderboard');if(!heading)return;let block=document.createElement('section');block.id='rivalSnapshots';block.innerHTML=`<div class="hr"></div><div class="row"><div><h3>Rival snapshots</h3><p class="muted small">Tap a driver to compare wealth, Respect, performance and build progress.</p></div><button class="btn secondary" onclick="refreshCompetitiveData()">Refresh stats</button></div>${rivalCards(socialData.friends||[])}`;heading.parentNode.insertBefore(block,heading)}
-function renderSocialPanel(){let box=document.getElementById('socialPanel');if(!box)return;if(socialBusy&&!socialData){box.innerHTML='<span class="onlineDot"></span>Connecting...';return}if(!socialData){box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<div class="btns"><button class="btn" onclick="createAnonymousGarage()">Create anonymous garage</button><button class="btn secondary" onclick="recoverGarage()">Use recovery code</button></div><p class="footerNote">No email or personal details required.</p>`;return}box.innerHTML=`<div><span class="onlineDot"></span><b>${esc(socialData.profile.displayName)}</b></div><p class="small muted">Friend code</p><div class="socialCode">${esc(socialData.profile.friendCode)}</div><div class="btns" style="margin-top:10px"><button class="btn secondary" onclick="show('social')">Open Social Garage</button></div>`}
+// The online part of Settings: sync for drivers with a garage, a way to the Car Club for everyone else.
+function renderSocialPanel(){let box=document.getElementById('socialPanel');if(!box)return;if(socialBusy&&!socialData){box.innerHTML='<span class="onlineDot"></span>Connecting...';return}if(!socialData){box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<button class="btn secondary" onclick="closeSettings();show('social')">Set up online saves</button>`;return}let at=socialData.save&&socialData.save.updatedAt;box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<p class="muted"><b>${esc(socialData.profile.displayName)}</b> · ${at?`online copy from ${new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`:'nothing saved online yet'}</p><button class="btn secondary" onclick="cloudSave(true)" ${socialBusy?'disabled':''}>${socialBusy?'Syncing...':'Sync online now'}</button>`}
+function openSettings(){let d=document.getElementById('settings');renderSocialPanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
+function closeSettings(){let d=document.getElementById('settings');if(d&&d.open)d.close()}
 function social(){
   if(!socialData){let invited=new URLSearchParams(location.search).get('invite');return `<section class="card"><h2>Social Garage</h2>${invited?'<p class="socialNotice goodText"><b>You have been invited to race.</b> Create a garage below and the driver who invited you will be added automatically.</p>':''}<p class="muted">${socialBusy?'Connecting to the paddock...':esc(socialError||'Create an anonymous garage to sync progress and compare with friends.')}</p><div class="grid"><div class="listing"><h3>${invited?'Accept invitation':'New driver'}</h3><p>No email, name or personal details required. You will receive one private recovery code.</p><button class="btn" onclick="createAnonymousGarage()">${invited?'Accept invite & create garage':'Create anonymous garage'}</button></div><div class="listing"><h3>Returning driver</h3><p>Paste the recovery code you saved previously to restore your online garage.</p><button class="btn secondary" onclick="recoverGarage()">Use recovery code</button></div></div></section>`}
   let f=socialData.friends||[],lb=socialData.leaderboards||{friends:[],global:[]};
-  let sync=socialData.save?`Cloud save updated ${new Date(socialData.save.updatedAt).toLocaleString()}`:'No cloud save yet. Use Save to upload this career.';
+  let sync=socialData.save?`Cloud save updated ${new Date(socialData.save.updatedAt).toLocaleString()}`:'No cloud save yet. Tap Sync now to upload this career.';
   let inviteCode=socialData.invite&&socialData.invite.code?socialData.invite.code:'';
   let inviteLink=inviteCode?inviteUrl(inviteCode):'';
   let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE)||'';
@@ -1590,7 +1589,7 @@ listCarForSale=function(mode='fair'){let before=!!(state.car&&state.car.listedFo
 workTyreShopWeek=function(){let before=state.day;dailyWorkTyreShopWeekBase();if(state.day>=before+7)dailyProgress('work')}
 function saveGame(){localStorage.setItem('qmb_mvp_save',JSON.stringify(state));log('Local backup saved.');cloudSave(true);}
 function loadGame(manual=false){if(manual&&socialData&&socialData.save)return cloudLoad();whileRestoring(()=>{let s=localStorage.getItem('qmb_mvp_save');if(s){state=migrateGameState(mergeBadgeCareer(JSON.parse(s),state));if(manual)log('Local backup loaded.')}else if(manual)alert('No local or cloud save found.');render();});}
-function resetGame(){if(confirm('Reset the game?')){localStorage.removeItem('qmb_mvp_save');state=freshState();refreshListings();render();}}
+function resetGame(){let n=(state.owned||[]).length;if(confirm(`Start again from Day 1?\n\nThis wipes Day ${state.day}, ${fmt(state.money)}, ${Math.round(state.respect*10)/10} Respect and ${n} car${n===1?'':'s'} from this device. It can't be undone.${socialData?'\n\nYour online copy will be replaced the next time the game syncs.':''}`)){closeSettings();localStorage.removeItem('qmb_mvp_save');state=freshState();refreshListings();render();}}
 document.addEventListener('click',e=>{let button=e.target.closest&&e.target.closest('button');if(button&&!button.disabled&&button.id!=='soundMute')playSfx('click')});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeDriverProfile();if(e.code==='Space'&&!document.getElementById('driverProfileOverlay')&&rtSpaceIsRaceInput(e)){e.preventDefault();if(e.repeat)return;if(yyRun)handleYouYangsInput();else handleRaceInput(e.timeStamp);}});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){autosaveNow();localStorage.setItem(SPLASH_LAST_SEEN,String(Date.now()));syncPublicStats(false,true)}});

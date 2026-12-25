@@ -68,4 +68,19 @@ const BUY = "(()=>{let l=state.listings.filter(l=>l.price<=state.money)[0];buyCa
   const g = boot(); const n = g.requests.filter(r => r.body.action === 'save').length; g.evaluate(BUY); g.flush(); g.leave();
   assert.equal(g.requests.filter(r => r.body.action === 'save').length, n);
 }
+// Settings holds sound, online sync and reset; no page carries its own Save, Load or Reset.
+{
+  const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
+  const page = html.slice(html.indexOf('<main>'), html.indexOf('</main>')), settings = html.slice(html.indexOf('<dialog'), html.indexOf('</dialog>'));
+  assert.doesNotMatch(page, /saveGame\(|loadGame\(|resetGame\(|soundPanel/);
+  for (const id of ['soundPanel', 'autosaveNote', 'socialPanel', 'settingsReset']) assert.ok(settings.includes(`id="${id}"`), id);
+  // A failed save is announced on the page, not only inside Settings.
+  const g = boot(); g.evaluate(BUY); g.flush(); const set = g.context.localStorage.setItem;
+  g.context.localStorage.setItem = () => { throw new Error('full'); }; g.evaluate('state.money-=1;autosaveNow()');
+  assert.equal(g.element('saveAlert').hidden, false); assert.match(g.element('saveAlert').innerHTML, /could not save/);
+  g.context.localStorage.setItem = set; g.evaluate('autosaveNow()'); assert.equal(g.element('saveAlert').hidden, true);
+  // Reset says what will be lost, and saying no keeps it.
+  let asked = ''; g.context.confirm = m => { asked = m; return false; }; const day = g.evaluate('state.day'); g.evaluate('resetGame()');
+  assert.match(asked, new RegExp(`Day ${day}\\b`)); assert.match(asked, /1 car /); assert.match(asked, /can't be undone/); assert.equal(g.evaluate('state.owned.length'), 1);
+}
 console.log('qmb-autosave: ok');
