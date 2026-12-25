@@ -203,4 +203,11 @@ function visit(extra = '') {
   box.evaluate('advanceGameDays(1)'); assert.equal(box.evaluate("state.notifications.filter(n=>n.id==='you_yangs_note_first').length"), 1);
   const none = visit('youYangsState().invited=false;'); none.evaluate('advanceGameDays(90)'); assert.equal(none.evaluate("state.notifications.some(n=>/^you_yangs/.test(n.id))"), false);
 }
+{ // The Shed plaque: none without a medal, then the colour of the best one, whatever is parked there.
+  const box = visit(), shed = () => { box.evaluate("show('garage')"); return box.element('screen').innerHTML; };
+  assert.doesNotMatch(shed(), /yyPlaque/); box.evaluate("youYangsState().tiers.highSpeed='entrant'"); assert.doesNotMatch(shed(), /yyPlaque/);
+  box.evaluate("youYangsState().tiers.acceleration='bronze'"); assert.match(shed(), /yyPlaque bronze/);
+  box.evaluate("youYangsState().tiers.highSpeed='gold'"); assert.match(shed(), /yyPlaque gold" role="img" aria-label="You Yangs plaque, gold"/);
+  box.evaluate('state.owned=[];state.car=null;state.activeCarId=null'); assert.match(shed(), /Empty shed[\s\S]*yyPlaque gold/);
+}
 console.log('Quarter Mile Builder You Yangs checks passed.');

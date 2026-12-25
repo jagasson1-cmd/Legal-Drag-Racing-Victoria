@@ -10,6 +10,12 @@
 .shedSign p{margin:5px 0 0;font-size:13px;color:#d5dce3}
 .shedSign .shedNote{font-weight:600;color:var(--warn)}
 .shedDriving{flex:none;padding:5px 10px;border-radius:8px;background:var(--accent);color:#15120a;font-size:12px;font-weight:700;text-shadow:none}
+.shedRight{display:grid;justify-items:end;gap:14px;flex:none}
+.yyPlaque{position:relative;box-sizing:border-box;width:68px;padding:5px 6px 5px;filter:brightness(.74) saturate(.85);border-radius:4px;color:#2a2015;text-align:center;text-shadow:none;box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(0,0,0,.3)}
+.yyPlaque::before,.yyPlaque::after{content:"";position:absolute;top:4px;width:3px;height:3px;border-radius:50%;background:rgba(0,0,0,.5)}.yyPlaque::before{left:4px}.yyPlaque::after{right:4px}
+.yyPlaque svg{display:block;width:100%;fill:currentColor;opacity:.72}.yyPlaque span{display:block;margin-top:2px;font-size:8.8px;font-weight:800;letter-spacing:.03em;line-height:1.1;text-transform:uppercase;white-space:nowrap}
+.yyPlaque.gold{background:linear-gradient(135deg,#8f6a1c,#e2bd5c 45%,#a57c26)}.yyPlaque.silver{background:linear-gradient(135deg,#747c85,#ccd3d9 45%,#858e97)}.yyPlaque.bronze{background:linear-gradient(135deg,#6b4022,#c58a58 45%,#7e4d2a)}
+@media(max-height:620px),(max-width:339px){.shedRight .yyPlaque,.shedRight [aria-hidden]{display:none}}
 .shedStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;border-bottom:1px solid var(--line)}
 .shedStats div{display:flex;flex-direction:column-reverse;padding:10px 4px 9px;text-align:center}
 .shedStats dd{margin:0;font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
