@@ -1,7 +1,7 @@
 {
- "version": "2026.12.25-8",
+ "version": "2026.12.25-10",
  "files": {
-  "css/base.css": "867b0fdf63c2f9a49f8c4430392b2856f7226948a73d278575b595787bb55fb1",
+  "css/base.css": "f119b098e2b6398003e6339889b8eecebcb2512fabe8e341d972b1eb3288c1fd",
   "css/you-yangs.css": "d4f79097c8d27a7997844f8a888c6a54b44b52ac45778c2cf01b3e37716792f2",
   "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
@@ -12,6 +12,7 @@
   "js/data/events.js": "8d72a4f17b09bf384c8fbd4aa885cc7fc939b86b62ab3897d6e5934bf84b785b",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "f30b2a114b16b889f05165111de8f26e55f70e73c1b1e0b356ddae9d9960847a",
+  "js/data/buyers.js": "7afb9a9d2a751f1be0b721595da0054bd788825abdad21fe1e46f4e9a8db71f9",
   "js/data/soundscapes.js": "ec3d9ea3b798fa76fd133a0f1c489a97059d92153ffd7598c72bfb6806c6afe7",
   "js/systems/opponent-generation.js": "4a09669142897bc90b0c58b0170f251406598b3f25f91bb8b7d154c7e1a522e5",
   "js/systems/car-art.js": "d2af05d3024058df5c92725ff8e1217ea8e7f303b71c4434ad61cd213fd1f9fd",
