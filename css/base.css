@@ -101,7 +101,7 @@
     .tpHead,.tpCars>.row{margin-bottom:12px}.tpHead .row,.tpCars>.row{flex-wrap:nowrap}.tpHead h2,.tpCars>.row h2{margin:0}.tpActions{margin-top:10px}.onboardingCard{margin-bottom:12px}
     @media(max-width:640px){.tpHead{margin-bottom:8px}.tpHead .btns{grid-template-columns:repeat(2,minmax(72px,auto))}.tpCars>.row{margin-bottom:8px}.tpCars>.row .btn{width:auto}.tpActions{grid-template-columns:repeat(2,minmax(0,1fr))}.tpActions .btn,.tpHead .btn{min-height:44px}}
     /* Slim screen headers: title and its one control share a line. */
-    .calHead,.shedHead{margin-bottom:10px}.calHead h2,.shedHead h2{margin:0}.calHead{flex-wrap:nowrap}.card+.homeCard{margin-top:12px}.homeCard .listing h3{margin-bottom:10px}.modCard .row+p{margin-top:8px}.modCard .row+.btn,.modCard .btn{margin-top:10px}
+    .calHead{margin-bottom:10px}.calHead h2{margin:0}.calHead{flex-wrap:nowrap}.card+.homeCard{margin-top:12px}.homeCard .listing h3{margin-bottom:10px}.modCard .row+p{margin-top:8px}.modCard .row+.btn,.modCard .btn{margin-top:10px}
     @media(max-width:640px){.briefingBtns{width:100%;grid-template-columns:auto 1fr;align-items:center}.workCard .btns{grid-template-columns:repeat(2,minmax(0,1fr))}.calHead .skipDayPill{min-height:40px}}
     /* Settings: a gear in the header opens one panel for sound, saves and reset. */
     .gearBtn{display:grid;place-items:center;width:44px;height:44px;flex:none;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font-size:24px;line-height:1;cursor:pointer}.gearBtn:focus-visible,.settingsReset:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

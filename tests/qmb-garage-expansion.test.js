@@ -118,7 +118,7 @@ for (const name of [null, ...SAVE_FIXTURES]) {
 // ---------- The Shed shows the next threshold ----------
 {
   const ctx = boot(readInput('v2-garage')); goQuiet(ctx);
-  assert.match(ctx.evaluate('garage()'), /Capacity <b>2\/2<\/b> · Next bay at <b>75<\/b> Respect/, 'Shed pill names the next bay');
+  assert.match(ctx.evaluate('garage()'), /Bays, 2 of 2 full[\s\S]*Next bay at 75 Respect/, 'the Shed names the next bay');
   ctx.evaluate('state.respect=320;render()');
   assert.doesNotMatch(ctx.evaluate('garage()'), /Next bay/, 'no next bay once the Shed is full');
 }
