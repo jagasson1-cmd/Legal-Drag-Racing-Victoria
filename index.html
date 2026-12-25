@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-14">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-14">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-14">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-14">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-14">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-14">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-14">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-15">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-15">
 </head>
 <body>
 <header>
@@ -68,16 +68,16 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-14"></script>
-<script src="js/data/events.js?v=2026.12.25-14"></script>
-<script src="js/data/names.js?v=2026.12.25-14"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-14"></script>
-<script src="js/data/buyers.js?v=2026.12.25-14"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-14"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-14"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-14"></script>
-<script src="js/systems/audio.js?v=2026.12.25-14"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-14"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-15"></script>
+<script src="js/data/events.js?v=2026.12.25-15"></script>
+<script src="js/data/names.js?v=2026.12.25-15"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-15"></script>
+<script src="js/data/buyers.js?v=2026.12.25-15"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-15"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-15"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-15"></script>
+<script src="js/systems/audio.js?v=2026.12.25-15"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-15"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -347,11 +347,11 @@ function shedBays(viewed){let next=garageBayNextRespect(),free=Math.max(0,state.
 function garage(){
   normaliseGarageState();
   let guide=onboardingStage()===2?onboardingHtml():'',c=shedCar();
-  if(!c)return `<section class="shed"><div class="shedBay">${shedWall()}<div class="shedSign"><h2>Empty shed</h2></div></div><div class="shedDo"><button class="btn" onclick="openTradingPost('buy')">Find a car</button>${shedBays(null)}</div></section>`;
+  if(!c)return `<section class="shed"><div class="shedBay">${shedWall()}<div class="shedSign"><h2>Empty shed</h2><div class="shedRight">${yyPlaque()}</div></div></div><div class="shedDo"><button class="btn" onclick="openTradingPost('buy')">Find a car</button>${shedBays(null)}</div></section>`;
   normaliseState();calculateBuildEffects(c);
   let driving=c.uid===state.activeCarId,away=hasEventSession()||!!state.pendingArrival,notes=shedNotes(c);
   let main=driving?(hasEventSession()?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn" onclick="show('event')">Go racing</button>`):away?'<button class="btn" disabled>Can\'t swap cars at an event</button>':carListingBlocked(c)?'<button class="btn" disabled>In the workshop</button>':`<button class="btn" onclick="setActiveCar('${c.uid}')">Drive this car</button>`;
-  return guide+`<section class="shed" aria-label="Shed"><div class="shedBay" onpointerdown="shedSwipeX=event.clientX" onpointerup="if(shedSwipeX!==null)shedSwipe(event.clientX-shedSwipeX);shedSwipeX=null" onpointercancel="shedSwipeX=null">${shedWall()}${carArt(c.id)}<div class="shedSign"><div><h2>${esc(c.name)}</h2><p>${esc(c.type)} · ${c.trans==='manual'?'Manual':'Auto'}</p>${notes.length?`<p class="shedNote">${notes.map(esc).join(' · ')}</p>`:''}</div>${driving?'<span class="shedDriving">Driving</span>':''}</div></div><dl class="shedStats"><div><dt>hp</dt><dd>${Math.round(c.power)}</dd></div><div><dt>kg</dt><dd>${Math.round(c.weight).toLocaleString('en-AU')}</dd></div><div><dt>grip</dt><dd>${Math.round(c.grip*100)}%</dd></div><div><dt>best ET</dt><dd>${c.bestET?c.bestET.toFixed(2):'–'}</dd></div></dl><div class="shedDo">${main}<div class="shedMore">${driving?`<button class="btn secondary" onclick="show('upgrades')">Upgrade</button>`:''}<button class="btn secondary" onclick="state.saleVehicleId='${c.uid}';openTradingPost('sell')">Sell</button><button class="btn secondary" onclick="openCarSheet()">Details</button></div>${shedBays(c)}</div></section>`}
+  return guide+`<section class="shed" aria-label="Shed"><div class="shedBay" onpointerdown="shedSwipeX=event.clientX" onpointerup="if(shedSwipeX!==null)shedSwipe(event.clientX-shedSwipeX);shedSwipeX=null" onpointercancel="shedSwipeX=null">${shedWall()}${carArt(c.id)}<div class="shedSign"><div><h2>${esc(c.name)}</h2><p>${esc(c.type)} · ${c.trans==='manual'?'Manual':'Auto'}</p>${notes.length?`<p class="shedNote">${notes.map(esc).join(' · ')}</p>`:''}</div><div class="shedRight">${driving?'<span class="shedDriving">Driving</span>':yyPlaque()?'<span class="shedDriving" style="visibility:hidden" aria-hidden="true">Driving</span>':''}${yyPlaque()}</div></div></div><dl class="shedStats"><div><dt>hp</dt><dd>${Math.round(c.power)}</dd></div><div><dt>kg</dt><dd>${Math.round(c.weight).toLocaleString('en-AU')}</dd></div><div><dt>grip</dt><dd>${Math.round(c.grip*100)}%</dd></div><div><dt>best ET</dt><dd>${c.bestET?c.bestET.toFixed(2):'–'}</dd></div></dl><div class="shedDo">${main}<div class="shedMore">${driving?`<button class="btn secondary" onclick="show('upgrades')">Upgrade</button>`:''}<button class="btn secondary" onclick="state.saleVehicleId='${c.uid}';openTradingPost('sell')">Sell</button><button class="btn secondary" onclick="openCarSheet()">Details</button></div>${shedBays(c)}</div></section>`}
 function carSheetHtml(c){let v=saleValue(c),rows=[['Drive',c.drive],['Torque',Math.round(c.torque)+' Nm'],['Engine',c.asp==='turbo'?'Turbo':c.asp],['Redline',c.red.toLocaleString('en-AU')+' rpm'],['Gears, km/h',(gearMaxes(c)||[]).map(x=>Math.round(x)).join(' / ')],['Reliability',Math.round(c.reliability)+'%'],['Wins',c.wins||0],['Issues',(c.issueNames||[]).join(', ')||'None declared'],['Build',installedUpgradeSummary(c).filter(x=>x!=='Dyno tune: not needed yet').join(', ')||'Stock'],...((c.buildTags||[]).length?[['Tags',c.buildTags.join(', ')]]:[]),['Private value',fmt(v.privateValue)],['Wholesaler pays now',fmt(v.wholesaleValue)]];
   return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(c.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close details" autofocus>×</button></div><dl class="carSpecs">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${c.trans==='auto'?`<button class="btn secondary carSheetShift" onclick="toggleAutoMode('${c.uid}')">${c.shiftMode==='D'?'In Drive. Switch to shifting yourself':'Shifting yourself. Switch to Drive'}</button>`:''}`}
 function openCarSheet(){let d=document.getElementById('carSheet'),c=shedCar();if(!c)return;calculateBuildEffects(c);fillCarSheet(carSheetHtml(c));if(!d.open)d.showModal()}
@@ -1674,6 +1674,8 @@ function yySays(line){return `<p class="yySays">“${esc(line)}”<span>Val, on 
 function yyFigure(k,b){if(k==='standingKilometre')return b?`${Number(b.time).toFixed(2)} s`:'–';if(k==='highSpeed')return b?`${Number(b.peakSpeed).toFixed(0)} km/h`:'–';return b&&b.zeroTo200?`${Number(b.zeroTo200).toFixed(2)} s`:'–'}
 // What the next medal takes. Acceleration medals are for 0–200.
 function yyNextMedal(k){let rows=YY_TIERS[k],at=rows.findIndex(x=>x.tier===youYangsState().tiers[k]),next=at===0?null:rows[at<0?rows.length-1:at-1];return !next?'Gold':`${next.tier[0].toUpperCase()+next.tier.slice(1)} ${next.max?`${next.max} s`:`${next.min} km/h`}`}
+// On the Shed wall, in the colour of the best You Yangs medal so far. Nothing until there is one.
+function yyPlaque(){let tiers=Object.values(youYangsState().tiers),best=['gold','silver','bronze'].find(t=>tiers.includes(t));return best?`<div class="yyPlaque ${best}" role="img" aria-label="You Yangs plaque, ${best}"><svg viewBox="0 0 72 22" aria-hidden="true"><path d="M2 20L12 15 20 12 26 5 32 3 38 8 45 13 56 15 70 20Z"/></svg><span>You Yangs</span></div>`:''}
 function yyMedal(tier){return `<i class="yyMedal ${['gold','silver','bronze'].includes(tier)?tier:''}" aria-hidden="true"></i>`}
 function yyBoard(k,open){let y=youYangsState(),cfg=SPECIAL_EVENTS.youYangs.challenges[k],left=y.attempts[k],note=k==='standingKilometre'?'From rest':k==='highSpeed'?'3 km from a roll':'0–200 km/h',inner=`${yyMedal(y.tiers[k])}<span class="yyWhat"><b>${cfg.label}</b><span>${note}</span></span><span class="yyBest"><b>${yyFigure(k,y.best[k])}</b><span>${yyNextMedal(k)}</span></span>`;
   return open?`<button type="button" class="yyBoardRow" onclick="yyPrepare('${k}')" ${left<=0?'disabled':''}>${inner}<span class="yyPips" aria-label="${left} run${left===1?'':'s'} left">${Array.from({length:cfg.attempts},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</span></button>`:`<div class="yyBoardRow">${inner}</div>`}

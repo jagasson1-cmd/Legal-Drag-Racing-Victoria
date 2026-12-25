@@ -1,5 +1,5 @@
 {
- "version": "2026.12.25-14",
+ "version": "2026.12.25-15",
  "files": {
   "css/base.css": "95f57ff3d273d8500ddee315a9af0f6ff2d6c35133f9361f5f50f67262f1da1c",
   "css/you-yangs.css": "66a3949ea75f63513519e5354541398e1d2a346dee396d59a2948cc672ce34cf",
@@ -7,7 +7,7 @@
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",
-  "css/shed.css": "96ed6045d3d61a365e43ac8997e3552755c21d985b9b8173b487e8eb36785f0b",
+  "css/shed.css": "3ffd4888aa2c00534764ae01a324d25c1846886a92ea94a506f4866804afcfeb",
   "js/data/vehicles.js": "c96e65ed333e71992c0219ee12fcc74a6dee5f58303acd55d5fad4ffc88afc32",
   "js/data/events.js": "8d72a4f17b09bf384c8fbd4aa885cc7fc939b86b62ab3897d6e5934bf84b785b",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
