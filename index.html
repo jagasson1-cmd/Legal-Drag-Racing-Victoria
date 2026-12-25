@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-10">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-10">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-10">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-10">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-10">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-10">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-10">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-11">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-11">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-11">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-11">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-11">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-11">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-11">
 </head>
 <body>
 <header>
@@ -68,16 +68,16 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-10"></script>
-<script src="js/data/events.js?v=2026.12.25-10"></script>
-<script src="js/data/names.js?v=2026.12.25-10"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-10"></script>
-<script src="js/data/buyers.js?v=2026.12.25-10"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-10"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-10"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-10"></script>
-<script src="js/systems/audio.js?v=2026.12.25-10"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-10"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-11"></script>
+<script src="js/data/events.js?v=2026.12.25-11"></script>
+<script src="js/data/names.js?v=2026.12.25-11"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-11"></script>
+<script src="js/data/buyers.js?v=2026.12.25-11"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-11"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-11"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-11"></script>
+<script src="js/systems/audio.js?v=2026.12.25-11"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-11"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -1039,12 +1039,24 @@ function launchPhysics(c,launchData=null,npc=false){
   }
   return {launchMod,feedback,stress,grip,effectiveLaunchRpm,profile};
 }
+// Traction as a share of the quarter mile time. A stock car keeps its own long-standing figure; everything after that is gradual.
+// Parts save more on a car that struggles for grip, and extra power is partly wasted until the tyres and diff can hold it.
+const GRIP_PART_GAIN=['tyres','diff'].flatMap(k=>UPGRADE_PATHS[k].stages).reduce((t,d)=>t+(d.launchGain||0),0);
+const TRACTION={conditionUp:.62,conditionDown:.25,wastedPower:.12};
+function tractionNeed(c){let b=carById(c.id)||c,perTonne=b.power/(b.weight/1000);return Math.max(.6,Math.min(1.5,.6+(perTonne-100)/200))*(c.drive==='AWD'||c.drive==='4WD'?.75:1)}
+function launchParts(c){let t={launch:0,grip:0,shift:0,gripAdd:0,any:false};for(const [path,stage] of Object.entries(c.upgradeStages||{}))for(let i=1;i<=stage;i++){let d=partFor(upgradeStageDef(path,i),c);if(!d)continue;t.any=true;t.launch+=d.launchGain||0;if(path==='tyres'||path==='diff')t.grip+=d.launchGain||0;t.shift+=d.shiftBenefit||0;t.gripAdd+=d.grip||0}return t}
+function tractionMod(c){let b=carById(c.id)||c,stock=b.baseGrip||.82,t=launchParts(c),condition=(t.gripAdd?c.baseGrip:c.grip)-stock;
+  let own=(stock<.85?1.06:stock>.93?.96:1)*(1-condition*(condition>0?TRACTION.conditionUp:TRACTION.conditionDown));
+  let extra=t.any?Math.max(0,c.power/(c.basePower||c.power)-1):0,wasted=extra*TRACTION.wastedPower*(1-t.grip/GRIP_PART_GAIN);
+  return own*(1-tractionNeed(c)*t.launch+wasted)*(1-t.shift)}
+// Grip as it counts for pace. Fitted parts count for the time they really save, not their raw grip. Read by perfIndex in js/systems/opponent-generation.js.
+function paceGrip(c){let t=c.upgradeStages?launchParts(c):null;if(!t||!t.any)return c.grip||.84;let bare={...c,upgradeStages:{},grip:c.baseGrip};return (c.baseGrip||.84)*Math.pow(tractionMod(bare)/tractionMod(c),3)}
 function simulate(c,launchData=null,npc=false){let hp=c.power,kg=c.weight,lb=kg*2.20462;let base=5.825*Math.pow(lb/hp,1/3);let lp=launchPhysics(c,launchData,npc);let grip=lp.grip;let launchMod=lp.launchMod;let feedback=lp.feedback;let stress=lp.stress;
 let shiftMod=1;let shiftNote='';let bestShift=Math.min(c.red-150,c.peak+350);if(launchData&&launchData.noShift){shiftNote='';}
 else if(c.trans==='auto'&&c.shiftMode==='D'){let autoShift=c.red-100;if(autoShift>bestShift+350){shiftMod+=.035;shiftNote='Auto held gear past best acceleration. ';}}
 else if(!npc){let skill=rand(-.025,.025);shiftMod+=skill;shiftNote=skill>0.015?'A couple of shifts were a little off. ':'Shifts were tidy. ';}
 else shiftMod+=rand(-.02,.025);
-let aeroMod=1+Math.max(0,c.aero-.32)*.16;let gripMod=grip<.85?1.06:grip>.93?.96:1;let relMod=c.reliability<70?1.03:1;let et=(base*launchMod*shiftMod*aeroMod*gripMod*relMod)+rand(-.08,.12);let trap=377*Math.pow(hp/lb,1/3)*(1-(c.aero-.3)*.08)+rand(-3,3);let sixty=1.65+(et-10)*.12+(launchMod-1)*2.2;let eighth=et*.64+rand(-.05,.05);let gs=gSpark(et,launchMod,shiftMod,grip);return {et,trap,sixty,eighth,gs,accel:gs.vals[gs.vals.length-1],feedback:feedback+shiftNote,stress,launchMod,shiftMod,grip,launchProfile:lp.profile,effectiveLaunchRpm:lp.effectiveLaunchRpm};}
+let aeroMod=1+Math.max(0,c.aero-.32)*.16;let gripMod=tractionMod(c);let relMod=1+.03*Math.max(0,Math.min(1,(70-c.reliability)/15));let et=(base*launchMod*shiftMod*aeroMod*gripMod*relMod)+rand(-.08,.12);let trap=377*Math.pow(hp/lb,1/3)*(1-(c.aero-.3)*.08)+rand(-3,3);let sixty=1.65+(et-10)*.12+(launchMod-1)*2.2;let eighth=et*.64+rand(-.05,.05);let gs=gSpark(et,launchMod,shiftMod,grip);return {et,trap,sixty,eighth,gs,accel:gs.vals[gs.vals.length-1],feedback:feedback+shiftNote,stress,launchMod,shiftMod,grip,launchProfile:lp.profile,effectiveLaunchRpm:lp.effectiveLaunchRpm};}
 function gSpark(et,launchMod,shiftMod,grip){let vals=[];let start=Math.max(.18,1.05/launchMod*(grip>.92?1.05:.9));for(let i=0;i<12;i++){let decay=i*.045;let v=start-decay+Math.sin(i/2)*.025-(shiftMod-1)*.5;if(i>8)v-=.07;vals.push(Math.max(.12,Math.min(1.15,v)));}let chars='▁▂▃▄▅▆▇█';let spark=vals.map(v=>chars[Math.max(0,Math.min(7,Math.floor(v/1.15*8)))]).join('');return {spark,vals};}
 function shiftTarget(c){return Math.min(c.red-(c.shiftBuffer||250),c.peak+350)}
 function gearMaxes(c){return (c.trans==='auto'?(c.autoMax||c.manualMax):(c.manualMax||c.autoMax))||[55,95,140,190,245,300].slice(0,c.gears||5)}
