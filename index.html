@@ -1049,6 +1049,8 @@ function tractionMod(c){let b=carById(c.id)||c,stock=b.baseGrip||.82,t=launchPar
   let own=(stock<.85?1.06:stock>.93?.96:1)*(1-condition*(condition>0?TRACTION.conditionUp:TRACTION.conditionDown));
   let extra=t.any?Math.max(0,c.power/(c.basePower||c.power)-1):0,wasted=extra*TRACTION.wastedPower*(1-t.grip/GRIP_PART_GAIN);
   return own*(1-tractionNeed(c)*t.launch+wasted)*(1-t.shift)}
+// Grip as it counts for pace. Fitted parts count for the time they really save, not their raw grip. Read by perfIndex in js/systems/opponent-generation.js.
+function paceGrip(c){let t=c.upgradeStages?launchParts(c):null;if(!t||!t.any)return c.grip||.84;let bare={...c,upgradeStages:{},grip:c.baseGrip};return (c.baseGrip||.84)*Math.pow(tractionMod(bare)/tractionMod(c),3)}
 function simulate(c,launchData=null,npc=false){let hp=c.power,kg=c.weight,lb=kg*2.20462;let base=5.825*Math.pow(lb/hp,1/3);let lp=launchPhysics(c,launchData,npc);let grip=lp.grip;let launchMod=lp.launchMod;let feedback=lp.feedback;let stress=lp.stress;
 let shiftMod=1;let shiftNote='';let bestShift=Math.min(c.red-150,c.peak+350);if(launchData&&launchData.noShift){shiftNote='';}
 else if(c.trans==='auto'&&c.shiftMode==='D'){let autoShift=c.red-100;if(autoShift>bestShift+350){shiftMod+=.035;shiftNote='Auto held gear past best acceleration. ';}}

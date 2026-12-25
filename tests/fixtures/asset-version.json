@@ -14,7 +14,7 @@
   "js/data/car-profiles.js": "f30b2a114b16b889f05165111de8f26e55f70e73c1b1e0b356ddae9d9960847a",
   "js/data/buyers.js": "7afb9a9d2a751f1be0b721595da0054bd788825abdad21fe1e46f4e9a8db71f9",
   "js/data/soundscapes.js": "ec3d9ea3b798fa76fd133a0f1c489a97059d92153ffd7598c72bfb6806c6afe7",
-  "js/systems/opponent-generation.js": "a7f2d32eb9bb40c2cbe0c285c534f87c3afa991d62907fa7b797d18526ebaa98",
+  "js/systems/opponent-generation.js": "4773ce529ef55e3ac98e7a63001aa00b97bbb430e14fe667ee57d189443abcf2",
   "js/systems/car-art.js": "d2af05d3024058df5c92725ff8e1217ea8e7f303b71c4434ad61cd213fd1f9fd",
   "js/systems/audio.js": "626c4b43222a121f338e37d2f9c37f1dee868618a39e969e10bce0cb92c66411",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a"
