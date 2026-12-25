@@ -878,9 +878,9 @@ const UPGRADE_PATHS={
     {name:'Stock ECU'},
     {name:'Piggyback ECU',cost:950,day:1,desc:'Adds control without replacing the factory ECU. Tune-sensitive until dyno tuned.',hpMult:1.025,tuneSensitive:true,variance:.025,scene:0.45,resale:.45,tag:'Piggyback ECU'},
     {name:'Flash Tune',cost:1300,day:1,desc:'Factory ECU reflash.',hpMult:1.045,tuneSensitive:true,variance:.018,scene:0.6,resale:.55,tag:'Flash tune',
-      forLockedEcu:{name:'Interceptor ECU',cost:1700,desc:'The factory ECU is locked, so this sits in between and alters the signals. Not quite the power of a flash.',hpMult:1.035,resale:.5,tag:'Interceptor ECU'}},
+      forLockedEcu:{name:'Interceptor ECU',cost:1700,desc:'More control than a piggyback.',hpMult:1.035,resale:.5,tag:'Interceptor ECU'}},
     {name:'Haltech Standalone ECU',cost:3200,day:2,desc:'Serious standalone ECU. Powerful, but very tune-sensitive until dyno tuned.',hpMult:1.065,tuneSensitive:true,unstable:true,variance:.045,scene:1.15,resale:.6,tag:'Haltech standalone',
-      forLockedEcu:{name:'Wire-in Haltech ECU',cost:3600,day:3,desc:'Replaces the locked ECU altogether, on its own wiring. Powerful, but very tune-sensitive until dyno tuned.'}}
+      forLockedEcu:{name:'Wire-in Haltech ECU',cost:3600,day:3,desc:'Serious standalone ECU.'}}
   ]},
   transmission:{label:'Transmission',stages:[
     {name:'Stock Transmission'},
