@@ -6,7 +6,8 @@ const box = makeGameContext({ seed: 1 });
 box.evaluate('refreshListings();loadGame(false)');
 const json = e => JSON.parse(box.evaluate(`JSON.stringify(${e})`));
 const gearing = json('GEARING'), cars = json('CARS');
-const common = ['commodorev6', 'vncommodorev6', 'vscommodoresho', 'vtcommodoresho', 'commodoresho', 'vesv6', 'effalconxr6', 'aufalconxr6', 'falconxr6', 'falconxr6t', 'falconv8', 'corolla', 'civic', 'lancer', 'wrx'];
+const common = ['commodorev6', 'vncommodorev6', 'vscommodoresho', 'vtcommodoresho', 'commodoresho', 'vesv6', 'effalconxr6', 'aufalconxr6', 'falconxr6', 'falconxr6t', 'falconv8', 'corolla', 'civic', 'lancer', 'wrx',
+  'mx5', 'golfgti', 'i30n', 'focusxr5', 'silvia', 'suprana', 'soarer', 'is200', 'monaro', 'bafairmontv8', 'starletgt', 'mr2sw20t', 'chaserjzx100', 'r33gtst', 'r34gtt', 'nissan350z', 'evo8', 'rx8'];
 for (const id of common) assert.ok(gearing[id], `${id} has real gearing`);
 for (const [id, boxes] of Object.entries(gearing)) {
   const c = cars.find(x => x.id === id);

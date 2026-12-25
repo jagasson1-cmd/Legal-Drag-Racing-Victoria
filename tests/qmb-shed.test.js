@@ -37,7 +37,7 @@ function setup() {
   assert.match(shed(ctx), /1 offer waiting · Tired &lt;b&gt;clutch/);
   ctx.evaluate("findOwnedCar('gu_t').inWorkshop=true;findOwnedCar('gu_t').unavailableUntilDay=9;lookAtBay('gu_t')"); assert.match(shed(ctx), /In the workshop until Day 9/); assert.match(shed(ctx), /disabled>In the workshop/);
   const sheet = id => ctx.evaluate(`carSheetHtml(findOwnedCar('${id}_t'))`);
-  assert.match(sheet('mx5'), /56 \/ 102 \/ 158 \/ 215/); assert.match(sheet('mx5'), /In Drive/); assert.doesNotMatch(sheet('commodorev6'), /carSheetShift/, 'manuals have no Drive switch');
+  assert.match(sheet('mx5'), /76 \/ 128 \/ 186 \/ 254/); assert.match(sheet('mx5'), /In Drive/); assert.doesNotMatch(sheet('commodorev6'), /carSheetShift/, 'manuals have no Drive switch');
   ctx.evaluate("toggleAutoMode('gu_t')"); assert.equal(ctx.evaluate("findOwnedCar('gu_t').shiftMode+findOwnedCar('mx5_t').shiftMode"), 'ManualD', 'only that car changes');
 }
 { // At an event the entered car is locked in; an empty shed and an empty bay both lead to the Trading Post.
