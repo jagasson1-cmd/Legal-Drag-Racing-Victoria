@@ -729,7 +729,15 @@ const CARS=[
   {"id":"golfrmk6","name":"Volkswagen Golf R Mk6","cat":"European / Luxury","type":"AWD Hot Hatch","price":24000,"weight":1521,"power":256,"torque":330,"drive":"AWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6800,"peak":6000,"band":[2300,6500],"asp":"turbo","baseGrip":0.94,"upgradeMult":1.22,"reliability":84,"engine":"EA113 CDL","disp":2.0},
   {"id":"audirs4b7","name":"Audi RS4 B7","cat":"European / Luxury","type":"High-Rev Quattro V8","price":48000,"weight":1650,"power":414,"torque":430,"drive":"AWD","aero":0.31,"manual":true,"auto":false,"gears":6,"red":8250,"peak":7800,"band":[5000,8100],"asp":"NA","baseGrip":0.94,"upgradeMult":1.45,"reliability":82,"engine":"BNS 4.2 FSI","disp":4.2},
   {"id":"territoryturbo","name":"Ford Territory Turbo","cat":"4WD / Heavy","type":"Turbo SUV Sleeper","price":15500,"weight":2110,"power":329,"torque":480,"drive":"AWD","aero":0.38,"manual":false,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[1800,5700],"asp":"turbo","baseGrip":0.92,"upgradeMult":1.25,"reliability":80,"engine":"Barra 245T","disp":4.0},
-  {"id":"adventrav8","name":"Holden Adventra V8","cat":"4WD / Heavy","type":"AWD V8 Wagon Oddball","price":12000,"weight":1947,"power":315,"torque":460,"drive":"AWD","aero":0.37,"manual":false,"auto":true,"gears":4,"red":6200,"peak":5200,"band":[2800,5900],"asp":"NA","baseGrip":0.91,"upgradeMult":1.15,"reliability":82,"engine":"LS1","disp":5.7}
+  {"id":"adventrav8","name":"Holden Adventra V8","cat":"4WD / Heavy","type":"AWD V8 Wagon Oddball","price":12000,"weight":1947,"power":315,"torque":460,"drive":"AWD","aero":0.37,"manual":false,"auto":true,"gears":4,"red":6200,"peak":5200,"band":[2800,5900],"asp":"NA","baseGrip":0.91,"upgradeMult":1.15,"reliability":82,"engine":"LS1","disp":5.7},
+{"id":"excelx3","name":"Hyundai Excel","cat":"Small / Lightweight","type":"First Car","price":2800,"weight":943,"power":87,"torque":134,"drive":"FWD","aero":0.33,"manual":true,"auto":true,"gears":5,"red":6300,"peak":6000,"band":[3600,6200],"asp":"NA","baseGrip":0.8,"upgradeMult":0.75,"reliability":78,"engine":"1.5 SOHC 12v","disp":1.5},
+{"id":"barinasb","name":"Holden Barina City","cat":"Small / Lightweight","type":"Shopping Trolley","price":2900,"weight":873,"power":80,"torque":114,"drive":"FWD","aero":0.35,"manual":true,"auto":true,"gears":5,"red":6200,"peak":5800,"band":[3200,6000],"asp":"NA","baseGrip":0.8,"upgradeMult":0.75,"reliability":80,"engine":"1.4 8v","disp":1.4},
+{"id":"laserkj","name":"Ford Laser","cat":"Small / Lightweight","type":"Reliable Runabout","price":3200,"weight":1099,"power":107,"torque":143,"drive":"FWD","aero":0.33,"manual":true,"auto":true,"gears":5,"red":6800,"peak":6000,"band":[3500,6500],"asp":"NA","baseGrip":0.81,"upgradeMult":0.8,"reliability":87,"engine":"1.6 DOHC","disp":1.6},
+{"id":"pulsarn15","name":"Nissan Pulsar","cat":"Small / Lightweight","type":"Light Budget Hatch","price":3600,"weight":1065,"power":115,"torque":147,"drive":"FWD","aero":0.33,"manual":true,"auto":true,"gears":5,"red":6700,"peak":6000,"band":[3800,6500],"asp":"NA","baseGrip":0.82,"upgradeMult":0.8,"reliability":89,"engine":"GA16DE","disp":1.6},
+{"id":"camrysxv20","name":"Toyota Camry","cat":"Australian Cars","type":"Dad's Sedan","price":4200,"weight":1350,"power":126,"torque":187,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5200,"band":[3200,5700],"asp":"NA","baseGrip":0.81,"upgradeMult":0.8,"reliability":93,"engine":"5S-FE","disp":2.2},
+{"id":"magnatj","name":"Mitsubishi Magna","cat":"Australian Cars","type":"Front-Drive V6","price":6900,"weight":1468,"power":208,"torque":316,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3000,5700],"asp":"NA","baseGrip":0.8,"upgradeMult":0.9,"reliability":80,"engine":"6G74 3.5 V6","disp":3.5},
+{"id":"hilux2wd","name":"Toyota HiLux Workmate","cat":"Utes","type":"Work Ute","price":9500,"weight":1535,"power":158,"torque":241,"drive":"RWD","aero":0.44,"manual":true,"auto":false,"gears":5,"red":5700,"peak":5200,"band":[2800,5400],"asp":"NA","baseGrip":0.78,"upgradeMult":0.95,"reliability":94,"engine":"2TR-FE","disp":2.7},
+{"id":"beetle1600","name":"Volkswagen Beetle 1600","cat":"European / Luxury","type":"Air-Cooled Oddball","price":5500,"weight":830,"power":57,"torque":111,"drive":"RWD","aero":0.48,"manual":true,"auto":false,"gears":4,"red":4700,"peak":4400,"band":[2400,4600],"asp":"NA","baseGrip":0.84,"upgradeMult":1.1,"reliability":78,"engine":"1600 air-cooled","disp":1.6}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,manualMax:[50,88,132,178,225],autoMax:[58,105,160,220],shiftBuffer:250},
@@ -785,7 +793,15 @@ const TECH_DATA={
   golfrmk6:{"tyreDia":25.5,"manualMax":[55,94,137,184,234,286],"autoMax":[57,99,146,199,256,320],"shiftBuffer":250},
   audirs4b7:{"tyreDia":26.0,"manualMax":[65,105,147,190,235,285],"shiftBuffer":250},
   territoryturbo:{"tyreDia":28.2,"autoMax":[63,108,160,216,276,340],"shiftBuffer":300},
-  adventrav8:{"tyreDia":27.2,"autoMax":[65,114,176,245],"shiftBuffer":300}
+  adventrav8:{"tyreDia":27.2,"autoMax":[65,114,176,245],"shiftBuffer":300},
+excelx3:{"tyreDia":22.6,"manualMax":[46,83,124,165,205],"autoMax":[54,99,150,200],"shiftBuffer":250},
+barinasb:{"tyreDia":22.1,"manualMax":[45,81,121,160,198],"autoMax":[53,97,146,195],"shiftBuffer":250},
+laserkj:{"tyreDia":23.5,"manualMax":[50,90,134,178,220],"autoMax":[58,105,158,212],"shiftBuffer":250},
+pulsarn15:{"tyreDia":23.0,"manualMax":[50,89,133,176,218],"autoMax":[57,104,157,210],"shiftBuffer":250},
+camrysxv20:{"tyreDia":24.9,"manualMax":[52,94,142,192,240],"autoMax":[62,113,172,232],"shiftBuffer":300},
+magnatj:{"tyreDia":25.5,"manualMax":[58,102,152,208,265],"autoMax":[66,120,184,252],"shiftBuffer":300},
+hilux2wd:{"tyreDia":26.3,"manualMax":[42,76,118,165,205],"shiftBuffer":300},
+beetle1600:{"tyreDia":25.0,"manualMax":[34,64,100,140],"shiftBuffer":250}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -836,9 +852,26 @@ const STALL_RPM={
   "volvos60t5":2300,
   "golfrmk6":2600,
   "territoryturbo":2600,
-  "adventrav8":2400
+  "adventrav8":2400,
+  "excelx3":1900,
+  "barinasb":1900,
+  "laserkj":2000,
+  "pulsarn15":2000,
+  "camrysxv20":1900,
+  "magnatj":2100
 };
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
+// The lightest cars have less interior to strip, so each weight reduction step takes only this share of its usual kilos.
+const STRIP_SHARE={barinasb:.75,beetle1600:.75,excelx3:.85};
+// How common a car is at events: 1 is ordinary, 2 turns up twice as often, .25 a quarter as often. Cars not listed are 1.
+// Cars from $34,000 stay out of the ordinary field whatever this says.
+const CAR_TURNOUT={
+  excelx3:2.2,barinasb:1.6,laserkj:1.6,pulsarn15:1.6,camrysxv20:1.6,magnatj:1.8,hilux2wd:1,beetle1600:.8,
+  corolla:1.6,civic:1.4,lancer:1.6,mx5:1.2,golfgti:1.2,wrx:1.4,silvia:1.3,
+  commodorev6:2,vncommodorev6:1.6,vesv6:1.6,commodoresho:1.5,vtcommodoresho:1.4,vscommodoresho:1.2,falconxr6:1.8,aufalconxr6:1.6,effalconxr6:1.4,falconxr6t:1.5,falconv8:1.2,
+  gqpatrol:.3,lc80:.3,lc100:.25,gu:.3,territoryturbo:.6,adventrav8:.4,
+  soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7
+};
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},
 {name:'Tired clutch',discount:850,effect:{shift:-.03,launch:-.05},manualOnly:true,note:'Manual launches are less consistent.'},
@@ -901,4 +934,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd'];

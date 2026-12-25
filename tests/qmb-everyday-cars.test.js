@@ -1,0 +1,33 @@
+const assert = require('node:assert/strict');
+const { makeGameContext } = require('./helpers/game-context');
+
+// The everyday cars: complete data, believable times, buyable, and drawn. CAR_TURNOUT keeps 4WDs the odd few at events.
+const box = makeGameContext({ seed: 1 });
+box.evaluate('refreshListings();loadGame(false)');
+const json = e => JSON.parse(box.evaluate(`JSON.stringify(${e})`));
+const ids = ['excelx3', 'barinasb', 'laserkj', 'pulsarn15', 'camrysxv20', 'magnatj', 'hilux2wd', 'beetle1600'];
+const cars = json('CARS'), tech = json('TECH_DATA'), stall = json('STALL_RPM'), profiles = json('CAR_PROFILES'), shapes = json('Object.keys(CAR_SHAPES)');
+const fields = ['id', 'name', 'cat', 'type', 'price', 'weight', 'power', 'torque', 'drive', 'aero', 'manual', 'auto', 'gears', 'red', 'peak', 'band', 'asp', 'baseGrip', 'upgradeMult', 'reliability', 'engine', 'disp'];
+for (const id of ids) {
+  const c = cars.find(x => x.id === id), t = tech[id];
+  for (const f of fields) assert.ok(f in c, `${id} missing ${f}`);
+  assert.ok(c.price < 10000 && c.band[0] < c.band[1] && c.band[1] <= c.red && c.peak <= c.red, id);
+  assert.equal(!!t.manualMax, c.manual, id); assert.equal(!!t.autoMax, c.auto, id); assert.equal(!!stall[id], c.auto, id);
+  if (c.manual) assert.equal(t.manualMax.length, c.gears, id);
+  for (const g of [t.manualMax, t.autoMax]) if (g) assert.ok(g.every((v, i) => !i || v > g[i - 1]), id);
+  assert.ok(shapes.includes(profiles[id][0]), `${id} is drawn`);
+  for (const trans of ['manual', 'auto']) if (c[trans]) {
+    const runs = json(`Array.from({length:40},()=>simulate(makeOwned(carById('${id}'),'${trans}'),null,true).et)`);
+    assert.ok(runs.every(x => x > 14.5 && x < 23), `${id} ${trans}: ${Math.min(...runs)} to ${Math.max(...runs)}`);
+  }
+}
+assert.ok(Object.keys(profiles).length === cars.length && cars.every(c => profiles[c.id]), 'every car has a drawing');
+const turnout = json('CAR_TURNOUT');
+for (const [id, v] of Object.entries(turnout)) assert.ok(cars.some(c => c.id === id) && v > 0 && v <= 3, id);
+// A busy local night: few 4WDs, plenty of everyday cars, nothing from the collector end.
+const field = json(`(()=>{let o=[];for(let i=0;i<80;i++)o.push(...makeOpponents(34,eventById('heathcote_legal')).map(x=>x.id));return o})()`);
+const share = f => field.filter(id => f(cars.find(c => c.id === id))).length / field.length;
+assert.ok(share(c => c.drive === '4WD') < .05 && share(c => c.drive === '4WD') > 0, '4WDs are the odd few');
+assert.ok(share(c => ids.includes(c.id)) > .15 && share(c => ids.includes(c.id)) < .5);
+assert.equal(share(c => c.price >= 34000), 0);
+console.log('Everyday car checks passed.');
