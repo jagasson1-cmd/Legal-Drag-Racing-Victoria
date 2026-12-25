@@ -334,7 +334,7 @@ assert.equal(evaluate(`carListingBlocked(state.car)`), false, 'event vehicle can
 assert.equal(evaluate(`carSaleBlocked(state.owned[1])`), false, 'other garage cars remain sellable at an event');
 evaluate(`state.saleVehicleId=state.car.uid;listCarForSale('fair')`);
 assert.equal(evaluate(`state.car.listedForSale`), true, 'event vehicle can be listed while still entered');
-assert.match(evaluate(`market()`), /receive pit offers while still racing/);
+assert.match(evaluate(`market()`), /Buyers collect after Race Night/);
 const lockedDay = evaluate(`state.day`);
 evaluate(`nextDayListings()`);
 assert.equal(evaluate(`state.day`), lockedDay, 'Trading Post cannot advance time during an event');
