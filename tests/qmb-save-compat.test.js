@@ -12,6 +12,20 @@ const actual = saveCases(), expected = readExpected('saves');
 assert.deepEqual(Object.keys(actual), Object.keys(expected), 'same set of save cases');
 // Fields added since the baseline: an old save must gain exactly this default, and nothing else may differ.
 const ADDED = { circuit: [] };
+// What loading may drop from an old save, and nothing else (slimSave): ledger detail lines from past days, a past night's
+// copy of its ledger rows, the parts of old race results no page shows, and runs watched on past nights.
+const SHOWN = ['day', 'season', 'result', 'win', 'opponent', 'yourEt', 'yourTrap', 'yourReaction', 'oppEt', 'oppTrap', 'oppReaction', 'cashDelta', 'respectDelta', 'decidedBy', 'foul', 'holeshot', 'margin', 'ownedCarUid'];
+function slimmed(save) {
+  const s = JSON.parse(JSON.stringify(save)), last = s.lastEvent, lastId = last && last.eventSummary && last.eventSummary.id;
+  for (const x of s.accounting || []) if (x.day < s.day) delete x.details;
+  for (const n of s.eventSummaries || []) if (!(n.id && n.id === lastId)) {
+    delete n.entries;
+    if (n.raceReports) n.raceReports = n.raceReports.map(x => Object.fromEntries(SHOWN.filter(k => x[k] !== undefined).map(k => [k, typeof x[k] === 'number' ? Math.round(x[k] * 1e4) / 1e4 : x[k]])));
+  }
+  if (s.badgeHistory && s.badgeHistory.observedRuns) { const here = [...(last && last.opponents || []), ...(s.pendingArrival && s.pendingArrival.opponents || [])].map(o => o.entryId || `${o.id}_${o.eventIndex}`); s.badgeHistory.observedRuns = Object.fromEntries(Object.entries(s.badgeHistory.observedRuns).filter(([k]) => here.includes(k))); }
+  return s;
+}
+for (const name of Object.keys(expected)) expected[name] = slimmed(expected[name]);
 for (const name of Object.keys(expected)) {
   const got = { ...actual[name] };
   for (const [field, value] of Object.entries(ADDED)) if (!(field in expected[name])) {

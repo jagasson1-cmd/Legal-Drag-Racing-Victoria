@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-16">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-16">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-16">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-16">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-16">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-16">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-16">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-17">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-17">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-17">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-17">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-17">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-17">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-17">
 </head>
 <body>
 <header>
@@ -68,16 +68,16 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-16"></script>
-<script src="js/data/events.js?v=2026.12.25-16"></script>
-<script src="js/data/names.js?v=2026.12.25-16"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-16"></script>
-<script src="js/data/buyers.js?v=2026.12.25-16"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-16"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-16"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-16"></script>
-<script src="js/systems/audio.js?v=2026.12.25-16"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-16"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-17"></script>
+<script src="js/data/events.js?v=2026.12.25-17"></script>
+<script src="js/data/names.js?v=2026.12.25-17"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-17"></script>
+<script src="js/data/buyers.js?v=2026.12.25-17"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-17"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-17"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-17"></script>
+<script src="js/systems/audio.js?v=2026.12.25-17"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-17"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -238,7 +238,20 @@ function findOwnedCar(vehicleId){normaliseGarageState();return state.owned.find(
 function listedCar(){normaliseGarageState();return state.owned.find(c=>c.listedForSale)||null}
 function setActiveCar(vehicleId){normaliseGarageState();let c=findOwnedCar(vehicleId);if(!c)return false;if(hasEventSession()||state.pendingArrival){alert('Finish the current trip or event before changing cars.');return false}if(c.inWorkshop||Number(c.unavailableUntilDay)>state.day){alert(`${c.name} is unavailable in the workshop until Day ${c.unavailableUntilDay}.`);return false}state.activeCarId=c.uid;state.car=c;state.marketOffers=(state.marketOffers||[]);log('Selected '+c.name+' as the active car.','event',[`Garage ${state.owned.length}/${state.garageCapacity}`]);state.screen='garage';render();return true}
 function removeOwnedCar(vehicleId){normaliseGarageState();state.owned=state.owned.filter(c=>c.uid!==vehicleId);state.marketOffers=(state.marketOffers||[]).filter(o=>o.vehicleId!==vehicleId);if(state.activeCarId===vehicleId)state.activeCarId=(state.owned[0]&&state.owned[0].uid)||null;state.car=state.owned.find(c=>c.uid===state.activeCarId)||null;return state.car}
-function migrateGameState(target){return normaliseGarageState(target||freshState())}
+function migrateGameState(target){return slimSave(normaliseGarageState(target||freshState()))}
+// Past nights keep everything any page shows and drop the rest, so a long career still fits the online copy:
+// - a night's own copy of its ledger rows, only when every row is in the ledger (The Books reads the ledger);
+// - old race results down to what an event statement shows (the launch and shift breakdown belongs to the race's own report),
+//   and ledger detail lines, which no page shows;
+// - runs watched on past nights: those opponents belong to one night and can't be met again.
+// Safe to run any number of times. The night in progress, and the last one finished, are left whole.
+const OLD_RESULT_FIELDS=['day','season','result','win','opponent','yourEt','yourTrap','yourReaction','oppEt','oppTrap','oppReaction','cashDelta','respectDelta','decidedBy','foul','holeshot','margin','ownedCarUid'];
+function slimReport(x){if(!x||typeof x!=='object')return x;let out={};for(const k of OLD_RESULT_FIELDS)if(x[k]!==undefined)out[k]=typeof x[k]==='number'?Math.round(x[k]*1e4)/1e4:x[k];return out}
+function slimSave(target){if(!target)return target;let last=target.lastEvent||null,lastId=last&&last.eventSummary&&last.eventSummary.id,row=x=>JSON.stringify([x.day,x.kind,x.label,x.cashDelta,x.respectDelta,x.moneyAfter,x.respectAfter]),ledger=null;
+  for(let n of target.eventSummaries||[]){if(!n||n.id&&n.id===lastId)continue;if(Array.isArray(n.entries)){if(!ledger)ledger=new Set((target.accounting||[]).filter(Boolean).map(row));if(n.entries.every(x=>x&&ledger.has(row(x))))delete n.entries}if(Array.isArray(n.raceReports))n.raceReports=n.raceReports.map(slimReport)}
+  for(let x of target.accounting||[])if(x&&x.details&&Number(x.day)<Number(target.day))delete x.details;
+  let h=target.badgeHistory;if(h&&h.observedRuns&&!Array.isArray(h.observedRuns)){let here=new Set([...(last&&last.opponents||[]),...(target.pendingArrival&&target.pendingArrival.opponents||[])].map(o=>getOpponentRaceKey(o)));for(let k of Object.keys(h.observedRuns))if(!here.has(k))delete h.observedRuns[k]}
+  return target}
 function freshState(){return {saveVersion:GARAGE_SAVE_VERSION,money:15000,respect:0,day:1,car:null,activeCarId:null,saleVehicleId:null,owned:[],garageCapacity:1,listings:[],listingRotationDay:1,log:[],screen:'home',watch:[],watchCap:5,lastEvent:null,pendingArrival:null,bettingUnlocked:false,completedEvents:{},bestETs:{},workshopDayUsed:null,workshopJob:null,lastTyreWorkDay:null,accounting:[],eventSummaries:[],accountingSeason:'all',marketOffers:[],pendingSale:null,circuit:[],notifications:[],guidance:freshGuidance(),badges:{},badgeHistory:freshBadgeHistory(),specialEventPrestige:{},dailyBriefing:freshDailyBriefing()}}
 let state=freshState();
 // EVENT_CALENDAR (event data) is in js/data/events.js, which loads before this script.
@@ -794,8 +807,8 @@ function confirmArrival(kind){
 // eventProfile (opponent generation) is in js/systems/opponent-generation.js, which loads before this script.
 function startEvent(kind,eventId='heathcote_legal'){travelToEvent(eventId);}
 // makeOpponents, perfIndex, pickRaceSlots (opponent generation) are in js/systems/opponent-generation.js, which loads before this script.
-function completeEventNight(reason='The event night is over.',kind='event',details=[]){let e=state.lastEvent;if(!e||e.dayAdvanced)return;let summary=finaliseEventSummary(e),ledger=e.bettingLedger||{profit:0,movedIntoProfit:false,wagerAfterProfit:false};let newlyUnlocked=checkRelevantBadges('event_completed',{eventName:e.eventName,venue:e.eventDef&&e.eventDef.venue,bettingProfit:ledger.profit,wagerAfterProfit:ledger.wagerAfterProfit,disqualified:kind==='bad'});let before=snapshot();advanceGameDays(1);e.dayAdvanced=true;e.over=true;if(newlyUnlocked.length)persistBadgeState();let summaryDetails=summary?[`Cash net ${signedMoney(summary.cashNet)}`,`Respect net ${signedNumber(summary.respectNet,1)}`,`Races ${summary.raceCount}`,`Event P/L ${signedMoney(summary.cashNet)}`]:[];logChange(reason+' A new day begins.',before,kind,[...details,...summaryDetails]);if(state.pendingSale){completePendingSale(state.pendingSale.amount,state.pendingSale.buyer,state.pendingSale.vehicleId,'afterEvent');return;}processMarketDay();}
-function finaliseEventSummary(e){normaliseAccounting();if(!e)return null;if(e.eventSummary)return e.eventSummary;let entries=e.eventAccounting||[];let cashIn=sumAccounting(entries,'cashDelta',x=>x.cashDelta>0);let cashOut=sumAccounting(entries,'cashDelta',x=>x.cashDelta<0);let respectIn=sumAccounting(entries,'respectDelta',x=>x.respectDelta>0);let respectOut=sumAccounting(entries,'respectDelta',x=>x.respectDelta<0);let summary={id:(e.eventId||'event')+'_'+(e.day||state.day)+'_'+Date.now(),season:seasonForDay(e.day||state.day),day:e.day||state.day,eventName:e.eventName||'Event',venue:e.eventDef?e.eventDef.venue:'',tier:e.eventDef?e.eventDef.tier:'',kind:e.kind||'event',startMoney:e.eventStartMoney!==undefined?e.eventStartMoney:state.money,startRespect:e.eventStartRespect!==undefined?e.eventStartRespect:state.respect,endMoney:state.money,endRespect:state.respect,cashIn,cashOut,cashNet:state.money-(e.eventStartMoney!==undefined?e.eventStartMoney:state.money),respectIn,respectOut,respectNet:state.respect-(e.eventStartRespect!==undefined?e.eventStartRespect:state.respect),raceCount:(e.raceReports||[]).length,winCount:(e.raceReports||[]).filter(r=>r.win).length,lossCount:(e.raceReports||[]).filter(r=>!r.win&&r.result!=='DEAD HEAT').length,raceReports:(e.raceReports||[]).slice(),entries:entries.slice()};e.eventSummary=summary;state.eventSummaries.push(summary);return summary;}
+function completeEventNight(reason='The event night is over.',kind='event',details=[]){let e=state.lastEvent;if(!e||e.dayAdvanced)return;let summary=finaliseEventSummary(e),ledger=e.bettingLedger||{profit:0,movedIntoProfit:false,wagerAfterProfit:false};let newlyUnlocked=checkRelevantBadges('event_completed',{eventName:e.eventName,venue:e.eventDef&&e.eventDef.venue,bettingProfit:ledger.profit,wagerAfterProfit:ledger.wagerAfterProfit,disqualified:kind==='bad'});let before=snapshot();advanceGameDays(1);e.dayAdvanced=true;e.over=true;if(newlyUnlocked.length)persistBadgeState();let summaryDetails=summary?[`Cash net ${signedMoney(summary.cashNet)}`,`Respect net ${signedNumber(summary.respectNet,1)}`,`Races ${summary.raceCount}`,`Event P/L ${signedMoney(summary.cashNet)}`]:[];logChange(reason+' A new day begins.',before,kind,[...details,...summaryDetails]);if(state.pendingSale){completePendingSale(state.pendingSale.amount,state.pendingSale.buyer,state.pendingSale.vehicleId,'afterEvent');return;}processMarketDay();slimSave(state)}
+function finaliseEventSummary(e){normaliseAccounting();if(!e)return null;if(e.eventSummary)return e.eventSummary;let entries=e.eventAccounting||[];let cashIn=sumAccounting(entries,'cashDelta',x=>x.cashDelta>0);let cashOut=sumAccounting(entries,'cashDelta',x=>x.cashDelta<0);let respectIn=sumAccounting(entries,'respectDelta',x=>x.respectDelta>0);let respectOut=sumAccounting(entries,'respectDelta',x=>x.respectDelta<0);let summary={id:(e.eventId||'event')+'_'+(e.day||state.day)+'_'+Date.now(),season:seasonForDay(e.day||state.day),day:e.day||state.day,eventName:e.eventName||'Event',venue:e.eventDef?e.eventDef.venue:'',tier:e.eventDef?e.eventDef.tier:'',kind:e.kind||'event',startMoney:e.eventStartMoney!==undefined?e.eventStartMoney:state.money,startRespect:e.eventStartRespect!==undefined?e.eventStartRespect:state.respect,endMoney:state.money,endRespect:state.respect,cashIn,cashOut,cashNet:state.money-(e.eventStartMoney!==undefined?e.eventStartMoney:state.money),respectIn,respectOut,respectNet:state.respect-(e.eventStartRespect!==undefined?e.eventStartRespect:state.respect),raceCount:(e.raceReports||[]).length,winCount:(e.raceReports||[]).filter(r=>r.win).length,lossCount:(e.raceReports||[]).filter(r=>!r.win&&r.result!=='DEAD HEAT').length,raceReports:(e.raceReports||[]).slice()};e.eventSummary=summary;state.eventSummaries.push(summary);return summary;}
 function balanceTableRows(entries){if(!entries.length)return '<tr><td colspan="5" class="muted">No balance movements recorded.</td></tr>';return entries.map(x=>`<tr><td>Day ${x.day}</td><td>${x.kind}</td><td>${x.label}</td><td class="${x.cashDelta>=0?'goodText':'badText'}">${x.cashDelta?signedMoney(x.cashDelta):'-'}</td><td class="${x.respectDelta>=0?'goodText':'badText'}">${x.respectDelta?signedNumber(x.respectDelta,1):'-'}</td></tr>`).join('');}
 function eventSummaryHtml(summary){if(!summary)return '<p class="muted">No event summary available.</p>';let raceRows=summary.raceReports.length?summary.raceReports.map(r=>`<tr><td>${r.result}</td><td>${r.opponent}</td><td>${rtRunCell(r,true)}</td><td>${rtRunCell(r,false)}</td><td class="${r.cashDelta>=0?'goodText':'badText'}">${signedMoney(r.cashDelta)}</td><td class="goodText">${signedNumber(r.respectDelta,1)}</td></tr>`).join(''):'<tr><td colspan="6" class="muted">No personal races recorded.</td></tr>';return `<div class="arrivalBanner"><h3>End of Event Summary</h3><div class="raceHud"><div class="gauge"><div class="muted">Cash start</div><div class="value">${fmt(summary.startMoney)}</div></div><div class="gauge"><div class="muted">Cash finish</div><div class="value">${fmt(summary.endMoney)}</div></div><div class="gauge"><div class="muted">Event cash P/L</div><div class="value ${summary.cashNet>=0?'goodText':'badText'}">${signedMoney(summary.cashNet)}</div></div><div class="gauge"><div class="muted">Respect net</div><div class="value ${summary.respectNet>=0?'goodText':'badText'}">${signedNumber(summary.respectNet,1)}</div></div></div><div class="hr"></div><h3>Cash balance sheet</h3><p class="small muted">Income ${fmt(summary.cashIn)} / Costs ${fmt(Math.abs(summary.cashOut))} / Net <b>${signedMoney(summary.cashNet)}</b></p><h3>Respect balance sheet</h3><p class="small muted">Gained ${summary.respectIn.toFixed(1)} / Lost ${Math.abs(summary.respectOut).toFixed(1)} / Net <b>${signedNumber(summary.respectNet,1)}</b></p><div class="hr"></div><h3>Race report</h3><table style="width:100%;border-collapse:collapse"><thead><tr><th align="left">Result</th><th align="left">Opponent</th><th align="left">Your run</th><th align="left">Opponent run</th><th align="left">Cash</th><th align="left">Respect</th></tr></thead><tbody>${raceRows}</tbody></table></div>`;}
 // visibleClues (opponent generation) is in js/systems/opponent-generation.js, which loads before this script.
