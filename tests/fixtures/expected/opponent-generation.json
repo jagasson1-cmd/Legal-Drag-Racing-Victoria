@@ -398,8 +398,10 @@
    },
    "objectKeys": [
     "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,autoMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,shiftBuffer,manualMax,autoMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
     "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,autoMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
-    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId"
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,autoMax,shiftBuffer,manualMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,shiftBuffer,manualMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId"
    ],
    "field": [
     {
@@ -1121,7 +1123,10 @@
    "objectKeys": [
     "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,autoMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
     "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,autoMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
-    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId"
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,shiftBuffer,manualMax,autoMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,autoMax,shiftBuffer,manualMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,shiftBuffer,manualMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId"
    ],
    "field": [
     {
@@ -1831,7 +1836,9 @@
    "objectKeys": [
     "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,autoMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
     "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,autoMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
-    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId"
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,shiftBuffer,manualMax,autoMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,manualMax,shiftBuffer,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId",
+    "id,name,cat,type,price,weight,power,torque,drive,aero,manual,auto,gears,red,peak,band,asp,baseGrip,upgradeMult,reliability,engine,disp,tyreDia,shiftBuffer,manualMax,stallRpm,uid,trans,shiftMode,grip,mods,installed,issueNames,launchBonus,sceneValueBase,basePower,baseWeight,basePeak,baseReliability,upgradeStages,tuneFresh,tuneVariance,tuneSignature,dynoQuality,dynoCurve,buildTags,stallBonus,modSpend,modMarketValue,sceneValue,visible,label,driver,eventIndex,entryId"
    ],
    "field": [
     {
@@ -2758,7 +2765,7 @@
  },
  "arrival": {
   "draws": {
-   "travel": 681,
+   "travel": 695,
    "chooseRoundOpponent": 55
   },
   "pendingEqualsArrived": true,
@@ -2773,69 +2780,68 @@
    "watch": 44
   },
   "raceSlots": [
-   0,
+   1,
+   4,
    5,
-   6,
+   7,
    8,
    9,
-   10,
+   15,
    16,
-   17,
+   18,
    19,
    20,
-   21,
-   32,
-   42,
+   31,
+   41,
    44,
-   47,
-   51
+   46,
+   50
   ],
   "lineup": [
    {
     "type": "player",
-    "opponentIndex": 0,
+    "opponentIndex": 1,
     "done": false,
     "label": "Your race"
    },
    {
     "type": "npc",
-    "aIdx": 45,
-    "bIdx": 53,
+    "aIdx": 4,
+    "bIdx": 30,
     "done": false,
     "label": "Race 1"
    },
    {
     "type": "npc",
-    "aIdx": 18,
-    "bIdx": 3,
+    "aIdx": 13,
+    "bIdx": 32,
     "done": false,
     "label": "Race 2"
    },
    {
     "type": "npc",
-    "aIdx": 33,
-    "bIdx": 26,
+    "aIdx": 44,
+    "bIdx": 9,
     "done": false,
     "label": "Race 3"
    },
    {
     "type": "npc",
-    "aIdx": 50,
-    "bIdx": 43,
+    "aIdx": 34,
+    "bIdx": 31,
     "done": false,
     "label": "Race 4"
    },
    {
     "type": "npc",
-    "aIdx": 29,
-    "bIdx": 23,
+    "aIdx": 26,
+    "bIdx": 28,
     "done": false,
     "label": "Race 5"
    }
   ],
   "drivers": [
-   "Luca",
-   "Nikhil",
+   "Abdi",
    "Reza",
    "Sunita",
    "Macca",
@@ -2877,8 +2883,8 @@
    "Chidi",
    "Eleni",
    "Tez",
-   "Manpreet",
-   "Jack",
+   "Lagi",
+   "Declan",
    "Yuna",
    "Amani",
    "Stavros",
@@ -2889,12 +2895,12 @@
    "Sam",
    "Stefan",
    "Farah",
-   "Rohan"
+   "Rohan",
+   "Morgan"
   ],
   "ids": [
-   "laserkj",
-   "commodoresho",
-   "nissan350z",
+   "vncommodorev6",
+   "hilux2wd",
    "civic",
    "nissan350z",
    "camrysxv20",
@@ -2936,8 +2942,8 @@
    "vesv6",
    "laserkj",
    "golfgti",
-   "gu",
-   "adventrav8",
+   "rx8",
+   "camrysxv20",
    "falconv8",
    "hilux2wd",
    "falconxr6t",
@@ -2947,9 +2953,10 @@
    "commodoresho",
    "effalconxr6",
    "vscommodoresho",
-   "golfgti"
+   "golfgti",
+   "soarer"
   ],
-  "opponentsSha256": "b9346b5a3b2d23c7184e6da05379f51465bd18060d0b31af15bfb346d4ed5397"
+  "opponentsSha256": "14cf4974a23ca18edb3bf61e678d9a45646b3faddab5c8ee15fa3fcdec1a2dde"
  },
  "slotBoundaries": {
   "ratios": [

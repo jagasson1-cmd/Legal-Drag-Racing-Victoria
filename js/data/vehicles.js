@@ -1,4 +1,16 @@
 // Vehicle data: CARS, TECH_DATA, STALL_RPM, the CARS enrichment, ISSUES, UPGRADE_PATHS, DYNO_TUNE, TOYOTA_LEXUS_IDS. Moved verbatim from index.html (lines 457-1352 at 55b5307); see docs/MODULARISATION.md. Classic script: must load before the inline game script.
+// Published gearbox ratios, final drive last. Speed at the redline in each gear is worked out from these and the tyre size,
+// so gearing stays tied to the real car. Sources and what is still an estimate: docs/CAR_SPECS.md.
+const GEARING={
+  excelx3:{manual:[3.462,2.053,1.37,1.031,.825,3.842],auto:[2.846,1.581,1,.685,3.656]},
+  barinasb:{manual:[3.55,2.14,1.43,1.12,.89,3.94]},
+  laserkj:{manual:[3.416,1.842,1.29,.972,.82,4.105],auto:[2.8,1.54,1,.7,4.058]},
+  pulsarn15:{manual:[3.063,1.826,1.286,.975,.81,4.167],auto:[2.861,1.562,1,.698,4.072]},
+  camrysxv20:{manual:[3.538,1.96,1.25,.945,.731,3.944],auto:[2.81,1.549,1,.706,3.944]},
+  magnatj:{manual:[3.583,2.105,1.407,1.031,.761,3.722],auto:[3.036,1.597,1.068,.81,3.274]},
+  hilux2wd:{manual:[3.83,2.062,1.436,1,.838,4.1]},
+  beetle1600:{manual:[3.8,2.06,1.26,.89,4.125]}
+};
 const CARS=[
   {
     "id": "corolla",
@@ -737,7 +749,7 @@ const CARS=[
 {"id":"camrysxv20","name":"Toyota Camry","cat":"Australian Cars","type":"Dad's Sedan","price":4200,"weight":1350,"power":126,"torque":187,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5200,"band":[3200,5700],"asp":"NA","baseGrip":0.81,"upgradeMult":0.8,"reliability":93,"engine":"5S-FE","disp":2.2},
 {"id":"magnatj","name":"Mitsubishi Magna","cat":"Australian Cars","type":"Front-Drive V6","price":6900,"weight":1468,"power":208,"torque":316,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3000,5700],"asp":"NA","baseGrip":0.8,"upgradeMult":0.9,"reliability":80,"engine":"6G74 3.5 V6","disp":3.5},
 {"id":"hilux2wd","name":"Toyota HiLux Workmate","cat":"Utes","type":"Work Ute","price":9500,"weight":1535,"power":158,"torque":241,"drive":"RWD","aero":0.44,"manual":true,"auto":false,"gears":5,"red":5700,"peak":5200,"band":[2800,5400],"asp":"NA","baseGrip":0.78,"upgradeMult":0.95,"reliability":94,"engine":"2TR-FE","disp":2.7},
-{"id":"beetle1600","name":"Volkswagen Beetle 1600","cat":"European / Luxury","type":"Air-Cooled Oddball","price":5500,"weight":830,"power":57,"torque":111,"drive":"RWD","aero":0.48,"manual":true,"auto":false,"gears":4,"red":4700,"peak":4400,"band":[2400,4600],"asp":"NA","baseGrip":0.84,"upgradeMult":1.1,"reliability":78,"engine":"1600 air-cooled","disp":1.6}
+{"id":"beetle1600","name":"Volkswagen Beetle 1600","cat":"European / Luxury","type":"Air-Cooled Oddball","price":5500,"weight":870,"power":50,"torque":106,"drive":"RWD","aero":0.41,"manual":true,"auto":false,"gears":4,"red":4700,"peak":4000,"band":[2200,4300],"asp":"NA","baseGrip":0.86,"upgradeMult":1.1,"reliability":78,"engine":"1600 air-cooled","disp":1.6}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,manualMax:[50,88,132,178,225],autoMax:[58,105,160,220],shiftBuffer:250},
@@ -794,14 +806,14 @@ const TECH_DATA={
   audirs4b7:{"tyreDia":26.0,"manualMax":[65,105,147,190,235,285],"shiftBuffer":250},
   territoryturbo:{"tyreDia":28.2,"autoMax":[63,108,160,216,276,340],"shiftBuffer":300},
   adventrav8:{"tyreDia":27.2,"autoMax":[65,114,176,245],"shiftBuffer":300},
-excelx3:{"tyreDia":22.6,"manualMax":[46,83,124,165,205],"autoMax":[54,99,150,200],"shiftBuffer":250},
-barinasb:{"tyreDia":22.1,"manualMax":[45,81,121,160,198],"autoMax":[53,97,146,195],"shiftBuffer":250},
-laserkj:{"tyreDia":23.5,"manualMax":[50,90,134,178,220],"autoMax":[58,105,158,212],"shiftBuffer":250},
-pulsarn15:{"tyreDia":23.0,"manualMax":[50,89,133,176,218],"autoMax":[57,104,157,210],"shiftBuffer":250},
-camrysxv20:{"tyreDia":24.9,"manualMax":[52,94,142,192,240],"autoMax":[62,113,172,232],"shiftBuffer":300},
-magnatj:{"tyreDia":25.5,"manualMax":[58,102,152,208,265],"autoMax":[66,120,184,252],"shiftBuffer":300},
-hilux2wd:{"tyreDia":26.3,"manualMax":[42,76,118,165,205],"shiftBuffer":300},
-beetle1600:{"tyreDia":25.0,"manualMax":[34,64,100,140],"shiftBuffer":250}
+excelx3:{"tyreDia":22.6,"shiftBuffer":250},
+barinasb:{"tyreDia":22.1,"autoMax":[53,97,146,195],"shiftBuffer":250},
+laserkj:{"tyreDia":23.5,"shiftBuffer":250},
+pulsarn15:{"tyreDia":23.0,"shiftBuffer":250},
+camrysxv20:{"tyreDia":24.9,"shiftBuffer":300},
+magnatj:{"tyreDia":25.5,"shiftBuffer":300},
+hilux2wd:{"tyreDia":26.3,"shiftBuffer":300},
+beetle1600:{"tyreDia":25.0,"shiftBuffer":250}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -860,6 +872,7 @@ const STALL_RPM={
   "camrysxv20":1900,
   "magnatj":2100
 };
+for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
 // The lightest cars have less interior to strip, so each weight reduction step takes only this share of its usual kilos.
 const STRIP_SHARE={barinasb:.75,beetle1600:.75,excelx3:.85};
@@ -874,10 +887,10 @@ const CAR_TURNOUT={
 };
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},
-{name:'Tired clutch',discount:850,effect:{shift:-.03,launch:-.05},manualOnly:true,note:'Manual launches are less consistent.'},
+{name:'Tired clutch',discount:850,effect:{},time:1.012,manualOnly:true,note:'Manual launches are less consistent.'},
 {name:'Poor service history',discount:650,effect:{reliability:-6},note:'Reliability uncertainty.'},
 {name:'Rough idle',discount:500,effect:{power:-.02},note:'Slight power consistency issue.'},
-{name:'Old auto fluid',discount:450,effect:{shift:-.02},autoOnly:true,note:'Auto shifts feel a little lazy.'},
+{name:'Old auto fluid',discount:450,effect:{},time:1.007,autoOnly:true,note:'Auto shifts feel a little lazy.'},
 {name:'Minor body damage',discount:350,effect:{},note:'Mostly cosmetic.'},
 {name:'Cheap previous mods',discount:500,effect:{power:.02,reliability:-4},note:'A tiny gain with a reliability question.'}
 ];
