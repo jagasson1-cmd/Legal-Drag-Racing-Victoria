@@ -48,7 +48,7 @@ assert.ok(box.evaluate('CARS.length') > 40 && box.evaluate('EVENT_CALENDAR.lengt
 // js/data/vehicles.js must precede the inline script, and the CARS enrichment (TECH_DATA and stallRpm merged into
 // each car) must already have happened when it finishes, before any game code can read a car.
 const order = src.scripts.map(s => s.name);
-assert.deepEqual(order, ['js/data/vehicles.js', 'js/data/events.js', 'js/data/names.js', 'js/data/car-profiles.js', 'js/data/soundscapes.js', 'js/systems/opponent-generation.js', 'js/systems/car-art.js', 'js/systems/audio.js', 'js/systems/garage-scene.js', 'inline'], 'script order: vehicles, events, names, car profiles and soundscapes data, then opponent-generation, car art, audio and the garage scene, then the inline game script');
+assert.deepEqual(order, ['js/data/vehicles.js', 'js/data/events.js', 'js/data/names.js', 'js/data/car-profiles.js', 'js/data/buyers.js', 'js/data/soundscapes.js', 'js/systems/opponent-generation.js', 'js/systems/car-art.js', 'js/systems/audio.js', 'js/systems/garage-scene.js', 'inline'], 'script order: vehicles, events, names, car profiles and soundscapes data, then opponent-generation, car art, audio and the garage scene, then the inline game script');
 const dataOnly = createSandbox({ seed: 3 });
 vm.runInContext(src.scripts.find(s => s.name === 'js/data/vehicles.js').source, dataOnly.context, { filename: 'js/data/vehicles.js' });
 assert.equal(dataOnly.evaluate("CARS.every(c=>typeof c.stallRpm==='number'&&c.stallRpm===(STALL_RPM[c.id]||2200))"), true, 'every car enriched with stallRpm when vehicles.js finishes');
