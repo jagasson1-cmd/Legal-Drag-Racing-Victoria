@@ -882,9 +882,12 @@ const UPGRADE_PATHS={
   ]},
   transmission:{label:'Transmission',stages:[
     {name:'Stock Transmission'},
-    {name:'HD Clutch / Shift Kit',cost:1200,day:1,desc:'Manual cars get an HD clutch; autos get a shift kit. Improves consistency.',launchBonus:.025,shiftBenefit:.01,scene:0.35,resale:.45,tag:'Transmission support'},
-    {name:'Performance Clutch / Mild Stall',cost:1800,day:1,desc:'Manuals get a stronger clutch; autos get a mild stall converter.',launchBonus:.055,stallBonus:350,scene:0.65,resale:.5,tag:'Launch transmission'},
-    {name:'Twin Plate / High Stall',cost:2800,day:2,desc:'Serious launch setup. Strong results, more driveline harshness.',launchBonus:.085,stallBonus:700,reliability:-2.5,scene:0.95,resale:.45,tag:'Serious transmission'}
+    {name:'HD Clutch / Shift Kit',cost:1200,day:1,desc:'Manual cars get an HD clutch; autos get a shift kit. Improves consistency.',launchBonus:.025,shiftBenefit:.01,scene:0.35,resale:.45,tag:'Transmission support',
+      forManual:{name:'HD Clutch',desc:'Holds on when you leave the line hard. The sensible first step.'},forAuto:{name:'Shift Kit',desc:'A firmer auto that leaves the line harder. The sensible first step.'}},
+    {name:'Performance Clutch / Mild Stall',cost:1800,day:1,desc:'Manuals get a stronger clutch; autos get a mild stall converter.',launchBonus:.055,stallBonus:350,scene:0.65,resale:.5,tag:'Launch transmission',
+      forManual:{name:'Performance Clutch',desc:'More bite off the line, with a heavier pedal.'},forAuto:{name:'Mild Stall Converter',desc:'Lets the engine sit higher in the revs before launch.'}},
+    {name:'Twin Plate / High Stall',cost:2800,day:2,desc:'Serious launch setup. Strong results, more driveline harshness.',launchBonus:.085,stallBonus:700,reliability:-2.5,scene:0.95,resale:.45,tag:'Serious transmission',
+      forManual:{name:'Twin Plate Clutch',desc:'Race clutch. Savage launches, and harder on the driveline.'},forAuto:{name:'High Stall Converter',desc:'Launches right up in the revs. Hard on the driveline.'}}
   ]},
   weight:{label:'Weight Reduction',stages:[
     {name:'Full Interior'},

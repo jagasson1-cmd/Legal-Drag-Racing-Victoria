@@ -94,7 +94,7 @@ assert.match(evaluate(`onboardingHtml()`), /Take your car to the strip/);
 assert.equal(evaluate(`recommendedRacerEvent().id`), 'heathcote_legal', 'new drivers are directed to the zero-Respect event');
 assert.equal(evaluate(`raceEntryBlockers(eventById('heathcote_legal')).length`), 0);
 assert.match(evaluate(`raceEntryBlockers(eventById('calder_test')).join(' ')`), /requires 3 Respect/);
-assert.match(evaluate(`calendarCard(eventById('calder_test'))`), /spectator entry only/);
+assert.match(evaluate(`eventHtml(eventById('calder_test'))+calendarCard(eventById('calder_test'))`), /spectator entry only[\s\S]*Racing needs 3 Respect/);
 evaluate(`state.car.inWorkshop=true;state.car.unavailableUntilDay=3`);
 assert.match(evaluate(`raceEntryBlockers(eventById('heathcote_legal')).join(' ')`), /unavailable in the workshop/);
 evaluate(`state.car.inWorkshop=false;state.car.unavailableUntilDay=null`);
