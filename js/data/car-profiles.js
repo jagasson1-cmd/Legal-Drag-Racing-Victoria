@@ -11,14 +11,14 @@ const CAR_SHAPES={
   fourwd:{body:'M14 82L14 34C14 24 20 18 32 17L176 17C190 18 202 32 212 45L288 49C302 51 307 57 307 70L307 82Z',shade:'M14 82L14 71L307 72L307 82Z',line:'M22 50L210 49L286 53',glass:'M26 44L26 31C27 27 30 25 36 25L84 25L84 44ZM91 25L134 25L134 44L91 44ZM141 25L174 25C182 27 192 37 199 45L141 44Z',glint:'M74 42L82 28M168 42L175 30',doors:'M87 20L87 80M137 20L137 80M204 48L204 80',tail:'M14 50L21 50L21 64L14 64Z',head:'M292 54L305 57L305 65L292 64Z',wheels:[68,250],arch:27,tyre:20,rim:14}
 };
 const CAR_PROFILES={
-  corolla:['sedan','#8fa3ad'],civic:['hatch','#b33a32'],mx5:['roadster','#b8322c'],golfgti:['hatch','#8d959e'],i30n:['hatch','#5f9fc4'],focusxr5:['hatch','#d06a2a'],
-  wrx:['sedan','#2c56a3'],lancer:['sedan','#d5d8da'],silvia:['coupe','#5d7f8c'],suprana:['coupe','#c4c8cc'],soarer:['coupe','#6b3140'],is200:['sedan','#7d8791'],
+  corolla:['sedan','#8fa3ad'],civic:['hatch','#3c8088'],mx5:['roadster','#b8322c'],golfgti:['hatch','#8d959e'],i30n:['hatch','#5f9fc4'],focusxr5:['hatch','#d06a2a'],
+  wrx:['sedan','#2c56a3'],lancer:['sedan','#d5d8da'],silvia:['coupe','#5d7f8c'],suprana:['coupe','#c4c8cc'],soarer:['coupe','#9a8d74'],is200:['sedan','#7d8791'],
   falconxr6:['sedan','#3f7d5a'],falconxr6t:['sedan','#c9722b'],falconv8:['sedan','#4a5fa5'],commodorev6:['sedan','#2f5d8c'],commodoresho:['sedan','#c23b2e'],monaro:['coupe','#c99a2e'],
-  gqpatrol:['fourwd','#a63d32'],lc80:['fourwd','#7f9071'],lc100:['fourwd','#b9ab8c'],gu:['fourwd','#c9c3b2'],
-  m3:['coupe','#6d89b8'],m5:['sedan','#55606e'],c63:['sedan','#a9aeb4'],'300csrt':['sedan','#5a2f3a'],
-  aufalconxr6:['sedan','#8a4a9c'],effalconxr6:['sedan','#a8322f'],bafairmontv8:['sedan','#6f7f6a'],vncommodorev6:['sedan','#d8d3c4'],vscommodoresho:['sedan','#7a2430'],vtcommodoresho:['sedan','#d3a72f'],vesv6:['sedan','#4f8f3f'],
+  gqpatrol:['fourwd','#4a6c8c'],lc80:['fourwd','#7f9071'],lc100:['fourwd','#b9ab8c'],gu:['fourwd','#c9c3b2'],
+  m3:['coupe','#6d89b8'],m5:['sedan','#55606e'],c63:['sedan','#a9aeb4'],'300csrt':['sedan','#6b4a55'],
+  aufalconxr6:['sedan','#8a4a9c'],effalconxr6:['sedan','#2f8070'],bafairmontv8:['sedan','#6f7f6a'],vncommodorev6:['sedan','#d8d3c4'],vscommodoresho:['sedan','#5563a8'],vtcommodoresho:['sedan','#d3a72f'],vesv6:['sedan','#4f8f3f'],
   vlturbo:['sedan','#c8ccd0'],toranaslr5000:['sedan','#d9772b'],chargere49:['coupe','#7fa335'],xyfalcongt:['sedan','#d4b13a'],
-  starletgt:['hatch','#dfe2e4'],mr2sw20t:['coupe','#b5302b'],chaserjzx100:['sedan','#e3e4e0'],r33gtst:['coupe','#6a5a8c'],r34gtt:['coupe','#3d6fb0'],nissan350z:['coupe','#c4632d'],evo8:['sedan','#d3a52b'],rx8:['coupe','#a8353a'],
-  bmw335i:['sedan','#7f8b99'],bmw130i:['hatch','#3f5f86'],audis3_8p:['hatch','#c5a02c'],meganers250:['coupe','#d4b62f'],volvos60t5:['sedan','#8c6a4a'],golfrmk6:['hatch','#3a62a8'],audirs4b7:['sedan','#9b2f2c'],
+  starletgt:['hatch','#dfe2e4'],mr2sw20t:['coupe','#b5302b'],chaserjzx100:['sedan','#e3e4e0'],r33gtst:['coupe','#6a5a8c'],r34gtt:['coupe','#3d6fb0'],nissan350z:['coupe','#b08a3e'],evo8:['sedan','#d3a52b'],rx8:['coupe','#7566a6'],
+  bmw335i:['sedan','#7f8b99'],bmw130i:['hatch','#3f5f86'],audis3_8p:['hatch','#c5a02c'],meganers250:['coupe','#d4b62f'],volvos60t5:['sedan','#8c6a4a'],golfrmk6:['hatch','#3a62a8'],audirs4b7:['sedan','#98a2ad'],
   territoryturbo:['wagon','#4c6a86'],adventrav8:['wagon','#6f7a52']
 };

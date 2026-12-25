@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.25-5">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-5">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-5">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-5">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-5">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-5">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-5">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.25-6">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.25-6">
 </head>
 <body>
 <header>
@@ -68,15 +68,15 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.25-5"></script>
-<script src="js/data/events.js?v=2026.12.25-5"></script>
-<script src="js/data/names.js?v=2026.12.25-5"></script>
-<script src="js/data/car-profiles.js?v=2026.12.25-5"></script>
-<script src="js/data/soundscapes.js?v=2026.12.25-5"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.25-5"></script>
-<script src="js/systems/car-art.js?v=2026.12.25-5"></script>
-<script src="js/systems/audio.js?v=2026.12.25-5"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.25-5"></script>
+<script src="js/data/vehicles.js?v=2026.12.25-6"></script>
+<script src="js/data/events.js?v=2026.12.25-6"></script>
+<script src="js/data/names.js?v=2026.12.25-6"></script>
+<script src="js/data/car-profiles.js?v=2026.12.25-6"></script>
+<script src="js/data/soundscapes.js?v=2026.12.25-6"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.25-6"></script>
+<script src="js/systems/car-art.js?v=2026.12.25-6"></script>
+<script src="js/systems/audio.js?v=2026.12.25-6"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.25-6"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -84,7 +84,9 @@ const QMB_RECOVERY_STORAGE='qmb_recovery_code';
 // Vehicle data (CARS through TOYOTA_LEXUS_IDS) is in js/data/vehicles.js, which loads before this script.
 function platformBrand(c){return TOYOTA_LEXUS_IDS.includes(c.id)?(c.id==='is200'?'Lexus':'Toyota'):'Other'}
 function upgradeStageDef(path,stage){let p=UPGRADE_PATHS[path];return p&&p.stages[stage]?p.stages[stage]:null}
-function upgradeStageName(path,stage){let d=upgradeStageDef(path,stage);return d?d.name:'Stock'}
+function upgradeStageName(path,stage,c=null){let d=upgradeStageDef(path,stage);return d?partFor(d,c).name:'Stock'}
+// Gearbox parts are named for the car they go on: a clutch for a manual, a shift kit or converter for an auto. Same stage, IDs and effects.
+function partFor(d,c){let own=c&&(c.trans==='manual'?d.forManual:d.forAuto);return own?{...d,...own}:d}
 function upgradeStageId(path,stage){return path+':'+stage}
 function totalUpgradeStageCount(c){return Object.values(c.upgradeStages||{}).reduce((s,v)=>s+(Number(v)||0),0)}
 function buildSignature(c){return Object.entries(c.upgradeStages||{}).sort().map(([k,v])=>k+':'+v).join('|')}
@@ -102,10 +104,10 @@ function calculateBuildEffects(c){normaliseBuild(c);let base=carById(c.id)||c;le
   if((c.upgradeStages.weight||0)>=2)tags.push('Stripped build');
   if(tuneSensitive&&!freshDyno&&((c.upgradeStages.ecu||0)>=3||(c.upgradeStages.intake||0)>=3))tags.push('Rough build');
   c.power=(c.basePower||base.power)*hpMult;c.weight=Math.max(700,(c.baseWeight||base.weight)+weightAdd);c.grip=Math.max(.55,Math.min(1.12,(c.baseGrip||base.baseGrip||.82)+gripAdd));c.launchBonus=launchAdd;c.stallBonus=stallBonus;c.reliability=Math.max(25,Math.min(100,(c.baseReliability||88)+reliabilityAdd));c.peak=(c.basePeak||base.peak||c.peak||5500);c.buildTags=[...new Set(tags)];c.modSpend=spent;c.modMarketValue=modValue;c.sceneValue=(c.sceneValueBase||0)+scene+(c.wins||0)*.18;return {hpMult,gripAdd,weightAdd,launchAdd,stallBonus,modValue,spent,tuneSensitive,freshDyno,tags:c.buildTags};}
-function currentUpgradeOptions(c){normaliseBuild(c);let out=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;let next=stage+1;if(next>=p.stages.length)continue;let d=p.stages[next];if(d.blockedBrands&&d.blockedBrands.includes(platformBrand(c)))continue;out.push({...d,id:upgradeStageId(path,next),path,stage:next,pathLabel:p.label});}
+function currentUpgradeOptions(c){normaliseBuild(c);let out=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;let next=stage+1;if(next>=p.stages.length)continue;let d=p.stages[next];if(d.blockedBrands&&d.blockedBrands.includes(platformBrand(c)))continue;out.push({...partFor(d,c),id:upgradeStageId(path,next),path,stage:next,pathLabel:p.label});}
   let sens=tuneSensitiveCount(c);let sig=buildSignature(c);let dynoNeeded=sens>0&&(!c.tuneFresh||c.tuneSignature!==sig);if(dynoNeeded)out.push({...DYNO_TUNE,path:'dyno',stage:0,pathLabel:'Tuning Service',tuneService:true});return out;}
 function applyUpgradeToCar(c,u,dynoResult=null){normaliseBuild(c);if(u.tuneService){c.tuneFresh=true;c.tuneSignature=buildSignature(c);c.tuneVariance=0;c.dynoQuality=dynoResult&&dynoResult.quality?dynoResult.quality:1;c.dynoCurve=dynoResult&&dynoResult.curve?dynoResult.curve:null;c.mods.push('Dyno tune');calculateBuildEffects(c);return;}c.upgradeStages[u.path]=u.stage;c.installed.push(u.id);c.mods.push(u.name);if(u.tuneSensitive){c.tuneFresh=false;rollTuneVariance(c);}else if(tuneSensitiveCount(c)>0){c.tuneFresh=false;}calculateBuildEffects(c);}
-function installedUpgradeSummary(c){normaliseBuild(c);let rows=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;if(stage>0)rows.push(p.label+': '+upgradeStageName(path,stage));}let tune=tuneSensitiveCount(c)>0?(c.tuneFresh&&c.tuneSignature===buildSignature(c)?'Dyno tune: fresh':'Dyno tune: needed'):'Dyno tune: not needed yet';rows.push(tune);return rows;}
+function installedUpgradeSummary(c){normaliseBuild(c);let rows=[];for(const [path,p] of Object.entries(UPGRADE_PATHS)){let stage=c.upgradeStages[path]||0;if(stage>0)rows.push(p.label+': '+upgradeStageName(path,stage,c));}let tune=tuneSensitiveCount(c)>0?(c.tuneFresh&&c.tuneSignature===buildSignature(c)?'Dyno tune: fresh':'Dyno tune: needed'):'Dyno tune: not needed yet';rows.push(tune);return rows;}
 const GUIDANCE_DEFS={welcome:{title:'Welcome to the Victorian drag-racing scene',message:'You can browse the classifieds for your first project or attend an event as a spectator before choosing a car.'},firstCar:{title:'Your first race night',message:'A legal street drag or test-and-tune event is a good place to learn your car. Entry is paid once for the night, and the number of available runs depends on how busy the event is.'},firstRace:{title:'Find your next improvement',message:'Review your launch and shift report, then decide whether your next improvement should come from technique, tuning or parts.'}};
 const BADGE_CATEGORIES=['Victorian Motoring','Engineering','Racing','Garage and Market','Respect','Punter'];
 const BADGE_REFERENCE_YEAR=2026;
@@ -351,13 +353,14 @@ function carSheetHtml(c){let v=estimateCarValue(c),rows=[['Drive',c.drive],['Tor
 function openCarSheet(){let d=document.getElementById('carSheet'),c=shedCar();if(!c)return;calculateBuildEffects(c);fillCarSheet(carSheetHtml(c));if(!d.open)d.showModal()}
 // Refilling an open sheet removes the button just pressed, so keyboard focus moves to Close instead of being lost.
 function fillCarSheet(html){let body=document.getElementById('carSheetBody'),d=document.getElementById('carSheet');if(!body)return;body.innerHTML=html;if(d&&d.open){let x=body.querySelector('.gearBtn');if(x)x.focus({preventScroll:true})}}
+function openSheet(html){let d=document.getElementById('carSheet');fillCarSheet(html);if(!d.open)d.showModal()}
 function closeCarSheet(){let d=document.getElementById('carSheet');if(d&&d.open)d.close()}
 function toggleAutoMode(uid){let c=findOwnedCar(uid)||state.car;c.shiftMode=c.shiftMode==='D'?'Manual':'D';log('Set '+c.name+' to '+(c.shiftMode==='D'?'Drive':'manual shifting')+'.');fillCarSheet(carSheetHtml(c))}
 function workshopUsedToday(){return state.workshopDayUsed===state.day}
 function workshopBlockedByEvent(){return hasEventSession()&&state.lastEvent&&!state.lastEvent.over}
 function workshopCar(){return state.workshopJob&&findOwnedCar(state.workshopJob.vehicleId)}
 function completeWorkshopJob(){let job=state.workshopJob;if(!job||state.day<job.completeDay)return false;state.workshopJob=null;let c=findOwnedCar(job.vehicleId);if(c){let u=currentUpgradeOptions(c).find(x=>x.id===job.upgradeId);if(u){applyUpgradeToCar(c,u);c.performanceModified=true;milestoneCue('upgradeInstalled');checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}))}c.inWorkshop=false;c.unavailableUntilDay=null;log(`${job.upgradeName} completed on ${c.name}.`,'money',[`Workshop job completed Day ${state.day}`])}return true}
-function workshopStatusText(){let job=state.workshopJob,c=workshopCar();if(workshopBlockedByEvent())return '<p class="warning"><b>Workshop closed while you are at an event.</b></p>';if(job)return `<p class="warning"><b>Workshop occupied:</b> ${esc(job.upgradeName)} on ${esc(c?c.name:'vehicle')} is ready Day ${job.completeDay}.</p>`;return workshopUsedToday()?'<p class="warning"><b>Workshop used today.</b> Same-day jobs reopen tomorrow.</p>':''}
+function workshopStatusText(){let job=state.workshopJob,c=workshopCar();if(workshopBlockedByEvent())return '<p class="warning"><b>Workshop closed while you are at an event.</b></p>';if(job)return `<p class="warning"><b>Workshop occupied:</b> ${esc(job.upgradeName)} on ${esc(c?c.name:'vehicle')} is ready Day ${job.completeDay}.</p>`;return workshopUsedToday()?'<p class="warning"><b>Workshop used for today.</b></p>':''}
 
 function estimateCarValue(c){
   if(!c)return {privateValue:0,wholesaleValue:0};
@@ -427,7 +430,9 @@ function createGuidanceNotification(id){let def=GUIDANCE_DEFS[id];if(!def||!stat
 // First-steps guidance stops being offered once the player has already taken that step.
 function staleGuidance(n){return (n.id==='guidance_welcome'&&(state.owned||[]).length>0)||(n.id==='guidance_firstCar'&&!!state.lastRace)}
 function pendingGuidanceNotification(){let onSellTab=state.screen==='classifieds'&&tradingPostTab==='sell';let notes=(state.notifications||[]).filter(n=>n&&!n.dismissed&&!staleGuidance(n)&&(n.type==='guidance'||n.type==='badge'||n.type==='special'||n.type==='daily'||(n.type==='market'&&['walked','sold','soldAfterEvent'].includes(n.outcome)&&!onSellTab)));return notes.find(n=>n.type==='special')||notes.find(n=>n.type==='market')||notes[0]||null}
-function updateGuidanceNotification(){let toast=document.getElementById('guidanceToast'),note=pendingGuidanceNotification();if(!toast)return;if(!note||raceFocus){toast.classList.remove('show');return;}let title=document.getElementById('guidanceToastTitle'),message=document.getElementById('guidanceToastMessage'),icon=document.getElementById('guidanceToastIcon');if(title)title.textContent=note.title;if(message)message.textContent=note.message;if(icon)icon.textContent=note.icon||(note.type==='badge'?'🏆':note.type==='special'?'✉':'i');toast.style.cursor=(note.type==='badge'||note.type==='special'||note.type==='daily')?'pointer':'default';toast.classList.add('show')}
+// A finished briefing is announced on one screen only; after that the dot on Start Line carries it.
+let dailyNoteAt=null;
+function updateGuidanceNotification(){let toast=document.getElementById('guidanceToast'),note=pendingGuidanceNotification();if(!toast)return;if(note&&note.type==='daily'&&!raceFocus){let at=dailyNoteAt;if(at&&at.id===note.id&&at.screen!==state.screen){note.dismissed=true;note=pendingGuidanceNotification()}else dailyNoteAt={id:note.id,screen:state.screen}}if(!note||raceFocus){toast.classList.remove('show');return;}let title=document.getElementById('guidanceToastTitle'),message=document.getElementById('guidanceToastMessage'),icon=document.getElementById('guidanceToastIcon');if(title)title.textContent=note.title;if(message)message.textContent=note.message;if(icon)icon.textContent=note.icon||(note.type==='badge'?'🏆':note.type==='special'?'✉':'i');toast.style.cursor=(note.type==='badge'||note.type==='special'||note.type==='daily')?'pointer':'default';toast.classList.add('show')}
 function openPendingNotification(){let note=pendingGuidanceNotification();if(!note)return;if(note.type==='badge'){note.dismissed=true;show('badges');cloudSave(false)}else if(note.type==='special'){note.dismissed=true;let y=youYangsState();y.invitationShown=true;state.screen='youYangs';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(yyNeedsIntroJourney())yyStartJourney();else render();cloudSave(false)}else if(note.type==='daily'){note.dismissed=true;state.screen='home';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));render()}else if(note.type==='market'){show('market')}}
 function dismissGuidanceNotification(event){if(event)event.stopPropagation();let note=pendingGuidanceNotification();if(note)note.dismissed=true;updateGuidanceNotification();cloudSave(false)}
 // Garage expansion scene (js/systems/garage-scene.js). garageCapacity is already saved, so a bay counts as new only when
@@ -476,7 +481,18 @@ instantSellCar=function(){let c=selectedSaleCar();if(!c||carSaleBlocked(c))retur
 const selectableMarketBase=market;
 market=function(){let html=selectableMarketBase(),c=selectedSaleCar(),eventCar=c&&hasEventSession()&&state.lastEvent.vehicleId===c.uid;if(eventCar&&!carListingBlocked(c)){html=html.replace('<b>Race Night vehicle locked.</b> Finish or leave the event before selling this car.','<b>Race Night vehicle:</b> You may advertise it and receive pit offers while still racing. Instant sale and buyer collection wait until you leave.').replace('This vehicle cannot be advertised right now, or another vehicle is already listed.','The car can remain advertised and drivable throughout Race Night.').replace(/onclick="listCarForSale\('([^']+)'\)" disabled/g,'onclick="listCarForSale(\'$1\')"').replace('onclick="cancelCarListing()" disabled','onclick="cancelCarListing()"')}return html}
 
-function upgrades(){if(!state.car)return `<section class="card"><h2>Speed Shop</h2><p>Buy a car first.</p></section>`;normaliseState();let c=state.car;calculateBuildEffects(c);let used=workshopUsedToday();let atEvent=workshopBlockedByEvent();let options=currentUpgradeOptions(c);return `<section class="card"><h2>Speed Shop</h2>${workshopStatusText()}<div class="listing"><h3>Current build</h3><p>${installedUpgradeSummary(c).join('<br>')}</p><p>Build tags: ${c.buildTags&&c.buildTags.length?c.buildTags.map(t=>`<span class="issue">${t}</span>`).join(''):'<span class="muted">Stock / unproven</span>'}</p></div><div class="hr"></div><div class="grid">${options.map(u=>{let blockedSameDay=u.day===0&&used;let disabled=state.money<u.cost||blockedSameDay||atEvent;let reason=atEvent?'At event':state.money<u.cost?'Not enough money':blockedSameDay?'Workshop used today':u.tuneService?'Book dyno tune':'Install';let time=u.tuneService?'Uses today\'s workshop slot':u.day?'Car in the workshop for '+u.day+' day'+(u.day===1?'':'s'):'Same day';return `<div class="listing modCard"><div class="row"><h3>${u.name}</h3><span class="pill"><b>${u.pathLabel}</b></span></div><p>${u.desc}</p><div class="row"><span class="price">${fmt(u.cost)}</span><span class="small muted">${time}</span></div>${u.tuneSensitive?'<p class="small warning">Result can vary until dyno tuned.</p>':''}<button class="btn" onclick="buyUpgrade('${u.id}')" ${disabled?'disabled':''}>${reason}</button></div>`}).join('')}</div></section>`}
+// Speed Shop: one row per part of the car, showing what is fitted and the next step. Tapping a row opens it (partHtml).
+function shopBlock(u){return workshopBlockedByEvent()?'At an event':state.workshopJob?'Workshop busy':u.day===0&&workshopUsedToday()?'Workshop used today':u.tuneService&&workshopUsedToday()?'Workshop used today':state.money<u.cost?`${fmt(u.cost-state.money)} short`:''}
+function shopRow(path,c,options){let p=UPGRADE_PATHS[path],stage=c.upgradeStages[path]||0,u=options.find(x=>x.path===path),top=stage>=p.stages.length-1,now=esc(upgradeStageName(path,stage,c)),pips=p.stages.slice(1).map((x,i)=>`<i class="${i<stage?'on':''}"></i>`).join('');
+  let head=`<span class="slimHead"><b>${p.label}</b><span class="pips" aria-label="Step ${stage} of ${p.stages.length-1}">${pips}</span>`;
+  if(!u)return `<div class="slimRow slimDone">${head}<span class="slimPrice muted">${top?'Top spec':'No more for this car'}</span></span><span class="slimLine">${now}</span></div>`;
+  return `<button type="button" class="slimRow${shopBlock(u)?' slimWait':''}" onclick="openPart('${u.id}')" aria-haspopup="dialog">${head}<span class="slimPrice ${state.money<u.cost?'expensive':'price'}">${fmt(u.cost)}</span></span><span class="slimLine">${now} → <span class="slimNext">${esc(u.name)}</span></span></button>`}
+function upgrades(){if(!state.car)return `<section class="card"><h2>Speed Shop</h2><p>Buy a car first.</p></section>`;normaliseState();let c=state.car;calculateBuildEffects(c);let options=currentUpgradeOptions(c),dyno=options.find(u=>u.tuneService),status=workshopStatusText();
+  return `<section class="slim shop${dyno?' shopDyno':''}${status?' slimNote':''}" aria-label="Speed Shop"><h2 class="srOnly">Speed Shop</h2><div class="shopCar">${carThumb(c.id)}<div><b>${esc(c.name)}</b><span>${Math.round(c.power)} hp · ${Math.round(c.weight).toLocaleString('en-AU')} kg · ${Math.round(c.grip*100)}% grip</span></div></div>${status}${dyno?`<button type="button" class="slimRow slimHot${shopBlock(dyno)?' slimWait':''}" onclick="openPart('${dyno.id}')" aria-haspopup="dialog"><span class="slimHead"><b>Dyno tune needed</b><span class="slimPrice ${state.money<dyno.cost?'expensive':'price'}">${fmt(dyno.cost)}</span></span><span class="slimLine">Your new parts aren't set up yet</span></button>`:''}${Object.keys(UPGRADE_PATHS).map(k=>shopRow(k,c,options)).join('')}</section>`}
+function partHtml(u,c){let block=shopBlock(u),time=u.tuneService?'Uses today\'s workshop slot':u.day?`Car in the workshop for ${u.day} day${u.day===1?'':'s'}`:'Same day';
+  return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(u.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="adLine"><span class="muted">${esc(u.pathLabel)}</span><b class="${state.money<u.cost?'expensive':'price'}">${fmt(u.cost)}</b></p><p>${esc(u.desc)}</p><dl class="carSpecs">${u.tuneService?'':`<div><dt>Fitted now</dt><dd>${esc(upgradeStageName(u.path,u.stage-1,c))}</dd></div>`}<div><dt>Time</dt><dd>${time}</dd></div>${u.tuneSensitive?'<div class="adFault"><dt>Dyno tune</dt><dd>Result can vary until tuned</dd></div>':''}</dl><div class="adDo adOne"><button class="btn" onclick="fitPart('${u.id}')" ${block?'disabled':''}>${block||(u.tuneService?'Book dyno tune':'Install')}</button></div>`}
+function openPart(id){let c=state.car,u=c&&currentUpgradeOptions(c).find(x=>x.id===id);if(u)openSheet(partHtml(u,c))}
+function fitPart(id){closeCarSheet();buyUpgrade(id)}
 function buyUpgrade(id){normaliseState();let c=state.car;if(!c)return;let u=currentUpgradeOptions(c).find(x=>x.id===id);if(!u||state.money<u.cost)return;if(workshopBlockedByEvent()){log('You are still at an event. Finish or leave the event before buying or fitting mods.','event',['Upgrade blocked while participating in event']);return}if(state.workshopJob){alert('The workshop is already occupied. Wait until the current job is complete.');return}if(u.day===0&&workshopUsedToday()){log('The workshop slot has already been used today. Wait until tomorrow before installing another same-day mod.','event',['Same-day mod blocked']);return}if(u.tuneService){renderDynoTune(u);return}let before=snapshot();state.money-=u.cost;let extra=[];if(u.tuneSensitive&&!u.tuneService)extra.push('A dyno tune may be required after installation');if(u.day===0){applyUpgradeToCar(c,u);c.performanceModified=true;milestoneCue('upgradeInstalled');state.workshopDayUsed=state.day;checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}));logChange('Installed '+u.name+' on '+c.name+'. That used your workshop slot for today.',before,'money',[`Upgrade ${u.name}`,'Time same-day',...extra])}else{c.inWorkshop=true;c.unavailableUntilDay=state.day+u.day;state.workshopJob={vehicleId:c.uid,upgradeId:u.id,upgradeName:u.name,startDay:state.day,completeDay:state.day+u.day,cost:u.cost};logChange('Booked '+c.name+' into the workshop for '+u.name+'.',before,'money',[`Upgrade ${u.name}`,`Due Day ${state.workshopJob.completeDay}`,'The calendar has not advanced',...extra]);let replacement=(state.owned||[]).find(x=>x.uid!==c.uid&&!x.inWorkshop&&!x.listedForSale);if(replacement){state.activeCarId=replacement.uid;state.car=replacement}state.screen='garage';render()}}
 const queuedBuyUpgradeBase=buyUpgrade;
 buyUpgrade=function(id){let c=state.car,u=c&&currentUpgradeOptions(c).find(x=>x.id===id);if(u&&u.tuneService&&workshopUsedToday()){log('The workshop slot has already been used today. Return tomorrow for dyno time.','event',['Dyno booking blocked']);return}return queuedBuyUpgradeBase(id)}
@@ -607,25 +623,15 @@ function canEnterEvent(ev,kind){
   if(kind==='race')return raceEntryBlockers(ev).length===0;
   return state.money>=eventTotalCost(ev,kind);
 }
-function eventStatusText(ev){
-  let d=daysUntil(ev);
-  let timing=d===0?'Running today':'In '+d+' day'+(d===1?'':'s');
-  if(state.respect<ev.reqRespect)return timing+' · racing needs '+ev.reqRespect+' Respect';
-  return timing;
-}
-function calendarCard(ev){
-  let d=daysUntil(ev), racerLocked=state.respect<ev.reqRespect, today=d===0, active=hasEventSession(), raceCost=eventTotalCost(ev,'race'), specCost=eventTotalCost(ev,'spectate'),recommended=onboardingStage()===2&&recommendedRacerEvent().id===ev.id;
-  let completed=state.completedEvents&&state.completedEvents[ev.id]?state.completedEvents[ev.id]:0;
-  let cls=racerLocked?'listing lockedEvent':today?'listing owned':'listing';
-  return '<div class="'+cls+'"><div class="row"><h3>'+ev.name+'</h3><span class="pill"><b>'+(recommended?'Recommended first event':ev.tier)+'</b></span></div>'+
-    '<p class="muted small">'+ev.venue+'</p>'+
-    '<p>'+ev.desc+'</p>'+
-    '<div class="row"><span class="'+(racerLocked?'warning':today?'goodText':'warning')+'"><b>'+eventStatusText(ev)+'</b></span><span class="small muted">Every '+ev.interval+' days</span></div>'+
-    '<p class="small">Race <b>'+fmt(raceCost)+'</b> · Watch <b>'+fmt(specCost)+'</b> · Win pays <b>'+fmt(ev.winPayout)+'</b>'+(completed?' · Completed <b>'+completed+'</b>':'')+'</p>'+
-    '<div class="btns"><button class="btn" onclick="travelToEvent(\''+ev.id+'\')" '+((today&&!active)?'':'disabled')+'>'+(racerLocked?'Attend · spectator entry only':'Head to the track')+'</button></div>'+
-  '</div>';
-}
-function event(){normaliseState();let spectatorToday=EVENT_CALENDAR.filter(e=>daysUntil(e)===0);let active=hasEventSession(),skipLocked=active||!!state.pendingArrival,recommended=recommendedRacerEvent();return `<section class="card"><div class="row calHead"><h2>Event Calendar</h2><button class="pill skipDayPill" onclick="skipCalendarDay()" ${skipLocked?'disabled':''}>Skip Day →</button></div>${onboardingStage()===2?`<p class="goodText"><b>First race:</b> ${recommended.name}, ${daysUntil(recommended)===0?'on today.':`in ${daysUntil(recommended)} day${daysUntil(recommended)===1?'':'s'}.`}</p>`:''}${active?`<div class="listing owned"><h3>You're at ${state.lastEvent.eventName||'an event'}</h3><button class="btn" onclick="show('currentEvent')">Back to Race Night</button></div><div class="hr"></div>`:''}${spectatorToday.length?`<p class="goodText">On today: ${spectatorToday.map(e=>e.name).join(', ')}</p>`:`<p class="warning">Nothing on today.</p>`}<div class="grid">${EVENT_CALENDAR.map(calendarCard).join('')}</div></section>`}
+// Calendar: one row per event, soonest first. Tapping a row opens it (eventHtml), where you head to the track.
+function eventWhen(ev){let d=daysUntil(ev);return d===0?'Today':d===1?'Tomorrow':`In ${d} days`}
+function calendarCard(ev){let today=daysUntil(ev)===0,locked=state.respect<ev.reqRespect,first=onboardingStage()===2&&recommendedRacerEvent().id===ev.id;
+  return `<button type="button" class="slimRow${today?' slimHot':''}" onclick="openEvent('${ev.id}')" aria-haspopup="dialog"><span class="slimHead"><b>${esc(ev.name)}</b><span class="slimPrice ${today?'price':'muted'}">${eventWhen(ev)}</span></span><span class="slimLine">Race ${fmt(eventTotalCost(ev,'race'))} · Win pays ${fmt(ev.winPayout)}</span>${first?'<span class="slimTag goodText">Recommended first event</span>':locked?`<span class="slimTag">Racing needs ${ev.reqRespect} Respect</span>`:''}</button>`}
+function eventHtml(ev){let today=daysUntil(ev)===0,locked=state.respect<ev.reqRespect,busy=hasEventSession()||!!state.pendingArrival,done=(state.completedEvents||{})[ev.id]||0,travel=ev.travelCost||0,rows=[['Next',eventWhen(ev)],['Runs every',ev.interval+' days'],['Race',fmt(eventTotalCost(ev,'race'))],['Watch',fmt(eventTotalCost(ev,'spectate'))],...(travel?[['Travel, included above',fmt(travel)]]:[]),['Win pays',fmt(ev.winPayout)],...(done?[['Nights completed',done]]:[])];
+  return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(ev.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="muted small">${esc(ev.venue)} · ${esc(ev.tier)}</p><p>${esc(ev.desc)}</p><dl class="carSpecs">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}${ev.reqRespect?`<div${locked?' class="adFault"':''}><dt>Respect to race</dt><dd>${ev.reqRespect}${locked?' (spectator entry only until then)':''}</dd></div>`:''}</dl><div class="adDo adOne"><button class="btn" onclick="goToEvent('${ev.id}')" ${today&&!busy?'':'disabled'}>${busy?'Already at an event':!today?eventWhen(ev):locked?'Attend · spectator entry only':'Head to the track'}</button></div>`}
+function openEvent(id){let ev=eventById(id);if(ev)openSheet(eventHtml(ev))}
+function goToEvent(id){closeCarSheet();travelToEvent(id)}
+function event(){normaliseState();let active=hasEventSession(),order=[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)),quiet=daysUntil(order[0])>0;return `<section class="slim cal" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${order.map(calendarCard).join('')}</section>`}
 function skipCalendarDay(){normaliseState();if(hasEventSession()||state.pendingArrival)return;advanceGameDays(1);log('Skipped ahead one day on the event calendar.','event',[`Calendar now Day ${state.day}`]);processMarketDay();if(state.screen==='event')render()}
 function currentEvent(){normaliseState();let e=state.lastEvent;if(!e)return `<section class="card"><h2>Current Event</h2><p class="muted">You have not entered an event today.</p><button class="btn" onclick="show('event')">Open event calendar</button></section>`;let leaveTop=(!e.over&&!e.dayAdvanced)?`<button class="btn danger" onclick="endEvent()">Leave event</button>`:'';return `<section class="card"><div class="row"><h2>Current Event</h2><div class="btns compactMobileActions"><button class="btn secondary" onclick="show('event')">Back to calendar</button>${leaveTop}</div></div>${eventPanel()}</section>`}
 const onboardingClassifiedsBase=classifieds,onboardingEventBase=event,onboardingCurrentEventBase=currentEvent;
