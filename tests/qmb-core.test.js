@@ -339,14 +339,17 @@ const lockedDay = evaluate(`state.day`);
 evaluate(`nextDayListings()`);
 assert.equal(evaluate(`state.day`), lockedDay, 'Trading Post cannot advance time during an event');
 
-evaluate(`state=freshState();ensureDailyBriefing();remindDailyBriefing(true)`);
-assert.equal(evaluate(`state.notifications.filter(x=>x.type==='briefing'&&!x.dismissed).length`), 1);
-assert.equal(evaluate(`pendingGuidanceNotification().type`), 'briefing');
-evaluate(`state.notifications[0].dismissed=true;state.dailyBriefing.lastReminderAt=0;remindDailyBriefing(false)`);
-assert.equal(evaluate(`state.notifications[0].dismissed`), false, 'dismissed reminder returns after the interval');
-evaluate(`openPendingNotification()`);
+// The daily briefing marks the Start Line tab instead of following the player onto every page.
+evaluate(`state=freshState();ensureDailyBriefing()`);
+assert.equal(evaluate(`briefingDot()`), true, 'a new briefing shows the dot');
+evaluate(`state.notifications=[{id:'daily_briefing_old',type:'briefing',title:'x',message:'y',dismissed:false}]`);
+assert.equal(evaluate(`pendingGuidanceNotification()`), null, 'a briefing notice left in an older save stays quiet');
+evaluate(`show('home')`);
 assert.equal(evaluate(`state.dailyBriefing.briefingRead`), true);
-assert.equal(evaluate(`state.notifications[0].dismissed`), true);
-assert.equal(evaluate(`remindDailyBriefing(true)`), false, 'read briefing does not remind again');
+assert.equal(evaluate(`briefingDot()`), false, 'reading it clears the dot');
+evaluate(`state.dailyBriefing.completed=true`);
+assert.equal(evaluate(`briefingDot()`), true, 'a reward waiting brings it back');
+evaluate(`state.dailyBriefing.claimed=true`);
+assert.equal(evaluate(`briefingDot()`), false);
 
 console.log('Quarter Mile Builder core regression checks passed.');

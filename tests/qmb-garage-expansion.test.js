@@ -111,6 +111,7 @@ for (const name of [null, ...SAVE_FIXTURES]) {
     ctx.evaluate("liveRun=null;yyRun=null;dynoSession=null;watchRaceActive=false;state.pendingArrival=null;state.screen='garage';state.lastEvent.dayAdvanced=true");
   }
   assert.equal(ctx.evaluate('garageSceneQuiet()'), true, 'quiet in the Shed after the event');
+  for (const id of ['settings', 'carSheet']) { ctx.element(id).open = true; assert.equal(ctx.evaluate('garageSceneQuiet()'), false, `not behind the ${id} panel`); ctx.element(id).open = false; }
   ctx.element('splashScreen').classList.remove('hidden');
   assert.equal(ctx.evaluate('garageSceneQuiet()'), false, 'not over the splash screen');
 }
