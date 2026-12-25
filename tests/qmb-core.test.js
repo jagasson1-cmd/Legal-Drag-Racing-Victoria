@@ -334,10 +334,22 @@ assert.equal(evaluate(`carListingBlocked(state.car)`), false, 'event vehicle can
 assert.equal(evaluate(`carSaleBlocked(state.owned[1])`), false, 'other garage cars remain sellable at an event');
 evaluate(`state.saleVehicleId=state.car.uid;listCarForSale('fair')`);
 assert.equal(evaluate(`state.car.listedForSale`), true, 'event vehicle can be listed while still entered');
-assert.match(evaluate(`market()`), /receive pit offers while still racing/);
+assert.match(evaluate(`market()`), /Buyers collect after Race Night/);
 const lockedDay = evaluate(`state.day`);
 evaluate(`nextDayListings()`);
 assert.equal(evaluate(`state.day`), lockedDay, 'Trading Post cannot advance time during an event');
+
+// "Put It Up for Sale" counts whichever owned car is advertised, not only the one being driven.
+for (const i of [0, 1]) {
+  evaluate(`state=freshState();state.car=makeOwned(CARS.find(x=>x.id==='mx5'));state.owned=[state.car,makeOwned(CARS.find(x=>x.id==='is200'))];state.activeCarId=state.car.uid;ensureDailyBriefing();Object.assign(state.dailyBriefing,{challengeId:'advertise',progress:0,completed:false,claimed:false});state.saleVehicleId=state.owned[${i}].uid`);
+  evaluate(`state.owned[${i}].unavailableUntilDay=state.day+1;listCarForSale('fair')`);
+  assert.equal(evaluate(`state.dailyBriefing.completed`), false, 'a refused advert does not count');
+  evaluate(`state.owned[${i}].unavailableUntilDay=0;listCarForSale('fair')`);
+  assert.equal(evaluate(`state.owned[${i}].listedForSale`), true);
+  assert.equal(evaluate(`state.dailyBriefing.completed`), true, 'advertising this car completes the briefing');
+  evaluate(`state.dailyBriefing.progress=0;state.dailyBriefing.completed=false;listCarForSale('quick')`);
+  assert.equal(evaluate(`state.dailyBriefing.progress`), 0, 'changing the asking price is not a new advert');
+}
 
 // The daily briefing marks the Start Line tab instead of following the player onto every page.
 evaluate(`state=freshState();ensureDailyBriefing()`);

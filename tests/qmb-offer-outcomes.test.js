@@ -101,7 +101,7 @@ const toast = box => json(box, "(state.notifications||[]).filter(n=>n.type==='ma
   assert.equal(box.evaluate('state.owned.length'), 1, 'one car sold, one left');
   box.evaluate("selectSaleVehicle(__other);show('market')");
   const html = box.element('screen').innerHTML;
-  const top = html.slice(0, html.indexOf('saleVehicleSelect'));
+  const top = html.slice(0, html.indexOf('class="shopCar"'));
   assert.match(top, /Car sold\./, 'the sale card is above the vehicle selector');
   assert.match(top, /Buyer walked away/, 'the earlier walk-away for the sold car is there too');
   box.evaluate('openPendingNotification()');
@@ -147,5 +147,16 @@ for (const [label, act] of [['rejected counter', b => counterWith(b, 0.999)], ['
   const withNotes = run(true), without = run(false);
   assert.equal(withNotes.calls, without.calls, `${label}: same random draws`);
   assert.equal(withNotes.state, without.state, `${label}: identical state apart from the outcome record`);
+}
+// ---------- The Sell tab answers in place, and the wholesaler pays what the page says ----------
+{
+  const box = withOffer(); sellTab(box);
+  box.evaluate("globalThis.__shown=0;{const base=show;show=function(s){__shown++;return base(s)}}");
+  counterWith(box, 0); assert.match(box.element('screen').innerHTML, /offerUp[\s\S]*Counter accepted\./);
+  counterWith(box, 0.999); assert.match(box.element('screen').innerHTML, /Buyer walked away/); assert.equal(box.evaluate('__shown'), 0, 'the page is not reopened, so it does not jump to the top');
+  const price = box.evaluate('saleValue(state.car).wholesaleValue'), money = box.evaluate('state.money');
+  for (let i = 0; i < 5; i++) assert.ok(sellTab(box).includes(box.evaluate(`fmt(${price})`)), 'the same quote every time the page draws');
+  assert.ok(!/onclick="instantSellCar/.test(box.element('screen').innerHTML), 'selling to the wholesaler asks first');
+  box.evaluate('instantSellCar()'); assert.equal(box.evaluate('state.money'), money + price); assert.match(sellTab(box), /Car sold\.<\/b> The wholesaler bought/);
 }
 console.log('Quarter Mile Builder offer outcome checks passed.');
