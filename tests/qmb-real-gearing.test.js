@@ -6,9 +6,7 @@ const box = makeGameContext({ seed: 1 });
 box.evaluate('refreshListings();loadGame(false)');
 const json = e => JSON.parse(box.evaluate(`JSON.stringify(${e})`));
 const gearing = json('GEARING'), cars = json('CARS');
-const common = ['commodorev6', 'vncommodorev6', 'vscommodoresho', 'vtcommodoresho', 'commodoresho', 'vesv6', 'effalconxr6', 'aufalconxr6', 'falconxr6', 'falconxr6t', 'falconv8', 'corolla', 'civic', 'lancer', 'wrx',
-  'mx5', 'golfgti', 'i30n', 'focusxr5', 'silvia', 'suprana', 'soarer', 'is200', 'monaro', 'bafairmontv8', 'starletgt', 'mr2sw20t', 'chaserjzx100', 'r33gtst', 'r34gtt', 'nissan350z', 'evo8', 'rx8'];
-for (const id of common) assert.ok(gearing[id], `${id} has real gearing`);
+for (const c of cars) assert.ok(gearing[c.id], `${c.id} has real gearing`);
 for (const [id, boxes] of Object.entries(gearing)) {
   const c = cars.find(x => x.id === id);
   assert.ok(c, id);
@@ -23,6 +21,9 @@ for (const [id, boxes] of Object.entries(gearing)) {
 }
 // Published speeds in gear for the VN Commodore S V6 manual: 64, 105, 162 and 208 km/h.
 cars.find(c => c.id === 'vncommodorev6').manualMax.slice(0, 4).forEach((v, i) => assert.ok(Math.abs(v / [64, 105, 162, 208][i] - 1) < .08, `VN gear ${i + 1}: ${v}`));
+// A 1972 road test ran the Charger E49 to 40, 61 and 85 mph in the gears at 5,500 rpm.
+// The ratios were worked back from that test, so this only checks the diff, tyre size and sums.
+{ const c = cars.find(x => x.id === 'chargere49'); c.manualMax.slice(0, 3).forEach((v, i) => assert.ok(Math.abs(v * 5500 / c.red / ([40, 61, 85][i] * 1.609) - 1) < .04, `E49 gear ${i + 1}`)); }
 // A car bought before this change uses the new gearing, and its save is left as it was.
 const old = json(`(()=>{let c=makeOwned(carById('commodorev6'),'manual');c.manualMax=[60,105,155,215,285];return {gears:gearMaxes(c),saved:c.manualMax,now:carById('commodorev6').manualMax}})()`);
 assert.deepEqual(old.gears, old.now);

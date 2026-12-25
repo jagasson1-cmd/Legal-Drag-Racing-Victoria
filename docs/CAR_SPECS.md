@@ -78,4 +78,33 @@ Again only the gearing changed. "Catalogue" means the Japanese factory figures o
 
 The Golf GTI and i30 N gearboxes use two final drives, so their higher gears are converted to one.
 
-The other cars still use the original gear speeds, which have no source recorded.
+## Gearing for the last batch
+
+Again only the gearing changed, except that the Volvo S60 T5 manual is now a six-speed. "Unsourced" means the figure was
+entered from general knowledge or worked out, and still needs a published source.
+
+| Car | Manual | Automatic |
+|---|---|---|
+| Patrol GQ 4.2 | Confirmed (patrol4x4.com, service manual on scribd.com), 4.111 diff | Confirmed; 3.9 diff from owners (patrol4x4.com) |
+| LandCruiser 80 4.5 | Closest: the turbo-diesel H151F (automatictransmission.com.au). The H150F has a lower first and second. 4.1 diff | Confirmed: A442F (tlcwiki.com, hgmelectronics.com), 4.1 diff |
+| LandCruiser 100 V8 | Not sold in the game | Confirmed: five-speed, 4.1 diff (Toyota, goo-net-exchange.com) |
+| Patrol GU 4.8 | 2002 brochure as posted by an owner (bigredphotographics.com), 4.375 diff. A 2004 listing gives 4.556 / 2.625 / 1.591 and 4.111 (nextcar.com.au) | Confirmed (patrol4x4.com); 3.545 diff (bigredphotographics.com) |
+| BMW M3 E46 | Confirmed, 3.62 diff (autoevolution.com, moreheadspeedworks.com) | SMG, same ratios |
+| BMW M5 E60 | Not sold in the game | Confirmed: SMG III, 3.62 diff (BMW, australiancar.reviews) |
+| Mercedes C63 | Not sold in the game | Confirmed, 2.85 diff (press release on mbworld.org) |
+| Chrysler 300C SRT8 | Not sold in the game | Confirmed, 3.06 diff (Chrysler) |
+| Commodore VL Turbo | Two versions of the same site disagree. Used 3.58 / 2.077 / 1.36 / 1 / .76 (uniquecarsandparts.com); the other gives 2.953 / 1.938 / 1.337 / 1 / .728. 3.45 diff | 1st and 2nd confirmed (same site); top gear unsourced |
+| Torana SL/R 5000 | Confirmed, 2.78 diff (uniquecarsandparts.com.au) | Closest: LJ Tri-Matic; 2.78 diff confirmed |
+| Charger E49 | Unsourced: worked back from the gear speeds in a 1972 road test. 3.5 diff confirmed (chargerclubofwa.asn.au) | Not sold in the game |
+| Falcon XY GT | Confirmed, 3.25 diff (Wikipedia, gtclubsa.com.au) | Confirmed: FMX; 2.75 diff |
+| BMW 335i | Confirmed, 3.08 diff (moreheadspeedworks.com, carfolio.com) | Owners, 3.46 diff (e90post.com) |
+| BMW 130i | Closest: 328i, same gearbox family (e90post.com); 3.23 diff confirmed (carfolio.com) | Top gear and 3.64 diff confirmed (carfolio.com); 1st to 5th unsourced |
+| Audi S3 8P | Ratios confirmed (Audi UK, 2006); the diff for 1st to 4th unsourced | Ratios confirmed (Audi Australia, 2009, and Audi UK, 2008); diffs unsourced |
+| Golf R Mk6 | Closest: Audi S3 | Closest: Audi S3 |
+| Megane RS 250 | Confirmed from tooth counts (renaultsportclub.co.uk, meganesport.net) | Not sold in the game |
+| Volvo S60 T5 | Six-speed confirmed from 2005 (Volvo), 4.0 diff (2008 Volvo sheet); individual ratios unsourced | Confirmed (Volvo, 2003), 2.44 diff |
+| Audi RS4 B7 | Confirmed, 4.111 diff (Audi) | Not sold in the game |
+| Territory Turbo | Not sold in the game | Falcon XR6 Turbo ZF ratios; 3.46 diff confirmed (scoop.co.nz) |
+| Adventra V8 | Not sold in the game | Confirmed, 3.46 diff (Holden brochure) |
+
+The S3 and Golf R gearboxes also use two final drives.

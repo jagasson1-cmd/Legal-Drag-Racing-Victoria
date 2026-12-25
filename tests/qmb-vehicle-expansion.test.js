@@ -76,7 +76,7 @@ const manualGearCounts = {
   aufalconxr6:5,effalconxr6:5,vncommodorev6:5,vscommodoresho:5,vtcommodoresho:6,vesv6:6,
   vlturbo:5,toranaslr5000:4,chargere49:4,xyfalcongt:4,starletgt:5,mr2sw20t:5,
   chaserjzx100:5,r33gtst:5,r34gtt:5,nissan350z:6,evo8:6,rx8:6,bmw335i:6,bmw130i:6,
-  audis3_8p:6,meganers250:6,volvos60t5:5,golfrmk6:6,audirs4b7:6
+  audis3_8p:6,meganers250:6,volvos60t5:6,golfrmk6:6,audirs4b7:6
 };
 const autoGearCounts = {
   aufalconxr6:4,effalconxr6:4,bafairmontv8:4,vncommodorev6:4,vscommodoresho:4,vtcommodoresho:4,
