@@ -97,3 +97,6 @@
     }
     .installCard{margin-top:12px}.installCard ol{margin:8px 0 12px;padding-left:20px;line-height:1.6}.installCard .driverLink{padding:0;min-height:0}
     @media(max-width:640px){.listing,.rangeWrap{min-width:0}.select{max-width:100%;min-width:0}}
+    /* Trading Post: title and Buy/Sell share a line, and each car's two buttons sit side by side. */
+    .tpHead,.tpCars>.row{margin-bottom:12px}.tpHead .row,.tpCars>.row{flex-wrap:nowrap}.tpHead h2,.tpCars>.row h2{margin:0}.tpActions{margin-top:10px}.onboardingCard{margin-bottom:12px}
+    @media(max-width:640px){.tpHead{margin-bottom:8px}.tpHead .btns{grid-template-columns:repeat(2,minmax(72px,auto))}.tpCars>.row{margin-bottom:8px}.tpCars>.row .btn{width:auto}.tpActions{grid-template-columns:repeat(2,minmax(0,1fr))}.tpActions .btn,.tpHead .btn{min-height:44px}}
