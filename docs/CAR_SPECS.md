@@ -40,9 +40,9 @@ Only the gearing changed for these cars. Their power, weight, redline, tyre size
 | Commodore VE SV6 | Aisin AY6 as listed for Holden (Wikipedia), 3.27 diff for all V6s (goauto.com.au) | Closest: 6L50 in the 2010 Camaro (camaro5.com), 3.27 diff |
 | Falcon EF XR6 | Closest: EL XR6 T5 (aussiev8.com.au), 3.23 diff from owners (fordforums.com) | BTR four-speed (pcmtec.com), 3.08 diff from owners |
 | Falcon AU XR6 | As the EF | As the EF |
-| Falcon BA XR6 | Closest: EL XR6 T5; 3.45 diff from owners (fordxr6turbo.com) | BTR four-speed; 3.45 diff from owners |
+| Falcon BA XR6 | Closest: EL XR6 T5; 3.45 diff from owners (fordxr6turbo.com) | BTR four-speed; 3.23 diff (goauto.com.au on the XR range, and a BA spec list on tapatalk.com) |
 | Falcon XR6 Turbo | T56 ratios from owners (fordxr6turbo.com), 3.73 diff confirmed (goauto.com.au) | Confirmed: ZF six-speed, 2.73 diff (Ford launch details, nextcar.com.au) |
-| Falcon V8 Boss 260 | Confirmed: TR-3650 (Transmission Digest), 3.23 diff (goauto.com.au) | BTR four-speed; 3.23 diff assumed to match the manual |
+| Falcon V8 Boss 260 | Confirmed: TR-3650 (Transmission Digest), 3.23 diff (goauto.com.au) | BTR four-speed; 3.23 diff (goauto.com.au on the XR range) |
 | Corolla 1.8 | 2003 on, 1ZZ-FE C59 (spyderchat.com) | 2005 Corolla (ecomodder.com) |
 | Civic B16A2 | Confirmed by several sources: S4C (goo-net-exchange.com, honda-tech.com) | Not sold in the game |
 | Lancer 2.0 | US Lancer F5M42 from owners (evolutionm.net) | Confirmed: 2004 US Lancer 2.0 (thecarconnection.com) |
@@ -50,5 +50,32 @@ Only the gearing changed for these cars. Their power, weight, redline, tyre size
 
 Check: the VN manual works out at 67, 109, 168 and 217 km/h in the first four gears. Published figures are 64, 105, 162
 and 208 km/h (uniquecarsandparts.com).
+
+## Gearing for the second batch
+
+Again only the gearing changed. "Catalogue" means the Japanese factory figures on goo-net-exchange.com or carfromjapan.com.
+
+| Car | Manual | Automatic |
+|---|---|---|
+| Mazda MX-5 NB 1.8 | Confirmed, 4.1 diff (mx5oc.co.uk) | Confirmed: 2002 US brochure, 4.1 diff |
+| Golf GTI Mk5 | Confirmed: VW figures posted on golfmkv.com | DSG, same source |
+| Hyundai i30 N | Confirmed (Hyundai Australia) | Confirmed: eight-speed N DCT (Hyundai Australia) |
+| Focus XR5 Turbo | Confirmed (Ford specification sheet, australiancar.reviews) | Not sold in the game |
+| Silvia S15 | Confirmed: catalogue | Ratios from a 200SX test (otoreview.blogspot.com); diff assumed to match the manual |
+| Supra 2JZ-GE | Confirmed: catalogue | Confirmed, 4.083 diff (toyota-supra.info) |
+| Soarer 1JZ-GTE | Not sold in the game | Confirmed: catalogue, 1997 on |
+| Lexus IS200 | Confirmed (carpages.co.uk) | Closest: the other Toyota four-speeds; diff as the manual |
+| Monaro VZ | Confirmed: M12 gearbox (australiancar.reviews) | Closest: 4L60-E ratios; 3.46 diff confirmed (carfolio.com) |
+| BA Fairmont Ghia V8 | Not sold in the game | Closest: the six-cylinder BTR ratios; 3.23 diff confirmed (goauto.com.au) |
+| Starlet GT Turbo | Closest: Glanza V catalogue, same engine | Closest: Glanza V catalogue |
+| MR2 Turbo | Confirmed: catalogue | Not researched further: no turbo automatic was found, so the original figures stay |
+| Chaser JZX100 | Confirmed: catalogue | Confirmed: catalogue |
+| Skyline R33 GTS-t | Confirmed: catalogue | Owners (sau.com.au), with first gear taken from the R34 catalogue |
+| Skyline R34 GT-T | Confirmed: catalogue | Closest: R34 25GT catalogue |
+| Nissan 350Z | Confirmed: Nissan UK specification sheet | Confirmed for 1st to 4th (new-cars.com, nicoclub.com); 5th is an estimate |
+| Lancer Evo VIII | Confirmed: catalogue | No source found, original figures stay |
+| Mazda RX-8 | Confirmed (thecarconnection.com) | No source found, original figures stay |
+
+The Golf GTI and i30 N gearboxes use two final drives, so their higher gears are converted to one.
 
 The other cars still use the original gear speeds, which have no source recorded.
