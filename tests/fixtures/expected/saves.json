@@ -11,7 +11,7 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_bb6cc2ca",
+    "id": "volvos60t5_f6f1fa92",
     "carId": "volvos60t5",
     "trans": "auto",
     "issues": [],
@@ -19,50 +19,9 @@
     "inspected": false
    },
    {
-    "id": "camrysxv20_ed1a870d",
+    "id": "camrysxv20_c8c07c96",
     "carId": "camrysxv20",
-    "trans": "auto",
-    "issues": [
-     {
-      "name": "Worn tyres",
-      "discount": 450,
-      "effect": {
-       "grip": -0.08
-      },
-      "note": "Immediate traction penalty."
-     }
-    ],
-    "price": 4046,
-    "inspected": false
-   },
-   {
-    "id": "magnatj_39fca28e",
-    "carId": "magnatj",
-    "trans": "auto",
-    "issues": [],
-    "price": 6704,
-    "inspected": false
-   },
-   {
-    "id": "bmw335i_641ec61e",
-    "carId": "bmw335i",
-    "trans": "auto",
-    "issues": [],
-    "price": 17234,
-    "inspected": false
-   },
-   {
-    "id": "bmw130i_b9bbf042",
-    "carId": "bmw130i",
-    "trans": "auto",
-    "issues": [],
-    "price": 14085,
-    "inspected": false
-   },
-   {
-    "id": "wrx_23cb620a",
-    "carId": "wrx",
-    "trans": "auto",
+    "trans": "manual",
     "issues": [
      {
       "name": "Minor body damage",
@@ -71,23 +30,81 @@
       "note": "Mostly cosmetic."
      }
     ],
-    "price": 14118,
+    "price": 4146,
     "inspected": false
    },
    {
-    "id": "m5_8d221fc5",
+    "id": "magnatj_89d69e8b",
+    "carId": "magnatj",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Cheap previous mods",
+      "discount": 500,
+      "effect": {
+       "power": 0.02,
+       "reliability": -4
+      },
+      "note": "A tiny gain with a reliability question."
+     }
+    ],
+    "price": 6302,
+    "inspected": false
+   },
+   {
+    "id": "bmw335i_9facbf8c",
+    "carId": "bmw335i",
+    "trans": "auto",
+    "issues": [],
+    "price": 17203,
+    "inspected": false
+   },
+   {
+    "id": "bmw130i_459c5bbb",
+    "carId": "bmw130i",
+    "trans": "auto",
+    "issues": [],
+    "price": 14299,
+    "inspected": false
+   },
+   {
+    "id": "wrx_8f3daf84",
+    "carId": "wrx",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Minor body damage",
+      "discount": 350,
+      "effect": {},
+      "note": "Mostly cosmetic."
+     }
+    ],
+    "price": 14196,
+    "inspected": false
+   },
+   {
+    "id": "m5_f3f9faec",
     "carId": "m5",
     "trans": "auto",
     "issues": [],
-    "price": 34349,
+    "price": 33688,
     "inspected": false
    },
    {
-    "id": "toranaslr5000_273e5cc1",
+    "id": "toranaslr5000_e8f987b2",
     "carId": "toranaslr5000",
     "trans": "manual",
-    "issues": [],
-    "price": 89808,
+    "issues": [
+     {
+      "name": "Rough idle",
+      "discount": 500,
+      "effect": {
+       "power": -0.02
+      },
+      "note": "Slight power consistency issue."
+     }
+    ],
+    "price": 89822,
     "inspected": false
    }
   ],
