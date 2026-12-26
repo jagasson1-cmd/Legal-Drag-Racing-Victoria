@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-34">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-34">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-35">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-35">
 </head>
 <body>
 <header>
@@ -66,33 +66,35 @@
     <button class="settingsReset" id="settingsReset" type="button" onclick="resetGame()">Reset career</button>
   </div>
 </dialog>
+<dialog class="settings" id="copyDialog" aria-labelledby="copyTitle" oncancel="event.preventDefault()"><div class="settingsBody"><h2 id="copyTitle">You’re playing in another window</h2><p>Only one can be open at a time, so nothing gets mixed up.</p><button class="btn" type="button" onclick="copyTakeOver()">Play here instead</button></div></dialog>
 <dialog class="settings" id="carSheet" aria-labelledby="carSheetTitle" onclick="if(event.target===this)closeCarSheet()" onclose="maybeShowGarageScene()"><div class="settingsBody" id="carSheetBody"></div></dialog>
 <div class="splashScreen hidden" id="splashScreen" role="dialog" aria-modal="true" aria-label="Street to Strip opening screen">
   <img class="splashArt" src="assets/street-to-strip-splash.webp?v=2" alt="Two performance cars staged at a Victorian drag strip at dusk">
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-34"></script>
-<script src="js/data/events.js?v=2026.12.26-34"></script>
-<script src="js/data/names.js?v=2026.12.26-34"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-34"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-34"></script>
-<script src="js/data/buyers.js?v=2026.12.26-34"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-34"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-34"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-34"></script>
-<script src="js/systems/audio.js?v=2026.12.26-34"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-34"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-34"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-34"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-34"></script>
-<script src="js/systems/karts.js?v=2026.12.26-34"></script>
-<script src="js/systems/paddock.js?v=2026.12.26-34"></script>
-<script src="js/systems/grudges.js?v=2026.12.26-34"></script>
-<script src="js/systems/stories.js?v=2026.12.26-34"></script>
-<script src="js/systems/car-club.js?v=2026.12.26-34"></script>
-<script src="js/systems/phone-messages.js?v=2026.12.26-34"></script>
-<script src="js/systems/special-cars.js?v=2026.12.26-34"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-35"></script>
+<script src="js/data/events.js?v=2026.12.26-35"></script>
+<script src="js/data/names.js?v=2026.12.26-35"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-35"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-35"></script>
+<script src="js/data/buyers.js?v=2026.12.26-35"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-35"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-35"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-35"></script>
+<script src="js/systems/audio.js?v=2026.12.26-35"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-35"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-35"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-35"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-35"></script>
+<script src="js/systems/karts.js?v=2026.12.26-35"></script>
+<script src="js/systems/paddock.js?v=2026.12.26-35"></script>
+<script src="js/systems/grudges.js?v=2026.12.26-35"></script>
+<script src="js/systems/stories.js?v=2026.12.26-35"></script>
+<script src="js/systems/car-club.js?v=2026.12.26-35"></script>
+<script src="js/systems/one-copy.js?v=2026.12.26-35"></script>
+<script src="js/systems/phone-messages.js?v=2026.12.26-35"></script>
+<script src="js/systems/special-cars.js?v=2026.12.26-35"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -319,14 +321,14 @@ function carById(id){return CARS.find(c=>c.id===id)}
    is never saved half-done: the game stays as it was before it started. Unchanged games are not rewritten, so an old
    background tab cannot overwrite newer progress. */
 let autosaveTimer=null,autosaveLast=null,autosaveOn=false;
-function autosaveBlocked(){return !autosaveOn||restoringState||watchRaceActive||!!(liveRun&&!liveRun.finished)||!!(yyRun&&!yyRun.finished)||!!(dynoSession&&dynoSession.running)}
+function autosaveBlocked(){return !autosaveOn||copyStale()||restoringState||watchRaceActive||!!(liveRun&&!liveRun.finished)||!!(yyRun&&!yyRun.finished)||!!(dynoSession&&dynoSession.running)}
 function scheduleAutosave(){if(autosaveOn&&autosaveTimer===null)autosaveTimer=setTimeout(()=>{autosaveTimer=null;autosaveNow()},0)}
 function autosaveNow(){if(autosaveBlocked())return false;let data=JSON.stringify(state);if(data===autosaveLast)return false;let note=document.getElementById('autosaveNote');
   try{localStorage.setItem('qmb_mvp_save',data)}catch(err){console.warn('Autosave failed',err);let warn='<b class="badText">This device could not save your game.</b> Free up some storage, or sync online from Settings.',bar=document.getElementById('saveAlert');if(note)note.innerHTML=warn;if(bar){bar.innerHTML=warn;bar.hidden=false}return false}
   let bar=document.getElementById('saveAlert');if(bar)bar.hidden=true;if(note)note.textContent=AUTOSAVE_NOTE;autosaveLast=data;return true}
 const AUTOSAVE_NOTE='Saves automatically on this device.';
 // Started after the saved game has loaded, so nothing is written before then.
-function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true}
+function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true;copyWatch();careerCars=careerCarKey()}
 function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span>${AVALON.trial||KARTS.trial?'<span class="pill"><b>Test drive</b></span>':`<span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span>`}<span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
@@ -1665,22 +1667,41 @@ function social(){
 }
 async function callQmbApi(payload,options={}){let res=await fetch(QMB_API_URL,{method:'POST',headers:{'Content-Type':'application/json','apikey':QMB_PUBLISHABLE_KEY},body:JSON.stringify(payload),keepalive:Boolean(options.keepalive)});let data=await res.json();if(!res.ok)throw new Error(data.error||'Multiplayer request failed.');return data}
 function publicStatsSnapshot(){let car=state.car;if(car)calculateBuildEffects(car);return {day:state.day,money:state.money,respect:state.respect,car:car?{name:car.name,power:car.power,weight:car.weight,reliability:car.reliability,drive:car.drive,trans:car.trans,bestET:car.bestET,wins:car.wins||0,mods:Array.isArray(car.mods)?car.mods.slice(-12):[],modSpend:car.modSpend||0}:null}}
-async function syncPublicStats(force=false,keepalive=false){let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode||!socialData)return false;let stats=publicStatsSnapshot(),signature=JSON.stringify(stats),now=Date.now();if(!force&&signature===lastStatsSignature&&now-lastStatsSyncAt<300000)return false;try{await callQmbApi({action:'syncStats',recoveryCode,stats},{keepalive});lastStatsSignature=signature;lastStatsSyncAt=now;return true}catch{return false}}
-function scheduleStatsSync(){if(!socialData||!localStorage.getItem(QMB_RECOVERY_STORAGE))return;clearTimeout(statsSyncDelay);statsSyncDelay=setTimeout(()=>syncPublicStats(false),5000)}
+async function syncPublicStats(force=false,keepalive=false){if(copyStale())return false;let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode||!socialData)return false;let stats=publicStatsSnapshot(),signature=JSON.stringify(stats),now=Date.now();if(!force&&signature===lastStatsSignature&&now-lastStatsSyncAt<300000)return false;try{await callQmbApi({action:'syncStats',recoveryCode,stats},{keepalive});lastStatsSignature=signature;lastStatsSyncAt=now;return true}catch{return false}}
+function scheduleStatsSync(){if(!socialData||!localStorage.getItem(QMB_RECOVERY_STORAGE))return;clearTimeout(statsSyncDelay);statsSyncDelay=setTimeout(()=>{syncPublicStats(false);careerSaveCars()},5000)}
+// The whole career goes online after a race. Buying or selling a car counts too, or the online copy would be missing it.
+let careerCars='';
+function careerCarKey(){return (state.owned||[]).map(c=>c.uid).join()}
+function careerSaveCars(){if(careerCarKey()!==careerCars&&!autosaveBlocked())cloudSave(false)}
 async function refreshCompetitiveData(){if(!socialData)return;await syncPublicStats(false);if(state.screen==='social'&&!clubGarage&&Date.now()-clubAskedAt>=30000)await clubRefresh()}
 async function refreshPresence(){try{let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE)||'';let data=await callQmbApi({action:'presence',recoveryCode});onlineCount=Math.max(0,Number(data.online)||0);topStats()}catch{}}
-async function socialRequest(payload){let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode){socialError='Create or recover an anonymous garage first.';renderSocialPanel();return null}socialBusy=true;socialError='';renderSocialPanel();try{let data=await callQmbApi({...payload,recoveryCode});socialData=data;socialError='';return data}catch(err){socialError=err&&err.message?err.message:'Multiplayer request failed.';if(String(socialError).includes('recovery code'))socialData=null;return null}finally{socialBusy=false;renderSocialPanel();if(state.screen==='social'){document.getElementById('screen').innerHTML=social()}}}
+async function socialRequest(payload){let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode){socialError='Create or recover an anonymous garage first.';renderSocialPanel();return null}socialBusy=true;socialError='';renderSocialPanel();try{let data=await callQmbApi({...payload,recoveryCode});if(localStorage.getItem(QMB_RECOVERY_STORAGE)!==recoveryCode)return null;socialData=data;socialError='';return data}catch(err){socialError=err&&err.message?err.message:'Multiplayer request failed.';if(String(socialError).includes('recovery code'))socialData=null;return null}finally{socialBusy=false;renderSocialPanel();if(state.screen==='social'){document.getElementById('screen').innerHTML=social()}}}
 async function initSocial(){let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE),invite=new URLSearchParams(location.search).get('invite');if(!recoveryCode){if(invite){state.screen='social';render()}else renderSocialPanel();return}let data=await socialRequest({action:'getSocial'});if(data){if(state.badgeHistory&&state.badgeHistory.pendingRemoteSync)await cloudSave(false);syncPublicStats(true);paddockRefresh(true);if(invite){await socialRequest({action:'acceptInvite',code:invite});history.replaceState({},'',location.pathname)}}}
 async function createAnonymousGarage(){if(localStorage.getItem(QMB_RECOVERY_STORAGE)&&!confirm('This device already has a recovery code. Create a different garage?'))return;socialBusy=true;renderSocialPanel();try{let inviteCode=new URLSearchParams(location.search).get('invite')||'';let data=await callQmbApi({action:'createAccount',inviteCode});localStorage.setItem(QMB_RECOVERY_STORAGE,data.recoveryCode);clubReset();socialData=data.social;socialError='';history.replaceState({},'',location.pathname);try{await navigator.clipboard.writeText(data.recoveryCode)}catch{}prompt('Your garage is ready. Copy this recovery code now and keep it private:',data.recoveryCode);await cloudSave(false);render()}catch(err){socialError=err&&err.message?err.message:'Could not create a garage.'}finally{socialBusy=false;renderSocialPanel();if(state.screen==='social')document.getElementById('screen').innerHTML=social()}}
-function applyCloudCareer(){whileRestoring(()=>{state=migrateGameState(mergeBadgeCareer(clone(socialData.save.state),state));localStorage.setItem('qmb_mvp_save',JSON.stringify(state));log('Cloud career loaded.','event',['Online sync']);render()})}
-// After a recovery code is accepted, the online career must be loaded (or knowingly replaced) before anything syncs:
-// otherwise the next automatic sync would upload this device's new game over it.
+// Trophies earned on this device are only added when it is the same career, not when switching to another garage.
+function applyCloudCareer(sameCareer=true){whileRestoring(()=>{let saved=clone(socialData.save.state);state=migrateGameState(sameCareer?mergeBadgeCareer(saved,state):saved);careerCars=careerCarKey();localStorage.setItem('qmb_mvp_save',JSON.stringify(state));log('Cloud career loaded.','event',['Online sync']);render()})}
+// Entering a recovery code. If both this device and that garage have a career, the player picks one before anything changes, so neither is replaced by accident.
 function untouchedGame(){return !(state.owned||[]).length&&!state.lastRace&&!state.lastEvent&&state.day<=1}
-function resolveRecoveredCareer(){let saved=socialData&&socialData.save&&socialData.save.state;if(!saved)return;
-  if(untouchedGame()||confirm(`Load your online career (Day ${Number(saved.day)||1}) onto this device?\n\nOK replaces the game on this device. Cancel keeps this device's game, and it will replace your online career the next time it syncs.`))applyCloudCareer()}
-async function recoverGarage(){let code=prompt('Paste your Quarter Mile Builder recovery code:');if(!code)return;code=code.trim().toUpperCase();try{let data=await callQmbApi({action:'login',recoveryCode:code});if(!data.save)data={...data,...await callQmbApi({action:'getSocial',recoveryCode:code})};localStorage.setItem(QMB_RECOVERY_STORAGE,code);clubReset();socialData=data;socialError='';resolveRecoveredCareer();let invite=new URLSearchParams(location.search).get('invite');if(invite)await socialRequest({action:'acceptInvite',code:invite});history.replaceState({},'',location.pathname);render()}catch(err){alert(err&&err.message?err.message:'That recovery code could not be used.')}}
-async function cloudSave(notify=false){if(socialData&&socialData.save&&socialData.save.state)state=migrateGameState(mergeBadgeCareer(state,socialData.save.state));let pending=state.badgeHistory&&state.badgeHistory.pendingRemoteSync,recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode){localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(notify)alert('Local backup saved. Create an anonymous garage to sync online.');return}if(pending){try{let latest=await callQmbApi({action:'getSocial',recoveryCode});if(latest&&latest.save&&latest.save.state)state=migrateGameState(mergeBadgeCareer(state,latest.save.state));if(latest)socialData={...socialData,...latest}}catch{localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(notify)alert('Local backup saved. Badge sync will retry when the paddock connection returns.');return false}}if(state.badgeHistory)state.badgeHistory.pendingRemoteSync=false;localStorage.setItem('qmb_mvp_save',JSON.stringify(state));let data=await socialRequest({action:'save',state});if(!data&&state.badgeHistory){state.badgeHistory.pendingRemoteSync=pending;localStorage.setItem('qmb_mvp_save',JSON.stringify(state))}if(notify)alert(data?'Career synced to the cloud.':socialError);return !!data}
-async function cloudLoad(){if(!socialData||!socialData.save||!socialData.save.state)return alert('No cloud career found.');if(!confirm('Load your cloud career and replace the current local session?'))return;applyCloudCareer()}
+function careerLine(s){let c=s&&s.car&&carById(s.car.id);return `Day ${Number(s&&s.day)||1} · ${fmt(Number(s&&s.money)||0)} · ${c?c.name:'no car'}`}
+let careerPick=null;
+async function recoverGarage(){let code=prompt('Paste your recovery code:');if(!code||copyStale())return;code=code.trim().toUpperCase();
+  try{let data=await callQmbApi({action:'login',recoveryCode:code});if(!data.save)data={...data,...await callQmbApi({action:'getSocial',recoveryCode:code})};
+    let saved=!!(data.save&&data.save.state);if(!saved||untouchedGame())return await enterGarage(code,data,saved);
+    let old=localStorage.getItem(QMB_RECOVERY_STORAGE);careerPick={code,data,same:old===code,old:old&&socialData?socialData.profile.displayName:''};careerChoose()}
+  catch(err){alert(err&&err.message?err.message:'That recovery code could not be used.')}}
+function careerSheet(title,body,buttons){openSheet(`<div class="settingsHead"><h2 id="carSheetTitle">${title}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close, change nothing" autofocus>×</button></div>${body}<div class="adDo">${buttons}</div>`)}
+function careerChoose(problem=''){let p=careerPick,name=esc(p.data.profile.displayName);
+  careerSheet('Which career?',`<dl class="carSpecs"><div><dt>${name}, online</dt><dd>${esc(careerLine(p.data.save.state))}</dd></div><div><dt>On this device</dt><dd>${esc(careerLine(state))}</dd></div></dl><p class="small ${problem?'warning':'muted'}">${problem||(p.same?'Loading replaces the game on this device.':p.old?`The game on this device is saved to ${esc(p.old)}\u2019s garage first.`:'The game on this device isn\u2019t saved online. Loading replaces it for good.')}</p>`,
+    `<button class="btn secondary" onclick="careerKeep()">Keep this device\u2019s</button><button class="btn" onclick="careerLoad(${problem?'true':'false'})">Load ${name}\u2019s</button>`)}
+function careerKeep(){let p=careerPick,name=esc(p.data.profile.displayName);careerSheet(`Replace ${name}\u2019s career?`,`<p>${name}\u2019s online career, ${esc(careerLine(p.data.save.state))}, will be gone for good.</p>`,`<button class="btn secondary" onclick="careerChoose()">Go back</button><button class="btn" onclick="careerReplace()">Replace it</button>`)}
+async function careerLoad(anyway=false){let p=careerPick;if(!p)return;careerPick=null;if(!p.same&&p.old&&!anyway&&!await cloudSave(false)){careerPick=p;return careerChoose(`This device\u2019s game could not be saved online first. Loading now replaces it for good.`)}
+  closeCarSheet();await enterGarage(p.code,p.data,true,p.same)}
+async function careerReplace(){let p=careerPick;if(!p)return;careerPick=null;closeCarSheet();await enterGarage(p.code,p.data,false,p.same)}
+async function enterGarage(code,data,load,same=false){if(copyStale())return;let replacing=!load&&data.save;if(!same)localStorage.removeItem(STORY_OUTBOX);localStorage.setItem(QMB_RECOVERY_STORAGE,code);clubReset();socialData=replacing?{...data,save:null}:data;socialError='';
+  if(load)applyCloudCareer(same);else if(replacing)await cloudSave(false);
+  let invite=new URLSearchParams(location.search).get('invite');if(invite)await socialRequest({action:'acceptInvite',code:invite});history.replaceState({},'',location.pathname);render()}
+async function cloudSave(notify=false){if(copyStale())return false;if(socialData&&socialData.save&&socialData.save.state)state=migrateGameState(mergeBadgeCareer(state,socialData.save.state));let pending=state.badgeHistory&&state.badgeHistory.pendingRemoteSync,recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode){localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(notify)alert('Local backup saved. Create an anonymous garage to sync online.');return}if(pending){try{let latest=await callQmbApi({action:'getSocial',recoveryCode});if(latest&&latest.save&&latest.save.state)state=migrateGameState(mergeBadgeCareer(state,latest.save.state));if(latest)socialData={...socialData,...latest}}catch{localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(notify)alert('Local backup saved. Badge sync will retry when the paddock connection returns.');return false}}if(state.badgeHistory)state.badgeHistory.pendingRemoteSync=false;localStorage.setItem('qmb_mvp_save',JSON.stringify(state));let cars=careerCarKey(),data=await socialRequest({action:'save',state});if(data)careerCars=cars;if(!data&&state.badgeHistory){state.badgeHistory.pendingRemoteSync=pending;localStorage.setItem('qmb_mvp_save',JSON.stringify(state))}if(notify)alert(data?'Career synced to the cloud.':socialError);return !!data}
+async function cloudLoad(){if(!socialData||!socialData.save||!socialData.save.state)return alert('No cloud career found.');if(!confirm(`Load your online career?\n\nOnline: ${careerLine(socialData.save.state)}\nHere: ${careerLine(state)}\n\nThe game on this device will be replaced.`))return;applyCloudCareer()}
 async function addFriend(){let input=document.getElementById('friendCodeInput');let code=input?input.value:'';let data=await socialRequest({action:'addFriend',code});if(data){alert('Friend added. Their progress now appears here.');render()}}
 async function renameDriver(){let current=socialData&&socialData.profile?socialData.profile.displayName:'Driver';let displayName=prompt('Choose a public driver name (2-30 characters):',current);if(displayName===null)return;let data=await socialRequest({action:'profile',displayName});if(data)render()}
 async function copyRecoveryCode(){let code=localStorage.getItem(QMB_RECOVERY_STORAGE)||'';if(!code)return;try{await navigator.clipboard.writeText(code);alert('Recovery code copied. Keep it private.')}catch{prompt('Copy this recovery code and keep it private:',code)}}

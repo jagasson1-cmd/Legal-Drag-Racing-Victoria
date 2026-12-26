@@ -117,12 +117,13 @@ for (const seed of [2, 9, 31]) {
     const sent = ctx.requests.filter(r => r.body.action === 'save');
     assert.ok(sent.length && sent.every(r => r.body.state.day === 42), 'the sync sends the recovered career');
   }
-  // A device with its own progress is asked, and Cancel keeps it.
+  // A device with its own progress is asked first, and closing the question changes nothing. The choices are covered in qmb-one-copy.
   const busy = atEvent(8);
   const reply = { profile: { displayName: 'T', friendCode: 'T' }, save };
   busy.context.fetch = async () => ({ ok: true, json: async () => reply });
-  busy.evaluate("prompt=()=>'QMB-X';globalThis.asked='';confirm=m=>{asked=m;return false}");
+  busy.evaluate("prompt=()=>'QMB-X';globalThis.asked='';openSheet=h=>{asked=h}");
+  const was = busy.evaluate('JSON.stringify([state.day,state.money,state.owned.length])');
   await busy.evaluate('recoverGarage()');
-  assert.match(busy.evaluate('asked'), /Day 42/); assert.notEqual(busy.evaluate('state.day'), 42);
+  assert.match(busy.evaluate('asked'), /Day 42/); assert.equal(busy.evaluate('JSON.stringify([state.day,state.money,state.owned.length])'), was); assert.equal(busy.evaluate('localStorage.getItem(QMB_RECOVERY_STORAGE)'), null);
   console.log('qmb-race-again: ok');
 })().catch(e => { console.error(e); process.exit(1); });
