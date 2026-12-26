@@ -219,6 +219,12 @@ Deno.serve(async (request) => {
     // Only does anything for the people testing, before this is switched on for everyone.
     if (payload.action === "phoneTest") return json({ sent: await message(id, "test") });
 
+    if (payload.action === "ladder") {
+      const { data, error } = await db.rpc("qmb_paddock_ladder", { p_account: id });
+      if (error) throw error;
+      return json({ ladder: data ?? [] });
+    }
+
     if (payload.action === "callOut") {
       const rivalId = String(payload.rivalId ?? "");
       if (!uuid.test(rivalId) || rivalId === id) return json({ error: "Pick another driver." }, 400);
