@@ -4,7 +4,7 @@ const { makeGameContext } = require('./helpers/game-context');
 
 // Fair opponents: power limits by type of car, difficulty from the cars an event attracts, and rare sleepers with honest clues.
 const json = (ctx, code) => JSON.parse(ctx.evaluate(`JSON.stringify(${code})`));
-const field = (respect, id, n = 34, nights = 60, seed = 9) => { const ctx = makeGameContext({ seed }); return json(ctx, `(()=>{state.respect=${respect};let out=[];for(let k=0;k<${nights};k++)for(const o of makeOpponents(${n},eventById('${id}')))out.push({id:o.id,cls:npcCarClass(carById(o.id)),x:o.power/carById(o.id).power,mods:o.mods,visible:o.visible,w:o.weight-carById(o.id).weight,pi:perfIndex({...carById(o.id),grip:carById(o.id).baseGrip}),et:simulate(o,null,true).et});return out})()`); };
+const field = (respect, id, n = 34, nights = 60, seed = 9) => { const ctx = makeGameContext({ seed }); return json(ctx, `(()=>{state.respect=${respect};let out=[];for(let k=0;k<${nights};k++)for(const o of makeOpponents(${n},eventById('${id}')))out.push({id:o.id,built:!!o.built,label:o.label,stages:o.built?o.upgradeStages:null,cls:npcCarClass(carById(o.id)),x:o.power/carById(o.id).power,mods:o.mods,visible:o.visible,w:o.weight-carById(o.id).weight,pi:perfIndex({...carById(o.id),grip:carById(o.id).baseGrip}),et:simulate(o,null,true).et});return out})()`); };
 const isSleeper = o => o.mods.includes('Turbo conversion');
 const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
 
@@ -22,7 +22,7 @@ const LIMIT = { heavy4wd: 1.15, economy: 1.15, ordinary: 1.3, quick: 1.5 };
 const events = json(ctx, 'EVENT_CALENDAR.map(e=>e.id)'), pace = [], quickness = [];
 for (const id of events) {
   const f = field(100, id, 60, 60);
-  for (const o of f.filter(o => !isSleeper(o))) assert.ok(o.x >= 0.9 - 1e-9 && o.x <= LIMIT[o.cls] + 1e-9, `${id} ${o.id}: ${o.x.toFixed(3)}x stock is within its limit`);
+  for (const o of f.filter(o => !isSleeper(o) && !o.built)) assert.ok(o.x >= 0.9 - 1e-9 && o.x <= LIMIT[o.cls] + 1e-9, `${id} ${o.id}: ${o.x.toFixed(3)}x stock is within its limit`);
   pace.push(mean(f.map(o => o.pi))); quickness.push(mean(f.map(o => o.et)));
 }
 for (let i = 1; i < events.length; i++) { assert.ok(pace[i] > pace[i - 1], `${events[i]} attracts quicker cars than ${events[i - 1]}`); assert.ok(quickness[i] < quickness[i - 1], `${events[i]} is a quicker field than ${events[i - 1]}`); }
@@ -40,4 +40,17 @@ assert.ok(Math.min(...heath.filter(o => o.id === 'gu' && !isSleeper(o)).map(o =>
 // Every weighted pick is one random draw and can return any car in the pool.
 const picks = json(makeGameContext({ seed: 3 }), `(()=>{let pool=CARS.filter(c=>c.price<34000),before=Math.calls,seen=new Set();for(let i=0;i<20000;i++)seen.add(pickFieldCar(pool,2).id);return {draws:Math.calls-before,seen:seen.size,pool:pool.length}})()`);
 assert.equal(picks.draws, 20000); assert.equal(picks.seen, picks.pool);
+
+// Built cars and dearer cars: only where the event says so, using real parts, and never at the local tracks.
+const settings = Object.fromEntries(json(ctx, 'EVENT_CALENDAR.map(e=>[e.id,{cap:e.priceCap||34000,built:e.built||null}])')), price = Object.fromEntries(json(ctx, 'CARS.map(c=>[c.id,c.price])')), top = json(ctx, 'Object.fromEntries(Object.entries(UPGRADE_PATHS).map(([k,p])=>[k,p.stages.length-1]))');
+for (const id of ['heathcote_legal', 'calder_test', 'mildura_regional']) assert.deepEqual(settings[id], { cap: 34000, built: null }, id);
+for (const id of events) {
+  const f = field(0, id, 60, 80), built = f.filter(o => o.built), chance = q => { const g = f.filter(o => (o.cls === 'quick') === q); return g.filter(o => o.built).length / g.length; }, want = settings[id].built;
+  assert.ok(f.every(o => price[o.id] < settings[id].cap), `${id} keeps to its price limit`);
+  if (!want) { assert.equal(built.length, 0); continue; }
+  assert.ok(Math.abs(chance(true) - want.quick) < .05 && Math.abs(chance(false) - want.quick / 3) < .05, `${id}: built ${chance(true).toFixed(2)} of quick cars, ${chance(false).toFixed(2)} of others`);
+  assert.ok(f.some(o => price[o.id] >= 34000), `${id} draws dearer cars`);
+  for (const o of built) { assert.equal(o.label, 'built car'); assert.match(o.visible, /^built car, /); for (const k in top) assert.ok(Number.isInteger(o.stages[k]) && o.stages[k] >= 0 && o.stages[k] <= top[k], `${id} ${k}`); }
+}
+assert.deepEqual(field(0, 'sydney_challenge', 34, 5), field(400, 'sydney_challenge', 34, 5), 'built rivals do not depend on Respect either');
 console.log('qmb-fair-opponents: ok');

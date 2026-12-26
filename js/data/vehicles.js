@@ -1011,7 +1011,7 @@ CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2
 // The lightest cars have less interior to strip, so each weight reduction step takes only this share of its usual kilos.
 const STRIP_SHARE={barinasb:.75,beetle1600:.75,excelx3:.85};
 // How common a car is at events: 1 is ordinary, 2 turns up twice as often, .25 a quarter as often. Cars not listed are 1.
-// Cars from $34,000 stay out of the ordinary field whatever this says.
+// Cars from $34,000 only join the field at events with a higher `priceCap` (js/data/events.js).
 const CAR_TURNOUT={
   excelx3:2.2,barinasb:1.6,laserkj:1.6,pulsarn15:1.6,camrysxv20:1.6,magnatj:1.8,hilux2wd:1,beetle1600:.8,
   corolla:1.6,civic:1.4,lancer:1.6,mx5:1.2,golfgti:1.2,wrx:1.4,silvia:1.3,
@@ -1021,7 +1021,8 @@ const CAR_TURNOUT={
   lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5,
   g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6,
   s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3,
-  datsun1600:.6,interceptor:.3,tr7:.4,mgb:.5,roversd1:.4,toyota2000gt:.1,mazda929:.4
+  datsun1600:.6,interceptor:.3,tr7:.4,mgb:.5,roversd1:.4,toyota2000gt:.05,mazda929:.4,
+  m5:.5,audirs4b7:.5,vlturbo:.4,toranaslr5000:.1,chargere49:.08,xyfalcongt:.1
 };
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},

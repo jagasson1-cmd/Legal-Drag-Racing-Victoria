@@ -60,9 +60,11 @@ assert.equal(new Set(actual.arrival.drivers).size, actual.arrival.drivers.length
 assert.equal(actual.arrival.networkRequests, 0, 'no network requests without a recovery code');
 
 // ---------- Draw structure: 7 to 10 draws per opponent, one for the night size, none for call-ups ----------
+// Events with built rivals draw once more per opponent, and a built car draws for each upgrade path.
+const builtEvents = new Set(['state_grudge', 'bend_open', 'sydney_challenge']);
 for (const [id, e] of Object.entries(actual.events)) {
   const n = e.field.length;
-  assert.ok(e.draws.makeOpponents >= 7 * n && e.draws.makeOpponents <= 10 * n, `${id}: ${e.draws.makeOpponents} draws for ${n} opponents`);
+  assert.ok(e.draws.makeOpponents >= 7 * n && e.draws.makeOpponents <= (builtEvents.has(id) ? 16 : 10) * n, `${id}: ${e.draws.makeOpponents} draws for ${n} opponents`);
   assert.equal(e.draws.eventProfile, 1, `${id}: eventProfile draws once`);
   assert.equal(e.draws.pickRaceSlotsNoCar + e.draws.pickRaceSlotsWithCar, 0, `${id}: call-up selection draws nothing`);
   assert.equal(e.draws.shuffle10, 9, `${id}: shuffling n indexes draws n-1 times`);

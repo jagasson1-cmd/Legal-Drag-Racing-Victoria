@@ -199,7 +199,7 @@ Car IDs are permanent and lowercase unless the repository establishes a stricter
 
 Vehicle behaviour may be distributed across `CARS`, `TECH_DATA`, optional `STALL_RPM`, upgrade data, physics logic, opponent selection, market logic, and display code. Inspect all relevant sources before adding or changing a vehicle.
 
-Preserve established invariants, including the current rule that cars priced at `$34,000` or above are excluded from ordinary opponent selection unless a task explicitly changes that rule.
+Preserve established invariants, including the current rule that cars priced at `$34,000` or above are excluded from ordinary opponent selection, except at events with their own `priceCap` in `js/data/events.js`, unless a task explicitly changes that rule.
 
 When changing vehicle data, verify as applicable:
 
