@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-25">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-25">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-26">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-26">
 </head>
 <body>
 <header>
@@ -71,22 +71,22 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-25"></script>
-<script src="js/data/events.js?v=2026.12.26-25"></script>
-<script src="js/data/names.js?v=2026.12.26-25"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-25"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-25"></script>
-<script src="js/data/buyers.js?v=2026.12.26-25"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-25"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-25"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-25"></script>
-<script src="js/systems/audio.js?v=2026.12.26-25"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-25"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-25"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-25"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-25"></script>
-<script src="js/systems/karts.js?v=2026.12.26-25"></script>
-<script src="js/systems/paddock.js?v=2026.12.26-25"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-26"></script>
+<script src="js/data/events.js?v=2026.12.26-26"></script>
+<script src="js/data/names.js?v=2026.12.26-26"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-26"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-26"></script>
+<script src="js/data/buyers.js?v=2026.12.26-26"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-26"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-26"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-26"></script>
+<script src="js/systems/audio.js?v=2026.12.26-26"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-26"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-26"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-26"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-26"></script>
+<script src="js/systems/karts.js?v=2026.12.26-26"></script>
+<script src="js/systems/paddock.js?v=2026.12.26-26"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -521,12 +521,12 @@ function dismissMarketOutcome(id){let n=(state.notifications||[]).find(x=>x&&x.i
 function createGuidanceNotification(id){let def=GUIDANCE_DEFS[id];if(!def||!state.guidance||state.guidance.created[id])return;state.guidance.created[id]=true;state.notifications.push({id:'guidance_'+id,type:'guidance',title:def.title,message:def.message,createdDay:state.day,dismissed:false});}
 // First-steps guidance stops being offered once the player has already taken that step.
 function staleGuidance(n){return (n.id==='guidance_welcome'&&(state.owned||[]).length>0)||(n.id==='guidance_firstCar'&&!!state.lastRace)}
-function pendingGuidanceNotification(){let atAvalon=state.screen==='avalon'&&avSession(),onSellTab=state.screen==='classifieds'&&tradingPostTab==='sell';let notes=(state.notifications||[]).filter(n=>n&&!n.dismissed&&!staleGuidance(n)&&(n.type==='guidance'||(n.type==='badge'&&!atAvalon)||n.type==='special'||n.type==='daily'||(n.type==='buyerNews'&&n.delivered)||(n.type==='market'&&['walked','sold','soldAfterEvent'].includes(n.outcome)&&!onSellTab)));return notes.find(n=>n.type==='special')||notes.find(n=>n.type==='market')||notes.find(n=>n.type==='buyerNews')||notes[0]||null}
+function pendingGuidanceNotification(){let atAvalon=state.screen==='avalon'&&avSession(),onSellTab=state.screen==='classifieds'&&tradingPostTab==='sell';let notes=(state.notifications||[]).filter(n=>n&&!n.dismissed&&!staleGuidance(n)&&(n.type==='guidance'||(n.type==='badge'&&!atAvalon)||n.type==='special'||n.type==='daily'||(n.type==='buyerNews'&&n.delivered)||(n.type==='market'&&['walked','sold','soldAfterEvent'].includes(n.outcome)&&!onSellTab)));return notes.find(n=>n.type==='special')||notes.find(n=>n.type==='market')||notes.find(n=>n.type==='buyerNews')||paddockMessage()||notes[0]||null}
 // A finished briefing is announced on one screen only; after that the dot on Start Line carries it.
 let dailyNoteAt=null;
-function updateGuidanceNotification(){let toast=document.getElementById('guidanceToast'),note=pendingGuidanceNotification();if(!toast)return;if(note&&note.type==='daily'&&!raceFocus){let at=dailyNoteAt;if(at&&at.id===note.id&&at.screen!==state.screen){note.dismissed=true;note=pendingGuidanceNotification()}else dailyNoteAt={id:note.id,screen:state.screen}}if(!note||raceFocus){toast.classList.remove('show');return;}let title=document.getElementById('guidanceToastTitle'),message=document.getElementById('guidanceToastMessage'),icon=document.getElementById('guidanceToastIcon');if(title)title.textContent=note.title;if(message)message.textContent=note.message;if(icon)icon.textContent=note.icon||(note.type==='badge'?'🏆':note.type==='special'?'✉':'i');toast.style.cursor=(note.type==='badge'||note.type==='special'||note.type==='daily')?'pointer':'default';toast.classList.add('show')}
-function openPendingNotification(){let note=pendingGuidanceNotification();if(!note)return;if(note.type==='badge'){note.dismissed=true;show('badges');cloudSave(false)}else if(note.event==='avalon'){note.dismissed=true;avOpenInvitation();cloudSave(false)}else if(note.type==='special'){note.dismissed=true;let y=youYangsState();y.invitationShown=true;state.screen='youYangs';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(yyNeedsIntroJourney())yyStartJourney();else render();cloudSave(false)}else if(note.type==='daily'){note.dismissed=true;state.screen='home';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));render()}else if(note.type==='market'){show('market')}}
-function dismissGuidanceNotification(event){if(event)event.stopPropagation();let note=pendingGuidanceNotification();if(note)note.dismissed=true;updateGuidanceNotification();cloudSave(false)}
+function updateGuidanceNotification(){let toast=document.getElementById('guidanceToast'),note=pendingGuidanceNotification();if(!toast)return;if(note&&note.type==='daily'&&!raceFocus){let at=dailyNoteAt;if(at&&at.id===note.id&&at.screen!==state.screen){note.dismissed=true;note=pendingGuidanceNotification()}else dailyNoteAt={id:note.id,screen:state.screen}}if(!note||raceFocus){toast.classList.remove('show');return;}let title=document.getElementById('guidanceToastTitle'),message=document.getElementById('guidanceToastMessage'),icon=document.getElementById('guidanceToastIcon');if(title)title.textContent=note.title;if(message)message.textContent=note.message;if(icon)icon.textContent=note.icon||(note.type==='badge'?'🏆':note.type==='special'?'✉':'i');toast.style.cursor=(note.type==='badge'||note.type==='special'||note.type==='daily'||note.type==='paddock')?'pointer':'default';toast.classList.add('show')}
+function openPendingNotification(){let note=pendingGuidanceNotification();if(!note)return;if(note.type==='paddock')paddockOpenNews(note);else if(note.type==='badge'){note.dismissed=true;show('badges');cloudSave(false)}else if(note.event==='avalon'){note.dismissed=true;avOpenInvitation();cloudSave(false)}else if(note.type==='special'){note.dismissed=true;let y=youYangsState();y.invitationShown=true;state.screen='youYangs';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(yyNeedsIntroJourney())yyStartJourney();else render();cloudSave(false)}else if(note.type==='daily'){note.dismissed=true;state.screen='home';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));render()}else if(note.type==='market'){show('market')}}
+function dismissGuidanceNotification(event){if(event)event.stopPropagation();let note=pendingGuidanceNotification();if(note&&note.type==='paddock'){paddockMarkRead(note);return updateGuidanceNotification()}if(note)note.dismissed=true;updateGuidanceNotification();cloudSave(false)}
 // Garage expansion scene (js/systems/garage-scene.js). garageCapacity is already saved, so a bay counts as new only when
 // capacity rises during this session: every load path replaces the state object, which resets the baseline. Each new bay
 // gets one garage_bay_N entry in the existing notifications list (the toast ignores this type), saved straight away, and

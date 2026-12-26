@@ -8,11 +8,20 @@ async function callPaddock(payload){let recoveryCode=localStorage.getItem(QMB_RE
   let res=await fetch(PADDOCK.url,{method:'POST',headers:{'Content-Type':'application/json','apikey':QMB_PUBLISHABLE_KEY},body:JSON.stringify({...payload,recoveryCode})}),data=await res.json();
   if(!res.ok)throw new Error(data.error||'The paddock is not answering.');return data}
 async function paddockRecordRace(race){try{return !!(await callPaddock({action:'recordRace',race})).recorded}catch{return false}}
-async function paddockRefresh(force=false){if(!socialData||(!force&&(state.screen!=='home'||document.hidden||Date.now()-paddockAskedAt<PADDOCK.staleMs)))return;
-  paddockAskedAt=Date.now();try{let data=await callPaddock({action:'news'}),next=Array.isArray(data.news)?data.news:[],changed=JSON.stringify(next)!==JSON.stringify(paddockNews);paddockNews=next;if(changed&&state.screen==='home'&&!raceFocus)render()}catch{}}
+async function paddockRefresh(force=false){if(!socialData||(!force&&(document.hidden||Date.now()-paddockAskedAt<PADDOCK.staleMs)))return;
+  paddockAskedAt=Date.now();try{let data=await callPaddock({action:'news'}),next=Array.isArray(data.news)?data.news:[],changed=JSON.stringify(next)!==JSON.stringify(paddockNews);paddockNews=next;if(changed&&!raceFocus)state.screen==='home'?render():updateGuidanceNotification()}catch{}}
 function paddockWhen(iso,now=new Date()){let d=new Date(iso),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),ago=Math.round((day(now)-day(d))/86400000);return ago<=0?'Today':ago===1?'Yesterday':d.toLocaleDateString('en-AU',{weekday:'long'})}
 // Anyone who has just gone quicker than you comes first, then the latest.
 function paddockLines(){return paddockNews.filter(n=>n&&Number(n.elapsed_time)>0&&n.ran_at).sort((a,b)=>(b.beat_you?1:0)-(a.beat_you?1:0)||new Date(b.ran_at)-new Date(a.ran_at)).slice(0,PADDOCK.shown)}
 function paddockNewsHtml(){let rows=socialData?paddockLines():[];if(!rows.length)return '';
-  return `<section class="card paddockCard" aria-label="Paddock news"><h2>Paddock news</h2><ul>${rows.map(n=>{let track=PADDOCK_TRACKS[n.event_id],tag=n.beat_you?'<span class="pill paddockBeat">Beat your best</span>':n.personal_best?'<span class="pill">New best</span>':'';
+  return `<section class="card paddockCard" id="paddockCard" tabindex="-1" aria-label="Paddock news"><h2>Paddock news</h2><ul>${rows.map(n=>{let track=PADDOCK_TRACKS[n.event_id],tag=n.beat_you?'<span class="pill paddockBeat">Beat your best</span>':n.personal_best?'<span class="pill">New best</span>':'';
     return `<li><span><b>${esc(n.driver)}</b> ran <b>${Number(n.elapsed_time).toFixed(2)}</b>${track?` at ${track}`:''}<small>${esc(n.car_name)} · ${paddockWhen(n.ran_at)}</small></span>${tag}</li>`}).join('')}</ul></section>`}
+// Being beaten also comes as an in-game message, once per driver per day. Which ones have been read is kept on this device, not in the save.
+const PADDOCK_READ='qmb_paddock_read';
+function paddockRead(){try{let a=JSON.parse(localStorage.getItem(PADDOCK_READ));return Array.isArray(a)?a:[]}catch{return []}}
+function paddockKey(n){return n.driver+'|'+new Date(n.ran_at).toLocaleDateString('en-CA')}
+function paddockMessage(){if(!socialData)return null;let read=new Set(paddockRead()),fresh=paddockNews.filter(n=>n&&n.beat_you&&n.ran_at&&!read.has(paddockKey(n)));if(!fresh.length)return null;
+  let n=fresh[0],track=PADDOCK_TRACKS[n.event_id],others=fresh.length-1;
+  return {type:'paddock',title:'Your best has been beaten',message:`${n.driver} ran ${Number(n.elapsed_time).toFixed(2)}${track?` at ${track}`:''}.${others?` ${others} other${others===1?'':'s'} got you too.`:''}`,icon:'🏁',keys:fresh.map(paddockKey)}}
+function paddockMarkRead(note){localStorage.setItem(PADDOCK_READ,JSON.stringify([...paddockRead(),...note.keys].slice(-40)))}
+function paddockOpenNews(note){paddockMarkRead(note);show('home');let card=document.getElementById('paddockCard');if(card){card.scrollIntoView({block:'center'});card.focus({preventScroll:true})}}

@@ -1,7 +1,7 @@
 {
- "version": "2026.12.26-25",
+ "version": "2026.12.26-26",
  "files": {
-  "css/base.css": "58f91d08fbe6dd03c945fe66e61cb302362fd12dabc913539b35b7b62c64d16d",
+  "css/base.css": "e3ee7847beb5b6fa8c8d64c9a2dcbee50e96c0d203aefd9f048865a46752bb77",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
   "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
@@ -25,6 +25,6 @@
   "js/systems/avalon-scene.js": "d215c81a62d9afd35d4e9ce52b9f445d683ad93de40252b38ddcd23b1e9794e3",
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
   "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54",
-  "js/systems/paddock.js": "7793990116e70dd85ee8f60bf537e923951765ffbd9e01e401ca3e84a20c2375"
+  "js/systems/paddock.js": "a7f9f01348e47e8609304bd243062f81b50dbec23ecc9737c23cfe756339abf5"
  }
 }
