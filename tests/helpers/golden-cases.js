@@ -155,7 +155,28 @@ function opponentCases() {
   return out;
 }
 
-const EXPECTED = { saves: path.join(FIXTURES, 'expected', 'saves.json'), cloud: path.join(FIXTURES, 'expected', 'cloud-save.json'), race: path.join(FIXTURES, 'expected', 'race-baseline.json'), opponents: path.join(FIXTURES, 'expected', 'opponent-generation.json') };
+// You Yangs runs from the gate to the saved result, through the game's own input and tick, at uneven frame times (some past
+// the 0.05 s cap). Slow, middle and quick cars, manual, manual-mode auto and D; one runs out of gears, one driver never shifts out of 2nd.
+const RUN_CASES = [['excelx3', 'manual', 'Manual'], ['corolla', 'auto', 'D'], ['wrx', 'manual', 'Manual'], ['falconxr6t', 'auto', 'D'], ['chargere49', 'manual', 'Manual'], ['m3', 'manual', 'Manual'], ['m3', 'manual', 'Manual', 2], ['m5', 'auto', 'Manual']];
+const RUN_FRAMES = [16.7, 8.3, 16.7, 33.4, 11.1, 70];
+function runCases() {
+  const out = {};
+  for (const [id, trans, mode, hold = 99] of RUN_CASES) {
+    const ctx = makeGameContext({ seed: 1 });
+    ctx.evaluate(`refreshListings();loadGame(false);(()=>{let c=makeOwned(carById('${id}'),'${trans}','${mode}');c.uid='run_car';state.owned=[c];state.car=c;state.activeCarId=c.uid;Object.assign(youYangsState(),{invited:true,introJourneyDone:true,visits:1,entered:true,entryCarId:c.uid,sessionStartDay:1})})()`);
+    for (const k of ['standingKilometre', 'highSpeed', 'acceleration']) {
+      ctx.clock.t += 1000;
+      ctx.evaluate(`yyPrepare('${k}');handleYouYangsInput()`);
+      const trace = JSON.parse(ctx.evaluate(`(()=>{let frames=${JSON.stringify(RUN_FRAMES)},t=performance.now(),trace=[],i=0;
+        while(yyRun&&i<20000){let r=yyRun;t+=frames[i%frames.length];yyTick(t);if(r.phase==='timed'&&!(r.car.trans==='auto'&&r.car.shiftMode==='D')&&r.gear<${hold}&&r.rpm>=shiftTarget(r.car)&&!(r.shiftPause>0))yyShift(r);if(i++%60===0)trace.push([r.elapsed,r.distance,r.speed,r.rpm,r.gear,r.accelG])}
+        return JSON.stringify({ticks:i,trace,result:youYangsState().lastResult})})()`));
+      out[[id, trans, mode, hold === 99 ? '' : `held in ${hold}`, k].filter(Boolean).join(' ')] = trace;
+    }
+  }
+  return out;
+}
+
+const EXPECTED = { saves: path.join(FIXTURES, 'expected', 'saves.json'), cloud: path.join(FIXTURES, 'expected', 'cloud-save.json'), race: path.join(FIXTURES, 'expected', 'race-baseline.json'), opponents: path.join(FIXTURES, 'expected', 'opponent-generation.json'), runs: path.join(FIXTURES, 'expected', 'you-yangs-runs.json') };
 const readExpected = key => JSON.parse(fs.readFileSync(EXPECTED[key], 'utf8'));
 
-module.exports = { SAVE_FIXTURES, RACE_CARS, OPPONENT_EVENTS, readInput, loadAndResave, saveCases, cloudCase, raceCases, opponentCases, EXPECTED, readExpected };
+module.exports = { SAVE_FIXTURES, RACE_CARS, OPPONENT_EVENTS, readInput, loadAndResave, saveCases, cloudCase, raceCases, opponentCases, runCases, EXPECTED, readExpected };
