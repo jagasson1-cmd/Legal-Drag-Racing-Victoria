@@ -42,7 +42,7 @@ function avCheckInvitation(){if(!AVALON.enabled)return;if(!BADGE_DEFINITIONS.ava
   if(a.session)return;
   if(a.invite){if(state.day>a.invite.lastDay)avCloseInvite(AVALON.missedDelay);else if(state.screen==='avalon')a.invite.seen=true;return}
   if(!AVALON.trial&&(state.day<a.nextInviteDay||a.invites&&avRaceNights()-a.nightsAtLast<AVALON.raceNights))return;
-  a.invites++;a.invite={sentDay:state.day,lastDay:state.day+AVALON.windowDays,seen:false};
+  a.invites++;if(a.invites===1&&!AVALON.trial)storyTell('avalon_invite');a.invite={sentDay:state.day,lastDay:state.day+AVALON.windowDays,seen:false};
   state.notifications.push({id:'avalon_invite_'+a.invites,type:'special',event:'avalon',title:'PRIVATE INVITATION',message:'Fox is opening the runway at Avalon.',icon:'✉',createdDay:state.day,dismissed:false})}
 function avOpenInvitation(){state.screen='avalon';render()}
 function avCalendarRow(){let a=AVALON.enabled?avState():null,i=a&&a.invite;if(!a||!(i||a.session||a.visits))return '';let left=i?i.lastDay-state.day:0,when=a.session?'Session open':!i?'':!i.seen?"You're invited":left===0?'Last day':left===1?'Until tomorrow':`${left} days left`;return `<button type="button" class="slimRow yyRow" onclick="show('avalon')"><span class="slimHead"><b>Avalon</b><span class="slimPrice price">${when}</span></span><span class="slimLine">${a.best?`Best ${a.best.time.toFixed(2)} s`:'By invitation'}</span></button>`}
@@ -73,7 +73,7 @@ function avFinishRun(){let r=yyRun,a=avState(),s=a&&a.session;if(!r)return;r.fin
   let c=r.car,f=r.finish||{time:null,speed:null},x={time:f.time,speed:f.speed,rival:r.rivalId,rivalTime:r.rivalTime},rec=a.carRecords[c.uid]||{carId:c.id,name:c.name,runs:0,best:null},was=a.best,wasCar=rec.best;
   s.results.push(x);rec.name=c.name;rec.runs=(Number(rec.runs)||0)+1;rec.lastDay=state.day;
   if(x.time!==null){let mark={time:x.time,speed:x.speed,day:state.day,power:Math.round(c.power),weight:Math.round(c.weight)};if(!wasCar||x.time<wasCar.time)rec.best=mark;if(!was||x.time<was.time)a.best={...mark,carUid:c.uid,carId:c.id,car:c.name}}
-  a.carRecords[c.uid]=rec;let whole=s.results.length===AVALON.runs&&s.results.every(y=>y&&Number.isFinite(y.time)),first=whole&&!a.completed;if(whole){if(first)s.plaque=true;a.completed++;a.mostWins=Math.max(a.mostWins,s.results.filter(avWon).length)}state.screen='avalon';avSave();
+  a.carRecords[c.uid]=rec;let whole=s.results.length===AVALON.runs&&s.results.every(y=>y&&Number.isFinite(y.time)),first=whole&&!a.completed;if(whole){if(first)s.plaque=true;a.completed++;let won=s.results.filter(avWon).length;if(won>=3&&won>a.mostWins)storyTell('avalon_'+won,c.id);a.mostWins=Math.max(a.mostWins,s.results.filter(avWon).length)}state.screen='avalon';avSave();
   log(`Standing mile at Avalon with ${c.name}: ${x.time===null?'no time':avTime(x)}.`,'race',[...(x.time===null?[]:[`${avSpeed(x)} at the line`]),`Runs left ${s.runsLeft}`]);
   if(x.time!==null)checkRelevantBadges('avalon_run',badgeCarContext(c,{time:x.time,beatJaguar:x.rival==='av_xj220'&&avWon(x),venue:'Avalon',detail:avTime(x)}));
   openSheet(avResultHtml(r,x,a.best!==was?'Your best yet':rec.best!==wasCar?'Best in this car':'',s.runsLeft,first))}

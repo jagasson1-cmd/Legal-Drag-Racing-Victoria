@@ -124,6 +124,17 @@ async function messageBeaten(account: string, race: number) {
   if (error) return console.error(error);
   for (const beaten of (data ?? []) as string[]) await message(beaten, "best");
 }
+// ---- Paddock stories (supabase/migrations/*_qmb_stories.sql) ----
+// The feats the game reports itself. The rest are worked out here from races and grudges.
+const told = /^(yangs_(invite|250|275|300|350)|avalon_(invite|3|4|5)|legend_(xyfalcongt|chargere49|toranaslr5000|r34gtr|r32gtr|toyota2000gt))$/;
+const carId = (value: unknown) => /^[a-z0-9_]{2,40}$/.test(String(value ?? "")) ? String(value) : null;
+// Like messages, a story that can't be read or written never gets in the way of anything else.
+async function story(name: string, args: Record<string, unknown>) {
+  const { data, error } = await db.rpc(name, args);
+  if (error) console.error(error);
+  return error ? null : data;
+}
+
 // Carries on after the player has had their answer.
 function later(work: Promise<unknown>) {
   (globalThis as unknown as { EdgeRuntime: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime.waitUntil(work);
@@ -163,6 +174,7 @@ Deno.serve(async (request) => {
       }).select("id").single();
       if (error) throw error;
       later(messageBeaten(id, saved.id));
+      later(story("qmb_story_race", { p_account: id, p_race: saved.id, p_car: carId(race.carId) }));
       return json({ recorded: true }, 201);
     }
 
@@ -170,7 +182,8 @@ Deno.serve(async (request) => {
       const { data, error } = await db.rpc("qmb_paddock_board", { p_account: id });
       if (error) throw error;
       const phone = await phoneOffer(id);
-      return json(phone ? { ...data, phone } : data);
+      const stories = await story("qmb_paddock_stories", { p_account: id });
+      return json({ ...data, ...(phone ? { phone } : {}), ...(stories?.length ? { stories } : {}) });
     }
 
     if (payload.action === "phoneOn") {
@@ -187,6 +200,14 @@ Deno.serve(async (request) => {
       });
       if (error) throw error;
       return data ? json({ on: true }) : json({ error: "Phone messages are not available yet." }, 403);
+    }
+
+    if (payload.action === "story") {
+      const code = String(payload.code ?? "");
+      if (!told.test(code)) return json({ error: "Unknown story." }, 400);
+      const { error } = await db.from("qmb_stories").insert({ account_id: id, code, car_id: carId(payload.carId) });
+      if (error && error.code !== "23505") throw error;
+      return json({ told: true });
     }
 
     if (payload.action === "phoneOff") {
@@ -267,7 +288,10 @@ Deno.serve(async (request) => {
         .eq("status", "open")
         .select("rival_id");
       if (error) throw error;
-      if (settled?.length) later(message(settled[0].rival_id, "grudge"));
+      if (settled?.length) {
+        later(message(settled[0].rival_id, "grudge"));
+        if (result === "won") later(story("qmb_story_grudge", { p_account: id }));
+      }
       return json({ settled: true });
     }
 
