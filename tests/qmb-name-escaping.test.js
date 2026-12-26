@@ -42,12 +42,13 @@ function renderAll(name) {
   ctx.evaluate("(()=>{const e=state.lastEvent;e.queueIndex=e.lineup.findIndex(x=>x.type==='player');goToMyRace();startLiveRace(currentLineupEntry().opponentIndex)})()");
   out.raceNight = get('screen');
   out.timingSlip = ctx.evaluate("raceNightSlip({et:13.1,trap:150,rt:.5},{et:13.4,trap:148,rt:.6},true,{result:'WIN',opponent:liveRun.rivalCar.name},'Summary')");
-  // Leaderboards, rival cards, the Social Garage screen and the side panel: player display names (already escaped).
+  // The ladder, a driver's sheet, the Your garage page and the side panel: player display names (already escaped).
   const row = { display_name: name, money: 1000, best_et: 13.2, car_name: 'Holden Commodore', power: 200, respect: 10, wins: 2, mods_count: 1, mods_summary: ['Intake'], day: 3, updated_at: '2026-01-01T00:00:00Z' };
   ctx.evaluate(`socialData={profile:{displayName:${JSON.stringify(name)},friendCode:'ABC123'},friends:[${JSON.stringify(row)}],leaderboards:{friends:[${JSON.stringify(row)}],global:[${JSON.stringify(row)}]},invite:{code:'INV1'},save:null}`);
-  out.leaderboard = ctx.evaluate("leaderboardRows(socialData.leaderboards.global,'global')");
-  out.rivalCards = ctx.evaluate('rivalCards(socialData.friends)');
-  out.socialScreen = ctx.evaluate('social()');
+  ctx.evaluate(`clubAskedAt=1;clubTake({ladder:[{id:'d1',driver:${JSON.stringify(name)},best_et:13.2,best_car:'Holden Commodore',respect:10,wins:2,races:3,grudges_won:1,grudges_lost:0,money:1000,garage:[],friend:true}]})`);
+  for (const tab of ['quickest', 'respect', 'grudges', 'worth']) out['ladder ' + tab] = ctx.evaluate(`clubTab='${tab}';social()`);
+  ctx.evaluate("openSheet=h=>{globalThis.sheet=h};clubDriver('d1')"); out.driverSheet = ctx.evaluate('sheet');
+  out.socialScreen = ctx.evaluate('clubGarage=true;social()'); ctx.evaluate('clubGarage=false');
   ctx.evaluate('renderSocialPanel()');
   out.socialPanel = get('socialPanel');
   return { out, esc: s => ctx.evaluate(`esc(${JSON.stringify(s)})`), ctx };

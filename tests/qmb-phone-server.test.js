@@ -78,6 +78,9 @@ const PHONE = { p256dh: 'BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXv
     for (const wrong of [{ device }, { grudge: true }, { grudge: true, device: { ...device, endpoint: 'https://evil.com/x' } }, { grudge: true, device: { endpoint: good[0], keys: { p256dh: 'x', auth: PHONE.auth } } }, { grudge: true, device: { endpoint: good[0] } }]) assert.equal((await s.call({ action: 'phoneOn', ...wrong })).status, 400);
     assert.equal(s.did('qmb_push_on').length, 1); await s.call({ action: 'phoneOff', endpoint: good[1] }); assert.deepEqual(s.did('qmb_push_devices')[0][1].where, { account_id: ME, endpoint: good[1] });
   }
+  { // The Car Club ladder is the caller's own view, and an error says so rather than showing an empty ladder.
+    const s = await boot(); assert.equal((await s.call({ action: 'ladder' })).status, 200); assert.deepEqual(s.did('qmb_paddock_ladder')[0][1], { p_account: ME }); assert.equal((await (await boot({ fail: { qmb_paddock_ladder: 1 } })).call({ action: 'ladder' })).status, 500);
+  }
   { // Paddock stories: only codes the game is allowed to report, once each, and never in the way of the board.
     const s = await boot({ mode: null, stories: [{ id: 1 }] }); assert.deepEqual((await s.call({ action: 'board' })).body.stories, [{ id: 1 }]);
     assert.deepEqual((await (await boot({ mode: null, fail: { qmb_paddock_stories: 1 } })).call({ action: 'board' })).body, { news: [], drivers: [] });
