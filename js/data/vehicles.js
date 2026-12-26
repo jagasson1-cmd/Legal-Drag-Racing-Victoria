@@ -79,7 +79,14 @@ const GEARING={
   wrxsti:{manual:[3.636,2.375,1.761,1.346,.971,.756,3.9]},
   r32gtr:{manual:[3.214,1.925,1.302,1,.752,4.111]},
   supraturbo:{manual:[3.827,2.36,1.685,1.312,1,.793,3.133],auto:[2.804,1.531,1,.705,3.769]},
-  r34gtr:{manual:[3.827,2.36,1.685,1.312,1,.793,3.545]}
+  r34gtr:{manual:[3.827,2.36,1.685,1.312,1,.793,3.545]},
+  datsun1600:{manual:[3.382,2.01,1.308,1,3.889]},
+  interceptor:{auto:[2.45,1.45,1,2.88]},
+  tr7:{manual:[2.646,1.779,1.254,1,3.63]},
+  mgb:{manual:[3.64,2.214,1.374,1,3.909]},
+  roversd1:{manual:[3.321,2.087,1.396,1,.833,3.08],auto:[2.39,1.45,1,3.08]},
+  toyota2000gt:{manual:[3.143,1.636,1.179,1,.844,4.375]},
+  mazda929:{manual:[3.683,2.263,1.397,1,3.9],auto:[2.458,1.458,1,3.9]}
 };
 const CARS=[
   {
@@ -834,7 +841,14 @@ const CARS=[
   {"id":"wrxsti","name":"Subaru WRX STI","cat":"Japanese Performance","type":"AWD Rally Hero","price":33000,"weight":1495,"power":276,"torque":392,"drive":"AWD","aero":0.33,"manual":true,"auto":false,"gears":6,"red":7000,"peak":5600,"band":[3000,6500],"asp":"turbo","baseGrip":0.93,"upgradeMult":1.25,"reliability":80,"engine":"EJ257","disp":2.5},
   {"id":"r32gtr","name":"Nissan Skyline R32 GT-R","cat":"Japanese Performance","type":"Godzilla","price":75000,"weight":1480,"power":276,"torque":353,"drive":"AWD","aero":0.4,"manual":true,"auto":false,"gears":5,"red":7500,"peak":6800,"band":[4000,7300],"asp":"turbo","baseGrip":0.95,"upgradeMult":1.4,"reliability":78,"engine":"RB26DETT","disp":2.6},
   {"id":"supraturbo","name":"Toyota Supra Turbo","cat":"Japanese Performance","type":"Twin-Turbo Legend","price":85000,"weight":1565,"power":320,"torque":427,"drive":"RWD","aero":0.31,"manual":true,"auto":true,"gears":6,"red":6800,"peak":5600,"band":[3500,6500],"asp":"turbo","baseGrip":0.89,"upgradeMult":1.45,"reliability":88,"engine":"2JZ-GTE","disp":3.0},
-  {"id":"r34gtr","name":"Nissan Skyline R34 GT-R","cat":"Japanese Performance","type":"Six-Speed AWD Icon","price":160000,"weight":1560,"power":327,"torque":392,"drive":"AWD","aero":0.34,"manual":true,"auto":false,"gears":6,"red":8000,"peak":6800,"band":[4000,7600],"asp":"turbo","baseGrip":0.96,"upgradeMult":1.5,"reliability":82,"engine":"RB26DETT","disp":2.6}
+  {"id":"r34gtr","name":"Nissan Skyline R34 GT-R","cat":"Japanese Performance","type":"Six-Speed AWD Icon","price":160000,"weight":1560,"power":327,"torque":392,"drive":"AWD","aero":0.34,"manual":true,"auto":false,"gears":6,"red":8000,"peak":6800,"band":[4000,7600],"asp":"turbo","baseGrip":0.96,"upgradeMult":1.5,"reliability":82,"engine":"RB26DETT","disp":2.6},
+  {"id":"datsun1600","name":"Datsun 1600","cat":"Japanese Performance","type":"Giant-Killing Sedan","price":28000,"weight":920,"power":96,"torque":133,"drive":"RWD","aero":0.44,"manual":true,"auto":false,"gears":4,"red":7000,"peak":5600,"band":[2800,6000],"asp":"NA","baseGrip":0.76,"upgradeMult":1.15,"reliability":84,"engine":"L16","disp":1.6},
+  {"id":"interceptor","name":"Jensen Interceptor","cat":"European / Luxury","type":"V8 Grand Tourer","price":70000,"weight":1675,"power":270,"torque":569,"drive":"RWD","aero":0.4,"manual":false,"auto":true,"gears":3,"red":5200,"peak":4600,"band":[2200,5000],"asp":"NA","baseGrip":0.8,"upgradeMult":1.5,"reliability":76,"engine":"Chrysler 383","disp":6.3},
+  {"id":"tr7","name":"Triumph TR7","cat":"European / Luxury","type":"Wedge Sports Car","price":14000,"weight":1000,"power":105,"torque":161,"drive":"RWD","aero":0.4,"manual":true,"auto":false,"gears":4,"red":6500,"peak":5500,"band":[2600,6000],"asp":"NA","baseGrip":0.78,"upgradeMult":1.15,"reliability":76,"engine":"Slant-Four 2.0","disp":2.0},
+  {"id":"mgb","name":"MGB Roadster","cat":"European / Luxury","type":"Sunday Roadster","price":22000,"weight":920,"power":95,"torque":149,"drive":"RWD","aero":0.46,"manual":true,"auto":false,"gears":4,"red":6000,"peak":5400,"band":[2400,5700],"asp":"NA","baseGrip":0.76,"upgradeMult":1.1,"reliability":78,"engine":"B-Series 1800","disp":1.8},
+  {"id":"roversd1","name":"Rover 3500 SD1","cat":"European / Luxury","type":"V8 Executive Hatch","price":16000,"weight":1372,"power":153,"torque":269,"drive":"RWD","aero":0.39,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[2200,5600],"asp":"NA","baseGrip":0.8,"upgradeMult":1.25,"reliability":76,"engine":"Rover V8","disp":3.5},
+  {"id":"toyota2000gt","name":"Toyota 2000GT","cat":"Japanese Performance","type":"Million-Dollar Classic","price":1400000,"weight":1120,"power":148,"torque":175,"drive":"RWD","aero":0.37,"manual":true,"auto":false,"gears":5,"red":7000,"peak":6600,"band":[4000,6900],"asp":"NA","baseGrip":0.81,"upgradeMult":1.6,"reliability":82,"engine":"3M twin-cam six","disp":2.0},
+  {"id":"mazda929","name":"Mazda 929","cat":"Small / Lightweight","type":"Seventies Coupe","price":18000,"weight":1055,"power":79,"torque":132,"drive":"RWD","aero":0.44,"manual":true,"auto":true,"gears":4,"red":6000,"peak":5000,"band":[2200,5600],"asp":"NA","baseGrip":0.76,"upgradeMult":1.05,"reliability":84,"engine":"VC 1800","disp":1.8}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -913,7 +927,14 @@ s2000:{"tyreDia":24.9,"shiftBuffer":200},
 wrxsti:{"tyreDia":25.0,"shiftBuffer":250},
 r32gtr:{"tyreDia":24.9,"shiftBuffer":250},
 supraturbo:{"tyreDia":25.0,"shiftBuffer":250},
-r34gtr:{"tyreDia":25.7,"shiftBuffer":250}
+r34gtr:{"tyreDia":25.7,"shiftBuffer":250},
+datsun1600:{"tyreDia":22.9,"shiftBuffer":300},
+interceptor:{"tyreDia":26.9,"shiftBuffer":300},
+tr7:{"tyreDia":23.2,"shiftBuffer":300},
+mgb:{"tyreDia":23.6,"shiftBuffer":300},
+roversd1:{"tyreDia":24.2,"shiftBuffer":300},
+toyota2000gt:{"tyreDia":25.7,"shiftBuffer":300},
+mazda929:{"tyreDia":24.0,"shiftBuffer":300}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -980,7 +1001,10 @@ const STALL_RPM={
   "fpvf6":2000,
   "malooute":2300,
   "cortinatd":1900,
-  "supraturbo":2400
+  "supraturbo":2400,
+  "interceptor":1800,
+  "roversd1":1900,
+  "mazda929":2000
 };
 for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
@@ -996,7 +1020,8 @@ const CAR_TURNOUT={
   soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
   lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5,
   g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6,
-  s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3
+  s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3,
+  datsun1600:.6,interceptor:.3,tr7:.4,mgb:.5,roversd1:.4,toyota2000gt:.1,mazda929:.4
 };
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},
@@ -1060,4 +1085,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo','toyota2000gt'];

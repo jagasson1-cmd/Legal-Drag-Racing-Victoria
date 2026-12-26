@@ -204,3 +204,29 @@ Still estimates: the other drag and redline figures, grip, power band, tuning va
 | R32 GT-R | 13.2 | 13.1 (whichcar) |
 | Supra Turbo | 13.2 manual, 13.8 automatic | 13.1 (Car and Driver) and 13.5 (Road and Track), manual |
 | R34 GT-R | 12.6 | 12.2 (magazine tests, Wikipedia) |
+
+## Classics
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Datsun 1600 | Published: 96 hp SAE gross, 133 Nm, 920 kg (motrs.au, automobile-catalog.com) | Published, 3.889 diff (motrs.au; uniquecarsandparts.com.au gives 3.700) | 5.60-13 |
+| Jensen Interceptor 383 Mk II | Published: 270 hp net (Wikipedia; 330 gross), 1,675 kg (carfolio.com). Torque is the gross 420 lb-ft (barnfinds.com) | TorqueFlite 727 at its usual 2.45 and 1.45; 2.88 diff confirmed (carfolio.com, aronline.co.uk) | 185VR15 |
+| Triumph TR7 | Published: 105 hp, 161 Nm, 1,000 kg (uniquecarsandparts.com, carfolio.com) | Confirmed four-speed, 3.63 diff (uniquecarsandparts.com) | 185/70R13 |
+| MGB roadster | Published: 95 hp net, 149 Nm, 920 kg (carfolio.com) | Early gearbox, 3.909 diff (mg-cars.org.uk) | from its published 17.9 mph per 1,000 rpm |
+| Rover 3500 SD1 | Published: 153 hp, 269 Nm, 1,372 kg (carfolio.com) | Confirmed, both 3.08 diff (rover-passion.com). The automatic is a Borg-Warner 65 with the same ratios as the 35 | 185/70R14 |
+| Toyota 2000GT | Published: 148 hp gross, 175 Nm, 1,120 kg (Toyota, carfolio.com) | Confirmed, 4.375 diff (supercars.net) | 165HR15 |
+| Mazda 929 coupe (1976) | Published for Australia: 59 kW, 132 Nm, 1,055 kg (carsguide) | Closest: its RX-4 sister (ausrotary.com, mazdatrix.com); automatic as other Jatco three-speeds here; 3.9 diff estimated from the RX-2 | estimate |
+
+Drag is published for the Rover only (0.39). Redline is published for the Datsun and MGB. Still estimates: the other drag and
+redline figures, grip, power band, tuning value, reliability, converter stall speed and price. The 2000GT price follows
+auctions of about US$800,000 to US$1,045,000 (supercars.net).
+
+| Car | Game | Road test |
+|---|---|---|
+| Datsun 1600 | 17.8 | 19.5 (uniquecarsandparts.com.au), 18.6 simulated (automobile-catalog.com) |
+| Jensen Interceptor | 15.2 | 15.0 (carfolio.com) and 15.7 (Autocar, earlier 3.07 diff car) |
+| Triumph TR7 | 17.6 | 17.0 (carfolio.com) |
+| MGB | 17.9 | 18.7 (carfolio.com) |
+| Rover SD1 | 17.4 manual, 17.2 automatic | 17 (carpeek.wordpress.com) |
+| Toyota 2000GT | 16.3 | 16.6 (Road and Track) |
+| Mazda 929 | 19.8 manual, 20.4 automatic | 18.9 (fastestlaps.com) |

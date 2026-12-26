@@ -21,7 +21,14 @@ const cars = {
   wrxsti: { price: 33000, manual: 6, et: [13.2, 14.0] },
   r32gtr: { price: 75000, manual: 5, et: [12.8, 13.6], collector: true },
   supraturbo: { price: 85000, manual: 6, auto: 4, et: [12.8, 14.1], collector: true },
-  r34gtr: { price: 160000, manual: 6, et: [12.2, 13.0], collector: true }
+  r34gtr: { price: 160000, manual: 6, et: [12.2, 13.0], collector: true },
+  datsun1600: { price: 28000, manual: 4, et: [17.3, 18.6] },
+  interceptor: { price: 70000, auto: 3, et: [14.8, 15.8], collector: true },
+  tr7: { price: 14000, manual: 4, et: [17.0, 18.1] },
+  mgb: { price: 22000, manual: 4, et: [17.4, 18.7] },
+  roversd1: { price: 16000, manual: 5, auto: 3, et: [16.8, 17.8] },
+  toyota2000gt: { price: 1400000, manual: 5, et: [15.9, 16.8], collector: true },
+  mazda929: { price: 18000, manual: 4, auto: 3, et: [18.9, 20.8] }
 };
 
 for (const [id, want] of Object.entries(cars)) {
@@ -40,7 +47,7 @@ for (const [id, want] of Object.entries(cars)) {
     assert.ok(typical > want.et[0] && typical < want.et[1], `${id} ${box} runs ${typical.toFixed(2)}`);
   }
 }
-for (const id of ['gt86', 'supraturbo']) assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('${id}')`), true, `${id} has the locked Toyota computer`);
+for (const id of ['gt86', 'supraturbo', 'toyota2000gt']) assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('${id}')`), true, `${id} has the locked Toyota computer`);
 // Every car can turn up for sale, the dearest included.
 assert.deepEqual(JSON.parse(ev(`JSON.stringify(CARS.filter(c=>!CLASSIFIED_MIX.some(b=>c.price>=b.min&&c.price<b.max)).map(c=>c.id))`)), []);
 
