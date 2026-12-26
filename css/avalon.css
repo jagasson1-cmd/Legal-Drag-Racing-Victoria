@@ -22,3 +22,7 @@
 .avTripCar{position:absolute;left:50%;bottom:7px;z-index:1;width:104px;transform:translateX(-50%)}.avTripCar .carArt{display:block;width:100%}
 @keyframes avTrip{from{transform:none}to{transform:translateX(calc(100% - 1300px))}}
 @media(prefers-reduced-motion:reduce){.avTrip{animation:none;transform:translateX(calc(100% - 1300px))}}
+.caRoll .caWheel{transform-box:fill-box;transform-origin:center;animation:caRoll .5s linear infinite}.caRoll .caBlur{opacity:.35}.caRoll .caBody{animation:caRide .9s ease-in-out infinite alternate}
+@keyframes caRoll{to{transform:rotate(360deg)}}
+@keyframes caRide{from{transform:translateY(-.5px)}to{transform:translateY(.7px)}}
+@media(prefers-reduced-motion:reduce){.caRoll .caWheel,.caRoll .caBody{animation:none}}
