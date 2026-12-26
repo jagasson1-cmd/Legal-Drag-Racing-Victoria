@@ -41,5 +41,23 @@ const make = (paddockReply = () => ({ ok: true, json: { news, recorded: true } }
   assert.deepEqual(down.map(isPaddock), [true, false], 'the original service takes the race when the new one cannot');
   const broken = make(() => ({ ok: false, json: {} })); broken.evaluate(`socialData={}`);
   await broken.evaluate('paddockRefresh(true)'); assert.equal(broken.evaluate('paddockNewsHtml()'), '', 'no card when the service is down');
+
+  // The in-game message: only for being beaten, once per driver per day, and it opens the news.
+  const m = make(); m.evaluate(`socialData={};state.notifications=[];state.screen='garage'`);
+  assert.equal(m.evaluate('pendingGuidanceNotification()'), null);
+  const saved = m.evaluate('JSON.stringify(state)');
+  await m.evaluate('paddockRefresh()');
+  assert.equal(m.evaluate('globalThis.drawn'), undefined, 'other screens are not redrawn');
+  assert.equal(m.element('guidanceToastTitle').textContent, 'Your best has been beaten');
+  assert.equal(m.element('guidanceToastMessage').textContent, 'Quicker ran 11.17.');
+  m.evaluate('openPendingNotification()');
+  assert.equal(m.evaluate('state.screen'), 'home'); assert.equal(m.evaluate('pendingGuidanceNotification()'), null, 'read');
+  await m.evaluate('paddockRefresh(true)'); assert.equal(m.evaluate('pendingGuidanceNotification()'), null, 'not announced twice');
+  m.evaluate(`paddockNews=paddockNews.concat([{driver:'Sam',car_name:'Mazda MX-5',elapsed_time:10.9,event_id:'calder_test',ran_at:new Date().toISOString(),beat_you:true},{driver:'Dave',car_name:'Mazda MX-5',elapsed_time:10.8,event_id:null,ran_at:new Date().toISOString(),beat_you:true}])`);
+  assert.equal(m.evaluate('pendingGuidanceNotification().message'), 'Sam ran 10.90 at Calder. 1 other got you too.');
+  m.evaluate(`state.notifications.push({id:'you_yangs_invite',type:'special',title:'PRIVATE INVITATION',message:'',dismissed:false})`);
+  assert.equal(m.evaluate('pendingGuidanceNotification().type'), 'special', 'an invitation comes first');
+  m.evaluate('state.notifications=[];dismissGuidanceNotification()'); assert.equal(m.evaluate('pendingGuidanceNotification()'), null, 'dismissing covers both');
+  m.evaluate(`state.screen='garage'`); assert.equal(m.evaluate('JSON.stringify(state.notifications)'), JSON.stringify(JSON.parse(saved).notifications), 'nothing goes in the save');
   console.log('Paddock news checks passed.');
 })().catch(e => { console.error(e); process.exit(1); });
