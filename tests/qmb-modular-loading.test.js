@@ -133,12 +133,13 @@ assert.equal(sceneOnly.evaluate("typeof state+typeof garageCapacityForRespect"),
   assert.equal(box.evaluate("state.notifications.filter(n=>n.type==='garage'&&!n.dismissed).length"), 1, 'without the scene file: the bay waits for the scene, harmlessly');
 }
 
-// ---------- Avalon: one constant and its functions, does nothing at load ----------
+// ---------- Avalon: its settings and functions, does nothing at load unless ?avalon=try is asked for ----------
 const avalonSource = src.scripts.find(s => s.name === 'js/systems/avalon.js').source;
-assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish', 'avQualifies', 'avRoll', 'avRaceNights', 'avState', 'avInvite', 'avCloseInvite', 'avCheckInvitation', 'avOpenInvitation', 'avCalendarRow', 'avalon'], 'avalon.js declares exactly these globals');
+assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish', 'avQualifies', 'avRoll', 'avRaceNights', 'avState', 'avInvite', 'avCloseInvite', 'avCheckInvitation', 'avOpenInvitation', 'avCalendarRow', 'AV_NOEL', 'avSession', 'awayNow', 'avTier', 'avNext', 'avTime', 'avSpeed', 'avSave', 'avSays', 'avEntryCar', 'avPickCar', 'avReadyCars', 'avEnter', 'avPrepare', 'avLaunched', 'avTick', 'avFinishRun', 'avResultHtml', 'avLeave', 'avVisitBest', 'avResultList', 'avCarsButton', 'avOpenCars', 'avalon', 'avTrialStart', 'avTrialSetup'], 'avalon.js declares exactly these globals');
 const avalonOnly = createSandbox({ seed: 3 });
 vm.runInContext(avalonSource, avalonOnly.context, { filename: 'js/systems/avalon.js' });
 assert.equal(avalonOnly.evaluate('Math.calls'), 0, 'avalon.js draws no random numbers when it loads');
+assert.equal(avalonOnly.evaluate('AVALON.enabled||AVALON.trial'), false, 'off');
 
 // ---------- Soundscape data is plain data ----------
 const scapeSource = src.scripts.find(s => s.name === 'js/data/soundscapes.js').source;

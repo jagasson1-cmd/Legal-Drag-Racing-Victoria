@@ -1,8 +1,8 @@
 {
- "version": "2026.12.26-7",
+ "version": "2026.12.26-8",
  "files": {
   "css/base.css": "5f17810771b8517d92fa5969e1d071496c96f3cf2e47a04b9e6d27c7926bd10f",
-  "css/you-yangs.css": "66a3949ea75f63513519e5354541398e1d2a346dee396d59a2948cc672ce34cf",
+  "css/you-yangs.css": "fbc9883f147c1bf749e235df778ea4d9cd57a30f822d1016d595336b4deb4eee",
   "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
@@ -18,6 +18,6 @@
   "js/systems/car-art.js": "d2af05d3024058df5c92725ff8e1217ea8e7f303b71c4434ad61cd213fd1f9fd",
   "js/systems/audio.js": "626c4b43222a121f338e37d2f9c37f1dee868618a39e969e10bce0cb92c66411",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
-  "js/systems/avalon.js": "098b7db7cccd0d11d466a1f2eeb0f8b23e67975c8bbf1e82eb1cc5cae193b789"
+  "js/systems/avalon.js": "571220450fbd12080f302535a46509156cbade8058a7c630c9e08f334f368706"
  }
 }
