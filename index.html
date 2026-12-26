@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-28">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-28">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-29">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-29">
 </head>
 <body>
 <header>
@@ -71,23 +71,24 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-28"></script>
-<script src="js/data/events.js?v=2026.12.26-28"></script>
-<script src="js/data/names.js?v=2026.12.26-28"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-28"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-28"></script>
-<script src="js/data/buyers.js?v=2026.12.26-28"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-28"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-28"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-28"></script>
-<script src="js/systems/audio.js?v=2026.12.26-28"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-28"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-28"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-28"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-28"></script>
-<script src="js/systems/karts.js?v=2026.12.26-28"></script>
-<script src="js/systems/paddock.js?v=2026.12.26-28"></script>
-<script src="js/systems/grudges.js?v=2026.12.26-28"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-29"></script>
+<script src="js/data/events.js?v=2026.12.26-29"></script>
+<script src="js/data/names.js?v=2026.12.26-29"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-29"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-29"></script>
+<script src="js/data/buyers.js?v=2026.12.26-29"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-29"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-29"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-29"></script>
+<script src="js/systems/audio.js?v=2026.12.26-29"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-29"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-29"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-29"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-29"></script>
+<script src="js/systems/karts.js?v=2026.12.26-29"></script>
+<script src="js/systems/paddock.js?v=2026.12.26-29"></script>
+<script src="js/systems/grudges.js?v=2026.12.26-29"></script>
+<script src="js/systems/special-cars.js?v=2026.12.26-29"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -140,6 +141,9 @@ const BADGE_DEFINITIONS={
   right_on_the_sweet_spot:{name:'Right on the Sweet Spot',category:'Engineering',icon:'🎯',description:'Every shift landed where the engine wanted it.',hint:'Complete every required shift within the ideal range.'},
   one_gear_wonder:{name:'One Gear Wonder',category:'Engineering',icon:'1️⃣',description:'One gear was all it asked for.',hint:'Finish a valid quarter-mile pass without requiring an upshift.'},
   clean_time_slip:{name:'Clean Time Slip',category:'Engineering',icon:'🧾',description:'Nothing dramatic—just a properly sorted pass.',hint:'Complete a clean launch and clean run with no major driving fault.'},
+  meet_your_heroes:{name:'Meet Your Heroes',category:'Racing',icon:'🌟',description:'They say you never should. They were wrong.',hint:'Come across a special car at a race night.'},
+  sorry_about_that:{name:'Sorry About That',category:'Racing',icon:'😬',description:'You beat a legend. The crowd has opinions.',hint:'Beat a truly rare car at a race night.'},
+  worth_it:{name:'Worth It',category:'Racing',icon:'🙌',description:'Beaten by a legend. Best seat in the house, too.',hint:'Lose to a truly rare car at a race night.'},
   proving_ground_160:{name:'Does It Do the Ton?',category:'Racing',icon:'💨',description:'One hundred miles per hour, near enough. Question answered.',hint:'Record at least 160 km/h during a You Yangs challenge.'},
   proving_ground_200:{name:'Double Century',category:'Racing',icon:'⚡',description:'Two hundred kilometres per hour at the proving ground.',hint:'Record at least 200 km/h during a You Yangs challenge.'},
   proving_ground_250:{name:'The 250 Club',category:'Racing',icon:'🏁',description:'The scenery has started arriving very quickly.',hint:'Record at least 250 km/h during a You Yangs challenge.'},
@@ -181,6 +185,8 @@ function evaluateBadgeCandidates(eventType,context={}){let ids=[];let c=context.
   }
   if(eventType==='migration'&&((state.lastRace)||(state.eventSummaries||[]).some(x=>(x.raceCount||0)>0)))ids.push('first_time_down_the_quarter');
   if(eventType==='you_yangs_speed'){let speed=Number(context.peakSpeed)||0;if(speed>=160)ids.push('proving_ground_160');if(speed>=200)ids.push('proving_ground_200');if(speed>=250)ids.push('proving_ground_250');if(speed>=300)ids.push('proving_ground_300');if(speed>=350)ids.push('proving_ground_350')}
+  if(eventType==='special_car_met')ids.push('meet_your_heroes');
+  if(eventType==='race_completed'&&context.legend)ids.push(context.legend==='beat'?'sorry_about_that':'worth_it');
   if(eventType==='avalon_entered')ids.push('avalon_guest');
   if(eventType==='avalon_run'){let medal=avTier(context.time);if(medal==='silver'||medal==='gold')ids.push('avalon_mile_silver');if(medal==='gold')ids.push('avalon_mile_gold');if(context.beatJaguar===true)ids.push('avalon_beat_xj220')}
   if(eventType==='kart_final'&&context.everyTrack===true)ids.push('kart_all_tracks');
@@ -825,6 +831,7 @@ function confirmArrival(kind){
   state.lastEvent={kind,vehicleId:state.car?state.car.uid:null,eventId:ev.id,eventName:ev.name,eventDef:ev,busy:a.busy,totalCars:a.totalCars,runsLeft:kind==='race'?a.busy.runs:0,watchesLeft:a.busy.watch,opponents:a.opponents,raceSlots:a.raceSlots,weather:a.weather,story:a.story,missed:0,over:false,dayAdvanced:false,raceHistory:{},roundNo:0,lineup:[],queueIndex:0,selectedOpponentIndex:null,eventStartMoney:before.money,eventStartRespect:before.respect,eventAccounting:[],raceReports:[],bettingLedger:{profit:0,movedIntoProfit:false,wagerAfterProfit:false}};
   bringRegular(state.lastEvent);
   bringGrudges(state.lastEvent);
+  bringSpecialCar(state.lastEvent);
   if(kind==='race')checkRelevantBadges('racer_event_entered',{entryId:`${ev.id}_${state.day}`,eventId:ev.id,eventName:ev.name,venue:ev.venue});
   if(kind==='spectate')prepareSpectatorRound(false);
   state.pendingArrival=null;
@@ -833,6 +840,7 @@ function confirmArrival(kind){
   render();
   openHello();
   openGrudgeHello();
+  openSpecialCar();
 }
 
 // eventProfile (opponent generation) is in js/systems/opponent-generation.js, which loads before this script.
@@ -853,7 +861,7 @@ function carClueLine(o){return `<p class="clue">Visible clues: ${o.visible||'str
 function raceSlotCard(i){let e=state.lastEvent,o=e.opponents[i],rec=getEventRaceRecord(o),pace=opponentPaceLabel(o),owed=rec.losses>0&&!rec.wins,who=o.driver||o.name;
   let paceClass=pace.startsWith('quicker')?'oppQuicker':pace.startsWith('slower')?'oppSlower':'oppClose';
   let history=rec.attempts?`<p class="oppHistory">${owed?'<b>Rematch owed.</b> Revenge bonus if you win.':rec.wins?`<b>Beaten tonight.</b> Pays less now.`:'<b>Raced tonight.</b>'} Record ${rec.wins}-${rec.losses}.</p>`:'';
-  return `<div class="opponent oppRow${owed?' oppOwed':''}"><div class="oppInfo"><h3>${o.driver?`<span class="oppDriver">${esc(o.driver)}</span> `:''}${esc(o.name)}</h3><p class="oppMeta"><span class="oppPace ${paceClass}">${pace.replace(' on paper','')}</span> ${o.trans==='auto'?'Auto':'Manual'} · ${o.drive}<span class="oppType"> · ${o.type}</span></p><p class="clue">${o.regular?'<b>Your old car</b> · ':o.grudge?'<b>Grudge</b> · ':''}${o.visible||'street car, details unclear'}</p>${history}</div><button class="btn oppRace" aria-label="Race ${esc(who)}, ${esc(o.name)}" onclick="chooseRoundOpponent(${i})">Race</button></div>`}
+  return `<div class="opponent oppRow${owed?' oppOwed':''}"><div class="oppInfo"><h3>${o.driver?`<span class="oppDriver">${esc(o.driver)}</span> `:''}${esc(o.name)}</h3><p class="oppMeta"><span class="oppPace ${paceClass}">${pace.replace(' on paper','')}</span> ${o.trans==='auto'?'Auto':'Manual'} · ${o.drive}<span class="oppType"> · ${o.type}</span></p><p class="clue">${o.regular?'<b>Your old car</b> · ':o.grudge?'<b>Grudge</b> · ':o.special?'<b>Crowd favourite</b> · ':''}${o.visible||'street car, details unclear'}</p>${history}</div><button class="btn oppRace" aria-label="Race ${esc(who)}, ${esc(o.name)}" onclick="chooseRoundOpponent(${i})">Race</button></div>`}
 // shuffleIndexes, buildNpcPairIndexes (opponent generation) are in js/systems/opponent-generation.js, which loads before this script.
 function prepareSpectatorRound(shouldLog=true){let e=state.lastEvent;if(!e||e.over)return;let pairCount=Math.min(6,Math.max(2,Math.ceil((e.watchesLeft||0)/2)+2));let pairs=buildNpcPairIndexes(e).slice(0,pairCount);e.roundNo=(e.roundNo||0)+1;e.selectedOpponentIndex=null;e.lineup=pairs.map((p,idx)=>({type:'npc',aIdx:p[0],bIdx:p[1],done:false,label:'Race '+(idx+1)}));e.queueIndex=0;if(shouldLog)log(`The staging lanes reset for round ${e.roundNo}. The next race card is ready.`, 'event', [`Line-up races ${e.lineup.length}`]);}
 function chooseRoundOpponent(i){let e=state.lastEvent;if(!e||e.kind!=='race'||e.runsLeft<=0||!(e.raceSlots||[]).includes(i))return;e.roundNo=(e.roundNo||0)+1;e.selectedOpponentIndex=i;let pairs=buildNpcPairIndexes(e,[i]).slice(0,Math.min(5,Math.max(3,e.busy&&e.busy.name==='Quiet night'?3:5)));let lineup=pairs.map((p,idx)=>({type:'npc',aIdx:p[0],bIdx:p[1],done:false,label:'Race '+(idx+1)}));let slot=Math.min(lineup.length,Math.floor(Math.random()*(lineup.length+1)));lineup.splice(slot,0,{type:'player',opponentIndex:i,done:false,label:'Your race'});e.lineup=lineup;e.queueIndex=0;log(`You joined the round ${e.roundNo} race queue against ${e.opponents[i].name}.`, 'event', [`Queue position ${slot+1} of ${lineup.length}`, `Runs left ${e.runsLeft}`]);render();}
@@ -1281,7 +1289,7 @@ function rtFinishNoLaunch(){let run=liveRun;run.finished=true;stopEngineAudio();
   let summary=`You did not leave against ${run.rivalCar.name}. Opponent ran ${rival.et.toFixed(2)} @ ${rival.trap.toFixed(0)} km/h solo. Loss. Respect +${rewards.respect.toFixed(1)}.`;
   logChange(summary,before,'race',['Result loss','Did not leave',`Opponent ${rival.et.toFixed(2)} @ ${rival.trap.toFixed(0)} km/h`,`Runs left ${state.lastEvent?state.lastEvent.runsLeft:0}`,...rewards.details,`Respect gain ${rewards.respect.toFixed(1)}`]);
   grudgeFinish(run.rivalCar,report);markCurrentLineupRaceComplete();
-  document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(null,rival,false,report,summary):''}${grudgePanel()}${raceNextActions()}<p>${esc(summary)}</p>${rtReactionSection(report)}<div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;
+  document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(null,rival,false,report,summary):''}${specialCarPanel()}${grudgePanel()}${raceNextActions()}<p>${esc(summary)}</p>${rtReactionSection(report)}<div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;
   topStats();currentPanel();setRaceFocus(true);revealScreen(true)}
 function runLiveRace(cfg){
   let playerCanShift=cfg.playerCar.trans==='manual'||(cfg.playerCar.trans==='auto'&&cfg.playerCar.shiftMode==='Manual');
@@ -1390,9 +1398,9 @@ function finishLiveRace(pEt){
   player.report=raceReport;
   if(state.lastEvent){if(!state.lastEvent.raceReports)state.lastEvent.raceReports=[];state.lastEvent.raceReports.push(raceReport);}
   let summary=`You raced ${liveRun.rivalCar.name}. You ran ${player.et.toFixed(2)} @ ${player.trap.toFixed(0)} km/h. Opponent ran ${rival.et.toFixed(2)} @ ${rival.trap.toFixed(0)}. ${win?(cash?'Win +'+fmt(cash)+'.':'Win.'):deadHeat?'Dead heat.':'Loss.'} Respect +${respectGain.toFixed(1)}. ${rtMarginText(raceReport)}`;
-  state.lastRace=player;createGuidanceNotification('firstRace');lastRaceBadgeIds=checkRelevantBadges('race_completed',badgeCarContext(car,{car,run:player,previous:previousBadge,win:wonRace,wonRace,cleanWin,foul:!!liveRun.foul,raceStartPower,opponentStartPower,noShiftRequired,allRequiredShiftsInTolerance,cleanPass,majorFailure:false,historicEligible:Number.isFinite(Number(car.modelYear))&&BADGE_REFERENCE_YEAR-Number(car.modelYear)>=25,eventId:state.lastEvent&&state.lastEvent.eventId,eventName:state.lastEvent&&state.lastEvent.eventName,venue:ev.venue}))||[];logChange(summary,before,'race',details);if(car.listedForSale)makeMarketOffer('pit',win?1.7:.75);grudgeFinish(liveRun.rivalCar,raceReport);markCurrentLineupRaceComplete();renderRace(player,rival,win,summary);queueSocialRace(player,win);
+  state.lastRace=player;createGuidanceNotification('firstRace');lastRaceBadgeIds=checkRelevantBadges('race_completed',badgeCarContext(car,{car,run:player,previous:previousBadge,win:wonRace,wonRace,cleanWin,legend:legendResult(liveRun.rivalCar,wonRace,deadHeat),foul:!!liveRun.foul,raceStartPower,opponentStartPower,noShiftRequired,allRequiredShiftsInTolerance,cleanPass,majorFailure:false,historicEligible:Number.isFinite(Number(car.modelYear))&&BADGE_REFERENCE_YEAR-Number(car.modelYear)>=25,eventId:state.lastEvent&&state.lastEvent.eventId,eventName:state.lastEvent&&state.lastEvent.eventName,venue:ev.venue}))||[];logChange(summary,before,'race',details);if(car.listedForSale)makeMarketOffer('pit',win?1.7:.75);grudgeFinish(liveRun.rivalCar,raceReport);markCurrentLineupRaceComplete();renderRace(player,rival,win,summary);queueSocialRace(player,win);
 }
-function renderRace(player,rival,win,summary){let report=player.report||{result:win?'WIN':'LOSS',cashDelta:0,respectDelta:0,notes:[]},technique=report.technique||{launch:{headline:'Launch data unavailable',detail:'No detailed launch telemetry was recorded for this pass.'},shifting:{title:'Shifting',lines:['No detailed shift telemetry was recorded for this pass.']},diagnosis:'No engineering diagnosis is available for this older report.',personalBest:''},notes=report.notes&&report.notes.length?`<p class="small warning">Reward notes: ${report.notes.join(', ')}</p>`:'',shiftLines=(technique.shifting.lines||[]).map(x=>`<li>${x}</li>`).join('');document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(player,rival,win,report,summary):''}${grudgePanel()}${raceNextActions()}${raceBadgePanel()}<h3>Overall result</h3><p>${summary}</p><div class="raceHud"><div class="gauge"><div class="muted">Result</div><div class="value ${win?'goodText':'badText'}">${report.result}</div></div><div class="gauge"><div class="muted">ET</div><div class="value">${player.et.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Trap</div><div class="value">${player.trap.toFixed(0)} km/h</div></div><div class="gauge"><div class="muted">60 foot</div><div class="value">${player.sixty.toFixed(2)}s</div></div><div class="gauge"><div class="muted">1/8 mile</div><div class="value">${player.eighth.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Opponent</div><div class="value" style="font-size:16px">${report.opponent||'-'}<br>${rival.et.toFixed(2)}s @ ${rival.trap.toFixed(0)}</div></div></div><p class="${technique.personalBest.startsWith('New')?'goodText':'muted'}"><b>${technique.personalBest}</b></p>${notes}${rtReactionSection(report)}<div class="hr"></div><h3>Launch (car)</h3><div class="listing"><p><b>${technique.launch.headline}</b></p><p class="muted">${technique.launch.detail}</p></div><div class="hr"></div><h3>${technique.shifting.title}</h3><div class="listing"><ul>${shiftLines}</ul></div><div class="hr"></div><h3>Engineering diagnosis</h3><div class="arrivalBanner"><p><b>${technique.diagnosis}</b></p></div><div class="hr"></div><h3>G-Meter Sparkline</h3><div class="spark">${player.gs.spark}</div><p class="muted">Last acceleration sample: ${player.accel.toFixed(2)} g. Falling bars suggest the car was no longer accelerating as hard.</p><div class="track"><div class="trackFill" style="width:100%"></div></div><div class="hr"></div><div class="raceHud"><div class="gauge"><div class="muted">Cash</div><div class="value ${report.cashDelta>=0?'goodText':'badText'}">${signedMoney(report.cashDelta||0)}</div></div><div class="gauge"><div class="muted">Respect</div><div class="value goodText">${signedNumber(report.respectDelta||0,1)}</div></div></div><div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;topStats();currentPanel();setRaceFocus(true);revealScreen(true);}
+function renderRace(player,rival,win,summary){let report=player.report||{result:win?'WIN':'LOSS',cashDelta:0,respectDelta:0,notes:[]},technique=report.technique||{launch:{headline:'Launch data unavailable',detail:'No detailed launch telemetry was recorded for this pass.'},shifting:{title:'Shifting',lines:['No detailed shift telemetry was recorded for this pass.']},diagnosis:'No engineering diagnosis is available for this older report.',personalBest:''},notes=report.notes&&report.notes.length?`<p class="small warning">Reward notes: ${report.notes.join(', ')}</p>`:'',shiftLines=(technique.shifting.lines||[]).map(x=>`<li>${x}</li>`).join('');document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(player,rival,win,report,summary):''}${specialCarPanel()}${grudgePanel()}${raceNextActions()}${raceBadgePanel()}<h3>Overall result</h3><p>${summary}</p><div class="raceHud"><div class="gauge"><div class="muted">Result</div><div class="value ${win?'goodText':'badText'}">${report.result}</div></div><div class="gauge"><div class="muted">ET</div><div class="value">${player.et.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Trap</div><div class="value">${player.trap.toFixed(0)} km/h</div></div><div class="gauge"><div class="muted">60 foot</div><div class="value">${player.sixty.toFixed(2)}s</div></div><div class="gauge"><div class="muted">1/8 mile</div><div class="value">${player.eighth.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Opponent</div><div class="value" style="font-size:16px">${report.opponent||'-'}<br>${rival.et.toFixed(2)}s @ ${rival.trap.toFixed(0)}</div></div></div><p class="${technique.personalBest.startsWith('New')?'goodText':'muted'}"><b>${technique.personalBest}</b></p>${notes}${rtReactionSection(report)}<div class="hr"></div><h3>Launch (car)</h3><div class="listing"><p><b>${technique.launch.headline}</b></p><p class="muted">${technique.launch.detail}</p></div><div class="hr"></div><h3>${technique.shifting.title}</h3><div class="listing"><ul>${shiftLines}</ul></div><div class="hr"></div><h3>Engineering diagnosis</h3><div class="arrivalBanner"><p><b>${technique.diagnosis}</b></p></div><div class="hr"></div><h3>G-Meter Sparkline</h3><div class="spark">${player.gs.spark}</div><p class="muted">Last acceleration sample: ${player.accel.toFixed(2)} g. Falling bars suggest the car was no longer accelerating as hard.</p><div class="track"><div class="trackFill" style="width:100%"></div></div><div class="hr"></div><div class="raceHud"><div class="gauge"><div class="muted">Cash</div><div class="value ${report.cashDelta>=0?'goodText':'badText'}">${signedMoney(report.cashDelta||0)}</div></div><div class="gauge"><div class="muted">Respect</div><div class="value goodText">${signedNumber(report.respectDelta||0,1)}</div></div></div><div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;topStats();currentPanel();setRaceFocus(true);revealScreen(true);}
 // Badges earned on this pass are shown on the report, so their separate notice is marked as read.
 function raceBadgePanel(){let ids=lastRaceBadgeIds;lastRaceBadgeIds=[];if(!ids.length)return '';for(let n of state.notifications||[])if(n&&n.type==='badge'&&Array.isArray(n.badgeIds)&&n.badgeIds.every(id=>ids.includes(id)))n.dismissed=true;return `<div class="rnBadges" role="status">${ids.map(id=>BADGE_DEFINITIONS[id]).filter(Boolean).map(d=>`<p><span aria-hidden="true">${d.icon}</span> <b>Badge unlocked: ${d.name}</b><br><span class="small muted">${d.description}</span></p>`).join('')}</div>`}
 /* RACE AGAIN: from the report straight back to staging. Rules are unchanged: every pass uses one of the night's runs, and
