@@ -1,23 +1,26 @@
 {
- "version": "2026.12.26-8",
+ "version": "2026.12.26-9",
  "files": {
   "css/base.css": "5f17810771b8517d92fa5969e1d071496c96f3cf2e47a04b9e6d27c7926bd10f",
-  "css/you-yangs.css": "fbc9883f147c1bf749e235df778ea4d9cd57a30f822d1016d595336b4deb4eee",
+  "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
   "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",
   "css/shed.css": "3ffd4888aa2c00534764ae01a324d25c1846886a92ea94a506f4866804afcfeb",
+  "css/avalon.css": "432d6154c20826205a8e85f11faa0311e7ca9801e01aa6c9e1ce34eb7181b5fb",
   "js/data/vehicles.js": "f7631f45f1cc23ba8450a4b5ee394698b9a2396c828ca0173b17db5189cef71f",
   "js/data/events.js": "8d72a4f17b09bf384c8fbd4aa885cc7fc939b86b62ab3897d6e5934bf84b785b",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
-  "js/data/car-profiles.js": "6758b1fadfbcfb154a623c7c87bc683143fa38e5c4d1e06058bc4902c6c162dc",
+  "js/data/car-profiles.js": "0ddda1bf4630cd5709d2e9056a8905d12d792da18ffa6b8c632f57dd95815e36",
+  "js/data/avalon-cars.js": "2dfe9a9b9a88571d2f885edea46d57b52becadd2d4a54f7dbcabe4d65df3b2df",
   "js/data/buyers.js": "856d62d07e0d2dc67d5ba2be4bdfd8f6eb82bdd3b2238ad2df9c7152c1ad8885",
   "js/data/soundscapes.js": "ec3d9ea3b798fa76fd133a0f1c489a97059d92153ffd7598c72bfb6806c6afe7",
   "js/systems/opponent-generation.js": "751b732541f07bb1a37d47447a1631f0a483bd6fb45a70ac3e83f3c9d073afaa",
-  "js/systems/car-art.js": "d2af05d3024058df5c92725ff8e1217ea8e7f303b71c4434ad61cd213fd1f9fd",
+  "js/systems/car-art.js": "61ba40759e9d1a3dfcf74336a68c13d750455c37f19f96bec8586acca97865f2",
   "js/systems/audio.js": "626c4b43222a121f338e37d2f9c37f1dee868618a39e969e10bce0cb92c66411",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
-  "js/systems/avalon.js": "571220450fbd12080f302535a46509156cbade8058a7c630c9e08f334f368706"
+  "js/systems/avalon.js": "6c0dc10abe2cdd3c163428e33a97e2c43902b4b1f1c4d863e46502565a4e44ea",
+  "js/systems/avalon-scene.js": "842821d07206d0277c54bb23e3d9ef9db36219da8789aea3315151f969d627d8"
  }
 }

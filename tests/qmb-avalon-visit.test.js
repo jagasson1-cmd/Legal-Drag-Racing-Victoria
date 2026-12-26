@@ -27,16 +27,16 @@ const screen = box => box.element('screen').innerHTML, sheet = box => box.elemen
   assert.match(box.evaluate('event()'), /Back to Avalon/); box.evaluate('nav()'); assert.match(box.element('nav').innerHTML, /^<button data-screen="avalon"/);
 
   // Five runs. Each is used up, and saved, the moment the car leaves; the time is the mile's own.
-  box.evaluate("show('avalon')"); box.evaluate('avPrepare()'); assert.match(screen(box), /Run 1 of 5/); assert.doesNotMatch(screen(box), /yyLaunchRpm/); assert.equal(av(box).session.runsLeft, 5); box.evaluate('yyQuit()'); assert.equal(av(box).session.runsLeft, 5, 'backing out before launch costs nothing');
-  drive(box); let x = av(box).session.results; assert.equal(x.length, 1); assert.ok(Math.abs(x[0].time - 33.28) < .1 && Math.abs(x[0].speed - 243) < 2, JSON.stringify(x)); assert.match(sheet(box), /33\.\d\d s[\s\S]*Bronze · Your best yet[\s\S]*Go again/); assert.match(sheet(box), /On the board/);
+  box.evaluate("show('avalon')"); box.evaluate('avPrepare()'); assert.match(screen(box), /Run 1 · v (DeLorean|Lotus)/); assert.doesNotMatch(screen(box), /yyLaunchRpm/); assert.equal(av(box).session.runsLeft, 5); box.evaluate('yyQuit()'); assert.equal(av(box).session.runsLeft, 5, 'backing out before launch costs nothing');
+  drive(box); let x = av(box).session.results; assert.equal(x.length, 1); assert.ok(Math.abs(x[0].time - 33.28) < .1 && Math.abs(x[0].speed - 243) < 2, JSON.stringify(x)); assert.match(sheet(box), /33\.\d\d s[\s\S]*(Won|Lost) by \d+\.\d\d s · Bronze · Your best yet[\s\S]*Next opponent/); assert.match(sheet(box), /On the board/);
   assert.equal(box.evaluate('state.money'), 15000); assert.equal(box.evaluate('state.respect'), 300, 'no cash or Respect for a run'); assert.equal(json(box, 'findOwnedCar("m3_1").bestET'), null, 'quarter-mile records untouched');
   drive(box, { hold: 4 }); assert.match(sheet(box), /You&#39;ve been quicker/); assert.equal(av(box).best.time, x[0].time, 'a slower run changes no record');
   const mid = box.evaluate('JSON.stringify(state)');
   drive(box, { stopAt: 400 }); assert.equal(stored(box).specialEventPrestige.avalon.session.runsLeft, 2, 'used at launch');
   const again = load(box.storage.get('qmb_mvp_save')); assert.deepEqual([av(again).session.runsLeft, av(again).session.results.length], [2, 2], 'closing the game mid-run never gives it back'); again.evaluate("show('avalon')"); assert.match(screen(again), /2 runs left/);
-  box.evaluate("show('garage')"); assert.equal(box.evaluate('yyRun'), null); box.evaluate("show('avalon')"); drive(box); drive(box); assert.equal(av(box).session.runsLeft, 0); assert.match(sheet(box), /See your sheet/); assert.doesNotMatch(sheet(box), /Go again/);
+  box.evaluate("show('garage')"); assert.equal(box.evaluate('yyRun'), null); box.evaluate("show('avalon')"); drive(box); drive(box); assert.equal(av(box).session.runsLeft, 0); assert.match(sheet(box), /See your sheet/); assert.doesNotMatch(sheet(box), /Next opponent/);
   box.evaluate('avPrepare()'); assert.equal(box.evaluate('yyRun'), null, 'no sixth run'); assert.match(screen(box), /yyBoardRow" onclick="avPrepare\(\)" disabled/);
-  box.evaluate('avLeave(true)'); const done = av(box); assert.equal(done.session, null); assert.equal(done.carRecords.m3_1.runs, 4); assert.match(sheet(box), /Run 4[\s\S]*If Fox rings, pick up/);
+  box.evaluate('avLeave(true)'); const done = av(box); assert.equal(done.session, null); assert.equal(done.carRecords.m3_1.runs, 4); assert.match(sheet(box), /Jaguar XJ220[\s\S]*of 5 beaten[\s\S]*If Fox rings, pick up/);
   assert.match(box.evaluate('event()'), /Avalon<[\s\S]*Best 33\./); box.evaluate("show('avalon')"); assert.match(screen(box), /BMW M3[\s\S]*Cars run · 1/); box.evaluate('skipCalendarDay()'); assert.equal(box.evaluate('state.day'), day + 1, 'the calendar moves again');
   // Records outlive the car, and the next visit adds to them.
   box.evaluate("instantSellCar()"); assert.equal(json(box, 'state.owned.length'), 1); box.evaluate('avOpenCars()'); assert.match(sheet(box), /Former car/);
@@ -49,13 +49,44 @@ const screen = box => box.element('screen').innerHTML, sheet = box => box.elemen
   const box = invited(); box.evaluate("avEnter('m3_1')"); drive(box); const best = av(box).best; box.evaluate("avLeave(false);state.specialEventPrestige.avalon.nextInviteDay=state.day;[1,2,3].forEach(i=>state.badgeHistory.racerEntries.push({id:'n'+i,day:1}));render();avEnter('excel_1')");
   assert.equal(av(box).visits, 2); drive(box); assert.match(sheet(box), /Best in this car[\s\S]*other end/); assert.deepEqual(av(box).best, best); assert.ok(av(box).carRecords.excel_1.best.time > 45);
 }
+// Five opponents: one from each group, the Jaguar always last, the same after a reload, and different from visit to visit.
+{
+  const box = invited(); box.evaluate("avEnter('m3_1')"); const field = json(box, 'avSession().field'), groups = json(box, 'AVALON_FIELD');
+  assert.equal(field.length, 5); field.forEach((x, i) => assert.ok(groups[i].includes(x.id))); assert.equal(field[4].id, 'av_xj220'); assert.deepEqual(json(load(box.evaluate('JSON.stringify(state)')), 'avSession().field'), field);
+  const seen = new Set(json(box, 'Array.from({length:60},()=>avDrawField().map(x=>x.id).join())')); assert.ok(seen.size > 8);
+  // Each has its own time, slowest group to quickest, whatever the screen refresh rate, and the result is that time.
+  const times = field.map(x => box.evaluate(`avRivalTime(${JSON.stringify(x)})`)); for (let i = 1; i < 5; i++) assert.ok(times[i] < times[i - 1] + .6, times.join());
+  for (const f of ['1/30', '1/60', '1/144', '.07']) assert.ok(Math.abs(box.evaluate(`(()=>{let r=avRivalRun(avSession().field[4]);while(!avAdvance(r,${f}));return r.finish.time})()`) - times[4]) < 1e-6, f);
+  assert.ok(Math.abs(times[4] - 28.05) < .4);
+  // Beaten or not is the two times. Nothing is paid either way.
+  for (let i = 0; i < 5; i++) { drive(box); const x = av(box).session.results[i]; assert.equal(x.rival, field[i].id); assert.ok(Math.abs(x.rivalTime - times[i]) < 1e-9); assert.match(sheet(box), new RegExp(`${x.time < x.rivalTime ? 'Won' : 'Lost'} by ${Math.abs(x.time - x.rivalTime).toFixed(2)} s`)); }
+  assert.equal(box.evaluate('state.money'), 15000);
+  // All five finished: the plaque goes up. A stock M3 beats the first two or three.
+  assert.match(sheet(box), /All five\. This is for your wall/); const a = av(box), wins = json(box, 'avSession().results.filter(avWon).length'); assert.equal(a.completed, 1); assert.equal(a.mostWins, wins); assert.ok(wins >= 2 && wins < 5);
+  assert.match(box.evaluate('garage()'), new RegExp(`avPlaque ${wins >= 3 ? 'silver' : 'bronze'}`)); for (const [n, c] of [[2, 'bronze'], [3, 'silver'], [5, 'gold']]) { box.evaluate(`state.specialEventPrestige.avalon.mostWins=${n}`); assert.match(box.evaluate('garage()'), new RegExp(`avPlaque ${c}`)); }
+  box.evaluate('state.owned=[];state.car=null;state.activeCarId=null'); assert.match(box.evaluate('garage()'), /Empty shed[\s\S]*avPlaque/);
+}
+// A run given up can't complete a visit: no plaque.
+{ const box = invited(); box.evaluate("avEnter('m3_1')"); drive(box, { stopAt: 300 }); box.evaluate("show('avalon')"); for (let i = 0; i < 4; i++) drive(box); assert.equal(av(box).session.runsLeft, 0); assert.equal(av(box).completed, 0); assert.doesNotMatch(box.evaluate('garage()'), /avPlaque/); assert.match(box.evaluate('avalon()'), /No time/); }
+// The rare cars stay at Avalon: never for sale, never at an ordinary event, never confused with the player's cars.
+{
+  const box = load(null); const ids = json(box, 'AVALON_CARS.map(c=>c.id)'); assert.equal(new Set(ids).size, ids.length); assert.deepEqual(json(box, "AVALON_FIELD.flat()").sort(), [...ids].sort());
+  for (const id of ids) { assert.equal(box.evaluate(`!!carById('${id}')`), false); assert.ok(json(box, 'Object.keys(CAR_SHAPES)').includes(json(box, `avRivalCar('${id}').look[0]`))); assert.doesNotMatch(box.evaluate(`carArt('${id}')+carThumb('${id}')`), /undefined|NaN/); assert.match(box.evaluate(`carArt('${id}')`), new RegExp(json(box, `avRivalCar('${id}').look[1]`))); }
+  for (let i = 0; i < 40; i++) assert.ok(json(box, 'rotateClassifieds().map(l=>l.carId)').every(id => !ids.includes(id))); assert.ok(json(box, 'makeOpponents(300).map(o=>o.id)').every(id => !ids.includes(id)));
+}
+// The camera holds both cars while they are close, then comes back to the player, without flicking between the two.
+{
+  const box = load(null); const cam = gap => json(box, `(()=>{let r={road:500,rival:{distance:500+${gap}}},c;for(let i=0;i<200;i++)c=avCamera(r,388,i/30);return [c.lost,c.scale,c.centre]})()`);
+  const [l0, near] = cam(0), [l1, wide, mid] = cam(20), [l2, back, home] = cam(80); assert.deepEqual([l0, l1, l2], [false, false, true]); assert.ok(wide < near * .5 && wide >= 9.9); assert.ok(Math.abs(mid - 10) < .5); assert.ok(Math.abs(back - near) < .5 && Math.abs(home) < .5); assert.deepEqual(cam(-20).map(x => typeof x === 'number' ? Math.round(x) : x), [false, Math.round(wide), -10]);
+  assert.deepEqual(json(box, '[[500,480],[500,512],[500,500.2]].map(([a,b])=>avGapText({distance:a,rival:{distance:b}}))'), ['20 m up', '12 m down', 'Level']);
+}
 // Who can't enter, and why.
 for (const [name, setup, text] of [['short of money', 'state.money=4999', /Entry is \$5,000/], ['race night open', "state.lastEvent={kind:'race',dayAdvanced:false,opponents:[],raceSlots:[],eventDef:EVENT_CALENDAR[0]}", /Finish Race Night first/], ['at the You Yangs', 'youYangsState().entered=true', /Finish at the You Yangs first/], ['no car ready', "state.owned.forEach(c=>{c.inWorkshop=true;c.unavailableUntilDay=state.day+9});state.workshopJob={vehicleId:'m3_1',completeDay:state.day+9}", /No car ready/]]) {
   const box = invited(); box.evaluate(setup); assert.match(box.evaluate('avalon()'), text, name); const money = box.evaluate('state.money'); box.evaluate("avEnter('m3_1')"); assert.equal(av(box).session, null, name); assert.equal(box.evaluate('state.money'), money, name);
 }
 // The run screen follows the run: distance, the time to beat, and exactly the time on the sheet.
 {
-  const box = invited(); box.evaluate("avEnter('m3_1');avPrepare()"); assert.match(screen(box), /0 of 1,609 m<\/span><span>Bronze 36 s/); box.evaluate('yyQuit()'); drive(box); assert.equal(box.element('yyTime').textContent, `${av(box).best.time.toFixed(2)} s`); box.evaluate('avPrepare()'); assert.match(screen(box), /Best 33\.\d\d s/);
+  const box = invited(); box.evaluate("avEnter('m3_1');avPrepare()"); assert.match(screen(box), /0 of 1,609 m<\/span><span id="yyAim">Bronze 36 s/); box.evaluate('yyQuit()'); drive(box); assert.equal(box.element('yyTime').textContent, `${av(box).best.time.toFixed(2)} s`); box.evaluate('avPrepare()'); assert.match(screen(box), /Best 33\.\d\d s/);
 }
 // Medals at their edges.
 { const box = load(null); assert.deepEqual(json(box, '[29,29.01,32,32.01,36,36.01,null].map(avTier)'), ['gold', 'silver', 'silver', 'bronze', 'bronze', 'unranked', 'unranked']); assert.deepEqual(json(box, '[null,{time:40},{time:36},{time:30},{time:28}].map(avNext)'), ['Bronze 36 s', 'Bronze 36 s', 'Silver 32 s', 'Gold 29 s', 'Gold']); }
