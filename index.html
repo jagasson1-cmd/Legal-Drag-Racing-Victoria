@@ -10,13 +10,13 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-6">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-6">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-6">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-6">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-6">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-6">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-6">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-7">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-7">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-7">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-7">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-7">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-7">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-7">
 </head>
 <body>
 <header>
@@ -68,17 +68,17 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-6"></script>
-<script src="js/data/events.js?v=2026.12.26-6"></script>
-<script src="js/data/names.js?v=2026.12.26-6"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-6"></script>
-<script src="js/data/buyers.js?v=2026.12.26-6"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-6"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-6"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-6"></script>
-<script src="js/systems/audio.js?v=2026.12.26-6"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-6"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-6"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-7"></script>
+<script src="js/data/events.js?v=2026.12.26-7"></script>
+<script src="js/data/names.js?v=2026.12.26-7"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-7"></script>
+<script src="js/data/buyers.js?v=2026.12.26-7"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-7"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-7"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-7"></script>
+<script src="js/systems/audio.js?v=2026.12.26-7"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-7"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-7"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -307,7 +307,7 @@ function topStats(){scheduleAutosave();document.getElementById('topStats').inner
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
 // Most used first, the same on every screen size. Race Night or the You Yangs leads while a session is on; otherwise the You Yangs lives in the Calendar.
-function nav(){let yy=youYangsState(),items=[...(hasEventSession()?['currentEvent']:[]),...(yy.entered?['youYangs']:[]),'home','event','garage','upgrades','classifieds','work','badges','social','log','season'];let labels={home:'Start Line',classifieds:'Trading Post',garage:'Shed',badges:'Trophies',event:'Calendar',youYangs:'You Yangs',currentEvent:'Race Night',upgrades:'Speed Shop',work:'Earn Cash',social:'Car Club',season:'The Books',log:'Race Journal'};let unread=unreadMarketOfferCount(),dot=briefingDot(),invite=yyNeedsIntroJourney(),here=['youYangs','yyTravel'].includes(state.screen)&&!yy.entered?'event':state.screen;document.getElementById('nav').innerHTML=items.map(s=>`<button data-screen="${s}" class="${here===s?'active':''}" onclick="show('${s}')">${labels[s]}${s==='event'&&invite?'<span class="navDot"><span class="srOnly">, private invitation waiting</span></span>':''}${s==='classifieds'&&unread?`<span class="marketBadge" aria-label="${unread} unread offer${unread===1?'':'s'}">✉ ${unread}</span>`:''}${s==='home'&&dot?'<span class="navDot"><span class="srOnly">, garage briefing waiting</span></span>':''}</button>`).join('');keepTabInView()}
+function nav(){let yy=youYangsState(),items=[...(hasEventSession()?['currentEvent']:[]),...(yy.entered?['youYangs']:[]),'home','event','garage','upgrades','classifieds','work','badges','social','log','season'];let labels={home:'Start Line',classifieds:'Trading Post',garage:'Shed',badges:'Trophies',event:'Calendar',youYangs:'You Yangs',currentEvent:'Race Night',upgrades:'Speed Shop',work:'Earn Cash',social:'Car Club',season:'The Books',log:'Race Journal'};let unread=unreadMarketOfferCount(),dot=briefingDot(),invite=yyNeedsIntroJourney()||!!(avInvite()&&!avInvite().seen),here=['youYangs','yyTravel','avalon'].includes(state.screen)&&!yy.entered?'event':state.screen;document.getElementById('nav').innerHTML=items.map(s=>`<button data-screen="${s}" class="${here===s?'active':''}" onclick="show('${s}')">${labels[s]}${s==='event'&&invite?'<span class="navDot"><span class="srOnly">, private invitation waiting</span></span>':''}${s==='classifieds'&&unread?`<span class="marketBadge" aria-label="${unread} unread offer${unread===1?'':'s'}">✉ ${unread}</span>`:''}${s==='home'&&dot?'<span class="navDot"><span class="srOnly">, garage briefing waiting</span></span>':''}</button>`).join('');keepTabInView()}
 // Phones scroll the menu sideways: when the screen changes, bring its tab into view.
 let navScreen=null;
 function keepTabInView(){if(navScreen===state.screen)return;navScreen=state.screen;let box=document.getElementById('nav'),tab=box&&box.querySelector&&box.querySelector('.active');if(!tab||!tab.getBoundingClientRect||!box.scrollBy)return;let b=box.getBoundingClientRect(),t=tab.getBoundingClientRect();if(t.right>b.right)box.scrollBy(t.right-b.right+4,0);else if(t.left<b.left)box.scrollBy(t.left-b.left-4,0)}
@@ -315,7 +315,7 @@ function currentPanel(){let el=document.getElementById('currentCarPanel'); if(!s
 // Nothing is paid until the player chooses to race or watch, so opening any other page is turning back. A trip left waiting
 // with no way back to it would lock the calendar, the job and car swaps; this also frees saves caught that way.
 function dropAbandonedTrip(){if(state.pendingArrival&&!['travel','arrival'].includes(state.screen))state.pendingArrival=null}
-function render(){raceFocus=false;normaliseState();dropAbandonedTrip();if(state.screen==='watch')state.screen='home';if(state.screen==='market'){state.screen='classifieds';tradingPostTab='sell'}if(state.screen==='classifieds'&&tradingPostTab==='sell')(state.marketOffers||[]).forEach(o=>o.unread=false);topStats();nav();currentPanel();let screensMap={home,classifieds,garage,badges,event,youYangs,yyTravel,currentEvent,travel,arrival,upgrades,work,watch,social,season,log:logScreen};let fn=screensMap[state.screen]||home;document.getElementById('screen').innerHTML=fn();renderSocialPanel();updateSoundPanel();updateSoundscape();enhanceSocialGarage();setRaceFocus(false);updateGarageExpansion();}
+function render(){raceFocus=false;normaliseState();dropAbandonedTrip();if(state.screen==='watch')state.screen='home';if(state.screen==='market'){state.screen='classifieds';tradingPostTab='sell'}if(state.screen==='classifieds'&&tradingPostTab==='sell')(state.marketOffers||[]).forEach(o=>o.unread=false);topStats();nav();currentPanel();let screensMap={home,classifieds,garage,badges,event,youYangs,yyTravel,avalon,currentEvent,travel,arrival,upgrades,work,watch,social,season,log:logScreen};let fn=screensMap[state.screen]||home;document.getElementById('screen').innerHTML=fn();renderSocialPanel();updateSoundPanel();updateSoundscape();enhanceSocialGarage();setRaceFocus(false);updateGarageExpansion();}
 function show(s){if(s!=='currentEvent'){keepWatch=null;keepWatchNote=''}if(yyRun){if(yyRun.raf)cancelAnimationFrame(yyRun.raf);yyRun=null;stopEngineAudio()}if(liveRun){if(liveRun.raf)cancelAnimationFrame(liveRun.raf);liveRun=null;stopEngineAudio()}if(dynoSession){if(dynoSession.raf)cancelAnimationFrame(dynoSession.raf);dynoSession=null;stopEngineAudio()}cancelWatchRun();if(travelTimer){clearTimeout(travelTimer);travelTimer=null;}stopTravelFx();travelClock=null;if(s==='market'){s='classifieds';tradingPostTab='sell'}else if(s==='classifieds')tradingPostTab='buy';if(s==='classifieds'&&tradingPostTab==='sell')(state.marketOffers||[]).forEach(o=>o.unread=false);state.screen=s;if(s==='garage')shedBay=null;if(s==='currentEvent')ensureWatchCard();render();if(s==='currentEvent'&&(document.getElementById('raceCard')||document.getElementById('opponentList')))revealRaceCard();else revealScreen();if(s==='social')refreshCompetitiveData()}
 const showScreenBase=show;
 show=function(s){if(s==='home')markDailyBriefingRead();if(s==='youYangs'&&yyNeedsIntroJourney()){showScreenBase('home');return yyStartJourney()}return showScreenBase(s)}
@@ -503,7 +503,7 @@ function pendingGuidanceNotification(){let onSellTab=state.screen==='classifieds
 // A finished briefing is announced on one screen only; after that the dot on Start Line carries it.
 let dailyNoteAt=null;
 function updateGuidanceNotification(){let toast=document.getElementById('guidanceToast'),note=pendingGuidanceNotification();if(!toast)return;if(note&&note.type==='daily'&&!raceFocus){let at=dailyNoteAt;if(at&&at.id===note.id&&at.screen!==state.screen){note.dismissed=true;note=pendingGuidanceNotification()}else dailyNoteAt={id:note.id,screen:state.screen}}if(!note||raceFocus){toast.classList.remove('show');return;}let title=document.getElementById('guidanceToastTitle'),message=document.getElementById('guidanceToastMessage'),icon=document.getElementById('guidanceToastIcon');if(title)title.textContent=note.title;if(message)message.textContent=note.message;if(icon)icon.textContent=note.icon||(note.type==='badge'?'🏆':note.type==='special'?'✉':'i');toast.style.cursor=(note.type==='badge'||note.type==='special'||note.type==='daily')?'pointer':'default';toast.classList.add('show')}
-function openPendingNotification(){let note=pendingGuidanceNotification();if(!note)return;if(note.type==='badge'){note.dismissed=true;show('badges');cloudSave(false)}else if(note.type==='special'){note.dismissed=true;let y=youYangsState();y.invitationShown=true;state.screen='youYangs';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(yyNeedsIntroJourney())yyStartJourney();else render();cloudSave(false)}else if(note.type==='daily'){note.dismissed=true;state.screen='home';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));render()}else if(note.type==='market'){show('market')}}
+function openPendingNotification(){let note=pendingGuidanceNotification();if(!note)return;if(note.type==='badge'){note.dismissed=true;show('badges');cloudSave(false)}else if(note.event==='avalon'){note.dismissed=true;avOpenInvitation();cloudSave(false)}else if(note.type==='special'){note.dismissed=true;let y=youYangsState();y.invitationShown=true;state.screen='youYangs';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));if(yyNeedsIntroJourney())yyStartJourney();else render();cloudSave(false)}else if(note.type==='daily'){note.dismissed=true;state.screen='home';localStorage.setItem('qmb_mvp_save',JSON.stringify(state));render()}else if(note.type==='market'){show('market')}}
 function dismissGuidanceNotification(event){if(event)event.stopPropagation();let note=pendingGuidanceNotification();if(note)note.dismissed=true;updateGuidanceNotification();cloudSave(false)}
 // Garage expansion scene (js/systems/garage-scene.js). garageCapacity is already saved, so a bay counts as new only when
 // capacity rises during this session: every load path replaces the state object, which resets the baseline. Each new bay
@@ -679,6 +679,7 @@ function normaliseState(){
   yySyncSpeedBadges();
   checkYouYangsInvitation();
   migrateBadgeState();
+  avCheckInvitation();
 }
 function eventById(id){return EVENT_CALENDAR.find(e=>e.id===id)||EVENT_CALENDAR[0];}
 function daysUntil(ev){let r=(ev.offset-state.day)%ev.interval;if(r<0)r+=ev.interval;return r;}
@@ -702,7 +703,7 @@ function openEvent(id){let ev=eventById(id);if(ev)openSheet(eventHtml(ev))}
 function goToEvent(id){closeCarSheet();travelToEvent(id)}
 // The You Yangs is always the last row, and only once invited: it isn't on the public calendar.
 function yyCalendarRow(){let y=youYangsState(),d=Math.max(0,Number(y.nextEligibleDay||0)-state.day),when=y.entered?'Session open':yyNeedsIntroJourney()?'You\'re invited':d===0?'Gate open':d===1?'Tomorrow':`In ${d} days`,open=y.entered||d===0;return `<button type="button" class="slimRow yyRow" onclick="show('youYangs')"><span class="slimHead"><b>You Yangs Proving Ground</b><span class="slimPrice ${open?'price':'muted'}">${when}</span></span><span class="slimLine">${y.visits&&y.overallTitle!=='Not entered'?esc(y.overallTitle):'By invitation'}</span></button>`}
-function event(){normaliseState();let active=hasEventSession(),yy=youYangsState().invited,order=[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)),quiet=daysUntil(order[0])>0;return `<section class="slim cal${yy?' calYY':''}" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${order.map(calendarCard).join('')}${yy?yyCalendarRow():''}</section>`}
+function event(){normaliseState();let active=hasEventSession(),yy=youYangsState().invited,av=avCalendarRow(),order=[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)),quiet=daysUntil(order[0])>0;return `<section class="slim cal${yy?' calYY':''}${av?' calAv':''}" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${order.map(calendarCard).join('')}${av}${yy?yyCalendarRow():''}</section>`}
 function skipCalendarDay(){normaliseState();if(hasEventSession()||state.pendingArrival)return;advanceGameDays(1);log('Skipped ahead one day on the event calendar.','event',[`Calendar now Day ${state.day}`]);processMarketDay();if(state.screen==='event')render()}
 function currentEvent(){normaliseState();let e=state.lastEvent;if(!e)return `<section class="card"><h2>Current Event</h2><p class="muted">You have not entered an event today.</p><button class="btn" onclick="show('event')">Open event calendar</button></section>`;let leaveTop=(!e.over&&!e.dayAdvanced)?`<button class="btn danger" onclick="endEvent()">Leave event</button>`:'';return `<section class="card"><div class="row"><h2>Current Event</h2><div class="btns compactMobileActions"><button class="btn secondary" onclick="show('event')">Back to calendar</button>${leaveTop}</div></div>${eventPanel()}</section>`}
 const onboardingClassifiedsBase=classifieds,onboardingEventBase=event,onboardingCurrentEventBase=currentEvent;
@@ -1693,7 +1694,7 @@ function yyRanges(){return '<path d="M0 74L22 66 41 69 63 55 82 58 101 41 117 38
 function yyScene(live=false){return `<div class="yyFar"${live?' id="yyFar"':''}><svg viewBox="0 0 720 120" preserveAspectRatio="none">${yyRanges()}<g transform="translate(360 0)">${yyRanges()}</g></svg></div><div class="yyRoad"${live?' id="yyRoad"':''}></div>`}
 function yyHero(car,head,sub,tag=''){return `<div class="yyHero yyView">${yyScene()}<div class="yySign"><div><h2>${head}</h2><p>${sub}</p></div>${tag?`<span class="yyTag">${tag}</span>`:''}</div>${car?carArt(car.id):''}</div>`}
 function yySheetHead(title){return `<div class="settingsHead"><h2 id="carSheetTitle">${title}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div>`}
-function yySays(line){return `<p class="yySays">“${esc(line)}”<span>Val, on the gate</span></p>`}
+function yySays(line,who='Val, on the gate'){return `<p class="yySays">“${esc(line)}”<span>${who}</span></p>`}
 function yyFigure(k,b){if(k==='standingKilometre')return b?`${Number(b.time).toFixed(2)} s`:'–';if(k==='highSpeed')return b?`${Number(b.peakSpeed).toFixed(0)} km/h`:'–';return b&&b.zeroTo200?`${Number(b.zeroTo200).toFixed(2)} s`:'–'}
 // What the next medal takes. Acceleration medals are for 0–200.
 function yyNextMedal(k){let rows=YY_TIERS[k],at=rows.findIndex(x=>x.tier===youYangsState().tiers[k]),next=at===0?null:rows[at<0?rows.length-1:at-1];return !next?'Gold':`${next.tier[0].toUpperCase()+next.tier.slice(1)} ${next.max?`${next.max} s`:`${next.min} km/h`}`}
