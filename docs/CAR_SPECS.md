@@ -218,8 +218,8 @@ Still estimates: the other drag and redline figures, grip, power band, tuning va
 | Mazda 929 coupe (1976) | Published for Australia: 59 kW, 132 Nm, 1,055 kg (carsguide) | Closest: its RX-4 sister (ausrotary.com, mazdatrix.com); automatic as other Jatco three-speeds here; 3.9 diff estimated from the RX-2 | estimate |
 
 Drag is published for the Rover only (0.39). Redline is published for the Datsun and MGB. Still estimates: the other drag and
-redline figures, grip, power band, tuning value, reliability, converter stall speed and price. The 2000GT price follows
-auctions of about US$800,000 to US$1,045,000 (supercars.net).
+redline figures, grip, power band, tuning value, reliability, converter stall speed and price. The 2000GT is $280,000, a
+game price set so players can reach it; real ones sell for about US$800,000 to US$1,045,000 (supercars.net).
 
 | Car | Game | Road test |
 |---|---|---|

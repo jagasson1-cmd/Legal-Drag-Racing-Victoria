@@ -27,7 +27,7 @@ const cars = {
   tr7: { price: 14000, manual: 4, et: [17.0, 18.1] },
   mgb: { price: 22000, manual: 4, et: [17.4, 18.7] },
   roversd1: { price: 16000, manual: 5, auto: 3, et: [16.8, 17.8] },
-  toyota2000gt: { price: 1400000, manual: 5, et: [15.9, 16.8], collector: true },
+  toyota2000gt: { price: 280000, manual: 5, et: [15.9, 16.8], collector: true },
   mazda929: { price: 18000, manual: 4, auto: 3, et: [18.9, 20.8] }
 };
 
