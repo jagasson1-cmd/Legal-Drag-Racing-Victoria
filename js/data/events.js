@@ -5,7 +5,8 @@ const EVENT_CALENDAR=[
 {id:'mildura_regional',name:'Mildura Regional Street Meet',venue:'Mildura Sunset Strip',region:'VIC',tier:'Regional',reqRespect:8,interval:5,offset:4,entryFee:150,spectatorFee:40,travelCost:180,winPayout:350,respectMult:1.35,fieldMult:1.0,opponentBoost:.06,fieldPace:.6,desc:'A bigger trip and a tougher mixed regional field. Better rewards, higher commitment.'},
 {id:'state_grudge',name:'Victorian Grudge Night',venue:'Rotating Victorian venue',region:'VIC',tier:'State',reqRespect:15,interval:7,offset:6,entryFee:250,spectatorFee:60,travelCost:120,winPayout:650,respectMult:1.65,fieldMult:1.25,opponentBoost:.1,fieldPace:1,priceCap:50000,built:{quick:.22,from:.3,to:.75},desc:'Serious local reputations. Stronger cars, riskier matchups and more Respect on offer.'},
 {id:'bend_open',name:'The Bend Interstate Open',venue:'Dragway at The Bend',region:'SA',tier:'Interstate',reqRespect:25,interval:10,offset:8,entryFee:450,spectatorFee:90,travelCost:650,winPayout:1100,respectMult:2.0,fieldMult:1.35,opponentBoost:.16,fieldPace:1.5,priceCap:1000000,built:{quick:.38,from:.4,to:.9},desc:'Interstate travel and a much tougher field. You need money, reliability and a proper setup.'},
-{id:'sydney_challenge',name:'Sydney Dragway Challenge',venue:'Sydney Dragway',region:'NSW',tier:'National',reqRespect:40,interval:14,offset:12,entryFee:650,spectatorFee:120,travelCost:950,winPayout:1700,respectMult:2.4,fieldMult:1.5,opponentBoost:.22,fieldPace:2,priceCap:1000000,built:{quick:.67,from:.65,to:1},desc:'A national-level target for later builds. Fast cars, high costs and serious reputation gains.'}
+{id:'sydney_challenge',name:'Sydney Dragway Challenge',venue:'Sydney Dragway',region:'NSW',tier:'National',reqRespect:40,interval:14,offset:12,entryFee:650,spectatorFee:120,travelCost:950,winPayout:1700,respectMult:2.4,fieldMult:1.5,opponentBoost:.22,fieldPace:2,priceCap:1000000,built:{quick:.67,from:.65,to:1},desc:'A national-level target for later builds. Fast cars, high costs and serious reputation gains.'},
+{id:'willowbank_shootout',name:'Willowbank Street Shootout',venue:'Willowbank Raceway',region:'QLD',tier:'National',reqRespect:100,interval:21,offset:17,entryFee:2000,spectatorFee:150,travelCost:1500,winPayout:3500,respectMult:3.0,fieldMult:.5,opponentBoost:.25,fieldPace:7,priceCap:1000000,built:{quick:3,from:1,to:1},desc:'A small field where every car is fully built. Expect tens and elevens, and a few nines. The dearest entry on the calendar, and the biggest prizes.'}
 ];
 const EVENT_STORIES={
   heathcote_legal:{
@@ -78,6 +79,18 @@ const EVENT_STORIES={
       {label:'Mild sea breeze',temp:19,track:'A gentle sea breeze moves the air around, while the lanes remain dry and well-prepared.',sky:'Mild coastal conditions with a light breeze.'},
       {label:'Sticky warm air',temp:24,track:'The heavier air takes a little edge off things, but the surface still looks good for a proper pass.',sky:'Warm and a touch sticky after dark.'},
       {label:'Cool clear coastal evening',temp:16,track:'The air is cleaner and cooler tonight, which could help the stronger cars show a bit more.',sky:'A clear coastal night with surprisingly fresh air.'}
+    ]
+  },
+  willowbank_shootout:{
+    travel:['Two days up the Newell with the car on the trailer. Every servo has someone wanting to know what it runs.','It is a very long way to go for a quarter mile. You check the straps again at Goondiwindi.'],
+    venue:['Half the pit garages are empty tonight. The other half have tyre warmers, spare gearboxes and nobody making small talk.','There are no show ponies at Willowbank. Everyone here got asked how quick they were before they got in.'],
+    turnout:['It is a short list, and every car on it is fully built. The slow ones run elevens.','You walk the whole field in five minutes and do not find an easy race.'],
+    notes:['A crew two bays down is changing a clutch between runs, and they are not even hurrying.','Nobody asks what you have done to it. They ask what it ran.'],
+    weather:[
+      {label:'Warm Queensland night',temp:24,track:'The track is warm and sticky, and well looked after.',sky:'Warm and clear, with bugs around every light.'},
+      {label:'Humid and still',temp:27,track:'Heavy air takes the edge off the engines, but the grip is there.',sky:'Still and humid. There is lightning a long way off.'},
+      {label:'Cool dry winter air',temp:12,track:'Cool, dry air. If a car has a best in it, tonight is the night.',sky:'Not a cloud, and cold enough for a jacket.'},
+      {label:'Mild with a light breeze',temp:19,track:'Dry and even in both lanes. No excuses tonight.',sky:'A light breeze down the strip.'}
     ]
   }
 };

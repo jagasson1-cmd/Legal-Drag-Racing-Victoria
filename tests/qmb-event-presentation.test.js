@@ -73,7 +73,7 @@ const stateJson = ctx => ctx.evaluate('JSON.stringify(state)');
 const gameIntervals = ctx => ctx.intervals.size - (ctx.evaluate('QmbAudio.debug().scheduler') ? 1 : 0);
 
 // ---------- Travel: venue pacing, controls and state ----------
-const EXPECTED_MS = { calder_test: 4000, heathcote_legal: 7000, mildura_regional: 11000, state_grudge: 6000, bend_open: 8000, sydney_challenge: 8000 };
+const EXPECTED_MS = { calder_test: 4000, heathcote_legal: 7000, mildura_regional: 11000, state_grudge: 6000, bend_open: 8000, sydney_challenge: 8000, willowbank_shootout: 8000 };
 {
   const ctx = makeContext(5);
   const ids = JSON.parse(ctx.evaluate('JSON.stringify(EVENT_CALENDAR.map(e=>e.id))'));

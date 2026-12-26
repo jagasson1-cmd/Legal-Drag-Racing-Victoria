@@ -61,7 +61,7 @@ assert.equal(actual.arrival.networkRequests, 0, 'no network requests without a r
 
 // ---------- Draw structure: 7 to 10 draws per opponent, one for the night size, none for call-ups ----------
 // Events with built rivals draw once more per opponent, and a built car draws for each upgrade path.
-const builtEvents = new Set(['state_grudge', 'bend_open', 'sydney_challenge']);
+const builtEvents = new Set(['state_grudge', 'bend_open', 'sydney_challenge', 'willowbank_shootout']);
 for (const [id, e] of Object.entries(actual.events)) {
   const n = e.field.length;
   assert.ok(e.draws.makeOpponents >= 7 * n && e.draws.makeOpponents <= (builtEvents.has(id) ? 16 : 10) * n, `${id}: ${e.draws.makeOpponents} draws for ${n} opponents`);

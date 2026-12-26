@@ -2,7 +2,7 @@
 // Read from the qmb-paddock online function with the player's own recovery code. Nothing here is in the save, and with no
 // connection or no online garage there is simply no card.
 const PADDOCK={url:'https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-paddock',shown:3,staleMs:300000};
-const PADDOCK_TRACKS={heathcote_legal:'Heathcote',calder_test:'Calder',mildura_regional:'Mildura',state_grudge:'Grudge Night',bend_open:'The Bend',sydney_challenge:'Sydney'};
+const PADDOCK_TRACKS={heathcote_legal:'Heathcote',calder_test:'Calder',mildura_regional:'Mildura',state_grudge:'Grudge Night',bend_open:'The Bend',sydney_challenge:'Sydney',willowbank_shootout:'Willowbank'};
 let paddockNews=[],paddockAskedAt=0;
 async function callPaddock(payload){let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode)throw new Error('No online garage.');
   let res=await fetch(PADDOCK.url,{method:'POST',headers:{'Content-Type':'application/json','apikey':QMB_PUBLISHABLE_KEY},body:JSON.stringify({...payload,recoveryCode})}),data=await res.json();

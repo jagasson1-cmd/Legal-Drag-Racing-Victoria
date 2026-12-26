@@ -48,9 +48,18 @@ for (const id of events) {
   const f = field(0, id, 60, 80), built = f.filter(o => o.built), chance = q => { const g = f.filter(o => (o.cls === 'quick') === q); return g.filter(o => o.built).length / g.length; }, want = settings[id].built;
   assert.ok(f.every(o => price[o.id] < settings[id].cap), `${id} keeps to its price limit`);
   if (!want) { assert.equal(built.length, 0); continue; }
-  assert.ok(Math.abs(chance(true) - want.quick) < .05 && Math.abs(chance(false) - want.quick / 3) < .05, `${id}: built ${chance(true).toFixed(2)} of quick cars, ${chance(false).toFixed(2)} of others`);
+  assert.ok(Math.abs(chance(true) - Math.min(1, want.quick)) < .05 && Math.abs(chance(false) - Math.min(1, want.quick / 3)) < .05, `${id}: built ${chance(true).toFixed(2)} of quick cars, ${chance(false).toFixed(2)} of others`);
   assert.ok(f.some(o => price[o.id] >= 34000), `${id} draws dearer cars`);
   for (const o of built) { assert.equal(o.label, 'built car'); assert.match(o.visible, /^built car, /); for (const k in top) assert.ok(Number.isInteger(o.stages[k]) && o.stages[k] >= 0 && o.stages[k] <= top[k], `${id} ${k}`); }
 }
 assert.deepEqual(field(0, 'sydney_challenge', 34, 5), field(400, 'sydney_challenge', 34, 5), 'built rivals do not depend on Respect either');
 console.log('qmb-fair-opponents: ok');
+
+// The Willowbank Street Shootout: a small field of finished cars, every one of them quick.
+{
+  const w = makeGameContext({ seed: 4 }), out = json(w, `(()=>{let ev=eventById('willowbank_shootout'),sizes=[],ets=[],built=0,all=0;for(let k=0;k<24;k++){let n=eventProfile(ev);sizes.push([n.cars,n.raceSlots]);for(const o of makeOpponents(n.cars,ev)){all++;built+=!!o.built;ets.push(simulate(o,null,true).et)}}ets.sort((a,b)=>a-b);return {ev,sizes,built,all,median:ets[ets.length>>1],slow:ets[Math.floor(ets.length*.95)],quick:ets[Math.floor(ets.length*.05)]}})()`);
+  assert.equal(out.ev.reqRespect, 100); assert.equal(out.built, out.all, 'every car is fully built');
+  assert.ok(out.sizes.every(([cars, slots]) => cars >= 9 && cars <= 37 && slots >= 9), 'a small field, nearly all of it raceable');
+  assert.ok(out.median > 10 && out.median < 11 && out.slow < 12.3 && out.quick < 9.8, `tens and elevens: ${out.quick.toFixed(1)}, ${out.median.toFixed(1)}, ${out.slow.toFixed(1)}`);
+  assert.ok(json(w, 'EVENT_CALENDAR.map(e=>[e.id,eventTotalCost(e,"race"),e.winPayout])').every(([id, cost, win]) => id === 'willowbank_shootout' || (cost < 3500 && win < 3500)), 'the dearest night with the biggest prize');
+}
