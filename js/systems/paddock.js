@@ -9,7 +9,7 @@ async function callPaddock(payload,recoveryCode=localStorage.getItem(QMB_RECOVER
   if(!res.ok)throw new Error(data.error||'The paddock is not answering.');return data}
 async function paddockRecordRace(race){try{return !!(await callPaddock({action:'recordRace',race})).recorded}catch{return false}}
 async function paddockRefresh(force=false){if(!socialData||(!force&&(document.hidden||Date.now()-paddockAskedAt<PADDOCK.staleMs)))return;
-  paddockAskedAt=Date.now();try{grudgeSend();let data=await callPaddock({action:'board'}),next=Array.isArray(data.news)?data.news:[],seen=JSON.stringify([paddockNews,grudgeBoard,paddockStories]);paddockNews=next;grudgeTakeBoard(data);storyTake(data);storySend();phoneTake(data);let changed=JSON.stringify([paddockNews,grudgeBoard,paddockStories])!==seen;if(changed&&!raceFocus)state.screen==='home'?render():updateGuidanceNotification()}catch{}}
+  paddockAskedAt=Date.now();try{grudgeSend();let data=await callPaddock({action:'board'}),next=namesClean(Array.isArray(data.news)?data.news:[]),seen=JSON.stringify([paddockNews,grudgeBoard,paddockStories]);paddockNews=next;grudgeTakeBoard(data);storyTake(data);storySend();phoneTake(data);let changed=JSON.stringify([paddockNews,grudgeBoard,paddockStories])!==seen;if(changed&&!raceFocus)state.screen==='home'?render():updateGuidanceNotification()}catch{}}
 function paddockWhen(iso,now=new Date()){let d=new Date(iso),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),ago=Math.round((day(now)-day(d))/86400000);return ago<=0?'Today':ago===1?'Yesterday':d.toLocaleDateString('en-AU',{weekday:'long'})}
 // Anyone who has just gone quicker than you comes first, then the latest.
 // A run already told as a story isn't listed twice. Four lines at most, two of them stories.
