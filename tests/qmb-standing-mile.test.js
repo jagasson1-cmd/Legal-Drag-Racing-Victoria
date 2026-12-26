@@ -45,7 +45,6 @@ assert.equal(json(`(()=>{let r=avMileRun(car('beetle1600'));r.car.power=1;while(
 // Held in first, the limiter counts.
 { const [x, max] = json(`(()=>{let c=car('m3');return [mile(c,[1/60],[]),maxSpeedInGear(c,1)]})()`); assert.ok(x.time > 85 && x.speed <= max * 1.02, `${x.time} s at ${x.speed}`); }
 
-// Nothing else is touched, and nothing in the game starts one yet.
+// Nothing else is touched.
 assert.equal(box.evaluate('JSON.stringify([state,yyRun])'), before);
-assert.doesNotMatch(box.src.scripts.find(s => s.name === 'inline').source, /\bav(MileRun|Advance)\(/);
 console.log(`Standing mile checks passed. ${autos.length} automatics match at every frame rate.`);

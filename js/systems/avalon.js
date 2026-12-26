@@ -1,10 +1,12 @@
-// Avalon Invitational: the invitation and the standing mile. Classic script: loads before the inline game script and uses its helpers when called.
+// Avalon Invitational: the invitation, the visit and the standing mile. Classic script: loads before the inline game script and uses its helpers when called.
 // enabled: off until the event is finished. While it is off nothing is shown and nothing is written to a save.
 // Days are game days, [least, most]. raceNights: nights entered as a racer since the last invitation, so skipping days alone never brings the next one.
 // stepSeconds: the mile is always worked out in steps this long, whatever the screen refresh rate. maxFrameSeconds: a longer gap (a locked phone) counts as this much.
 // limitSeconds: a safety stop; every car is home well inside it when it is shifted.
-const AVALON={enabled:false,respectRequired:300,entryFee:5000,runs:5,firstDelay:[5,15],returnDelay:[45,75],missedDelay:[20,30],windowDays:14,raceNights:3,
+const AVALON={enabled:false,respectRequired:300,entryFee:5000,runs:5,firstDelay:[5,15],returnDelay:[45,75],missedDelay:[20,30],windowDays:14,raceNights:3,trial:false,
+  label:'Standing mile',shutdownSeconds:5.5,medals:[['gold',29],['silver',32],['bronze',36]],
   mileMetres:1609.344,stepSeconds:1/120,maxFrameSeconds:.1,limitSeconds:180};
+// A run ready to go, for the player (who presses launch) or for a car nobody is driving on screen.
 function avMileRun(c,launch=c.trans==='manual'?idealLaunch(c):autoIdealStall(c)){let r=yyNewRun(c,'avalonMile',launch);r.ready=false;r.started=true;r.owed=0;r.finish=null;return r}
 // Moves a run on by one frame's worth of time in whole steps, and keeps the remainder for the next frame. True once the run is over.
 function avAdvance(r,seconds){let s=AVALON.stepSeconds;r.owed+=Math.min(AVALON.maxFrameSeconds,Math.max(0,seconds));
@@ -21,19 +23,75 @@ function avRaceNights(){return ((state.badgeHistory||{}).racerEntries||[]).lengt
 // The saved record with anything missing or damaged put right, or null before the player qualifies.
 function avState(){let p=state.specialEventPrestige,a=p&&p.avalon;if(!a||typeof a!=='object'||Array.isArray(a))return null;
   let num=(o,k,d)=>{if(!Number.isFinite(o[k]))o[k]=d};num(a,'version',1);num(a,'qualifiedDay',state.day);num(a,'invites',0);num(a,'visits',0);num(a,'nightsAtLast',avRaceNights());
+  let s=a.session;if(!s||typeof s!=='object'||!s.carUid||!Number.isFinite(s.runsLeft))a.session=null;else if(!Array.isArray(s.results))s.results=[];if(!a.best||!Number.isFinite(a.best.time))a.best=null;if(!a.carRecords||typeof a.carRecords!=='object'||Array.isArray(a.carRecords))a.carRecords={};
   if(!a.invite||!Number.isFinite(a.invite.lastDay))a.invite=null;if(!a.invite)num(a,'nextInviteDay',state.day+avRoll(a.invites?AVALON.missedDelay:AVALON.firstDelay));return a}
 function avInvite(){let a=AVALON.enabled?avState():null;return a&&a.invite||null}
 // The invitation is over, attended or not: put its notice away and set the earliest day for the next.
 function avCloseInvite(delay){let a=avState(),id='avalon_invite_'+a.invites;for(let n of state.notifications||[])if(n&&n.id===id)n.dismissed=true;a.invite=null;a.nightsAtLast=avRaceNights();a.nextInviteDay=state.day+avRoll(delay)}
 // Runs on every refresh. The delay is rolled once and saved, so reloading never changes it, and the window starts on the day the player sees the invitation.
-function avCheckInvitation(){if(!AVALON.enabled)return;let a=avState();
-  if(!a){if(!avQualifies())return;state.specialEventPrestige.avalon={version:1,qualifiedDay:state.day,invites:0,invite:null,nextInviteDay:state.day+avRoll(AVALON.firstDelay),nightsAtLast:avRaceNights(),visits:0};return}
+function avCheckInvitation(){if(!AVALON.enabled)return;if(AVALON.trial)avTrialSetup();let a=avState();
+  if(!a){if(!avQualifies())return;state.specialEventPrestige.avalon={version:1,qualifiedDay:state.day,invites:0,invite:null,nextInviteDay:state.day+avRoll(AVALON.firstDelay),nightsAtLast:avRaceNights(),visits:0,session:null,best:null,carRecords:{}};return}
+  if(a.session)return;
   if(a.invite){if(state.day>a.invite.lastDay)avCloseInvite(AVALON.missedDelay);else if(state.screen==='avalon')a.invite.seen=true;return}
-  if(state.day<a.nextInviteDay||(a.invites&&avRaceNights()-a.nightsAtLast<AVALON.raceNights))return;
+  if(!AVALON.trial&&(state.day<a.nextInviteDay||a.invites&&avRaceNights()-a.nightsAtLast<AVALON.raceNights))return;
   a.invites++;a.invite={sentDay:state.day,lastDay:state.day+AVALON.windowDays,seen:false};
   state.notifications.push({id:'avalon_invite_'+a.invites,type:'special',event:'avalon',title:'PRIVATE INVITATION',message:'Fox is opening the runway at Avalon.',icon:'✉',createdDay:state.day,dismissed:false})}
 function avOpenInvitation(){state.screen='avalon';render()}
-function avCalendarRow(){let i=avInvite();if(!i)return '';let left=i.lastDay-state.day;return `<button type="button" class="slimRow yyRow" onclick="show('avalon')"><span class="slimHead"><b>Avalon</b><span class="slimPrice price">${i.seen?left===0?'Last day':left===1?'Until tomorrow':`${left} days left`:"You're invited"}</span></span><span class="slimLine">By invitation</span></button>`}
-// The invitation itself. Entry comes with the event.
-function avalon(){let i=avInvite();if(!i){state.screen='event';return event()}
-  return `<section class="yy" aria-label="Avalon invitation">${yyHero(null,'Avalon',"You're invited")}<p class="yySays">Fox is opening the runway. Your name is on the list.</p><ul class="yyList">${[['Standing mile',`${AVALON.runs} runs`],['Entry',fmt(AVALON.entryFee)],['Last day',`Day ${i.lastDay}`]].map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul>${yySays('One car, five runs. Bring the good one.','Noel, on the gate')}<button class="btn secondary" onclick="show('event')">Calendar</button></section>`}
+function avCalendarRow(){let a=AVALON.enabled?avState():null,i=a&&a.invite;if(!a||!(i||a.session||a.visits))return '';let left=i?i.lastDay-state.day:0,when=a.session?'Session open':!i?'':!i.seen?"You're invited":left===0?'Last day':left===1?'Until tomorrow':`${left} days left`;return `<button type="button" class="slimRow yyRow" onclick="show('avalon')"><span class="slimHead"><b>Avalon</b><span class="slimPrice price">${when}</span></span><span class="slimLine">${a.best?`Best ${a.best.time.toFixed(2)} s`:'By invitation'}</span></button>`}
+// ---------- The visit: one car, five runs. Every page fits one phone screen. ----------
+// Noel runs the gate.
+const AV_NOEL={invite:'One car, five runs. Bring the good one.',back:'You again. Good.',gold:'They heard that one in Lara.',silver:'Tidy. Do that again.',bronze:'On the board.',none:'It got to the other end.',again:"You've been quicker.",home:'If Fox rings, pick up.',nothing:'Long way to come for a look at a runway.'};
+function avSession(){let a=AVALON.enabled?avState():null;return a&&a.session||null}
+// At a race night or at Avalon: no day can pass and no other trip can start.
+function awayNow(){return hasEventSession()||!!avSession()}
+function avTier(time){let m=Number.isFinite(time)&&AVALON.medals.find(([,max])=>time<=max);return m?m[0]:'unranked'}
+function avNext(best){let i=best?AVALON.medals.findIndex(([t])=>t===avTier(best.time)):-1,n=i===0?null:AVALON.medals[i<0?AVALON.medals.length-1:i-1];return n?`${n[0][0].toUpperCase()+n[0].slice(1)} ${n[1]} s`:'Gold'}
+function avTime(x){return x&&Number.isFinite(x.time)?`${x.time.toFixed(2)} s`:'–'}
+function avSpeed(x){return x&&Number.isFinite(x.speed)?`${Math.round(x.speed)} km/h`:''}
+function avSave(){localStorage.setItem('qmb_mvp_save',JSON.stringify(state))}
+function avSays(line){return yySays(line,'Noel, on the gate')}
+let avEntryCar=null;
+function avPickCar(uid){avEntryCar=uid;render()}
+function avReadyCars(){return (state.owned||[]).filter(yyCarAvailable)}
+function avEnter(uid){let a=avState(),c=findOwnedCar(uid);if(!AVALON.enabled||!a||!a.invite||a.session||!c||!yyCarAvailable(c)||hasEventSession()||state.pendingArrival||youYangsState().entered||state.money<AVALON.entryFee)return;
+  let before=snapshot();state.money-=AVALON.entryFee;avCloseInvite(AVALON.returnDelay);a.visits++;a.session={carUid:c.uid,carId:c.id,car:c.name,day:state.day,runsLeft:AVALON.runs,results:[]};avEntryCar=null;state.screen='avalon';
+  logChange(`Entered Avalon with ${c.name}.`,before,'money',[`Entry fee ${fmt(AVALON.entryFee)}`,`${AVALON.runs} runs`]);avSave()}
+function avPrepare(){let s=avSession(),c=s&&findOwnedCar(s.carUid);if(!c||s.runsLeft<=0||yyRun)return;calculateBuildEffects(c);yyRun=avMileRun(c);yyRun.ready=true;yyRun.started=false;startEngineAudio(c,yyRun.rpm);renderYouYangsDashboard()}
+// The run is used up the moment the car leaves, and saved then, so closing the game never gives it back.
+function avLaunched(){let s=avSession();if(!s)return;s.runsLeft=Math.max(0,s.runsLeft-1);avSave()}
+function avTick(ts){let r=yyRun,over=avAdvance(r,(ts-r.lastTs)/1000);r.lastTs=ts;if(over&&r.finish.time!==null){r.elapsed=r.finish.time;r.speed=r.finish.speed}yyUpdateDashboard();if(over)return yyBeginShutdown();r.raf=requestAnimationFrame(yyTick)}
+function avFinishRun(){let r=yyRun,a=avState(),s=a&&a.session;if(!r)return;r.finished=true;if(r.raf)cancelAnimationFrame(r.raf);yyRun=null;if(!s)return render();
+  let c=r.car,f=r.finish||{time:null,speed:null},x={time:f.time,speed:f.speed},rec=a.carRecords[c.uid]||{carId:c.id,name:c.name,runs:0,best:null},was=a.best,wasCar=rec.best;
+  s.results.push(x);rec.name=c.name;rec.runs=(Number(rec.runs)||0)+1;rec.lastDay=state.day;
+  if(x.time!==null){let mark={time:x.time,speed:x.speed,day:state.day,power:Math.round(c.power),weight:Math.round(c.weight)};if(!wasCar||x.time<wasCar.time)rec.best=mark;if(!was||x.time<was.time)a.best={...mark,carUid:c.uid,carId:c.id,car:c.name}}
+  a.carRecords[c.uid]=rec;state.screen='avalon';avSave();
+  log(`Standing mile at Avalon with ${c.name}: ${x.time===null?'no time':avTime(x)}.`,'race',[...(x.time===null?[]:[`${avSpeed(x)} at the line`]),`Runs left ${s.runsLeft}`]);
+  openSheet(avResultHtml(r,x,a.best!==was?'Your best yet':rec.best!==wasCar?'Best in this car':'',s.runsLeft))}
+function avResultHtml(r,x,best,left){let tier=avTier(x.time),medal=tier!=='unranked',t=v=>v?v.time.toFixed(2)+' s':'–';
+  return yySheetHead(AVALON.label)+`<div class="yyResult ${medal?tier:''}"><b>${x.time===null?'No time':avTime(x)}</b><span>${[medal?tier[0].toUpperCase()+tier.slice(1):'',best].filter(Boolean).join(' · ')||'&nbsp;'}</span></div>${avSays(best||!medal?AV_NOEL[medal?tier:'none']:AV_NOEL.again)}<dl class="carSpecs">${[['0–100',t(r.milestones[100])],['1 km',t(r.distanceSpeeds[1000])],['At the line',avSpeed(x)||'–']].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl><div class="adDo${left?'':' adOne'}">${left?'<button class="btn secondary" onclick="closeCarSheet();avPrepare()">Go again</button>':''}<button class="btn" onclick="closeCarSheet()${left?'':';avLeave(false)'}">${left?'Back to the pits':'See your sheet'}</button></div>`}
+function avLeave(ask=true){let a=AVALON.enabled?avState():null,s=a&&a.session;if(!s||yyRun)return;
+  if(ask&&s.runsLeft){openSheet(yySheetHead('Head home?')+`<p>${s.runsLeft} run${s.runsLeft===1?'':'s'} left.</p><div class="adDo"><button class="btn secondary" onclick="closeCarSheet()">Stay</button><button class="btn" onclick="closeCarSheet();avLeave(false)">Head home</button></div>`);return}
+  a.session=null;avSave();log(`Left Avalon with ${s.car}.`,'event',s.runsLeft?[`${s.runsLeft} unused run${s.runsLeft===1?'':'s'}`]:[]);let b=avVisitBest(s);
+  openSheet(yySheetHead(esc(s.car))+`<div class="yyPhoto yyView">${yyScene()}${carArt(s.carId)}</div>${s.results.length?avResultList(s)+`<p class="yyTitle">${b?avTime(b):'No time'}</p>`:''}${avSays(s.results.length?AV_NOEL.home:AV_NOEL.nothing)}<div class="adDo adOne"><button class="btn" onclick="closeCarSheet()">Drive home</button></div>`)}
+function avVisitBest(s){return s.results.filter(x=>x&&Number.isFinite(x.time)).reduce((b,x)=>!b||x.time<b.time?x:b,null)}
+function avResultList(s){return `<ul class="yyList">${s.results.map((x,i)=>`<li>${yyMedal(avTier(x&&x.time))}<b>Run ${i+1}</b><span>${x&&Number.isFinite(x.time)?`${avTime(x)} · ${avSpeed(x)}`:'No time'}</span></li>`).join('')}</ul>`}
+function avCarsButton(a){let n=Object.keys(a.carRecords).length;return n?`<button class="btn secondary" onclick="avOpenCars()">Cars run · ${n}</button>`:''}
+function avOpenCars(){let a=avState(),owned=new Set((state.owned||[]).map(c=>c.uid)),rows=Object.entries(a.carRecords).sort(([,x],[,y])=>(x.best?x.best.time:999)-(y.best?y.best.time:999));openSheet(yySheetHead('Cars run')+`<div class="yyCars">${rows.map(([uid,r])=>`<div class="yyCar">${carThumb(r.carId)}<div><b>${esc(r.name)}</b><span>${owned.has(uid)?'Owned':'Former car'}</span></div><dl><div><dt>Mile</dt><dd>${r.best?r.best.time.toFixed(2):'–'}</dd></div><div><dt>km/h</dt><dd>${r.best?Math.round(r.best.speed):'–'}</dd></div><div><dt>Runs</dt><dd>${r.runs}</dd></div></dl></div>`).join('')}</div>`)}
+function avalon(){let a=AVALON.enabled?avState():null;if(!a||!(a.invite||a.session||a.visits)){state.screen='event';return event()}
+  let s=a.session,tag=AVALON.trial?'Test drive':a.best?avTime(a.best):'';
+  if(s){let c=findOwnedCar(s.carUid),left=s.runsLeft;return `<section class="yy yyAv" aria-label="Avalon session">${yyHero(c,'Avalon',esc(c?c.name:'Car unavailable'),tag)}<button type="button" class="yyBoardRow" onclick="avPrepare()" ${c&&left>0?'':'disabled'}>${yyMedal(avTier(a.best&&a.best.time))}<span class="yyWhat"><b>${AVALON.label}</b><span>From rest</span></span><span class="yyBest"><b>${avTime(a.best)}</b><span>${avNext(a.best)}</span></span><span class="yyPips" aria-label="${left} run${left===1?'':'s'} left">${Array.from({length:AVALON.runs},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</span></button>${avResultList(s)}<button class="btn secondary" onclick="avLeave(true)">Head home</button></section>`}
+  if(!a.invite)return `<section class="yy" aria-label="Avalon records">${yyHero(null,'Avalon','By invitation',tag)}<ul class="yyList"><li>${yyMedal(avTier(a.best&&a.best.time))}<b>${a.best?esc(a.best.car):AVALON.label}</b><span>${a.best?`${avTime(a.best)} · ${avSpeed(a.best)}`:'–'}</span></li></ul>${avCarsButton(a)}<button class="btn secondary" onclick="show('event')">Calendar</button></section>`;
+  let cars=avReadyCars(),sel=cars.find(c=>c.uid===avEntryCar)||cars.find(c=>c.uid===state.activeCarId)||cars[0]||null,busy=hasEventSession()?'Finish Race Night first':youYangsState().entered?'Finish at the You Yangs first':!sel?'No car ready':state.money<AVALON.entryFee?`Entry is ${fmt(AVALON.entryFee)}`:'';
+  let pick=cars.length>1?`<div class="shedBays yyPick" role="group" aria-label="Car to enter">${cars.map(c=>`<button type="button" onclick="avPickCar('${c.uid}')" aria-pressed="${c===sel}" aria-label="${esc(c.name)}">${carThumb(c.id)}</button>`).join('')}</div>`:'';
+  return `<section class="yy yyAv yyGate" aria-label="Avalon invitation">${yyHero(sel,'Avalon',"You're invited",tag)}${pick}<p class="yySays">Fox is opening the runway. Your name is on the list.</p><ul class="yyList">${[[AVALON.label,`${AVALON.runs} runs`],['Entry',fmt(AVALON.entryFee)],['Last day',`Day ${a.invite.lastDay}`]].map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul>${avSays(a.visits?AV_NOEL.back:AV_NOEL.invite)}<button class="btn" onclick="avEnter('${sel?sel.uid:''}')" ${busy?'disabled':''}>${busy||`Through the gate`}</button>${avCarsButton(a)}</section>`}
+
+// ---------- Test drive: ?avalon=try ----------
+// A copy of this device's game that lives in the browser tab. The real save is only read, once, and the online code is left out,
+// so nothing done here reaches the real game or the online copy. If the browser won't allow the swap, the page is the normal game.
+function avTrialStart(){try{if(new URLSearchParams(location.search).get('avalon')!=='try'||typeof sessionStorage==='undefined')return false;let real=window.localStorage,tab=window.sessionStorage;
+  if(!tab.getItem('qmb_avalon_trial')){for(let k of ['qmb_mvp_save','qmb_last_seen_at','qmb_audio_prefs_v1']){let v=real.getItem(k);if(v!==null)tab.setItem(k,v)}tab.setItem('qmb_avalon_trial','1')}
+  Object.defineProperty(window,'localStorage',{value:tab,configurable:true});if(window.localStorage!==tab)return false;AVALON.enabled=AVALON.trial=true;return true}catch(e){return false}}
+// Always ready to enter: qualified, nowhere else to be, a car and the fee.
+function avTrialSetup(){let p=state.specialEventPrestige,a=avState();if(!a)a=p.avalon={version:1,qualifiedDay:state.day,invites:0,invite:null,nextInviteDay:state.day,nightsAtLast:0,visits:0,session:null,best:null,carRecords:{}};if(a.session)return;
+  if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);if(!avReadyCars().length){let c=makeOwned(carById('m3'),'manual','Manual');state.owned.push(c);state.activeCarId=c.uid;state.car=c}}
+avTrialStart();
