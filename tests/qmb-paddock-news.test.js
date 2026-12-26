@@ -18,7 +18,7 @@ const make = (paddockReply = () => ({ ok: true, json: { news, recorded: true } }
   assert.equal(g.evaluate('paddockNewsHtml()'), '', 'no news, no card');
   const before = g.evaluate('JSON.stringify(state)');
   await g.evaluate('paddockRefresh(true)');
-  assert.deepEqual(g.requests.filter(isPaddock).map(r => [r.method, r.body]), [['POST', { action: 'news', recoveryCode: 'TEST-CODE' }]]);
+  assert.deepEqual(g.requests.filter(isPaddock).map(r => [r.method, r.body]), [['POST', { action: 'board', recoveryCode: 'TEST-CODE' }]]);
   const html = g.evaluate('paddockNewsHtml()');
   assert.equal((html.match(/<li>/g) || []).length, 3, 'three lines at most');
   assert.ok(html.indexOf('Quicker') < html.indexOf('Newest') && html.indexOf('Newest') < html.indexOf('&lt;b&gt;x'), 'beat you first, then latest');
