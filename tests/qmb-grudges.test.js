@@ -73,5 +73,19 @@ const settle = async () => { for (let i = 0; i < 20; i++) await null; };
     assert.equal(h.evaluate('grudgeMessage().title'), 'Sam came for you and lost'); h.evaluate(`openGrudgeResult('${ids.result}')`); assert.doesNotMatch(h.evaluate('sheet'), /rude/);
     h.evaluate('socialData=null'); assert.equal(h.evaluate('paddockNewsHtml()'), ''); assert.equal(h.evaluate('grudgeMessage()'), null);
   }
-  console.log('Grudge race checks passed.');
+  // Three call-outs a day, whoever they are to. The server decides; the game only stops offering.
+{
+  const g = make(() => ({ ok: true, json: board(null) }));
+  const day = (...called) => g.evaluate(`globalThis.sheet='';openSheet=h=>{sheet=h};grudgeBoard={open:[],results:[],drivers:${JSON.stringify(['A', 'B', 'C', 'D'].map((n, i) => ({ id: ids.sam.slice(0, -1) + i, driver: n, car_id: 'civic', you: 0, them: 0, called_today: called.includes(n) })))}}`);
+  const list = () => g.evaluate('openGrudgeList(),sheet'), ask = i => g.evaluate(`openCallOut(grudgeBoard.drivers[${i}].id),sheet`);
+  day(); assert.match(list(), /3 left today/); assert.match(ask(3), /grudgeCallOut\(/);
+  day('A', 'B'); assert.match(list(), /1 left today/); assert.match(ask(3), /grudgeCallOut\(/); assert.match(ask(0), /Once a day\. Try tomorrow\./);
+  day('A', 'B', 'C'); assert.match(list(), /Three call-outs a day\. More tomorrow\./); assert.match(ask(3), /Three call-outs a day\. Try tomorrow\./); assert.doesNotMatch(ask(3), /grudgeCallOut\(/); assert.match(ask(0), /Once a day/);
+  // Someone who beat you still tells you about it, but there is no rerun left today.
+  const heard = () => g.evaluate(`grudgeBoard.results=[{id:'${ids.open}',driver:'D',driver_id:grudgeBoard.drivers[3].id,result:'lost',margin:.2,car_id:'civic'}];openGrudgeResult('${ids.open}');sheet`);
+  assert.doesNotMatch(heard(), /Rerun/); day('A'); assert.match(heard(), /Rerun/);
+  const server = require('node:fs').readFileSync(require('node:path').join(__dirname, '../supabase/functions/qmb-paddock/index.ts'), 'utf8');
+  assert.equal(Number(/CALL_OUTS_A_DAY = (\d+);/.exec(server)[1]), g.evaluate('GRUDGES.perDay'), 'the game and the server agree');
+}
+console.log('Grudge race checks passed.');
 })().catch(e => { console.error(e); process.exit(1); });
