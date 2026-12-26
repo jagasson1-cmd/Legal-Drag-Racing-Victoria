@@ -67,6 +67,14 @@ const SOUNDSCAPES={
     events:[{voice:'gust',every:[6,14],gain:.048},
       {voice:'engineDistant',every:[20,50],gain:.032,far:1.6},
       {voice:'radio',every:[30,80],gain:.016}]},
+  // An open airfield beside the bay: steady sea wind, gulls, the odd radio call and an aircraft a long way off.
+  venue_avalon:{fade:1.6,
+    beds:[{filter:'bandpass',freq:460,q:.45,gain:.036,drift:.5,driftEvery:[3,7]},
+      {filter:'lowpass',freq:170,q:.6,gain:.03,drift:.3,driftEvery:[5,10]}],
+    events:[{voice:'gust',every:[7,15],gain:.045},
+      {voice:'gull',every:[14,38],gain:.013},
+      {voice:'aircraft',every:[45,110],gain:.03},
+      {voice:'radio',every:[25,60],gain:.018}]},
   // Other venues (Victorian Grudge Night, The Bend, Sydney): a generic dragway until they get their own character.
   venue_default:{fade:1.6,
     beds:[{filter:'lowpass',freq:230,q:.6,gain:.03,drift:.2,driftEvery:[4,8]},

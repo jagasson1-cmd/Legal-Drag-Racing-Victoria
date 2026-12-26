@@ -115,6 +115,8 @@ const QmbAudio=(()=>{
       case 'cheer':return cheer(t,g,out);
       case 'gust':return gust(t,g,out);
       case 'radio':return radio(t,g,out);
+      case 'gull':return gull(t,g,out);
+      case 'aircraft':return aircraft(t,g,out);
       default:return 0}}catch(e){return 0}}
   // Tool or spanner on concrete: three inharmonic partials, sometimes a second bounce.
   function clink(t,g,out){const dest=panner(out,between(-.7,.7)),hits=rnd()<.35?2:1;let end=t;
@@ -162,6 +164,15 @@ const QmbAudio=(()=>{
   // Two-way radio at the proving ground: a squelch click, a little static, another click.
   function radio(t,g,out){const p=panner(out,between(-.5,.5)),len=between(.3,.8),n=noiseSrc(t,len+.2),bp=filt('bandpass',1800,1.5),rg=ctx.createGain();chain(n,bp,rg,p);
     rg.gain.setValueAtTime(.0001,t);rg.gain.linearRampToValueAtTime(g,t+.005);rg.gain.setValueAtTime(g*.35,t+.03);rg.gain.setValueAtTime(g*.35,t+len);rg.gain.linearRampToValueAtTime(g,t+len+.01);rg.gain.linearRampToValueAtTime(.0001,t+len+.04);return t+len+.1}
+
+  // A gull somewhere over the water: two to five falling cries, thinned out by distance.
+  function gull(t,g,out){const p=panner(out,between(-.9,.9)),bp=filt('bandpass',2100,1.1),cries=Math.floor(between(2,5.99)),f=between(1250,1600);bp.connect(p);let at=t,end=t;
+    for(let i=0;i<cries;i++){const o=ctx.createOscillator(),og=ctx.createGain(),len=between(.16,.34),k=between(.93,1.07);o.type='sawtooth';o.frequency.setValueAtTime(f*k*.82,at);o.frequency.linearRampToValueAtTime(f*k*1.12,at+len*.3);o.frequency.linearRampToValueAtTime(f*k*.72,at+len);
+      chain(o,og,bp);end=env(og.gain,at,g*between(.55,1),.03,len*.35,len*.6);o.start(at);o.stop(end+.05);at+=len+between(.08,.3)}
+    return end}
+  // An aircraft a long way off: a low roar that swells, passes and sinks.
+  function aircraft(t,g,out){const dur=between(11,18),side=rnd()<.5?-1:1,p=panner(out,0),n=noiseSrc(t,dur),lp=filt('lowpass',240),ng=ctx.createGain();if(p.pan){p.pan.setValueAtTime(-.6*side,t);p.pan.linearRampToValueAtTime(.6*side,t+dur)}
+    lp.frequency.setValueAtTime(220,t);lp.frequency.linearRampToValueAtTime(between(480,640),t+dur*.45);lp.frequency.linearRampToValueAtTime(170,t+dur);chain(n,lp,ng,p);return env(ng.gain,t,g,dur*.42,0,dur*.58)}
 
   // ---------- Effects bus: one-shot game cues ----------
   // A cue plays only when the context is already running and effects are audible. Otherwise it is dropped, never queued,

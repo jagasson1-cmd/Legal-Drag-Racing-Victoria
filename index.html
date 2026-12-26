@@ -10,14 +10,14 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-10">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-10">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-11">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-11">
 </head>
 <body>
 <header>
@@ -69,19 +69,19 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-10"></script>
-<script src="js/data/events.js?v=2026.12.26-10"></script>
-<script src="js/data/names.js?v=2026.12.26-10"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-10"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-10"></script>
-<script src="js/data/buyers.js?v=2026.12.26-10"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-10"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-10"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-10"></script>
-<script src="js/systems/audio.js?v=2026.12.26-10"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-10"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-10"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-10"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-11"></script>
+<script src="js/data/events.js?v=2026.12.26-11"></script>
+<script src="js/data/names.js?v=2026.12.26-11"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-11"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-11"></script>
+<script src="js/data/buyers.js?v=2026.12.26-11"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-11"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-11"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-11"></script>
+<script src="js/systems/audio.js?v=2026.12.26-11"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-11"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-11"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-11"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -1573,14 +1573,16 @@ function soundscapeFor(){let s=state.screen;
   if(s==='yyTravel')return {id:'travel_proving',info:{},fade:.8};
   if(s==='arrival'||s==='currentEvent'){let e=s==='arrival'?state.pendingArrival:state.lastEvent;if(e){let id=e.eventId||(e.eventDef&&e.eventDef.id)||'',w=e.weather||{},label=String(w.label||''),crowd=typeof SOUNDSCAPE_CROWD!=='undefined'?SOUNDSCAPE_CROWD[e.busy&&e.busy.name]:undefined;
     return {id:typeof SOUNDSCAPES!=='undefined'&&SOUNDSCAPES['venue_'+id]?'venue_'+id:'venue_default',info:{crowd:crowd===undefined?.6:crowd,temp:Number(w.temp),wind:/breez|wind|gust/i.test(label)?1.4:/dust/i.test(label)?1.2:1},fade:soundscapeScreen==='travel'?.4:undefined}}}
-  if(s==='youYangs'||s==='avalon'&&avSession())return {id:'venue_you_yangs',info:{},fade:soundscapeScreen==='yyTravel'?.4:undefined};
+  if(s==='avalon'&&avSession())return {id:'venue_avalon',info:{}};
+  if(s==='youYangs')return {id:'venue_you_yangs',info:{},fade:soundscapeScreen==='yyTravel'?.4:undefined};
   return {id:'garage',info:{}}}
 function updateSoundscape(){let w=soundscapeFor(),prev=soundscapeScreen;soundscapeScreen=state.screen;gameAudio.setSoundscape(w.id,w.info,{fade:w.fade});if(state.screen==='arrival'&&prev!=='arrival')gameAudio.stinger('arrival')}
 gameAudio.setDuckProbe(()=>!!(engineAudio&&!engineAudio.cruise)||!!spectatorAudio);
 async function startEngineAudio(car,rpm=900){if(!soundEnabled)return;stopEngineAudio(false);let request=++engineAudioRequest,ctx=await getAudioContext();if(!ctx||request!==engineAudioRequest)return;let master=ctx.createGain(),filter=ctx.createBiquadFilter(),body=ctx.createOscillator(),pulse=ctx.createOscillator();master.gain.value=.0001;filter.type='lowpass';filter.frequency.value=900;body.type='sawtooth';pulse.type='square';body.connect(filter);pulse.connect(filter);filter.connect(master);master.connect(gameAudio.bus('engine')||ctx.destination);body.start();pulse.start();engineAudio={ctx,master,filter,body,pulse,car};master.gain.exponentialRampToValueAtTime(.075,ctx.currentTime+.12);updateEngineAudio(rpm,car,.4)}
-function updateEngineAudio(rpm,car=engineAudio&&engineAudio.car,throttle=.75,voice=null){if(!engineAudio||!car)return;let now=engineAudio.ctx.currentTime,cylinders=Math.max(3,Number(car.cylinders)||6),capacity=Math.max(1,Number(car.disp)||2.5),capacityTone=Math.max(.72,Math.min(1.25,Math.sqrt(2.5/capacity))),base=Math.max(45,Math.min(420,rpm/60*cylinders/2*capacityTone));engineAudio.body.frequency.setTargetAtTime(base,now,.035);engineAudio.pulse.frequency.setTargetAtTime(base*2.01,now,.035);engineAudio.filter.frequency.setTargetAtTime(voice&&voice.filter!=null?voice.filter:550+Math.min(2200,rpm*.24)+throttle*500,now,.06);engineAudio.master.gain.setTargetAtTime(voice&&voice.gain!=null?voice.gain:.035+Math.max(0,throttle)*.055,now,voice&&voice.tc||.05)}
+function engineTone(car,rpm){let cylinders=Math.max(3,Number(car.cylinders)||6),capacity=Math.max(1,Number(car.disp)||2.5),capacityTone=Math.max(.72,Math.min(1.25,Math.sqrt(2.5/capacity)));return Math.max(45,Math.min(420,rpm/60*cylinders/2*capacityTone))}
+function updateEngineAudio(rpm,car=engineAudio&&engineAudio.car,throttle=.75,voice=null){if(!engineAudio||!car)return;let now=engineAudio.ctx.currentTime,base=engineTone(car,rpm);engineAudio.body.frequency.setTargetAtTime(base,now,.035);engineAudio.pulse.frequency.setTargetAtTime(base*2.01,now,.035);engineAudio.filter.frequency.setTargetAtTime(voice&&voice.filter!=null?voice.filter:550+Math.min(2200,rpm*.24)+throttle*500,now,.06);engineAudio.master.gain.setTargetAtTime(voice&&voice.gain!=null?voice.gain:.035+Math.max(0,throttle)*.055,now,voice&&voice.tc||.05)}
 function engineShiftCut(){if(!engineAudio)return;let now=engineAudio.ctx.currentTime;engineAudio.master.gain.cancelScheduledValues(now);engineAudio.master.gain.setValueAtTime(Math.max(.001,engineAudio.master.gain.value),now);engineAudio.master.gain.exponentialRampToValueAtTime(.012,now+.025);engineAudio.master.gain.exponentialRampToValueAtTime(.07,now+.16)}
-function stopEngineAudio(resumeMusic=true){engineAudioRequest++;let e=engineAudio;if(!e){if(resumeMusic)updateSoundscape();return}engineAudio=null;let now=e.ctx.currentTime;e.master.gain.cancelScheduledValues(now);e.master.gain.setValueAtTime(Math.max(.001,e.master.gain.value),now);e.master.gain.exponentialRampToValueAtTime(.0001,now+.16);try{e.body.stop(now+.18);e.pulse.stop(now+.18)}catch{}if(resumeMusic)setTimeout(updateSoundscape,220)}
+function stopEngineAudio(resumeMusic=true){engineAudioRequest++;let e=engineAudio;if(!e){if(resumeMusic)updateSoundscape();return}engineAudio=null;let now=e.ctx.currentTime;e.master.gain.cancelScheduledValues(now);e.master.gain.setValueAtTime(Math.max(.001,e.master.gain.value),now);e.master.gain.exponentialRampToValueAtTime(.0001,now+.16);try{e.body.stop(now+.18);e.pulse.stop(now+.18)}catch{}if(e.other)e.other.stop();if(resumeMusic)setTimeout(updateSoundscape,220)}
 // Spectator engines (NPC races). Racing rpm climbs with each car's own progress, as before. Once a car passes its own ET it
 // lifts and coasts toward idle using the player Race Night decay (.22/s, then .48/s once braking from 1.4 s), made continuous.
 // Audio and lane styling only: results, timers and lane positions never read these values.
