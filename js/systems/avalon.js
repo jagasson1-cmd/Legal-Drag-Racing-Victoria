@@ -136,12 +136,12 @@ function avHome(){if(!avTrip){state.screen='garage';return garage()}
   return tvJourneyHtml({id:'avalon_home',profile:travelProfile('avalon_home'),eyebrow:`Day ${state.day}`,title:'Home',venueLine:'Leaving Avalon',tag:'Homeward',from:'Avalon',dest:'Your shed',arrive:'avGetHome()',arriveText:'Straight home',art:avRoadArt(avTrip.carId,true),
     body:`<p class="tvStory">${avTrip.plaque?'The plaque rides on the passenger seat.':'Dark by Little River. The brakes still smell hot.'}</p>`})}
 
-// ---------- Test drive: ?avalon=try ----------
+// ---------- Test drive: ?avalon=try (karts.js uses the same for ?sickie=try) ----------
 // A copy of this device's game that lives in the browser tab. The real save is only read, once, and the online code is left out,
 // so nothing done here reaches the real game or the online copy. If the browser won't allow the swap, the page is the normal game.
-function avTrialStart(){try{if(new URLSearchParams(location.search).get('avalon')!=='try'||typeof sessionStorage==='undefined')return false;let real=window.localStorage,tab=window.sessionStorage;
-  if(!tab.getItem('qmb_avalon_trial')){for(let k of ['qmb_mvp_save','qmb_last_seen_at','qmb_audio_prefs_v1']){let v=real.getItem(k);if(v!==null)tab.setItem(k,v)}tab.setItem('qmb_avalon_trial','1')}
-  Object.defineProperty(window,'localStorage',{value:tab,configurable:true});if(window.localStorage!==tab)return false;AVALON.enabled=AVALON.trial=true;return true}catch(e){return false}}
+function avTrialStart(name='avalon',event=AVALON){try{if(new URLSearchParams(location.search).get(name)!=='try'||typeof sessionStorage==='undefined')return false;let real=window.localStorage,tab=window.sessionStorage;
+  if(!tab.getItem(`qmb_${name}_trial`)){for(let k of ['qmb_mvp_save','qmb_last_seen_at','qmb_audio_prefs_v1']){let v=real.getItem(k);if(v!==null)tab.setItem(k,v)}tab.setItem(`qmb_${name}_trial`,'1')}
+  Object.defineProperty(window,'localStorage',{value:tab,configurable:true});if(window.localStorage!==tab)return false;event.enabled=event.trial=true;return true}catch(e){return false}}
 // Always ready to enter: qualified, nowhere else to be, a car and the fee.
 function avTrialSetup(){let p=state.specialEventPrestige,a=avState();if(!a)a=p.avalon={version:1,qualifiedDay:state.day,invites:0,invite:null,nextInviteDay:state.day,nightsAtLast:0,visits:0,session:null,best:null,carRecords:{},completed:0,mostWins:0};if(a.session)return;
   if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);if(!avReadyCars().length){let c=makeOwned(carById('m3'),'manual','Manual');state.owned.push(c);state.activeCarId=c.uid;state.car=c}}

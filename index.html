@@ -10,14 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-14">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-14">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-15">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-15">
 </head>
 <body>
 <header>
@@ -69,19 +70,21 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-14"></script>
-<script src="js/data/events.js?v=2026.12.26-14"></script>
-<script src="js/data/names.js?v=2026.12.26-14"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-14"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-14"></script>
-<script src="js/data/buyers.js?v=2026.12.26-14"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-14"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-14"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-14"></script>
-<script src="js/systems/audio.js?v=2026.12.26-14"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-14"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-14"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-14"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-15"></script>
+<script src="js/data/events.js?v=2026.12.26-15"></script>
+<script src="js/data/names.js?v=2026.12.26-15"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-15"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-15"></script>
+<script src="js/data/buyers.js?v=2026.12.26-15"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-15"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-15"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-15"></script>
+<script src="js/systems/audio.js?v=2026.12.26-15"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-15"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-15"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-15"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-15"></script>
+<script src="js/systems/karts.js?v=2026.12.26-15"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -177,6 +180,7 @@ function evaluateBadgeCandidates(eventType,context={}){let ids=[];let c=context.
   if(eventType==='you_yangs_speed'){let speed=Number(context.peakSpeed)||0;if(speed>=160)ids.push('proving_ground_160');if(speed>=200)ids.push('proving_ground_200');if(speed>=250)ids.push('proving_ground_250');if(speed>=300)ids.push('proving_ground_300');if(speed>=350)ids.push('proving_ground_350')}
   if(eventType==='avalon_entered')ids.push('avalon_guest');
   if(eventType==='avalon_run'){let medal=avTier(context.time);if(medal==='silver'||medal==='gold')ids.push('avalon_mile_silver');if(medal==='gold')ids.push('avalon_mile_gold');if(context.beatJaguar===true)ids.push('avalon_beat_xj220')}
+  if(eventType==='kart_final'&&context.everyTrack===true)ids.push('kart_all_tracks');
   if(['migration','respect_changed'].includes(eventType)&&Number(state.respect)>=50)ids.push('known_around_the_pits');
   if(eventType==='private_offer_generated'&&context.respectGated===true)ids.push('word_gets_around');if(eventType==='bet_settled'&&context.won===true&&context.informed===true)ids.push('read_the_form');if(eventType==='event_completed'&&context.disqualified!==true&&Number(context.bettingProfit)>0&&context.wagerAfterProfit!==true)ids.push('walk_away');return [...new Set(ids)]}
 function checkRelevantBadges(eventType,context={}){ensureBadgeState();let h=state.badgeHistory;
@@ -308,7 +312,7 @@ function autosaveNow(){if(autosaveBlocked())return false;let data=JSON.stringify
 const AUTOSAVE_NOTE='Saves automatically on this device.';
 // Started after the saved game has loaded, so nothing is written before then.
 function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true}
-function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span>${AVALON.trial?'<span class="pill"><b>Test drive</b></span>':`<span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span>`}<span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
+function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span>${AVALON.trial||KARTS.trial?'<span class="pill"><b>Test drive</b></span>':`<span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span>`}<span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
 // Most used first, the same on every screen size. Race Night or the You Yangs leads while a session is on; otherwise the You Yangs lives in the Calendar.
@@ -372,11 +376,11 @@ function shedBays(viewed){let next=garageBayNextRespect(),free=Math.max(0,state.
 function garage(){
   normaliseGarageState();
   let guide=onboardingStage()===2?onboardingHtml():'',c=shedCar();
-  if(!c)return `<section class="shed"><div class="shedBay">${shedWall()}<div class="shedSign"><h2>Empty shed</h2><div class="shedRight">${yyPlaque()}${avPlaque()}</div></div></div><div class="shedDo"><button class="btn" onclick="openTradingPost('buy')">Find a car</button>${shedBays(null)}</div></section>`;
+  if(!c)return `<section class="shed"><div class="shedBay">${shedWall()}<div class="shedSign"><h2>Empty shed</h2><div class="shedRight">${yyPlaque()}${avPlaque()}${kartPlaque()}</div></div></div><div class="shedDo"><button class="btn" onclick="openTradingPost('buy')">Find a car</button>${shedBays(null)}</div></section>`;
   normaliseState();calculateBuildEffects(c);
   let driving=c.uid===state.activeCarId,away=hasEventSession()||!!state.pendingArrival,notes=shedNotes(c);
   let main=driving?(hasEventSession()?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:`<button class="btn" onclick="show('event')">Go racing</button>`):away?'<button class="btn" disabled>Can\'t swap cars at an event</button>':carListingBlocked(c)?'<button class="btn" disabled>In the workshop</button>':`<button class="btn" onclick="setActiveCar('${c.uid}')">Drive this car</button>`;
-  return guide+`<section class="shed" aria-label="Shed"><div class="shedBay" onpointerdown="shedSwipeX=event.clientX" onpointerup="if(shedSwipeX!==null)shedSwipe(event.clientX-shedSwipeX);shedSwipeX=null" onpointercancel="shedSwipeX=null">${shedWall()}${carArt(c.id)}<div class="shedSign"><div><h2>${esc(c.name)}</h2><p>${esc(c.type)} · ${c.trans==='manual'?'Manual':'Auto'}</p>${notes.length?`<p class="shedNote">${notes.map(esc).join(' · ')}</p>`:''}</div><div class="shedRight">${driving?'<span class="shedDriving">Driving</span>':yyPlaque()?'<span class="shedDriving" style="visibility:hidden" aria-hidden="true">Driving</span>':''}${yyPlaque()}${avPlaque()}</div></div></div><dl class="shedStats"><div><dt>hp</dt><dd>${Math.round(c.power)}</dd></div><div><dt>kg</dt><dd>${Math.round(c.weight).toLocaleString('en-AU')}</dd></div><div><dt>grip</dt><dd>${Math.round(c.grip*100)}%</dd></div><div><dt>best ET</dt><dd>${c.bestET?c.bestET.toFixed(2):'–'}</dd></div></dl><div class="shedDo">${main}<div class="shedMore">${driving?`<button class="btn secondary" onclick="show('upgrades')">Upgrade</button>`:''}<button class="btn secondary" onclick="state.saleVehicleId='${c.uid}';openTradingPost('sell')">Sell</button><button class="btn secondary" onclick="openCarSheet()">Details</button></div>${shedBays(c)}</div></section>`}
+  return guide+`<section class="shed" aria-label="Shed"><div class="shedBay" onpointerdown="shedSwipeX=event.clientX" onpointerup="if(shedSwipeX!==null)shedSwipe(event.clientX-shedSwipeX);shedSwipeX=null" onpointercancel="shedSwipeX=null">${shedWall()}${carArt(c.id)}<div class="shedSign"><div><h2>${esc(c.name)}</h2><p>${esc(c.type)} · ${c.trans==='manual'?'Manual':'Auto'}</p>${notes.length?`<p class="shedNote">${notes.map(esc).join(' · ')}</p>`:''}</div><div class="shedRight">${driving?'<span class="shedDriving">Driving</span>':yyPlaque()?'<span class="shedDriving" style="visibility:hidden" aria-hidden="true">Driving</span>':''}${yyPlaque()}${avPlaque()}${kartPlaque()}</div></div></div><dl class="shedStats"><div><dt>hp</dt><dd>${Math.round(c.power)}</dd></div><div><dt>kg</dt><dd>${Math.round(c.weight).toLocaleString('en-AU')}</dd></div><div><dt>grip</dt><dd>${Math.round(c.grip*100)}%</dd></div><div><dt>best ET</dt><dd>${c.bestET?c.bestET.toFixed(2):'–'}</dd></div></dl><div class="shedDo">${main}<div class="shedMore">${driving?`<button class="btn secondary" onclick="show('upgrades')">Upgrade</button>`:''}<button class="btn secondary" onclick="state.saleVehicleId='${c.uid}';openTradingPost('sell')">Sell</button><button class="btn secondary" onclick="openCarSheet()">Details</button></div>${shedBays(c)}</div></section>`}
 function carSheetHtml(c){let v=saleValue(c),rows=[['Drive',c.drive],['Torque',Math.round(c.torque)+' Nm'],['Engine',c.asp==='turbo'?'Turbo':c.asp],['Redline',c.red.toLocaleString('en-AU')+' rpm'],['Gears, km/h',(gearMaxes(c)||[]).map(x=>Math.round(x)).join(' / ')],['Reliability',Math.round(c.reliability)+'%'],['Wins',c.wins||0],['Issues',carFaults(c).join(', ')||'None declared'],['Build',installedUpgradeSummary(c).filter(x=>x!=='Dyno tune: not needed yet').join(', ')||'Stock'],...((c.buildTags||[]).length?[['Tags',c.buildTags.join(', ')]]:[]),['Private value',fmt(v.privateValue)],['Wholesaler pays now',fmt(v.wholesaleValue)]];
   return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(c.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close details" autofocus>×</button></div><dl class="carSpecs">${rows.map(([k,x])=>`<div><dt>${k}</dt><dd>${esc(x)}</dd></div>`).join('')}</dl>${c.trans==='auto'?`<button class="btn secondary carSheetShift" onclick="toggleAutoMode('${c.uid}')">${c.shiftMode==='D'?'In Drive. Switch to shifting yourself':'Shifting yourself. Switch to Drive'}</button>`:''}`}
 function openCarSheet(){let d=document.getElementById('carSheet'),c=shedCar();if(!c)return;calculateBuildEffects(c);fillCarSheet(carSheetHtml(c));if(!d.open)d.showModal()}
@@ -685,6 +689,7 @@ function normaliseState(){
   checkYouYangsInvitation();
   migrateBadgeState();
   avCheckInvitation();
+  kartCheck();
 }
 function eventById(id){return EVENT_CALENDAR.find(e=>e.id===id)||EVENT_CALENDAR[0];}
 function daysUntil(ev){let r=(ev.offset-state.day)%ev.interval;if(r<0)r+=ev.interval;return r;}
@@ -708,7 +713,7 @@ function openEvent(id){let ev=eventById(id);if(ev)openSheet(eventHtml(ev))}
 function goToEvent(id){closeCarSheet();travelToEvent(id)}
 // The You Yangs is always the last row, and only once invited: it isn't on the public calendar.
 function yyCalendarRow(){let y=youYangsState(),d=Math.max(0,Number(y.nextEligibleDay||0)-state.day),when=y.entered?'Session open':yyNeedsIntroJourney()?'You\'re invited':d===0?'Gate open':d===1?'Tomorrow':`In ${d} days`,open=y.entered||d===0;return `<button type="button" class="slimRow yyRow" onclick="show('youYangs')"><span class="slimHead"><b>You Yangs Proving Ground</b><span class="slimPrice ${open?'price':'muted'}">${when}</span></span><span class="slimLine">${y.visits&&y.overallTitle!=='Not entered'?esc(y.overallTitle):'By invitation'}</span></button>`}
-function event(){normaliseState();let active=hasEventSession(),yy=youYangsState().invited,av=avCalendarRow(),order=[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)),quiet=daysUntil(order[0])>0;return `<section class="slim cal${yy?' calYY':''}${av?' calAv':''}" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:avSession()?`<button class="btn" onclick="show('avalon')">Back to Avalon</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${order.map(calendarCard).join('')}${av}${yy?yyCalendarRow():''}</section>`}
+function event(){normaliseState();let active=hasEventSession(),yy=youYangsState().invited,av=avCalendarRow(),order=[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)),quiet=daysUntil(order[0])>0;return `<section class="slim cal${yy?' calYY':''}${av?' calAv':''}" aria-label="Calendar"><div class="tpTop"><h2>${quiet?'Nothing on today':'On today'}</h2>${active?`<button class="btn" onclick="show('currentEvent')">Back to Race Night</button>`:avSession()?`<button class="btn" onclick="show('avalon')">Back to Avalon</button>`:`<button class="btn secondary" onclick="skipCalendarDay()" ${state.pendingArrival?'disabled':''}>Skip Day</button>`}</div>${kartCalendarRow()}${order.map(calendarCard).join('')}${av}${yy?yyCalendarRow():''}</section>`}
 function skipCalendarDay(){normaliseState();if(awayNow()||state.pendingArrival)return;advanceGameDays(1);log('Skipped ahead one day on the event calendar.','event',[`Calendar now Day ${state.day}`]);processMarketDay();if(state.screen==='event')render()}
 function currentEvent(){normaliseState();let e=state.lastEvent;if(!e)return `<section class="card"><h2>Current Event</h2><p class="muted">You have not entered an event today.</p><button class="btn" onclick="show('event')">Open event calendar</button></section>`;let leaveTop=(!e.over&&!e.dayAdvanced)?`<button class="btn danger" onclick="endEvent()">Leave event</button>`:'';return `<section class="card"><div class="row"><h2>Current Event</h2><div class="btns compactMobileActions"><button class="btn secondary" onclick="show('event')">Back to calendar</button>${leaveTop}</div></div>${eventPanel()}</section>`}
 const onboardingClassifiedsBase=classifieds,onboardingEventBase=event,onboardingCurrentEventBase=currentEvent;
@@ -1581,7 +1586,7 @@ function soundscapeFor(){let s=state.screen;
   if(s==='youYangs')return {id:'venue_you_yangs',info:{},fade:soundscapeScreen==='yyTravel'?.4:undefined};
   return {id:'garage',info:{}}}
 function updateSoundscape(){let w=soundscapeFor(),prev=soundscapeScreen;soundscapeScreen=state.screen;gameAudio.setSoundscape(w.id,w.info,{fade:w.fade});if(state.screen==='arrival'&&prev!=='arrival')gameAudio.stinger('arrival')}
-gameAudio.setDuckProbe(()=>!!(engineAudio&&!engineAudio.cruise)||!!spectatorAudio);
+gameAudio.setDuckProbe(()=>!!(engineAudio&&!engineAudio.cruise)||!!spectatorAudio||typeof KartRace!=='undefined'&&KartRace.running());
 async function startEngineAudio(car,rpm=900){if(!soundEnabled)return;stopEngineAudio(false);let request=++engineAudioRequest,ctx=await getAudioContext();if(!ctx||request!==engineAudioRequest)return;let master=ctx.createGain(),filter=ctx.createBiquadFilter(),body=ctx.createOscillator(),pulse=ctx.createOscillator();master.gain.value=.0001;filter.type='lowpass';filter.frequency.value=900;body.type='sawtooth';pulse.type='square';body.connect(filter);pulse.connect(filter);filter.connect(master);master.connect(gameAudio.bus('engine')||ctx.destination);body.start();pulse.start();engineAudio={ctx,master,filter,body,pulse,car};master.gain.exponentialRampToValueAtTime(.075,ctx.currentTime+.12);updateEngineAudio(rpm,car,.4)}
 function engineTone(car,rpm){let cylinders=Math.max(3,Number(car.cylinders)||6),capacity=Math.max(1,Number(car.disp)||2.5),capacityTone=Math.max(.72,Math.min(1.25,Math.sqrt(2.5/capacity)));return Math.max(45,Math.min(420,rpm/60*cylinders/2*capacityTone))}
 function updateEngineAudio(rpm,car=engineAudio&&engineAudio.car,throttle=.75,voice=null){if(!engineAudio||!car)return;let now=engineAudio.ctx.currentTime,base=engineTone(car,rpm);engineAudio.body.frequency.setTargetAtTime(base,now,.035);engineAudio.pulse.frequency.setTargetAtTime(base*2.01,now,.035);engineAudio.filter.frequency.setTargetAtTime(voice&&voice.filter!=null?voice.filter:550+Math.min(2200,rpm*.24)+throttle*500,now,.06);engineAudio.master.gain.setTargetAtTime(voice&&voice.gain!=null?voice.gain:.035+Math.max(0,throttle)*.055,now,voice&&voice.tc||.05)}

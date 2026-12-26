@@ -48,7 +48,7 @@ assert.ok(box.evaluate('CARS.length') > 40 && box.evaluate('EVENT_CALENDAR.lengt
 // js/data/vehicles.js must precede the inline script, and the CARS enrichment (TECH_DATA and stallRpm merged into
 // each car) must already have happened when it finishes, before any game code can read a car.
 const order = src.scripts.map(s => s.name);
-assert.deepEqual(order, ['js/data/vehicles.js', 'js/data/events.js', 'js/data/names.js', 'js/data/car-profiles.js', 'js/data/avalon-cars.js', 'js/data/buyers.js', 'js/data/soundscapes.js', 'js/systems/opponent-generation.js', 'js/systems/car-art.js', 'js/systems/audio.js', 'js/systems/garage-scene.js', 'js/systems/avalon.js', 'js/systems/avalon-scene.js', 'inline'], 'script order: vehicles, events, names, car profiles and soundscapes data, then opponent-generation, car art, audio, the garage scene and Avalon, then the inline game script');
+assert.deepEqual(order, ['js/data/vehicles.js', 'js/data/events.js', 'js/data/names.js', 'js/data/car-profiles.js', 'js/data/avalon-cars.js', 'js/data/buyers.js', 'js/data/soundscapes.js', 'js/systems/opponent-generation.js', 'js/systems/car-art.js', 'js/systems/audio.js', 'js/systems/garage-scene.js', 'js/systems/avalon.js', 'js/systems/avalon-scene.js', 'js/systems/kart-race.js', 'js/systems/karts.js', 'inline'], 'script order: vehicles, events, names, car profiles and soundscapes data, then opponent-generation, car art, audio, the garage scene, Avalon and the karts, then the inline game script');
 const dataOnly = createSandbox({ seed: 3 });
 vm.runInContext(src.scripts.find(s => s.name === 'js/data/vehicles.js').source, dataOnly.context, { filename: 'js/data/vehicles.js' });
 assert.equal(dataOnly.evaluate("CARS.every(c=>typeof c.stallRpm==='number'&&c.stallRpm===(STALL_RPM[c.id]||2200))"), true, 'every car enriched with stallRpm when vehicles.js finishes');
@@ -142,6 +142,16 @@ assert.equal(avalonOnly.evaluate('Math.calls'), 0, 'avalon.js draws no random nu
 assert.equal(avalonOnly.evaluate('AVALON.enabled&&!AVALON.trial'), true, 'on, and never as a test drive by itself');
 const avalonScene = src.scripts.find(s => s.name === 'js/systems/avalon-scene.js').source;
 assert.deepEqual([...avalonScene.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AV_RUNWAY', 'avScene', 'avRoadArt', 'avHero', 'avCamera', 'avMoveView'], 'avalon-scene.js declares exactly these globals');
+
+// ---------- Karts: two files, nothing happens at load, switched off ----------
+const kartRace = src.scripts.find(s => s.name === 'js/systems/kart-race.js').source, kartGame = src.scripts.find(s => s.name === 'js/systems/karts.js').source;
+const topNames = text => [...text.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]);
+assert.ok(topNames(kartRace).includes('KartRace') && !/localStorage|\bstate\b\./.test(kartRace), 'the racing never touches the save');
+assert.deepEqual(topNames(kartGame), ['KARTS', 'KART_TROPHIES', 'KART_TRACKS', 'kartState', 'kartDay', 'kartCheck', 'kartCalendarRow', 'kartWon', 'kartNewPlaque', 'kartOpen', 'kartSave', 'kartPay', 'kartFinal', 'kartAllTracks', 'kartPlaque'], 'karts.js declares exactly these globals');
+const kartsOnly = createSandbox({ seed: 3 });
+for (const f of [avalonSource, kartRace, kartGame]) vm.runInContext(f, kartsOnly.context);
+assert.equal(kartsOnly.evaluate('Math.calls'), 0, 'the kart files draw no random numbers when they load');
+assert.equal(kartsOnly.evaluate('typeof KartRace.open+KartRace.running()+KARTS.enabled+KARTS.trial'), 'functionfalsefalsefalse');
 
 // ---------- Soundscape data is plain data ----------
 const scapeSource = src.scripts.find(s => s.name === 'js/data/soundscapes.js').source;
