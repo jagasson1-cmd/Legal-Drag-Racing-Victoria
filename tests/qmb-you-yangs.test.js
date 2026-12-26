@@ -100,7 +100,7 @@ assert.ok(evaluate(`yyRun.distance`) >= 16.6, '60 km/h rolling start should cove
 assert.ok(evaluate(`yyRun.distance`) < 30, 'one simulated second should not produce an implausible distance jump');
 
 assert.match(evaluate(`yyTick.toString()`), /Math\.min\(\.05/);
-assert.match(evaluate(`yyTick.toString()`), /r\.distance\+=r\.speed\/3\.6\*dt/);
+assert.match(evaluate(`yyStep.toString()`), /r\.distance\+=r\.speed\/3\.6\*dt/);
 assert.match(evaluate(`renderYouYangsDashboard.toString()`), /AUTOMATIC D/);
 
 evaluate(`globalThis.runHighSpeedTest=(stepMs,carId='aufalconxr6',trans='auto',mode='D')=>{state=freshState();let c=makeOwned(CARS.find(x=>x.id===carId),trans,mode);state.owned=[c];state.car=c;state.activeCarId=c.uid;let eventState=youYangsState();eventState.invited=true;eventState.entered=true;eventState.entryCarId=c.uid;yyStartRun('highSpeed');handleYouYangsInput();yyRun.lastTs=0;let ts=0,guard=0;while(yyRun&&guard++<10000){ts+=stepMs;yyTick(ts)}return {result:youYangsState().lastResult,best:youYangsState().best.highSpeed,attempts:youYangsState().attempts.highSpeed}}`);
