@@ -7,7 +7,7 @@ const vm = require('node:vm');
 const { html, script, css: gameCss, definitions } = require('./helpers/game-source')();
 // Seeds where the natural matchup allows a holeshot win (player ET slower, by less than the reaction gap)
 // and a quicker-ET loss after a late launch. Found by searching seeds 1..400 with the same harness.
-const FOUND = { holeshot: 4, quicker: 5 };
+const FOUND = { holeshot: 4, quicker: 20 };
 
 function seededMath(seed) {
   let s = seed >>> 0;

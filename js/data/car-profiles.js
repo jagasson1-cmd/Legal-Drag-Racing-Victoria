@@ -27,5 +27,6 @@ const CAR_PROFILES={
   starletgt:['hatch','#dfe2e4'],mr2sw20t:['coupe','#b5302b'],chaserjzx100:['sedan','#e3e4e0'],r33gtst:['coupe','#6a5a8c'],r34gtt:['coupe','#3d6fb0'],nissan350z:['coupe','#b08a3e'],evo8:['sedan','#d3a52b'],rx8:['coupe','#7566a6'],
   bmw335i:['sedan','#7f8b99'],bmw130i:['hatch','#3f5f86'],audis3_8p:['hatch','#c5a02c'],meganers250:['coupe','#d4b62f'],volvos60t5:['sedan','#8c6a4a'],golfrmk6:['hatch','#3a62a8'],audirs4b7:['sedan','#98a2ad'],
   territoryturbo:['wagon','#4c6a86'],adventrav8:['wagon','#6f7a52'],
-  excelx3:['hatch','#c8442f'],barinasb:['hatch','#d9b52e'],laserkj:['hatch','#5c8f6b'],pulsarn15:['hatch','#5b78b0'],camrysxv20:['sedan','#b7a98a'],magnatj:['sedan','#7a2f3c'],hilux2wd:['ute','#dfe3e6'],beetle1600:['bubble','#6fa8a0']
+  excelx3:['hatch','#c8442f'],barinasb:['hatch','#d9b52e'],laserkj:['hatch','#5c8f6b'],pulsarn15:['hatch','#5b78b0'],camrysxv20:['sedan','#b7a98a'],magnatj:['sedan','#7a2f3c'],hilux2wd:['ute','#dfe3e6'],beetle1600:['bubble','#6fa8a0'],
+  lasertx3:['hatch','#b8302f'],velosterturbo:['hatch','#d9a51f'],gt86:['coupe','#d2582b'],bmw135i:['coupe','#35538a'],stingergt:['sedan','#9d2430']
 };

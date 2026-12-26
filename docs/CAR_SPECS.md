@@ -125,3 +125,34 @@ In `js/data/avalon-cars.js`, apart from `CARS`. Every figure came from search ex
 | Jaguar XJ220 | Published (wikipedia.org) | Published (supercars.net) | 0.36 (motormatchup.com) |
 
 Still estimates for all nine: grip, power band and tyre diameter; and the redline, except the Jaguar, the 959 and the HSV.
+
+## Modern and hot hatch cars
+
+Five cars added in late December 2026.
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Ford Laser TX3 Turbo 4WD | Published: 117 kW, 206 Nm, 1,165 kg (carsales, carsguide; other listings give 1,145 to 1,180 kg) | Closest: Mazda Familia GT-X with the same engine (goo-net-exchange.com) | 195/60R14 |
+| Hyundai Veloster SR Turbo | Published: 150 kW, 265 Nm, 1,277 kg (carsales) | Manual and automatic from Australian specification listings (velosterturbo.org), manual checked against a later Hyundai Australia sheet | 215/40R18 |
+| Toyota 86 | Published: 147 kW, 205 Nm, 1,257 kg (carsales; Toyota gives 1,222 kg) | Confirmed, 4.1 diff (Toyota UK sheet, carexpert) | 215/45R17 |
+| BMW 135i (N54) | Published: 225 kW, 400 Nm, 1,485 kg (goauto) | Published (jbcarpages.com), manual diff 3.08 (carfolio.com) | 245/35R18 |
+| Kia Stinger GT | Published: 272 kW, 510 Nm, 1,780 kg (Kia) | Confirmed, eight-speed automatic only (kiapressoffice.com) | 255/35R19 |
+
+Drag is published for the 86 (0.27) and the 135i (0.33). Redline is published for the 86 and the Stinger; the Laser's
+comes from an owner list.
+
+Still estimates for all five: grip, power band, tuning value, reliability, converter stall speed and price; and drag for the
+Laser, Veloster and Stinger, and redline for the Veloster and 135i.
+
+Quarter-mile check. "Game" is a typical stock run by a computer driver.
+
+| Car | Game | Road test |
+|---|---|---|
+| Laser TX3 Turbo 4WD | 15.1 | 15.5 (Wheels, quoted on an owners' forum) |
+| Veloster SR Turbo | 15.2 manual, 15.0 automatic | 15.3 (Motor) |
+| Toyota 86 | 15.3 manual, 15.6 automatic | None found; 0-100 km/h in 7.4 to 7.8 s suggests low to mid 15s |
+| BMW 135i | 13.2 manual, 13.4 automatic | 13.3 estimated (Car and Driver), 14.0 (Motor) |
+| Stinger GT | 13.0 | 12.9 to 13.1 (Car and Driver, MotorWeek, Motor Trend) |
+
+The 135i and Stinger converters are set at 2,000 and 1,700 rpm. Both engines make full torque very low, and with a higher
+converter the game reads a full-stall launch as wheelspin, which costs nearly two seconds.

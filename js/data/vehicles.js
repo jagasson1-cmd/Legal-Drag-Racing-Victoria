@@ -64,7 +64,12 @@ const GEARING={
   volvos60t5:{manual:[3.38,1.9,1.27,.95,.77,.65,4],auto:[4.77,2.99,1.96,1.32,1.02,2.44]},
   audirs4b7:{manual:[3.667,2.211,1.52,1.133,.919,.778,4.111]},
   territoryturbo:{auto:[4.171,2.34,1.521,1.143,.867,.691,3.46]},
-  adventrav8:{auto:[3.06,1.63,1,.7,3.46]}
+  adventrav8:{auto:[3.06,1.63,1,.7,3.46]},
+  lasertx3:{manual:[3.454,1.833,1.31,.97,.714,4.214]},
+  velosterturbo:{manual:[3.308,1.962,1.294,.976,.778,.633,4.467],auto:[4.639,2.826,1.841,1.386,1,.772,3.32]},
+  gt86:{manual:[3.626,2.188,1.541,1.213,1,.767,4.1],auto:[3.538,2.06,1.404,1,.713,.582,4.1]},
+  bmw135i:{manual:[4.055,2.4,1.58,1.19,1,.87,3.08],auto:[4.17,2.34,1.52,1.14,.87,.69,3.46]},
+  stingergt:{auto:[3.665,2.396,1.61,1.19,1,.826,.643,.556,3.538]}
 };
 const CARS=[
   {
@@ -804,7 +809,12 @@ const CARS=[
 {"id":"camrysxv20","name":"Toyota Camry","cat":"Australian Cars","type":"Dad's Sedan","price":4200,"weight":1350,"power":126,"torque":187,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5200,"band":[3200,5700],"asp":"NA","baseGrip":0.81,"upgradeMult":0.8,"reliability":93,"engine":"5S-FE","disp":2.2},
 {"id":"magnatj","name":"Mitsubishi Magna","cat":"Australian Cars","type":"Front-Drive V6","price":6900,"weight":1468,"power":208,"torque":316,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3000,5700],"asp":"NA","baseGrip":0.8,"upgradeMult":0.9,"reliability":80,"engine":"6G74 3.5 V6","disp":3.5},
 {"id":"hilux2wd","name":"Toyota HiLux Workmate","cat":"Utes","type":"Work Ute","price":9500,"weight":1535,"power":158,"torque":241,"drive":"RWD","aero":0.44,"manual":true,"auto":false,"gears":5,"red":5700,"peak":5200,"band":[2800,5400],"asp":"NA","baseGrip":0.78,"upgradeMult":0.95,"reliability":94,"engine":"2TR-FE","disp":2.7},
-{"id":"beetle1600","name":"Volkswagen Beetle 1600","cat":"European / Luxury","type":"Air-Cooled Oddball","price":5500,"weight":870,"power":50,"torque":106,"drive":"RWD","aero":0.41,"manual":true,"auto":false,"gears":4,"red":4700,"peak":4000,"band":[2200,4300],"asp":"NA","baseGrip":0.86,"upgradeMult":1.1,"reliability":78,"engine":"1600 air-cooled","disp":1.6}
+{"id":"beetle1600","name":"Volkswagen Beetle 1600","cat":"European / Luxury","type":"Air-Cooled Oddball","price":5500,"weight":870,"power":50,"torque":106,"drive":"RWD","aero":0.41,"manual":true,"auto":false,"gears":4,"red":4700,"peak":4000,"band":[2200,4300],"asp":"NA","baseGrip":0.86,"upgradeMult":1.1,"reliability":78,"engine":"1600 air-cooled","disp":1.6},
+{"id":"lasertx3","name":"Ford Laser TX3 Turbo","cat":"Small / Lightweight","type":"Budget AWD Turbo","price":12000,"weight":1165,"power":157,"torque":206,"drive":"AWD","aero":0.34,"manual":true,"auto":false,"gears":5,"red":6500,"peak":6000,"band":[3000,6300],"asp":"turbo","baseGrip":0.92,"upgradeMult":1.15,"reliability":79,"engine":"BPT","disp":1.8},
+{"id":"velosterturbo","name":"Hyundai Veloster SR Turbo","cat":"Small / Lightweight","type":"Three-Door Turbo","price":15000,"weight":1277,"power":201,"torque":265,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6500,"peak":6000,"band":[1750,6200],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.05,"reliability":87,"engine":"G4FJ","disp":1.6},
+{"id":"gt86","name":"Toyota 86","cat":"Japanese Performance","type":"Light Rear-Drive Coupe","price":19000,"weight":1257,"power":197,"torque":205,"drive":"RWD","aero":0.27,"manual":true,"auto":true,"gears":6,"red":7450,"peak":7000,"band":[4000,7300],"asp":"NA","baseGrip":0.84,"upgradeMult":1.0,"reliability":90,"engine":"FA20","disp":2.0},
+{"id":"bmw135i","name":"BMW 135i E82","cat":"European / Luxury","type":"Small Twin-Turbo Coupe","price":21000,"weight":1485,"power":302,"torque":400,"drive":"RWD","aero":0.33,"manual":true,"auto":true,"gears":6,"red":7000,"peak":5800,"band":[1500,6700],"asp":"turbo","baseGrip":0.85,"upgradeMult":1.25,"reliability":78,"engine":"N54B30","disp":3.0},
+{"id":"stingergt","name":"Kia Stinger GT","cat":"European / Luxury","type":"Twin-Turbo Grand Tourer","price":33000,"weight":1780,"power":365,"torque":510,"drive":"RWD","aero":0.3,"manual":false,"auto":true,"gears":8,"red":6500,"peak":6000,"band":[1300,6200],"asp":"turbo","baseGrip":0.90,"upgradeMult":1.15,"reliability":88,"engine":"Lambda II 3.3 T-GDi","disp":3.3}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -868,7 +878,12 @@ pulsarn15:{"tyreDia":23.0,"shiftBuffer":250},
 camrysxv20:{"tyreDia":24.9,"shiftBuffer":300},
 magnatj:{"tyreDia":25.5,"shiftBuffer":300},
 hilux2wd:{"tyreDia":26.3,"shiftBuffer":300},
-beetle1600:{"tyreDia":25.0,"shiftBuffer":250}
+beetle1600:{"tyreDia":25.0,"shiftBuffer":250},
+lasertx3:{"tyreDia":23.2,"shiftBuffer":250},
+velosterturbo:{"tyreDia":24.8,"shiftBuffer":250},
+gt86:{"tyreDia":24.9,"shiftBuffer":250},
+bmw135i:{"tyreDia":24.8,"shiftBuffer":250},
+stingergt:{"tyreDia":26.0,"shiftBuffer":250}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -925,7 +940,11 @@ const STALL_RPM={
   "laserkj":2000,
   "pulsarn15":2000,
   "camrysxv20":1900,
-  "magnatj":2100
+  "magnatj":2100,
+  "velosterturbo":2400,
+  "gt86":2400,
+  "bmw135i":2000,
+  "stingergt":1700
 };
 for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
@@ -938,7 +957,8 @@ const CAR_TURNOUT={
   corolla:1.6,civic:1.4,lancer:1.6,mx5:1.2,golfgti:1.2,wrx:1.4,silvia:1.3,
   commodorev6:2,vncommodorev6:1.6,vesv6:1.6,commodoresho:1.5,vtcommodoresho:1.4,vscommodoresho:1.2,falconxr6:1.8,aufalconxr6:1.6,effalconxr6:1.4,falconxr6t:1.5,falconv8:1.2,
   gqpatrol:.3,lc80:.3,lc100:.25,gu:.3,territoryturbo:.6,adventrav8:.4,
-  soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7
+  soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
+  lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5
 };
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},
@@ -1002,4 +1022,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86'];
