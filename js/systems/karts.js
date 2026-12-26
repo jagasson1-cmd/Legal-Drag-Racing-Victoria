@@ -1,7 +1,7 @@
 // Take a Sickie: a day at the hire karts, offered on the calendar only when no event is on. The fee, the day it uses, the records, the trophy and the plaque.
 // The racing itself is js/systems/kart-race.js. Classic script: loads after avalon.js and before the inline game script, and uses its helpers when called.
-// enabled: the switch. While it is off nothing is shown and nothing is written to a save.
-const KARTS={enabled:false,trial:false,fee:50};
+// enabled: the switch. With it off nothing is shown and nothing is written to a save; records players already have are kept.
+const KARTS={enabled:true,trial:false,fee:50};
 // Added to the Trophies page only while it is on. The ID is permanent.
 const KART_TROPHIES={kart_all_tracks:{name:'Doctor\'s Certificate',category:'Racing',icon:'🩺',description:'Fit as a fiddle. A final won on every kart track.',hint:'Win a final on every kart track.'}};
 const KART_TRACKS=['club','tight','fast'],KART_TYRES=['grip','drift'],KART_DRIVERS={deb:'Deb',macca:'Macca',kid:'Birthday kid'};

@@ -156,7 +156,7 @@ const shortOnWatchesQueue = evaluate(`(() => {
 assert.match(shortOnWatchesQueue, /watchAllRemainingRaces\(\)" disabled>Watch All Remaining Races/);
 assert.match(shortOnWatchesQueue, /You need 2 Watch chances/);
 
-assert.equal(evaluate(`Object.keys(BADGE_DEFINITIONS).length`), 33, 'badge catalogue count: 29 and four for Avalon');
+assert.equal(evaluate(`Object.keys(BADGE_DEFINITIONS).length`), 34, 'badge catalogue count: 29, four for Avalon and one for the karts');
 assert.deepEqual(Array.from(evaluate(`BADGE_CATEGORIES`)), ['Victorian Motoring','Engineering','Racing','Garage and Market','Respect','Punter']);
 assert.equal(evaluate(`Object.values(BADGE_DEFINITIONS).every(x=>x.name&&x.category&&x.icon&&x.description&&x.hint)`), true);
 
