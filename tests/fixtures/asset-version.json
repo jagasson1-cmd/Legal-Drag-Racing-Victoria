@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-38",
+ "version": "2026.12.26-39",
  "files": {
   "css/base.css": "9e29479be4bc6530c6fd9c21a3b754089f3570144cb14480bce8f63da9fb679e",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -25,11 +25,12 @@
   "js/systems/avalon-scene.js": "d215c81a62d9afd35d4e9ce52b9f445d683ad93de40252b38ddcd23b1e9794e3",
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
   "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54",
-  "js/systems/paddock.js": "d9da594fe985c973ffb4fffe2f1c1531fd9acaca80ea537414d36f5cbf79208a",
-  "js/systems/grudges.js": "9c0c5b0cf5d1620d88b96294f3695665d7469c6a3676fc7fbba8197f02ac781c",
-  "js/systems/stories.js": "336be2aa6870a16fb5a376ad7e56174344cd933efe0b3cd5d16e31d32fa99702",
-  "js/systems/car-club.js": "0e416ab92dc0929f0abec01cb0c4a4cc87b3dd5deb36c458e501c5486fc8d533",
-  "js/systems/nickname.js": "904538d3c852e26a70b4f0004beea9f896b3d110df5b37df8afa77d59d37a724",
+  "js/systems/paddock.js": "10ef9d6d56104552bbf181b05754f03c19e35345d2511705b6b83aabbde86644",
+  "js/systems/grudges.js": "7e1e637761359ac9be094f494a27e187ad9af6ae038f076989efe200dc2500fb",
+  "js/systems/stories.js": "280a47b70364b1b4092f9c49a10d04f5b9b635b7715d57461555d7915fb09f8b",
+  "js/systems/car-club.js": "d071e8ed8f9ab92c9664365d213832ccc7e35bb6b160412472cd8c3e5d6869c9",
+  "js/systems/name-filter.js": "5945d7136b2e9abbd96c3be824fd150df32c18faf0f12ab1983516b68fe514d3",
+  "js/systems/nickname.js": "0a903683bdc52a7266d25cdf85e347e0aa311e9404bc11abd4b992257605e7c7",
   "js/systems/one-copy.js": "2d53e7ba740877199877d84b3d88e91242cf5a9c5178796df327b9073586123d",
   "js/systems/phone-messages.js": "41931e852f21106dd95ca371d0878bf07fb8ff3275608c5969c8071caf81c4f3",
   "js/systems/special-cars.js": "b95f82d0f8c5456a34316dc9ac7e1a9acc1b0a6c252305cbfeddea48278088bb"
