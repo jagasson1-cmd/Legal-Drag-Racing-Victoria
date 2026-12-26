@@ -37,3 +37,9 @@
 /* A third plaque in the Shed: on a shorter screen they get smaller and pair up, to stay on the wall and clear of the car. */
 @media(max-height:760px){.shedRight:has(.kartPlaque){width:70px;grid-template-columns:52px 52px;justify-content:end;gap:6px}.shedRight:has(.kartPlaque) .shedDriving{grid-column:1/-1}.shedRight:has(.kartPlaque) .kartPlaque{grid-column:2}.shedRight:has(.kartPlaque) .yyPlaque{width:52px;padding:3px 4px}.shedRight:has(.kartPlaque) .yyPlaque span{margin-top:0;font-size:7px}}
 @media (prefers-reduced-motion:reduce){.kart *{transition:none!important}}
+/* The drive there and home: slowly past work. --a and --b are where the slow stretch starts and ends along the road. */
+.tvScene-sickie,.tvScene-sickiehome{--tv-speed:.8s;height:132px;--tv-land:none;--tv-sky:linear-gradient(#3b5f86,#8fb0c4 55%,#f2cf9f 88%)}.tvScene-sickiehome{--tv-sky:linear-gradient(#1c1c3a,#5b3f66 55%,#d9785a 90%)}
+.kartTrip{--a:470px;--b:760px;animation-name:kartTrip;animation-timing-function:linear}.kartTripHome{--a:540px;--b:800px}.kartTripHome svg{transform:scaleX(-1)}.kartTrip.avTripHeld{animation:none}
+@keyframes kartTrip{0%{transform:none;animation-timing-function:cubic-bezier(.4,0,.5,1)}32%{transform:translateX(min(0px,calc(50% - var(--a))));animation-timing-function:linear}64%{transform:translateX(min(0px,calc(50% - var(--b))));animation-timing-function:cubic-bezier(.45,0,.5,1)}to{transform:translateX(min(0px,calc(100% - 1300px)))}}
+.kartHuh{opacity:0;animation:kartHuh linear both}@keyframes kartHuh{0%,50%{opacity:0}53%,68%{opacity:1}72%,to{opacity:0}}
+@media (prefers-reduced-motion:reduce){.kartTrip,.kartHuh{animation:none}.kartTrip{transform:translateX(min(0px,calc(100% - 1300px)))}}

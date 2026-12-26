@@ -147,7 +147,7 @@ assert.deepEqual([...avalonScene.matchAll(/^(?:const|let|var|function|class) (\w
 const kartRace = src.scripts.find(s => s.name === 'js/systems/kart-race.js').source, kartGame = src.scripts.find(s => s.name === 'js/systems/karts.js').source;
 const topNames = text => [...text.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]);
 assert.ok(topNames(kartRace).includes('KartRace') && !/localStorage|\bstate\b\./.test(kartRace), 'the racing never touches the save');
-assert.deepEqual(topNames(kartGame), ['KARTS', 'KART_TROPHIES', 'KART_TRACKS', 'kartState', 'kartDay', 'kartCheck', 'kartCalendarRow', 'kartWon', 'kartNewPlaque', 'kartOpen', 'kartSave', 'kartPay', 'kartFinal', 'kartAllTracks', 'kartPlaque'], 'karts.js declares exactly these globals');
+assert.deepEqual(topNames(kartGame), ['KARTS', 'KART_TROPHIES', 'KART_TRACKS', 'kartState', 'kartDay', 'kartCheck', 'kartCalendarRow', 'kartWon', 'kartNewPlaque', 'kartTrip', 'kartRide', 'kartDrive', 'kartArrive', 'kartTurnBack', 'kartOut', 'kartDriveHome', 'kartGetHome', 'kartBack', 'kartRoadArt', 'kartOpen', 'kartSave', 'kartPay', 'kartFinal', 'kartAllTracks', 'kartPlaque'], 'karts.js declares exactly these globals');
 const kartsOnly = createSandbox({ seed: 3 });
 for (const f of [avalonSource, kartRace, kartGame]) vm.runInContext(f, kartsOnly.context);
 assert.equal(kartsOnly.evaluate('Math.calls'), 0, 'the kart files draw no random numbers when they load');
