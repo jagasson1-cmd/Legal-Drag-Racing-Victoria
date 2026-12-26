@@ -11,107 +11,59 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_f6f1fa92",
+    "id": "volvos60t5_07e2b06a",
     "carId": "volvos60t5",
-    "trans": "auto",
-    "issues": [],
-    "price": 8836,
-    "inspected": false
-   },
-   {
-    "id": "camrysxv20_c8c07c96",
-    "carId": "camrysxv20",
     "trans": "manual",
     "issues": [
      {
-      "name": "Minor body damage",
-      "discount": 350,
+      "name": "Tired clutch",
+      "discount": 850,
       "effect": {},
-      "note": "Mostly cosmetic."
+      "time": 1.012,
+      "manualOnly": true,
+      "note": "Manual launches are less consistent."
      }
     ],
-    "price": 4146,
+    "price": 7730,
     "inspected": false
    },
    {
-    "id": "magnatj_89d69e8b",
+    "id": "camrysxv20_7bd6558a",
+    "carId": "camrysxv20",
+    "trans": "auto",
+    "issues": [],
+    "price": 4268,
+    "inspected": false
+   },
+   {
+    "id": "magnatj_b8b3e604",
     "carId": "magnatj",
     "trans": "auto",
     "issues": [
      {
-      "name": "Cheap previous mods",
+      "name": "Old auto fluid",
+      "discount": 450,
+      "effect": {},
+      "time": 1.007,
+      "autoOnly": true,
+      "note": "Auto shifts feel a little lazy."
+     },
+     {
+      "name": "Rough idle",
       "discount": 500,
       "effect": {
-       "power": 0.02,
-       "reliability": -4
+       "power": -0.02
       },
-      "note": "A tiny gain with a reliability question."
+      "note": "Slight power consistency issue."
      }
     ],
-    "price": 6302,
+    "price": 6261,
     "inspected": false
    },
    {
-    "id": "beetle1600_c29614d1",
+    "id": "beetle1600_0e485d7f",
     "carId": "beetle1600",
     "trans": "manual",
-    "issues": [],
-    "price": 5611,
-    "inspected": false
-   },
-   {
-    "id": "is200_981cef6b",
-    "carId": "is200",
-    "trans": "auto",
-    "issues": [],
-    "price": 7995,
-    "inspected": false
-   },
-   {
-    "id": "bmw335i_23cb620a",
-    "carId": "bmw335i",
-    "trans": "auto",
-    "issues": [],
-    "price": 17200,
-    "inspected": false
-   },
-   {
-    "id": "bmw130i_8d221fc5",
-    "carId": "bmw130i",
-    "trans": "manual",
-    "issues": [],
-    "price": 14349,
-    "inspected": false
-   },
-   {
-    "id": "wrx_861c28d7",
-    "carId": "wrx",
-    "trans": "auto",
-    "issues": [
-     {
-      "name": "Worn tyres",
-      "discount": 450,
-      "effect": {
-       "grip": -0.08
-      },
-      "note": "Immediate traction penalty."
-     }
-    ],
-    "price": 13953,
-    "inspected": false
-   },
-   {
-    "id": "focusxr5_db75bc48",
-    "carId": "focusxr5",
-    "trans": "manual",
-    "issues": [],
-    "price": 12527,
-    "inspected": false
-   },
-   {
-    "id": "starletgt_ad09be4b",
-    "carId": "starletgt",
-    "trans": "auto",
     "issues": [
      {
       "name": "Rough idle",
@@ -122,21 +74,70 @@
       "note": "Slight power consistency issue."
      }
     ],
-    "price": 14766,
+    "price": 5378,
     "inspected": false
    },
    {
-    "id": "golfgti_f838f47c",
-    "carId": "golfgti",
+    "id": "is200_cb15ce58",
+    "carId": "is200",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Tired clutch",
+      "discount": 850,
+      "effect": {},
+      "time": 1.012,
+      "manualOnly": true,
+      "note": "Manual launches are less consistent."
+     }
+    ],
+    "price": 7641,
+    "inspected": false
+   },
+   {
+    "id": "bmw335i_b52bced9",
+    "carId": "bmw335i",
+    "trans": "auto",
+    "issues": [],
+    "price": 17328,
+    "inspected": false
+   },
+   {
+    "id": "bmw130i_b023c3d5",
+    "carId": "bmw130i",
+    "trans": "auto",
+    "issues": [],
+    "price": 13828,
+    "inspected": false
+   },
+   {
+    "id": "wrx_53cf641e",
+    "carId": "wrx",
     "trans": "manual",
     "issues": [],
-    "price": 13209,
+    "price": 14268,
     "inspected": false
    },
    {
-    "id": "m5_1ac2abfc",
-    "carId": "m5",
-    "trans": "auto",
+    "id": "focusxr5_99247f0a",
+    "carId": "focusxr5",
+    "trans": "manual",
+    "issues": [],
+    "price": 12658,
+    "inspected": false
+   },
+   {
+    "id": "starletgt_3dd968a8",
+    "carId": "starletgt",
+    "trans": "manual",
+    "issues": [],
+    "price": 15214,
+    "inspected": false
+   },
+   {
+    "id": "golfgti_1fe8f879",
+    "carId": "golfgti",
+    "trans": "manual",
     "issues": [
      {
       "name": "Poor service history",
@@ -147,30 +148,61 @@
       "note": "Reliability uncertainty."
      }
     ],
-    "price": 32974,
+    "price": 12299,
     "inspected": false
    },
    {
-    "id": "toranaslr5000_cb3ddeb6",
-    "carId": "toranaslr5000",
+    "id": "chargere49_a8d48ac9",
+    "carId": "chargere49",
+    "trans": "manual",
+    "issues": [],
+    "price": 115114,
+    "inspected": false
+   },
+   {
+    "id": "wrxsti_b65ac34a",
+    "carId": "wrxsti",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 32361,
+    "inspected": false
+   },
+   {
+    "id": "datsun1600_50fc2c92",
+    "carId": "datsun1600",
+    "trans": "manual",
+    "issues": [],
+    "price": 28428,
+    "inspected": false
+   },
+   {
+    "id": "m5_3979ae2d",
+    "carId": "m5",
     "trans": "auto",
     "issues": [
      {
-      "name": "Old auto fluid",
-      "discount": 450,
+      "name": "Minor body damage",
+      "discount": 350,
       "effect": {},
-      "time": 1.007,
-      "autoOnly": true,
-      "note": "Auto shifts feel a little lazy."
+      "note": "Mostly cosmetic."
      }
     ],
-    "price": 89748,
+    "price": 33643,
     "inspected": false
    },
    {
-    "id": "i30n_6196a0d7",
-    "carId": "i30n",
-    "trans": "manual",
+    "id": "stingergt_88d9a81f",
+    "carId": "stingergt",
+    "trans": "auto",
     "issues": [
      {
       "name": "Cheap previous mods",
@@ -180,33 +212,9 @@
        "reliability": -4
       },
       "note": "A tiny gain with a reliability question."
-     },
-     {
-      "name": "Worn tyres",
-      "discount": 450,
-      "effect": {
-       "grip": -0.08
-      },
-      "note": "Immediate traction penalty."
      }
     ],
-    "price": 25810,
-    "inspected": false
-   },
-   {
-    "id": "chargere49_459ebe0b",
-    "carId": "chargere49",
-    "trans": "manual",
-    "issues": [],
-    "price": 114998,
-    "inspected": false
-   },
-   {
-    "id": "r33gtst_6fe91d7b",
-    "carId": "r33gtst",
-    "trans": "manual",
-    "issues": [],
-    "price": 25040,
+    "price": 32900,
     "inspected": false
    }
   ],

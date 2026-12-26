@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-18">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-22">
 </head>
 <body>
 <header>
@@ -70,21 +70,21 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-18"></script>
-<script src="js/data/events.js?v=2026.12.26-18"></script>
-<script src="js/data/names.js?v=2026.12.26-18"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-18"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-18"></script>
-<script src="js/data/buyers.js?v=2026.12.26-18"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-18"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-18"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-18"></script>
-<script src="js/systems/audio.js?v=2026.12.26-18"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-18"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-18"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-18"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-18"></script>
-<script src="js/systems/karts.js?v=2026.12.26-18"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-22"></script>
+<script src="js/data/events.js?v=2026.12.26-22"></script>
+<script src="js/data/names.js?v=2026.12.26-22"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-22"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-22"></script>
+<script src="js/data/buyers.js?v=2026.12.26-22"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-22"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-22"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-22"></script>
+<script src="js/systems/audio.js?v=2026.12.26-22"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-22"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-22"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-22"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-22"></script>
+<script src="js/systems/karts.js?v=2026.12.26-22"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -120,7 +120,7 @@ function installedUpgradeSummary(c){normaliseBuild(c);let rows=[];for(const [pat
 const GUIDANCE_DEFS={welcome:{title:'Welcome to the Victorian drag-racing scene',message:'You can browse the classifieds for your first project or attend an event as a spectator before choosing a car.'},firstCar:{title:'Your first race night',message:'A legal street drag or test-and-tune event is a good place to learn your car. Entry is paid once for the night, and the number of available runs depends on how busy the event is.'},firstRace:{title:'Find your next improvement',message:'Review your launch and shift report, then decide whether your next improvement should come from technique, tuning or parts.'}};
 const BADGE_CATEGORIES=['Victorian Motoring','Engineering','Racing','Garage and Market','Respect','Punter'];
 const BADGE_REFERENCE_YEAR=2026;
-const REPRESENTATIVE_MODEL_YEARS={corolla:2005,civic:2006,mx5:1999,golfgti:2007,i30n:2018,focusxr5:2008,wrx:2004,lancer:2005,silvia:1998,suprana:1994,soarer:1994,is200:2001,falconxr6:2006,falconxr6t:2008,falconv8:2008,commodorev6:2006,commodoresho:2008,monaro:2004,gqpatrol:1995,lc80:1996,lc100:2002,gu:2003,m3:2003,m5:2007,c63:2010,'300csrt':2007,excelx3:1997,barinasb:1997,laserkj:1995,pulsarn15:1999,camrysxv20:1998,magnatj:2001,hilux2wd:2005,beetle1600:1971};
+const REPRESENTATIVE_MODEL_YEARS={corolla:2005,civic:2006,mx5:1999,golfgti:2007,i30n:2018,focusxr5:2008,wrx:2004,lancer:2005,silvia:1998,suprana:1994,soarer:1994,is200:2001,falconxr6:2006,falconxr6t:2008,falconv8:2008,commodorev6:2006,commodoresho:2008,monaro:2004,gqpatrol:1995,lc80:1996,lc100:2002,gu:2003,m3:2003,m5:2007,c63:2010,'300csrt':2007,excelx3:1997,barinasb:1997,laserkj:1995,pulsarn15:1999,camrysxv20:1998,magnatj:2001,hilux2wd:2005,beetle1600:1971,lasertx3:1991,velosterturbo:2013,gt86:2012,bmw135i:2008,stingergt:2018,g6eturbo:2008,f6typhoon:2006,fpvf6:2008,malooute:2007,cortinatd:1974,s2000:1999,wrxsti:2006,r32gtr:1991,supraturbo:1993,r34gtr:1999,datsun1600:1970,interceptor:1969,tr7:1975,mgb:1962,roversd1:1977,toyota2000gt:1967,mazda929:1976};
 const BADGE_DEFINITIONS={
   lmct_territory:{name:'LMCT Territory',category:'Victorian Motoring',icon:'🚘',description:'Four cars in a year? Consumer Affairs might want a word.',hint:'Complete four vehicle sales or trades within one in-game year.'},
   kick_the_tyres:{name:'Kick the Tyres',category:'Victorian Motoring',icon:'🛞',description:'No promises, mate. Just looking.',hint:'Inspect ten different classified cars.'},
@@ -1016,7 +1016,7 @@ function diffInfo(c){
   if(c.drive==='AWD')return {type:'awd',label:'AWD driveline',bonus:.11};
   if(c.drive==='4WD')return {type:'4wd',label:'4WD driveline',bonus:.10};
   if(c.installed&&c.installed.includes('lsd'))return {type:'clutch-lsd',label:'Aftermarket clutch LSD',bonus:.075};
-  const factory={wrx:['viscous centre/AWD',.10],m3:['factory LSD',.06],m5:['factory LSD',.055],c63:['factory LSD',.045],silvia:['viscous LSD',.04],suprana:['torsen LSD',.055],soarer:['torsen LSD',.045],monaro:['factory LSD',.045],commodoresho:['factory LSD',.04],falconxr6t:['factory LSD',.04],'300csrt':['factory LSD',.035]};
+  const factory={wrx:['viscous centre/AWD',.10],m3:['factory LSD',.06],m5:['factory LSD',.055],c63:['factory LSD',.045],silvia:['viscous LSD',.04],suprana:['torsen LSD',.055],soarer:['torsen LSD',.045],monaro:['factory LSD',.045],commodoresho:['factory LSD',.04],falconxr6t:['factory LSD',.04],'300csrt':['factory LSD',.035],gt86:['torsen LSD',.045],stingergt:['factory LSD',.04],f6typhoon:['factory LSD',.04],fpvf6:['factory LSD',.04],malooute:['factory LSD',.045],s2000:['torsen LSD',.045],supraturbo:['torsen LSD',.055],interceptor:['factory LSD',.035]};
   if(factory[c.id])return {type:factory[c.id][0],label:factory[c.id][0],bonus:factory[c.id][1]};
   return {type:'open',label:'Open differential',bonus:0};
 }

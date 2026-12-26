@@ -125,3 +125,108 @@ In `js/data/avalon-cars.js`, apart from `CARS`. Every figure came from search ex
 | Jaguar XJ220 | Published (wikipedia.org) | Published (supercars.net) | 0.36 (motormatchup.com) |
 
 Still estimates for all nine: grip, power band and tyre diameter; and the redline, except the Jaguar, the 959 and the HSV.
+
+## Modern and hot hatch cars
+
+Five cars added in late December 2026.
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Ford Laser TX3 Turbo 4WD | Published: 117 kW, 206 Nm, 1,165 kg (carsales, carsguide; other listings give 1,145 to 1,180 kg) | Closest: Mazda Familia GT-X with the same engine (goo-net-exchange.com) | 195/60R14 |
+| Hyundai Veloster SR Turbo | Published: 150 kW, 265 Nm, 1,277 kg (carsales) | Manual and automatic from Australian specification listings (velosterturbo.org), manual checked against a later Hyundai Australia sheet | 215/40R18 |
+| Toyota 86 | Published: 147 kW, 205 Nm, 1,257 kg (carsales; Toyota gives 1,222 kg) | Confirmed, 4.1 diff (Toyota UK sheet, carexpert) | 215/45R17 |
+| BMW 135i (N54) | Published: 225 kW, 400 Nm, 1,485 kg (goauto) | Published (jbcarpages.com), manual diff 3.08 (carfolio.com) | 245/35R18 |
+| Kia Stinger GT | Published: 272 kW, 510 Nm, 1,780 kg (Kia) | Confirmed, eight-speed automatic only (kiapressoffice.com) | 255/35R19 |
+
+Drag is published for the 86 (0.27) and the 135i (0.33). Redline is published for the 86 and the Stinger; the Laser's
+comes from an owner list.
+
+Still estimates for all five: grip, power band, tuning value, reliability, converter stall speed and price; and drag for the
+Laser, Veloster and Stinger, and redline for the Veloster and 135i.
+
+Quarter-mile check. "Game" is a typical stock run by a computer driver.
+
+| Car | Game | Road test |
+|---|---|---|
+| Laser TX3 Turbo 4WD | 15.1 | 15.5 (Wheels, quoted on an owners' forum) |
+| Veloster SR Turbo | 15.2 manual, 15.0 automatic | 15.3 (Motor) |
+| Toyota 86 | 15.3 manual, 15.6 automatic | None found; 0-100 km/h in 7.4 to 7.8 s suggests low to mid 15s |
+| BMW 135i | 13.2 manual, 13.4 automatic | 13.3 estimated (Car and Driver), 14.0 (Motor) |
+| Stinger GT | 13.0 | 12.9 to 13.1 (Car and Driver, MotorWeek, Motor Trend) |
+
+The 135i and Stinger converters are set at 2,000 and 1,700 rpm. Both engines make full torque very low, and with a higher
+converter the game reads a full-stall launch as wheelspin, which costs nearly two seconds.
+
+## Aussie muscle cars
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Ford Falcon G6E Turbo (FG) | Published: 270 kW, 533 Nm, 1,789 kg (goauto) | ZF automatic only, as the BF Falcon (nextcar.com.au), 2.73 diff | 245/40R18 (carsales) |
+| FPV F6 Typhoon (BF) | Published: 270 kW, 550 Nm, 1,805 kg (goauto, carfolio) | T56 as listed by owners (fordforums.com, fordxr6turbo.com), 3.73 diff confirmed (australiancar.reviews); ZF as above | about 25.7 in |
+| FPV F6 (FG) | Published: 310 kW, 565 Nm (drive.com.au); 1,804 kg (aussiefords.com; others give 1,771 to 1,815) | TR-6060 as the FG XR6 Turbo (Wikipedia), 3.73 diff; ZF with 2.73 diff (aussiefords.com, which lists second as 1.87) | 245/35R19 |
+| HSV Maloo R8 (VE) | Published: 307 kW, 550 Nm (HSV), 1,832 kg (carfolio.com) | Confirmed, both gearboxes and diffs (HSV) | 275/35R19 rear |
+| Ford Cortina TD 4.1 | Published gross figures: 155 hp, 325 Nm (automobile-catalog.com); 2,580 lb and 2.76 diff from a test of the earlier TC (buysellcortina.co.uk) | Single rail four-speed from an owners' list, 2.84 first seen in the Cortina six (ozfalcon.com.au); automatic is the Borg-Warner 35 at 2.39 and 1.45 (rwautoclassics.com, from the Falcon XD figures); the FMX is 2.40 and 1.47 and the C4 2.46 and 1.46 | 175 x 13 |
+
+The Cortina uses a gross power figure, as the Torana, Falcon GT and Charger here do. No net figure was found.
+
+Still estimates for all five: drag, grip, power band, tuning value, reliability, converter stall speed and price; and redline.
+
+| Car | Game | Road test |
+|---|---|---|
+| G6E Turbo | 13.9 | 13.3 (carsales) |
+| F6 Typhoon | 14.0 manual, 13.9 automatic | 13.9 claimed for the 2004 car (autotrader.co.nz) |
+| F6 | 13.4 manual, 13.3 automatic | 13.3 automatic (Wheels, quoted on an owners' forum) |
+| Maloo R8 | 13.6 manual, 13.7 automatic | None found for this model; HSV claimed 13.3 to 13.5 for the lighter, slightly less powerful one before it |
+| Cortina TD 4.1 | 16.5 manual | 17.4 (road test of the TC with the same engine) |
+
+The G6E Turbo could be brought closer only by a grip figure of 0.85, where the game's traction rule steps up and it would
+run 13.1, quicker than the dearer Typhoon with the same power. It stays at 0.84.
+
+The turbo converters are set at 2,000 to 2,100 rpm for the reason given for the 135i and Stinger.
+
+## Japanese heroes
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Honda S2000 (AP1) | Published: 240 PS, 208 Nm (Honda), 1,259 kg (carsales) | Confirmed (hondanews.com). The 4.756 diff here is the 4.1 diff times the car's 1.16 reduction gear | 225/50R16 rear |
+| Subaru WRX STI (2006) | Published: 206 kW, 392 Nm, 1,495 kg (carsales) | 2004 to 2006 STI (subimods.com), 3.9 diff | 225/45R17 |
+| Nissan Skyline R32 GT-R | Published: 206 kW, 353 Nm, 1,480 kg (Nissan catalogue on goo-net-exchange.com) | Confirmed (same) | 225/50R16 |
+| Toyota Supra Turbo (A80) | Published export figures: 320 hp, 427 Nm, 1,565 kg (supercars.net). Japanese cars were rated at 276 hp | Confirmed: V160 six-speed, 3.133 diff; A340E automatic, 3.769 diff (supraforums.com) | 255/40R17 rear |
+| Nissan Skyline R34 GT-R V-spec | Published: 392 Nm, 1,560 kg. Power is 327 hp, the figure usually measured; Nissan claimed 276 (fantasycars.com, quoting Top Gear) | Confirmed: Getrag six-speed, 3.545 diff (j-garage.com) | 245/40R18 |
+
+Drag is published for the STI (0.33), the R32 (0.40) and the R34 (0.34). Redline is published for the S2000, Supra and R34.
+Still estimates: the other drag and redline figures, grip, power band, tuning value, reliability, converter stall speed and price.
+
+| Car | Game | Road test |
+|---|---|---|
+| S2000 | 14.3 | 14.0 (retrorides.com.au); Honda claimed 14.5 |
+| WRX STI | 13.6 | 13.6 for the 300 hp US car (Road and Track, on cars101.com) |
+| R32 GT-R | 13.2 | 13.1 (whichcar) |
+| Supra Turbo | 13.2 manual, 13.8 automatic | 13.1 (Car and Driver) and 13.5 (Road and Track), manual |
+| R34 GT-R | 12.6 | 12.2 (magazine tests, Wikipedia) |
+
+## Classics
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Datsun 1600 | Published: 96 hp SAE gross, 133 Nm, 920 kg (motrs.au, automobile-catalog.com) | Published, 3.889 diff (motrs.au; uniquecarsandparts.com.au gives 3.700) | 5.60-13 |
+| Jensen Interceptor 383 Mk II | Published: 270 hp net (Wikipedia; 330 gross), 1,675 kg (carfolio.com). Torque is the gross 420 lb-ft (barnfinds.com) | TorqueFlite 727 at its usual 2.45 and 1.45; 2.88 diff confirmed (carfolio.com, aronline.co.uk) | 185VR15 |
+| Triumph TR7 | Published: 105 hp, 161 Nm, 1,000 kg (uniquecarsandparts.com, carfolio.com) | Confirmed four-speed, 3.63 diff (uniquecarsandparts.com) | 185/70R13 |
+| MGB roadster | Published: 95 hp net, 149 Nm, 920 kg (carfolio.com) | Early gearbox, 3.909 diff (mg-cars.org.uk) | from its published 17.9 mph per 1,000 rpm |
+| Rover 3500 SD1 | Published: 153 hp, 269 Nm, 1,372 kg (carfolio.com) | Confirmed, both 3.08 diff (rover-passion.com). The automatic is a Borg-Warner 65 with the same ratios as the 35 | 185/70R14 |
+| Toyota 2000GT | Published: 148 hp gross, 175 Nm, 1,120 kg (Toyota, carfolio.com) | Confirmed, 4.375 diff (supercars.net) | 165HR15 |
+| Mazda 929 coupe (1976) | Published for Australia: 59 kW, 132 Nm, 1,055 kg (carsguide) | Closest: its RX-4 sister (ausrotary.com, mazdatrix.com); automatic as other Jatco three-speeds here; 3.9 diff estimated from the RX-2 | estimate |
+
+Drag is published for the Rover only (0.39). Redline is published for the Datsun and MGB. Still estimates: the other drag and
+redline figures, grip, power band, tuning value, reliability, converter stall speed and price. The 2000GT is $280,000, a
+game price set so players can reach it; real ones sell for about US$800,000 to US$1,045,000 (supercars.net).
+
+| Car | Game | Road test |
+|---|---|---|
+| Datsun 1600 | 17.8 | 19.5 (uniquecarsandparts.com.au), 18.6 simulated (automobile-catalog.com) |
+| Jensen Interceptor | 15.2 | 15.0 (carfolio.com) and 15.7 (Autocar, earlier 3.07 diff car) |
+| Triumph TR7 | 17.6 | 17.0 (carfolio.com) |
+| MGB | 17.9 | 18.7 (carfolio.com) |
+| Rover SD1 | 17.3 manual, 17.1 automatic | 17 (carpeek.wordpress.com) |
+| Toyota 2000GT | 16.3 | 16.6 (Road and Track) |
+| Mazda 929 | 19.8 manual, 20.4 automatic | 18.9 (fastestlaps.com) |

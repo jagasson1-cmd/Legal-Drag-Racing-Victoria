@@ -181,7 +181,8 @@ for (const eventId of Object.keys(EXPECTED_MS)) {
 
 // ---------- Spectator: same simulation, betting, queue and rewards in both presentations ----------
 function spectatorFlow(search) {
-  const ctx = makeContext(21, search); setup(ctx, 'heathcote_legal');
+  // Seed 22: the steward does not notice this side bet.
+  const ctx = makeContext(22, search); setup(ctx, 'heathcote_legal');
   ctx.evaluate(`travelToEvent('heathcote_legal');finishTravel();confirmArrival('spectate')`);
   const screens = [];
   // A side bet on the first race, then a plain watched race.
