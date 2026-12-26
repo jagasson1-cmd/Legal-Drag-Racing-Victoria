@@ -48,7 +48,7 @@ assert.ok(box.evaluate('CARS.length') > 40 && box.evaluate('EVENT_CALENDAR.lengt
 // js/data/vehicles.js must precede the inline script, and the CARS enrichment (TECH_DATA and stallRpm merged into
 // each car) must already have happened when it finishes, before any game code can read a car.
 const order = src.scripts.map(s => s.name);
-assert.deepEqual(order, ['js/data/vehicles.js', 'js/data/events.js', 'js/data/names.js', 'js/data/car-profiles.js', 'js/data/buyers.js', 'js/data/soundscapes.js', 'js/systems/opponent-generation.js', 'js/systems/car-art.js', 'js/systems/audio.js', 'js/systems/garage-scene.js', 'inline'], 'script order: vehicles, events, names, car profiles and soundscapes data, then opponent-generation, car art, audio and the garage scene, then the inline game script');
+assert.deepEqual(order, ['js/data/vehicles.js', 'js/data/events.js', 'js/data/names.js', 'js/data/car-profiles.js', 'js/data/buyers.js', 'js/data/soundscapes.js', 'js/systems/opponent-generation.js', 'js/systems/car-art.js', 'js/systems/audio.js', 'js/systems/garage-scene.js', 'js/systems/avalon.js', 'inline'], 'script order: vehicles, events, names, car profiles and soundscapes data, then opponent-generation, car art, audio, the garage scene and Avalon, then the inline game script');
 const dataOnly = createSandbox({ seed: 3 });
 vm.runInContext(src.scripts.find(s => s.name === 'js/data/vehicles.js').source, dataOnly.context, { filename: 'js/data/vehicles.js' });
 assert.equal(dataOnly.evaluate("CARS.every(c=>typeof c.stallRpm==='number'&&c.stallRpm===(STALL_RPM[c.id]||2200))"), true, 'every car enriched with stallRpm when vehicles.js finishes');
@@ -132,6 +132,13 @@ assert.equal(sceneOnly.evaluate("typeof state+typeof garageCapacityForRespect"),
   assert.equal(box.evaluate('state.garageCapacity'), 3, 'without the scene file: the bay still unlocks');
   assert.equal(box.evaluate("state.notifications.filter(n=>n.type==='garage'&&!n.dismissed).length"), 1, 'without the scene file: the bay waits for the scene, harmlessly');
 }
+
+// ---------- Avalon: one constant and its functions, does nothing at load ----------
+const avalonSource = src.scripts.find(s => s.name === 'js/systems/avalon.js').source;
+assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish'], 'avalon.js declares exactly these globals');
+const avalonOnly = createSandbox({ seed: 3 });
+vm.runInContext(avalonSource, avalonOnly.context, { filename: 'js/systems/avalon.js' });
+assert.equal(avalonOnly.evaluate('Math.calls'), 0, 'avalon.js draws no random numbers when it loads');
 
 // ---------- Soundscape data is plain data ----------
 const scapeSource = src.scripts.find(s => s.name === 'js/data/soundscapes.js').source;
