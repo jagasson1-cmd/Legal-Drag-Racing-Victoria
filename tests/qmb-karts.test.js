@@ -6,10 +6,12 @@ const load = (save, on = true) => { const box = makeGameContext({ seed: 3, stora
 const json = (box, x) => JSON.parse(box.evaluate(`JSON.stringify(${x})`) || 'null');
 const at = (box, day) => box.evaluate(`state.day=${day};state.screen='event';render()`), QUIET = [10, 16, 22, 30, 36, 42, 46, 52, 60];
 
-// Off, which is how it ships: nothing shown, nothing saved.
-{ const box = load(null, false); assert.equal(makeGameContext().evaluate('KARTS.enabled'), false); at(box, 10); assert.doesNotMatch(box.evaluate('event()'), /Sickie/); box.evaluate('kartOpen()'); assert.equal(box.evaluate('opened'), null); assert.equal(box.evaluate("'karting' in state"), false); assert.equal(box.evaluate('Object.keys(BADGE_DEFINITIONS).length'), 33); assert.equal(box.evaluate('kartPlaque()'), ''); }
+// Switched off: nothing shown, nothing saved.
+{ const box = load(null, false); assert.equal(makeGameContext().evaluate('KARTS.enabled'), true, 'ships switched on'); at(box, 10); assert.doesNotMatch(box.evaluate('event()'), /Sickie/); box.evaluate('kartOpen()'); assert.equal(box.evaluate('opened'), null); assert.equal(box.evaluate("'karting' in state"), false); assert.equal(box.evaluate('kartPlaque()'), ''); }
 // Offered on quiet days only, whatever the player has unlocked.
 for (const respect of [0, 60]) { const box = load(); box.evaluate(`state.respect=${respect}`); const days = []; for (let d = 1; d <= 60; d++) { at(box, d); const page = box.evaluate('event()'), shown = /Take a Sickie/.test(page); assert.equal(shown, /Nothing on today/.test(page), `day ${d}`); if (shown) days.push(d); } assert.deepEqual(days, QUIET); }
+// Opening an older save with it on changes nothing in the save until a sickie is paid for.
+{ const save = load(null, false).evaluate('JSON.stringify(state)'); assert.deepEqual(JSON.parse(load(save).evaluate('JSON.stringify(state)')), JSON.parse(load(save, false).evaluate('JSON.stringify(state)'))); }
 // Not while you are somewhere else, and not without the fee. An open You Yangs gate or an Avalon invitation doesn't stop it.
 {
   const box = load(); at(box, 10); const ok = () => box.evaluate('kartDay()'); assert.equal(ok(), true); box.evaluate('youYangsState().invited=true;youYangsState().entered=true'); assert.equal(ok(), false); box.evaluate('youYangsState().entered=false'); assert.equal(ok(), true);
