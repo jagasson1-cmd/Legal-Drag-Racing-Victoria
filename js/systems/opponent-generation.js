@@ -24,7 +24,7 @@ function npcSleeper(c,buildRoll){return buildRoll<.04&&['heavy4wd','economy'].in
 // One random draw. CAR_TURNOUT (js/data/vehicles.js) says how common each car is; pace 0 leaves it at that, and higher values favour quicker cars.
 function pickFieldCar(pool,pace){let ranked=pool.slice().sort((a,b)=>perfIndex({...a,grip:a.baseGrip})-perfIndex({...b,grip:b.baseGrip})||(a.id<b.id?-1:1)),weights=ranked.map((c,i)=>(CAR_TURNOUT[c.id]===undefined?1:CAR_TURNOUT[c.id])*Math.exp((pace||0)*(2*i/Math.max(1,ranked.length-1)-1))),roll=Math.random()*weights.reduce((s,w)=>s+w,0);for(let i=0;i<ranked.length;i++){roll-=weights[i];if(roll<0)return ranked[i]}return ranked[ranked.length-1]}
 // Cars from $34,000 don't race as ordinary opponents unless the event sets its own `priceCap` (js/data/events.js).
-// An event's `built` setting. quick is the chance that a quick car is properly built, using the player's own parts; other cars are a third as likely. from/to say how far
+// An event's `built` setting. quick is the chance that a quick car is properly built, using the player's own parts; other cars are a third as likely, so 3 means every car. from/to say how far
 // through each upgrade path they are, 1 being everything. Set by the event, never by the player's car or Respect.
 function buildOpponent(o,built){let level=rand(built.from,built.to);normaliseBuild(o);
   for(const [path,p] of Object.entries(UPGRADE_PATHS)){let top=p.stages.length-1;o.upgradeStages[path]=Math.max(0,Math.min(top,Math.round(level*top+rand(-.6,.6))))}

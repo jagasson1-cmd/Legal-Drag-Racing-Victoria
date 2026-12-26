@@ -43,10 +43,10 @@ const gearbox = ctx => json(ctx, "currentUpgradeOptions(state.car).find(u=>u.pat
   const ctx = setup('auto', 'corolla'); ctx.evaluate("applyUpgradeToCar(state.car,currentUpgradeOptions(state.car).find(u=>u.path==='ecu'))");
   assert.match(ctx.evaluate('upgrades()'), /Dyno tune needed/);
 }
-{ // Calendar: soonest first, six rows, and only today's event can be entered.
+{ // Calendar: soonest first, one row each, and only today's event can be entered.
   const ctx = setup('manual'); ctx.evaluate('state.day=5');
   const html = ctx.evaluate('event()'), days = json(ctx, '[...EVENT_CALENDAR].sort((a,b)=>daysUntil(a)-daysUntil(b)).map(e=>e.id)');
-  assert.deepEqual([...html.matchAll(/openEvent\('(\w+)'\)/g)].map(m => m[1]), days); assert.equal(days.length, 6);
+  assert.deepEqual([...html.matchAll(/openEvent\('(\w+)'\)/g)].map(m => m[1]), days); assert.equal(days.length, 7);
   for (const id of days) { const h = ctx.evaluate(`eventHtml(eventById('${id}'))`), today = ctx.evaluate(`daysUntil(eventById('${id}'))===0`); assert.equal(/<button class="btn"[^>]*disabled/.test(h), !today, id); assert.doesNotMatch(h, /undefined|NaN/); }
   assert.match(ctx.evaluate("eventHtml(eventById('mildura_regional'))"), /Travel, included above<\/dt><dd>\$180/);
 }

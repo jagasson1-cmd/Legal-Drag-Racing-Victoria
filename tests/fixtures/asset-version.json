@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-30",
+ "version": "2026.12.26-31",
  "files": {
   "css/base.css": "f06c1ac036ec61ab89c17f2ea5965abada8d3dffa452b582c122110bbdaee5dc",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -11,13 +11,13 @@
   "css/avalon.css": "e86c36696ad6644f9bc9d778378fd8a9d0fcf9dd38328bc68d5d7bbd70ee0da2",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
   "js/data/vehicles.js": "aff2870322b8a1e6c6fc4ed306e0515b0f7adf1f135c0a5d6c68b19eaf4eabdc",
-  "js/data/events.js": "c751b22c15be20771198af5584622bb4e4c24d0a3c2a7e4f33fc8d09c9c65c99",
+  "js/data/events.js": "1cc07065c100ed6f4816f478732c2e1fddda7c350cf0cf520aedb9a114704b03",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "97dbd0c22f7cf43b383c0a4658972bf312dfb71e2d1e9078c3682712bddbc34c",
   "js/data/avalon-cars.js": "2dfe9a9b9a88571d2f885edea46d57b52becadd2d4a54f7dbcabe4d65df3b2df",
   "js/data/buyers.js": "856d62d07e0d2dc67d5ba2be4bdfd8f6eb82bdd3b2238ad2df9c7152c1ad8885",
   "js/data/soundscapes.js": "511c8128972be0f7df05915a5cbb67308c1130cf22d27ba8feebe7f2cb0fd590",
-  "js/systems/opponent-generation.js": "8c111c082596e15671ef6e46f368bb09f0c23fe9afd29a8fb4531d7297752a45",
+  "js/systems/opponent-generation.js": "561be03e8c328eb2bb00663b78d5c7210cb1c0dcb8b53914c33896821bffce10",
   "js/systems/car-art.js": "eac9f205d338d3c191bc9358e4ae67b9ce51ca60200086ad150fa90d6afbe997",
   "js/systems/audio.js": "d3c06930d3df1a9ed7727f2d1d9912f96ab39f89de7175eab1ce481b4365c6aa",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
@@ -25,7 +25,7 @@
   "js/systems/avalon-scene.js": "d215c81a62d9afd35d4e9ce52b9f445d683ad93de40252b38ddcd23b1e9794e3",
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
   "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54",
-  "js/systems/paddock.js": "a67b144a2e67172e1a748e7b37e6be2619b89d163a02b969974935470ca17600",
+  "js/systems/paddock.js": "179142725defc4899d2b2ad071d74d560ef62f7da33c7392169d619d7fe736a0",
   "js/systems/grudges.js": "1abdba62d83f2e1e41dd70af1f6f57dcd330f2c987ce98bc359c23005104eb34",
   "js/systems/special-cars.js": "b95f82d0f8c5456a34316dc9ac7e1a9acc1b0a6c252305cbfeddea48278088bb"
  }

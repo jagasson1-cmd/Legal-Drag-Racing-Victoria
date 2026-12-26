@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-30">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-30">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-31">
 </head>
 <body>
 <header>
@@ -71,24 +71,24 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-30"></script>
-<script src="js/data/events.js?v=2026.12.26-30"></script>
-<script src="js/data/names.js?v=2026.12.26-30"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-30"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-30"></script>
-<script src="js/data/buyers.js?v=2026.12.26-30"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-30"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-30"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-30"></script>
-<script src="js/systems/audio.js?v=2026.12.26-30"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-30"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-30"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-30"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-30"></script>
-<script src="js/systems/karts.js?v=2026.12.26-30"></script>
-<script src="js/systems/paddock.js?v=2026.12.26-30"></script>
-<script src="js/systems/grudges.js?v=2026.12.26-30"></script>
-<script src="js/systems/special-cars.js?v=2026.12.26-30"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-31"></script>
+<script src="js/data/events.js?v=2026.12.26-31"></script>
+<script src="js/data/names.js?v=2026.12.26-31"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-31"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-31"></script>
+<script src="js/data/buyers.js?v=2026.12.26-31"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-31"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-31"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-31"></script>
+<script src="js/systems/audio.js?v=2026.12.26-31"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-31"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-31"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-31"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-31"></script>
+<script src="js/systems/karts.js?v=2026.12.26-31"></script>
+<script src="js/systems/paddock.js?v=2026.12.26-31"></script>
+<script src="js/systems/grudges.js?v=2026.12.26-31"></script>
+<script src="js/systems/special-cars.js?v=2026.12.26-31"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -1437,6 +1437,7 @@ const TRAVEL_PROFILES={
   state_grudge:{ms:6000,scene:'night',mood:'Grudge night run',legs:['Out of the shed',"On the way to tonight's venue",'The grudge crowd is gathering']},
   bend_open:{ms:8000,scene:'interstate',mood:'Interstate run',legs:['Out of the shed','Highway out of Victoria','Over the border','Into the dragway']},
   sydney_challenge:{ms:8000,scene:'interstate',mood:'Interstate run',legs:['Out of the shed','Highway out of Victoria','Over the border','Into the dragway']},
+  willowbank_shootout:{ms:8000,scene:'interstate',mood:'The big trip',legs:['Out of the shed','Over the Murray','Up the Newell','Over the Queensland border','Into Willowbank']},
   avalon:{ms:8000,scene:'airfield',mood:'Down the bay',legs:['Out of the shed','Onto the Geelong road','Past Werribee','Hangars ahead','Through the gate']},
   karts:{ms:8500,scene:'sickie',mood:'Act natural',legs:['The phone call','Out of the shed','Past work, head down','He saw nothing','Into the car park']},
   karts_home:{ms:7000,scene:'sickiehome',mood:'Nearly got away with it',legs:['Out of the car park','Back through town','Past work again','Lights off, keep rolling','Into the shed']},

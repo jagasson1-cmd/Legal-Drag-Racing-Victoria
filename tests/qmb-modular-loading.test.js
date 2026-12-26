@@ -42,7 +42,7 @@ for (const s of src.scripts) {
 }
 assert.equal(box.evaluate('state.screen'), 'home', 'startup reached the start screen');
 assert.match(box.element('screen').innerHTML, /Start with your first car|Street to Strip|card/, 'start screen rendered');
-assert.ok(box.evaluate('CARS.length') > 40 && box.evaluate('EVENT_CALENDAR.length') === 6, 'game data available');
+assert.ok(box.evaluate('CARS.length') > 40 && box.evaluate('EVENT_CALENDAR.length') === 7, 'game data available');
 
 // ---------- Vehicle data runs first and is complete on its own ----------
 // js/data/vehicles.js must precede the inline script, and the CARS enrichment (TECH_DATA and stallRpm merged into
@@ -64,7 +64,7 @@ vm.runInContext(src.scripts.find(s => s.name === 'js/data/events.js').source, ev
 assert.equal(eventsOnly.evaluate("(function walk(v){return typeof v!=='function'&&(v===null||typeof v!=='object'||Object.values(v).every(walk))})([EVENT_CALENDAR,EVENT_STORIES])"), true, 'event data contains no functions');
 assert.equal(eventsOnly.evaluate("typeof hashSeed+typeof seededPick+typeof eventSeed+typeof freshState"), 'undefined'.repeat(4), 'events.js holds data only; event helpers stay in the inline script');
 assert.equal(eventsOnly.evaluate('Math.calls'), 0, 'event data draws no random numbers');
-const BASELINE_EVENT_IDS = ['heathcote_legal', 'calder_test', 'mildura_regional', 'state_grudge', 'bend_open', 'sydney_challenge'];
+const BASELINE_EVENT_IDS = ['heathcote_legal', 'calder_test', 'mildura_regional', 'state_grudge', 'bend_open', 'sydney_challenge', 'willowbank_shootout'];
 assert.deepEqual(JSON.parse(eventsOnly.evaluate('JSON.stringify(EVENT_CALENDAR.map(e=>e.id))')), BASELINE_EVENT_IDS, 'EVENT_CALENDAR IDs and order match the baseline');
 assert.deepEqual(JSON.parse(eventsOnly.evaluate('JSON.stringify(Object.keys(EVENT_STORIES))')), BASELINE_EVENT_IDS, 'EVENT_STORIES keys and order match the baseline');
 
