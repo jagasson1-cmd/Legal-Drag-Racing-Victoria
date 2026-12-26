@@ -11,165 +11,8 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_b0f9fca1",
+    "id": "volvos60t5_07e2b06a",
     "carId": "volvos60t5",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Poor service history",
-      "discount": 650,
-      "effect": {
-       "reliability": -6
-      },
-      "note": "Reliability uncertainty."
-     }
-    ],
-    "price": 8145,
-    "inspected": false
-   },
-   {
-    "id": "camrysxv20_8b55193f",
-    "carId": "camrysxv20",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Poor service history",
-      "discount": 650,
-      "effect": {
-       "reliability": -6
-      },
-      "note": "Reliability uncertainty."
-     }
-    ],
-    "price": 3251,
-    "inspected": false
-   },
-   {
-    "id": "magnatj_09756187",
-    "carId": "magnatj",
-    "trans": "auto",
-    "issues": [
-     {
-      "name": "Minor body damage",
-      "discount": 350,
-      "effect": {},
-      "note": "Mostly cosmetic."
-     }
-    ],
-    "price": 6264,
-    "inspected": false
-   },
-   {
-    "id": "beetle1600_e497563c",
-    "carId": "beetle1600",
-    "trans": "manual",
-    "issues": [],
-    "price": 5304,
-    "inspected": false
-   },
-   {
-    "id": "is200_528a4a7e",
-    "carId": "is200",
-    "trans": "auto",
-    "issues": [],
-    "price": 7835,
-    "inspected": false
-   },
-   {
-    "id": "bmw335i_b184c129",
-    "carId": "bmw335i",
-    "trans": "manual",
-    "issues": [],
-    "price": 16782,
-    "inspected": false
-   },
-   {
-    "id": "bmw130i_c77995ef",
-    "carId": "bmw130i",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Rough idle",
-      "discount": 500,
-      "effect": {
-       "power": -0.02
-      },
-      "note": "Slight power consistency issue."
-     }
-    ],
-    "price": 13196,
-    "inspected": false
-   },
-   {
-    "id": "wrx_07e2b06a",
-    "carId": "wrx",
-    "trans": "auto",
-    "issues": [
-     {
-      "name": "Poor service history",
-      "discount": 650,
-      "effect": {
-       "reliability": -6
-      },
-      "note": "Reliability uncertainty."
-     },
-     {
-      "name": "Cheap previous mods",
-      "discount": 500,
-      "effect": {
-       "power": 0.02,
-       "reliability": -4
-      },
-      "note": "A tiny gain with a reliability question."
-     }
-    ],
-    "price": 12930,
-    "inspected": false
-   },
-   {
-    "id": "focusxr5_ebcbfde5",
-    "carId": "focusxr5",
-    "trans": "manual",
-    "issues": [],
-    "price": 12485,
-    "inspected": false
-   },
-   {
-    "id": "starletgt_2bb197ea",
-    "carId": "starletgt",
-    "trans": "auto",
-    "issues": [],
-    "price": 15016,
-    "inspected": false
-   },
-   {
-    "id": "golfgti_b8b3e604",
-    "carId": "golfgti",
-    "trans": "manual",
-    "issues": [],
-    "price": 13211,
-    "inspected": false
-   },
-   {
-    "id": "c63_0e485d7f",
-    "carId": "c63",
-    "trans": "auto",
-    "issues": [
-     {
-      "name": "Old auto fluid",
-      "discount": 450,
-      "effect": {},
-      "time": 1.007,
-      "autoOnly": true,
-      "note": "Auto shifts feel a little lazy."
-     }
-    ],
-    "price": 32928,
-    "inspected": false
-   },
-   {
-    "id": "f6typhoon_cb15ce58",
-    "carId": "f6typhoon",
     "trans": "manual",
     "issues": [
      {
@@ -181,31 +24,197 @@
       "note": "Manual launches are less consistent."
      }
     ],
-    "price": 29441,
+    "price": 7730,
     "inspected": false
    },
    {
-    "id": "i30n_b52bced9",
-    "carId": "i30n",
+    "id": "camrysxv20_7bd6558a",
+    "carId": "camrysxv20",
     "trans": "auto",
     "issues": [],
-    "price": 26828,
+    "price": 4268,
     "inspected": false
    },
    {
-    "id": "xyfalcongt_b023c3d5",
-    "carId": "xyfalcongt",
+    "id": "magnatj_b8b3e604",
+    "carId": "magnatj",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Old auto fluid",
+      "discount": 450,
+      "effect": {},
+      "time": 1.007,
+      "autoOnly": true,
+      "note": "Auto shifts feel a little lazy."
+     },
+     {
+      "name": "Rough idle",
+      "discount": 500,
+      "effect": {
+       "power": -0.02
+      },
+      "note": "Slight power consistency issue."
+     }
+    ],
+    "price": 6261,
+    "inspected": false
+   },
+   {
+    "id": "beetle1600_0e485d7f",
+    "carId": "beetle1600",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Rough idle",
+      "discount": 500,
+      "effect": {
+       "power": -0.02
+      },
+      "note": "Slight power consistency issue."
+     }
+    ],
+    "price": 5378,
+    "inspected": false
+   },
+   {
+    "id": "is200_cb15ce58",
+    "carId": "is200",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Tired clutch",
+      "discount": 850,
+      "effect": {},
+      "time": 1.012,
+      "manualOnly": true,
+      "note": "Manual launches are less consistent."
+     }
+    ],
+    "price": 7641,
+    "inspected": false
+   },
+   {
+    "id": "bmw335i_b52bced9",
+    "carId": "bmw335i",
     "trans": "auto",
     "issues": [],
-    "price": 104828,
+    "price": 17328,
     "inspected": false
    },
    {
-    "id": "evo8_53cf641e",
-    "carId": "evo8",
+    "id": "bmw130i_b023c3d5",
+    "carId": "bmw130i",
+    "trans": "auto",
+    "issues": [],
+    "price": 13828,
+    "inspected": false
+   },
+   {
+    "id": "wrx_53cf641e",
+    "carId": "wrx",
     "trans": "manual",
     "issues": [],
-    "price": 29768,
+    "price": 14268,
+    "inspected": false
+   },
+   {
+    "id": "focusxr5_99247f0a",
+    "carId": "focusxr5",
+    "trans": "manual",
+    "issues": [],
+    "price": 12658,
+    "inspected": false
+   },
+   {
+    "id": "starletgt_3dd968a8",
+    "carId": "starletgt",
+    "trans": "manual",
+    "issues": [],
+    "price": 15214,
+    "inspected": false
+   },
+   {
+    "id": "golfgti_1fe8f879",
+    "carId": "golfgti",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 12299,
+    "inspected": false
+   },
+   {
+    "id": "chargere49_a8d48ac9",
+    "carId": "chargere49",
+    "trans": "manual",
+    "issues": [],
+    "price": 115114,
+    "inspected": false
+   },
+   {
+    "id": "wrxsti_b65ac34a",
+    "carId": "wrxsti",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 32361,
+    "inspected": false
+   },
+   {
+    "id": "datsun1600_50fc2c92",
+    "carId": "datsun1600",
+    "trans": "manual",
+    "issues": [],
+    "price": 28428,
+    "inspected": false
+   },
+   {
+    "id": "m5_3979ae2d",
+    "carId": "m5",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Minor body damage",
+      "discount": 350,
+      "effect": {},
+      "note": "Mostly cosmetic."
+     }
+    ],
+    "price": 33643,
+    "inspected": false
+   },
+   {
+    "id": "stingergt_88d9a81f",
+    "carId": "stingergt",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Cheap previous mods",
+      "discount": 500,
+      "effect": {
+       "power": 0.02,
+       "reliability": -4
+      },
+      "note": "A tiny gain with a reliability question."
+     }
+    ],
+    "price": 32900,
     "inspected": false
    }
   ],
