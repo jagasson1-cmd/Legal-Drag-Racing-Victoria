@@ -4,12 +4,12 @@
 const PADDOCK={url:'https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-paddock',shown:3,staleMs:300000};
 const PADDOCK_TRACKS={heathcote_legal:'Heathcote',calder_test:'Calder',mildura_regional:'Mildura',state_grudge:'Grudge Night',bend_open:'The Bend',sydney_challenge:'Sydney',willowbank_shootout:'Willowbank'};
 let paddockNews=[],paddockAskedAt=0;
-async function callPaddock(payload){let recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!recoveryCode)throw new Error('No online garage.');
+async function callPaddock(payload,recoveryCode=localStorage.getItem(QMB_RECOVERY_STORAGE)){if(!recoveryCode)throw new Error('No online garage.');
   let res=await fetch(PADDOCK.url,{method:'POST',headers:{'Content-Type':'application/json','apikey':QMB_PUBLISHABLE_KEY},body:JSON.stringify({...payload,recoveryCode})}),data=await res.json();
   if(!res.ok)throw new Error(data.error||'The paddock is not answering.');return data}
 async function paddockRecordRace(race){try{return !!(await callPaddock({action:'recordRace',race})).recorded}catch{return false}}
 async function paddockRefresh(force=false){if(!socialData||(!force&&(document.hidden||Date.now()-paddockAskedAt<PADDOCK.staleMs)))return;
-  paddockAskedAt=Date.now();try{grudgeSend();let data=await callPaddock({action:'board'}),next=Array.isArray(data.news)?data.news:[],seen=JSON.stringify([paddockNews,grudgeBoard]);paddockNews=next;grudgeTakeBoard(data);let changed=JSON.stringify([paddockNews,grudgeBoard])!==seen;if(changed&&!raceFocus)state.screen==='home'?render():updateGuidanceNotification()}catch{}}
+  paddockAskedAt=Date.now();try{grudgeSend();let data=await callPaddock({action:'board'}),next=Array.isArray(data.news)?data.news:[],seen=JSON.stringify([paddockNews,grudgeBoard]);paddockNews=next;grudgeTakeBoard(data);phoneTake(data);let changed=JSON.stringify([paddockNews,grudgeBoard])!==seen;if(changed&&!raceFocus)state.screen==='home'?render():updateGuidanceNotification()}catch{}}
 function paddockWhen(iso,now=new Date()){let d=new Date(iso),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),ago=Math.round((day(now)-day(d))/86400000);return ago<=0?'Today':ago===1?'Yesterday':d.toLocaleDateString('en-AU',{weekday:'long'})}
 // Anyone who has just gone quicker than you comes first, then the latest.
 function paddockLines(){return paddockNews.filter(n=>n&&Number(n.elapsed_time)>0&&n.ran_at).sort((a,b)=>(b.beat_you?1:0)-(a.beat_you?1:0)||new Date(b.ran_at)-new Date(a.ran_at)).slice(0,PADDOCK.shown)}

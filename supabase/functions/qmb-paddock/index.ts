@@ -1,6 +1,7 @@
 // Paddock news and grudge races for Street to Strip. Separate from qmb-api-v2, which it does not change.
 // Callers prove who they are with the same recovery code as qmb-api-v2, so the platform JWT check is off here too.
 import { createClient } from "npm:@supabase/supabase-js@2";
+import { allowedEndpoint, makeKey, publicKey, send } from "./webpush.js";
 
 const corsHeaders = {
   "Access-Control-Allow-Origin": "*",
@@ -72,6 +73,62 @@ function carSnapshot(value: unknown) {
   return JSON.stringify(kept).length <= 6000 ? kept : null;
 }
 
+// ---- Optional phone messages (tables and rules: supabase/migrations/*_qmb_push.sql) ----
+// A phone is only ever sent one of these words. The wording is in sw.js, and no driver's name is included.
+type Kind = "grudge" | "best" | "test";
+const site = "https://jagasson1-cmd.github.io/Legal-Drag-Racing-Victoria/";
+
+async function pushKey(): Promise<string> {
+  const { data, error } = await db.rpc("qmb_push_key");
+  if (error) throw error;
+  if (data) return data;
+  const made = await db.rpc("qmb_push_key", { p_new: await makeKey() });
+  if (made.error) throw made.error;
+  return made.data;
+}
+
+// What the game needs to offer phone messages, or nothing while they are off. The board never fails because of this.
+async function phoneOffer(account: string) {
+  try {
+    const { data: mode, error } = await db.rpc("qmb_push_allowed", { p_account: account });
+    if (error) throw error;
+    return mode ? { key: publicKey(await pushKey()), test: mode === "test" } : null;
+  } catch (error) {
+    console.error(error);
+    return null;
+  }
+}
+
+// Never stops the race or grudge that caused it: a message that can't be sent is dropped, as the game itself will say the same thing.
+async function message(account: string, kind: Kind): Promise<number> {
+  try {
+    const { data: devices, error } = await db.rpc("qmb_push_claim", { p_account: account, p_kind: kind });
+    if (error) throw error;
+    if (!devices?.length) return 0;
+    const key = await pushKey();
+    let sent = 0;
+    for (const device of devices) {
+      const result = await send(device, kind, key, site).catch(() => "failed");
+      if (result === "sent") sent++;
+      else if (result === "gone") await db.from("qmb_push_devices").delete().eq("endpoint", device.endpoint);
+      else console.error("A phone message was not accepted.");
+    }
+    return sent;
+  } catch (error) {
+    console.error(error);
+    return 0;
+  }
+}
+async function messageBeaten(account: string, race: number) {
+  const { data, error } = await db.rpc("qmb_push_beaten", { p_account: account, p_race: race });
+  if (error) return console.error(error);
+  for (const beaten of (data ?? []) as string[]) await message(beaten, "best");
+}
+// Carries on after the player has had their answer.
+function later(work: Promise<unknown>) {
+  (globalThis as unknown as { EdgeRuntime: { waitUntil(p: Promise<unknown>): void } }).EdgeRuntime.waitUntil(work);
+}
+
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "POST required." }, 405);
@@ -95,7 +152,7 @@ Deno.serve(async (request) => {
         return json({ error: "Race result is outside valid limits." }, 400);
       }
       const eventId = String(race.eventId ?? "");
-      const { error } = await db.from("qmb_race_results").insert({
+      const { data: saved, error } = await db.from("qmb_race_results").insert({
         account_id: id,
         car_name: cleanText(race.carName, "Unknown car"),
         elapsed_time: et,
@@ -103,16 +160,43 @@ Deno.serve(async (request) => {
         power: Math.round(power),
         won: Boolean(race.won),
         event_id: /^[a-z0-9_]{2,40}$/.test(eventId) ? eventId : null,
-      });
+      }).select("id").single();
       if (error) throw error;
+      later(messageBeaten(id, saved.id));
       return json({ recorded: true }, 201);
     }
 
     if (payload.action === "board") {
       const { data, error } = await db.rpc("qmb_paddock_board", { p_account: id });
       if (error) throw error;
-      return json(data);
+      const phone = await phoneOffer(id);
+      return json(phone ? { ...data, phone } : data);
     }
+
+    if (payload.action === "phoneOn") {
+      const device = (payload.device ?? {}) as { endpoint?: unknown; keys?: { p256dh?: unknown; auth?: unknown } };
+      const p256dh = String(device.keys?.p256dh ?? "");
+      const auth = String(device.keys?.auth ?? "");
+      const grudge = payload.grudge === true;
+      const best = payload.best === true;
+      if (!allowedEndpoint(device.endpoint) || !/^[A-Za-z0-9_-]{87}$/.test(p256dh) || !/^[A-Za-z0-9_-]{22}$/.test(auth) || !(grudge || best)) {
+        return json({ error: "This phone can't be set up for messages." }, 400);
+      }
+      const { data, error } = await db.rpc("qmb_push_on", {
+        p_account: id, p_endpoint: device.endpoint, p_p256dh: p256dh, p_auth: auth, p_grudge: grudge, p_best: best,
+      });
+      if (error) throw error;
+      return data ? json({ on: true }) : json({ error: "Phone messages are not available yet." }, 403);
+    }
+
+    if (payload.action === "phoneOff") {
+      const { error } = await db.from("qmb_push_devices").delete().eq("account_id", id).eq("endpoint", String(payload.endpoint ?? ""));
+      if (error) throw error;
+      return json({ off: true });
+    }
+
+    // Only does anything for the people testing, before this is switched on for everyone.
+    if (payload.action === "phoneTest") return json({ sent: await message(id, "test") });
 
     if (payload.action === "callOut") {
       const rivalId = String(payload.rivalId ?? "");
@@ -167,7 +251,7 @@ Deno.serve(async (request) => {
         return json({ error: "That result is not valid." }, 400);
       }
       const eventId = String(payload.eventId ?? "");
-      const { error } = await db
+      const { data: settled, error } = await db
         .from("qmb_grudges")
         .update({
           status: "done",
@@ -180,8 +264,10 @@ Deno.serve(async (request) => {
         })
         .eq("id", grudgeId)
         .eq("challenger_id", id)
-        .eq("status", "open");
+        .eq("status", "open")
+        .select("rival_id");
       if (error) throw error;
+      if (settled?.length) later(message(settled[0].rival_id, "grudge"));
       return json({ settled: true });
     }
 
