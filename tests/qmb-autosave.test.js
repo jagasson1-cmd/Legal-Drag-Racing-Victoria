@@ -56,7 +56,7 @@ const BUY = "(()=>{let l=state.listings.filter(l=>l.price<=state.money)[0];buyCa
   g.evaluate('watchNextLineupRace({bet:false})'); assert.equal(g.evaluate('watchRaceActive'), true); g.flush(); g.leave(); assert.equal(g.storage.get(KEY), w);
 }
 { // Reset sticks, a full device is reported rather than hidden, and a damaged save is not overwritten at startup.
-  const g = boot(); g.evaluate(BUY); g.flush(); g.evaluate('resetGame()'); g.flush(); assert.equal(g.saved().owned.length, 0);
+  const g = boot(); g.evaluate(BUY); g.flush(); g.evaluate('resetGame();resetCareer()'); g.flush(); assert.equal(g.saved().owned.length, 0);
   g.context.console = { warn() {}, log() {}, error() {} };
   const set = g.context.localStorage.setItem; g.context.localStorage.setItem = () => { throw new Error('full'); };
   g.evaluate("state.money-=1"); assert.equal(g.evaluate('autosaveNow()'), false); assert.match(g.element('autosaveNote').innerHTML, /could not save/);
@@ -80,7 +80,7 @@ const BUY = "(()=>{let l=state.listings.filter(l=>l.price<=state.money)[0];buyCa
   assert.equal(g.element('saveAlert').hidden, false); assert.match(g.element('saveAlert').innerHTML, /could not save/);
   g.context.localStorage.setItem = set; g.evaluate('autosaveNow()'); assert.equal(g.element('saveAlert').hidden, true);
   // Reset says what will be lost, and saying no keeps it.
-  let asked = ''; g.context.confirm = m => { asked = m; return false; }; const day = g.evaluate('state.day'); g.evaluate('resetGame()');
+  g.evaluate("globalThis.asked='';openSheet=h=>{asked=h}"); const day = g.evaluate('state.day'); g.evaluate('resetGame()'); const asked = g.evaluate('asked');
   assert.match(asked, new RegExp(`Day ${day}\\b`)); assert.match(asked, /1 car /); assert.match(asked, /can't be undone/); assert.equal(g.evaluate('state.owned.length'), 1);
 }
 console.log('qmb-autosave: ok');
