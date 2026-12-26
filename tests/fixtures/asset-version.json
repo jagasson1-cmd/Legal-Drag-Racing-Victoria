@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-16",
+ "version": "2026.12.26-17",
  "files": {
   "css/base.css": "5f17810771b8517d92fa5969e1d071496c96f3cf2e47a04b9e6d27c7926bd10f",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -9,7 +9,7 @@
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",
   "css/shed.css": "3ffd4888aa2c00534764ae01a324d25c1846886a92ea94a506f4866804afcfeb",
   "css/avalon.css": "e86c36696ad6644f9bc9d778378fd8a9d0fcf9dd38328bc68d5d7bbd70ee0da2",
-  "css/karts.css": "47621db7cfc2bf94b0c111d5008c38a2b497b97ac49fa15f88f97bd2815300f5",
+  "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
   "js/data/vehicles.js": "f7631f45f1cc23ba8450a4b5ee394698b9a2396c828ca0173b17db5189cef71f",
   "js/data/events.js": "8d72a4f17b09bf384c8fbd4aa885cc7fc939b86b62ab3897d6e5934bf84b785b",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
@@ -24,6 +24,6 @@
   "js/systems/avalon.js": "8a7ba37cfb623e8f34b2dcedf7d08e4b31ab46c918b099ef6234d4ed8082b5e6",
   "js/systems/avalon-scene.js": "d215c81a62d9afd35d4e9ce52b9f445d683ad93de40252b38ddcd23b1e9794e3",
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
-  "js/systems/karts.js": "926db14ff09a9d45592192de13d2ea84b7198a639d341970fdeffb4436d5d1d6"
+  "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54"
  }
 }
