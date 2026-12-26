@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-32",
+ "version": "2026.12.26-33",
  "files": {
   "css/base.css": "88993ac11c1c55399c49e0a16bbcd1035390f457ec251832169d3d28243575ee",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -21,12 +21,13 @@
   "js/systems/car-art.js": "eac9f205d338d3c191bc9358e4ae67b9ce51ca60200086ad150fa90d6afbe997",
   "js/systems/audio.js": "d3c06930d3df1a9ed7727f2d1d9912f96ab39f89de7175eab1ce481b4365c6aa",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
-  "js/systems/avalon.js": "8a7ba37cfb623e8f34b2dcedf7d08e4b31ab46c918b099ef6234d4ed8082b5e6",
+  "js/systems/avalon.js": "c93005488183cf5dfef038b6ab893ba046c47000628bc517a521527ebe077a75",
   "js/systems/avalon-scene.js": "d215c81a62d9afd35d4e9ce52b9f445d683ad93de40252b38ddcd23b1e9794e3",
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
   "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54",
-  "js/systems/paddock.js": "a59b0a7b72a56da1bc8d78992a49fa1235cb694450ad930d7a5ddaaff5f7f563",
+  "js/systems/paddock.js": "d9da594fe985c973ffb4fffe2f1c1531fd9acaca80ea537414d36f5cbf79208a",
   "js/systems/grudges.js": "1abdba62d83f2e1e41dd70af1f6f57dcd330f2c987ce98bc359c23005104eb34",
+  "js/systems/stories.js": "336be2aa6870a16fb5a376ad7e56174344cd933efe0b3cd5d16e31d32fa99702",
   "js/systems/phone-messages.js": "41931e852f21106dd95ca371d0878bf07fb8ff3275608c5969c8071caf81c4f3",
   "js/systems/special-cars.js": "b95f82d0f8c5456a34316dc9ac7e1a9acc1b0a6c252305cbfeddea48278088bb"
  }
