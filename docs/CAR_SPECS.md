@@ -155,7 +155,8 @@ Quarter-mile check. "Game" is a typical stock run by a computer driver.
 | Stinger GT | 13.0 | 12.9 to 13.1 (Car and Driver, MotorWeek, Motor Trend) |
 
 The 135i and Stinger converters are set at 2,000 and 1,700 rpm. Both engines make full torque very low, and with a higher
-converter the game reads a full-stall launch as wheelspin, which costs nearly two seconds.
+converter the game reads a full-stall launch as wheelspin, which costs nearly two seconds. Computer drivers now back off
+when that would happen.
 
 ## Aussie muscle cars
 
