@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-31">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-31">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-32">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-32">
 </head>
 <body>
 <header>
@@ -61,6 +61,7 @@
       <label class="soundRow" for="volEngine"><span>Engine</span><input id="volEngine" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('engine',this.value)"><output id="volEngineOut" for="volEngine">80</output></label>
     </div>
     <div class="settingsSaves"><h3>Saves</h3><p class="small muted" id="autosaveNote">Saves automatically on this device.</p><div id="socialPanel" class="small">Connecting to the paddock...</div></div>
+    <div id="phonePanel" class="small"></div>
     <div id="installPanel" class="small"></div>
     <button class="settingsReset" id="settingsReset" type="button" onclick="resetGame()">Reset career</button>
   </div>
@@ -71,24 +72,25 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-31"></script>
-<script src="js/data/events.js?v=2026.12.26-31"></script>
-<script src="js/data/names.js?v=2026.12.26-31"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-31"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-31"></script>
-<script src="js/data/buyers.js?v=2026.12.26-31"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-31"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-31"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-31"></script>
-<script src="js/systems/audio.js?v=2026.12.26-31"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-31"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-31"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-31"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-31"></script>
-<script src="js/systems/karts.js?v=2026.12.26-31"></script>
-<script src="js/systems/paddock.js?v=2026.12.26-31"></script>
-<script src="js/systems/grudges.js?v=2026.12.26-31"></script>
-<script src="js/systems/special-cars.js?v=2026.12.26-31"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-32"></script>
+<script src="js/data/events.js?v=2026.12.26-32"></script>
+<script src="js/data/names.js?v=2026.12.26-32"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-32"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-32"></script>
+<script src="js/data/buyers.js?v=2026.12.26-32"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-32"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-32"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-32"></script>
+<script src="js/systems/audio.js?v=2026.12.26-32"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-32"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-32"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-32"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-32"></script>
+<script src="js/systems/karts.js?v=2026.12.26-32"></script>
+<script src="js/systems/paddock.js?v=2026.12.26-32"></script>
+<script src="js/systems/grudges.js?v=2026.12.26-32"></script>
+<script src="js/systems/phone-messages.js?v=2026.12.26-32"></script>
+<script src="js/systems/special-cars.js?v=2026.12.26-32"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -1289,7 +1291,7 @@ function rtFinishNoLaunch(){let run=liveRun;run.finished=true;stopEngineAudio();
   let summary=`You did not leave against ${run.rivalCar.name}. Opponent ran ${rival.et.toFixed(2)} @ ${rival.trap.toFixed(0)} km/h solo. Loss. Respect +${rewards.respect.toFixed(1)}.`;
   logChange(summary,before,'race',['Result loss','Did not leave',`Opponent ${rival.et.toFixed(2)} @ ${rival.trap.toFixed(0)} km/h`,`Runs left ${state.lastEvent?state.lastEvent.runsLeft:0}`,...rewards.details,`Respect gain ${rewards.respect.toFixed(1)}`]);
   grudgeFinish(run.rivalCar,report);markCurrentLineupRaceComplete();
-  document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(null,rival,false,report,summary):''}${specialCarPanel()}${grudgePanel()}${raceNextActions()}<p>${esc(summary)}</p>${rtReactionSection(report)}<div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;
+  document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(null,rival,false,report,summary):''}${specialCarPanel()}${grudgePanel()}${phoneAskHtml()}${raceNextActions()}<p>${esc(summary)}</p>${rtReactionSection(report)}<div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;
   topStats();currentPanel();setRaceFocus(true);revealScreen(true)}
 function runLiveRace(cfg){
   let playerCanShift=cfg.playerCar.trans==='manual'||(cfg.playerCar.trans==='auto'&&cfg.playerCar.shiftMode==='Manual');
@@ -1400,7 +1402,7 @@ function finishLiveRace(pEt){
   let summary=`You raced ${liveRun.rivalCar.name}. You ran ${player.et.toFixed(2)} @ ${player.trap.toFixed(0)} km/h. Opponent ran ${rival.et.toFixed(2)} @ ${rival.trap.toFixed(0)}. ${win?(cash?'Win +'+fmt(cash)+'.':'Win.'):deadHeat?'Dead heat.':'Loss.'} Respect +${respectGain.toFixed(1)}. ${rtMarginText(raceReport)}`;
   state.lastRace=player;createGuidanceNotification('firstRace');lastRaceBadgeIds=checkRelevantBadges('race_completed',badgeCarContext(car,{car,run:player,previous:previousBadge,win:wonRace,wonRace,cleanWin,legend:legendResult(liveRun.rivalCar,wonRace,deadHeat),foul:!!liveRun.foul,raceStartPower,opponentStartPower,noShiftRequired,allRequiredShiftsInTolerance,cleanPass,majorFailure:false,historicEligible:Number.isFinite(Number(car.modelYear))&&BADGE_REFERENCE_YEAR-Number(car.modelYear)>=25,eventId:state.lastEvent&&state.lastEvent.eventId,eventName:state.lastEvent&&state.lastEvent.eventName,venue:ev.venue}))||[];logChange(summary,before,'race',details);if(car.listedForSale)makeMarketOffer('pit',win?1.7:.75);grudgeFinish(liveRun.rivalCar,raceReport);markCurrentLineupRaceComplete();renderRace(player,rival,win,summary);queueSocialRace(player,win);
 }
-function renderRace(player,rival,win,summary){let report=player.report||{result:win?'WIN':'LOSS',cashDelta:0,respectDelta:0,notes:[]},technique=report.technique||{launch:{headline:'Launch data unavailable',detail:'No detailed launch telemetry was recorded for this pass.'},shifting:{title:'Shifting',lines:['No detailed shift telemetry was recorded for this pass.']},diagnosis:'No engineering diagnosis is available for this older report.',personalBest:''},notes=report.notes&&report.notes.length?`<p class="small warning">Reward notes: ${report.notes.join(', ')}</p>`:'',shiftLines=(technique.shifting.lines||[]).map(x=>`<li>${x}</li>`).join('');document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(player,rival,win,report,summary):''}${specialCarPanel()}${grudgePanel()}${raceNextActions()}${raceBadgePanel()}<h3>Overall result</h3><p>${summary}</p><div class="raceHud"><div class="gauge"><div class="muted">Result</div><div class="value ${win?'goodText':'badText'}">${report.result}</div></div><div class="gauge"><div class="muted">ET</div><div class="value">${player.et.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Trap</div><div class="value">${player.trap.toFixed(0)} km/h</div></div><div class="gauge"><div class="muted">60 foot</div><div class="value">${player.sixty.toFixed(2)}s</div></div><div class="gauge"><div class="muted">1/8 mile</div><div class="value">${player.eighth.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Opponent</div><div class="value" style="font-size:16px">${report.opponent||'-'}<br>${rival.et.toFixed(2)}s @ ${rival.trap.toFixed(0)}</div></div></div><p class="${technique.personalBest.startsWith('New')?'goodText':'muted'}"><b>${technique.personalBest}</b></p>${notes}${rtReactionSection(report)}<div class="hr"></div><h3>Launch (car)</h3><div class="listing"><p><b>${technique.launch.headline}</b></p><p class="muted">${technique.launch.detail}</p></div><div class="hr"></div><h3>${technique.shifting.title}</h3><div class="listing"><ul>${shiftLines}</ul></div><div class="hr"></div><h3>Engineering diagnosis</h3><div class="arrivalBanner"><p><b>${technique.diagnosis}</b></p></div><div class="hr"></div><h3>G-Meter Sparkline</h3><div class="spark">${player.gs.spark}</div><p class="muted">Last acceleration sample: ${player.accel.toFixed(2)} g. Falling bars suggest the car was no longer accelerating as hard.</p><div class="track"><div class="trackFill" style="width:100%"></div></div><div class="hr"></div><div class="raceHud"><div class="gauge"><div class="muted">Cash</div><div class="value ${report.cashDelta>=0?'goodText':'badText'}">${signedMoney(report.cashDelta||0)}</div></div><div class="gauge"><div class="muted">Respect</div><div class="value goodText">${signedNumber(report.respectDelta||0,1)}</div></div></div><div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;topStats();currentPanel();setRaceFocus(true);revealScreen(true);}
+function renderRace(player,rival,win,summary){let report=player.report||{result:win?'WIN':'LOSS',cashDelta:0,respectDelta:0,notes:[]},technique=report.technique||{launch:{headline:'Launch data unavailable',detail:'No detailed launch telemetry was recorded for this pass.'},shifting:{title:'Shifting',lines:['No detailed shift telemetry was recorded for this pass.']},diagnosis:'No engineering diagnosis is available for this older report.',personalBest:''},notes=report.notes&&report.notes.length?`<p class="small warning">Reward notes: ${report.notes.join(', ')}</p>`:'',shiftLines=(technique.shifting.lines||[]).map(x=>`<li>${x}</li>`).join('');document.getElementById('screen').innerHTML=`<section class="card${RACE_NIGHT_PROTO?' rnReport':''}"><h2>Race Report</h2>${RACE_NIGHT_PROTO?raceNightSlip(player,rival,win,report,summary):''}${specialCarPanel()}${grudgePanel()}${phoneAskHtml()}${raceNextActions()}${raceBadgePanel()}<h3>Overall result</h3><p>${summary}</p><div class="raceHud"><div class="gauge"><div class="muted">Result</div><div class="value ${win?'goodText':'badText'}">${report.result}</div></div><div class="gauge"><div class="muted">ET</div><div class="value">${player.et.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Trap</div><div class="value">${player.trap.toFixed(0)} km/h</div></div><div class="gauge"><div class="muted">60 foot</div><div class="value">${player.sixty.toFixed(2)}s</div></div><div class="gauge"><div class="muted">1/8 mile</div><div class="value">${player.eighth.toFixed(2)}s</div></div><div class="gauge"><div class="muted">Opponent</div><div class="value" style="font-size:16px">${report.opponent||'-'}<br>${rival.et.toFixed(2)}s @ ${rival.trap.toFixed(0)}</div></div></div><p class="${technique.personalBest.startsWith('New')?'goodText':'muted'}"><b>${technique.personalBest}</b></p>${notes}${rtReactionSection(report)}<div class="hr"></div><h3>Launch (car)</h3><div class="listing"><p><b>${technique.launch.headline}</b></p><p class="muted">${technique.launch.detail}</p></div><div class="hr"></div><h3>${technique.shifting.title}</h3><div class="listing"><ul>${shiftLines}</ul></div><div class="hr"></div><h3>Engineering diagnosis</h3><div class="arrivalBanner"><p><b>${technique.diagnosis}</b></p></div><div class="hr"></div><h3>G-Meter Sparkline</h3><div class="spark">${player.gs.spark}</div><p class="muted">Last acceleration sample: ${player.accel.toFixed(2)} g. Falling bars suggest the car was no longer accelerating as hard.</p><div class="track"><div class="trackFill" style="width:100%"></div></div><div class="hr"></div><div class="raceHud"><div class="gauge"><div class="muted">Cash</div><div class="value ${report.cashDelta>=0?'goodText':'badText'}">${signedMoney(report.cashDelta||0)}</div></div><div class="gauge"><div class="muted">Respect</div><div class="value goodText">${signedNumber(report.respectDelta||0,1)}</div></div></div><div class="hr"></div><button class="btn" onclick="show('currentEvent')">Back to event</button></section>`;topStats();currentPanel();setRaceFocus(true);revealScreen(true);}
 // Badges earned on this pass are shown on the report, so their separate notice is marked as read.
 function raceBadgePanel(){let ids=lastRaceBadgeIds;lastRaceBadgeIds=[];if(!ids.length)return '';for(let n of state.notifications||[])if(n&&n.type==='badge'&&Array.isArray(n.badgeIds)&&n.badgeIds.every(id=>ids.includes(id)))n.dismissed=true;return `<div class="rnBadges" role="status">${ids.map(id=>BADGE_DEFINITIONS[id]).filter(Boolean).map(d=>`<p><span aria-hidden="true">${d.icon}</span> <b>Badge unlocked: ${d.name}</b><br><span class="small muted">${d.description}</span></p>`).join('')}</div>`}
 /* RACE AGAIN: from the report straight back to staging. Rules are unchanged: every pass uses one of the night's runs, and
@@ -1662,7 +1664,7 @@ function rivalCards(rows){if(!rows||!rows.length)return '<p class="muted">Add a 
 function enhanceSocialGarage(){if(state.screen!=='social'||!socialData)return;let screen=document.getElementById('screen');if(!screen||document.getElementById('rivalSnapshots'))return;let heading=[...screen.querySelectorAll('h3')].find(h=>h.textContent==='Friends leaderboard');if(!heading)return;let block=document.createElement('section');block.id='rivalSnapshots';block.innerHTML=`<div class="hr"></div><div class="row"><div><h3>Rival snapshots</h3><p class="muted small">Tap a driver to compare wealth, Respect, performance and build progress.</p></div><button class="btn secondary" onclick="refreshCompetitiveData()">Refresh stats</button></div>${rivalCards(socialData.friends||[])}`;heading.parentNode.insertBefore(block,heading)}
 // The online part of Settings: sync for drivers with a garage, a way to the Car Club for everyone else.
 function renderSocialPanel(){let box=document.getElementById('socialPanel');if(!box)return;if(socialBusy&&!socialData){box.innerHTML='<span class="onlineDot"></span>Connecting...';return}if(!socialData){box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<button class="btn secondary" onclick="closeSettings();show('social')">Set up online saves</button>`;return}let at=socialData.save&&socialData.save.updatedAt;box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<p class="muted"><b>${esc(socialData.profile.displayName)}</b> · ${at?`online copy from ${new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`:'nothing saved online yet'}</p><button class="btn secondary" onclick="cloudSave(true)" ${socialBusy?'disabled':''}>${socialBusy?'Syncing...':'Sync online now'}</button>`}
-function openSettings(){let d=document.getElementById('settings');renderSocialPanel();renderInstallPanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
+function openSettings(){let d=document.getElementById('settings');renderSocialPanel();renderInstallPanel();phoneNote='';renderPhonePanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
 function closeSettings(){let d=document.getElementById('settings');if(d&&d.open)d.close()}
 function social(){
   if(!socialData){let invited=new URLSearchParams(location.search).get('invite');return `<section class="card"><h2>Social Garage</h2>${invited?'<p class="socialNotice goodText"><b>You have been invited to race.</b> Create a garage below and the driver who invited you will be added automatically.</p>':''}<p class="muted">${socialBusy?'Connecting to the paddock...':esc(socialError||'Create an anonymous garage to sync progress and compare with friends.')}</p><div class="grid"><div class="listing"><h3>${invited?'Accept invitation':'New driver'}</h3><p>No email, name or personal details required. You will receive one private recovery code.</p><button class="btn" onclick="createAnonymousGarage()">${invited?'Accept invite & create garage':'Create anonymous garage'}</button></div><div class="listing"><h3>Returning driver</h3><p>Paste the recovery code you saved previously to restore your online garage.</p><button class="btn secondary" onclick="recoverGarage()">Use recovery code</button></div></div></section>`}
@@ -1698,7 +1700,7 @@ function toggleRecoveryCode(){recoveryCodeRevealed=!recoveryCodeRevealed;if(stat
 function inviteUrl(code){return location.origin+location.pathname+'?invite='+encodeURIComponent(code)}
 async function copyInviteLink(){let code=socialData&&socialData.invite?socialData.invite.code:'';if(!code)return;let url=inviteUrl(code);try{await navigator.clipboard.writeText(url);alert('Invite link copied. Send it to a friend.')}catch{prompt('Copy this invitation link:',url)}}
 async function shareInviteLink(){let code=socialData&&socialData.invite?socialData.invite.code:'';if(!code)return;let url=inviteUrl(code);if(navigator.share){try{await navigator.share({title:'Quarter Mile Builder invite',text:'Join my garage and compare your quarter-mile progress.',url});return}catch(err){if(err&&err.name==='AbortError')return}}await copyInviteLink()}
-function forgetGarage(){if(!confirm('Forget this garage on this device? Make sure you copied the recovery code first.'))return;localStorage.removeItem(QMB_RECOVERY_STORAGE);socialData=null;socialError='';recoveryCodeRevealed=false;render()}
+function forgetGarage(){if(!confirm('Forget this garage on this device? Make sure you copied the recovery code first.'))return;phoneOff();localStorage.removeItem(QMB_RECOVERY_STORAGE);socialData=null;socialError='';recoveryCodeRevealed=false;render()}
 async function queueSocialRace(player,won){if(!socialData||!state.car)return;let race={carName:state.car.name,et:player.et,trap:player.trap,power:state.car.power,won,eventId:state.lastEvent?state.lastEvent.eventId:null};if(!(await paddockRecordRace(race)))await socialRequest({action:'recordRace',race});await cloudSave(false)}
 
 // =====================================================
