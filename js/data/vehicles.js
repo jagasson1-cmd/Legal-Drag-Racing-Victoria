@@ -69,7 +69,12 @@ const GEARING={
   velosterturbo:{manual:[3.308,1.962,1.294,.976,.778,.633,4.467],auto:[4.639,2.826,1.841,1.386,1,.772,3.32]},
   gt86:{manual:[3.626,2.188,1.541,1.213,1,.767,4.1],auto:[3.538,2.06,1.404,1,.713,.582,4.1]},
   bmw135i:{manual:[4.055,2.4,1.58,1.19,1,.87,3.08],auto:[4.17,2.34,1.52,1.14,.87,.69,3.46]},
-  stingergt:{auto:[3.665,2.396,1.61,1.19,1,.826,.643,.556,3.538]}
+  stingergt:{auto:[3.665,2.396,1.61,1.19,1,.826,.643,.556,3.538]},
+  g6eturbo:{auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
+  f6typhoon:{manual:[2.66,1.78,1.3,1,.8,.63,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
+  fpvf6:{manual:[2.98,1.78,1.3,1,.71,.55,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
+  malooute:{manual:[3.01,2.07,1.43,1,.84,.57,3.7],auto:[4.03,2.36,1.53,1.15,.85,.67,3.27]},
+  cortinatd:{manual:[2.84,1.84,1.32,1,2.76],auto:[2.39,1.45,1,2.76]}
 };
 const CARS=[
   {
@@ -814,7 +819,12 @@ const CARS=[
 {"id":"velosterturbo","name":"Hyundai Veloster SR Turbo","cat":"Small / Lightweight","type":"Three-Door Turbo","price":15000,"weight":1277,"power":201,"torque":265,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6500,"peak":6000,"band":[1750,6200],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.05,"reliability":87,"engine":"G4FJ","disp":1.6},
 {"id":"gt86","name":"Toyota 86","cat":"Japanese Performance","type":"Light Rear-Drive Coupe","price":19000,"weight":1257,"power":197,"torque":205,"drive":"RWD","aero":0.27,"manual":true,"auto":true,"gears":6,"red":7450,"peak":7000,"band":[4000,7300],"asp":"NA","baseGrip":0.84,"upgradeMult":1.0,"reliability":90,"engine":"FA20","disp":2.0},
 {"id":"bmw135i","name":"BMW 135i E82","cat":"European / Luxury","type":"Small Twin-Turbo Coupe","price":21000,"weight":1485,"power":302,"torque":400,"drive":"RWD","aero":0.33,"manual":true,"auto":true,"gears":6,"red":7000,"peak":5800,"band":[1500,6700],"asp":"turbo","baseGrip":0.85,"upgradeMult":1.25,"reliability":78,"engine":"N54B30","disp":3.0},
-{"id":"stingergt","name":"Kia Stinger GT","cat":"European / Luxury","type":"Twin-Turbo Grand Tourer","price":33000,"weight":1780,"power":365,"torque":510,"drive":"RWD","aero":0.3,"manual":false,"auto":true,"gears":8,"red":6500,"peak":6000,"band":[1300,6200],"asp":"turbo","baseGrip":0.90,"upgradeMult":1.15,"reliability":88,"engine":"Lambda II 3.3 T-GDi","disp":3.3}
+{"id":"stingergt","name":"Kia Stinger GT","cat":"European / Luxury","type":"Twin-Turbo Grand Tourer","price":33000,"weight":1780,"power":365,"torque":510,"drive":"RWD","aero":0.3,"manual":false,"auto":true,"gears":8,"red":6500,"peak":6000,"band":[1300,6200],"asp":"turbo","baseGrip":0.90,"upgradeMult":1.15,"reliability":88,"engine":"Lambda II 3.3 T-GDi","disp":3.3},
+  {"id":"g6eturbo","name":"Ford Falcon G6E Turbo","cat":"Australian Cars","type":"Quiet Turbo Six","price":18000,"weight":1789,"power":362,"torque":533,"drive":"RWD","aero":0.31,"manual":false,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[2000,5800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.15,"reliability":84,"engine":"Barra 270T","disp":4.0},
+  {"id":"f6typhoon","name":"FPV F6 Typhoon","cat":"Australian Cars","type":"Turbo Six Hero","price":30000,"weight":1805,"power":362,"torque":550,"drive":"RWD","aero":0.33,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[2000,5800],"asp":"turbo","baseGrip":0.83,"upgradeMult":1.15,"reliability":82,"engine":"Barra 270T","disp":4.0},
+  {"id":"fpvf6","name":"FPV F6 FG","cat":"Australian Cars","type":"Factory Turbo Weapon","price":42000,"weight":1804,"power":416,"torque":565,"drive":"RWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5500,"band":[1950,5800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.2,"reliability":82,"engine":"Barra 310T","disp":4.0},
+  {"id":"malooute","name":"HSV Maloo R8","cat":"Australian Cars","type":"V8 Performance Ute","price":33000,"weight":1832,"power":412,"torque":550,"drive":"RWD","aero":0.36,"manual":true,"auto":true,"gears":6,"red":6500,"peak":6000,"band":[3200,6300],"asp":"NA","baseGrip":0.84,"upgradeMult":1.15,"reliability":86,"engine":"LS2","disp":6.0},
+  {"id":"cortinatd","name":"Ford Cortina TD 4.1","cat":"Australian Classics","type":"Big Six Small Car","price":22000,"weight":1170,"power":155,"torque":325,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":4,"red":5000,"peak":4000,"band":[1400,4600],"asp":"NA","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Ford 250 Six","disp":4.1}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -883,7 +893,12 @@ lasertx3:{"tyreDia":23.2,"shiftBuffer":250},
 velosterturbo:{"tyreDia":24.8,"shiftBuffer":250},
 gt86:{"tyreDia":24.9,"shiftBuffer":250},
 bmw135i:{"tyreDia":24.8,"shiftBuffer":250},
-stingergt:{"tyreDia":26.0,"shiftBuffer":250}
+stingergt:{"tyreDia":26.0,"shiftBuffer":250},
+g6eturbo:{"tyreDia":25.7,"shiftBuffer":250},
+f6typhoon:{"tyreDia":25.7,"shiftBuffer":300},
+fpvf6:{"tyreDia":25.8,"shiftBuffer":300},
+malooute:{"tyreDia":26.6,"shiftBuffer":300},
+cortinatd:{"tyreDia":24.3,"shiftBuffer":300}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -944,7 +959,12 @@ const STALL_RPM={
   "velosterturbo":2400,
   "gt86":2400,
   "bmw135i":2000,
-  "stingergt":1700
+  "stingergt":1700,
+  "g6eturbo":2050,
+  "f6typhoon":2100,
+  "fpvf6":2000,
+  "malooute":2300,
+  "cortinatd":1900
 };
 for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
@@ -958,7 +978,8 @@ const CAR_TURNOUT={
   commodorev6:2,vncommodorev6:1.6,vesv6:1.6,commodoresho:1.5,vtcommodoresho:1.4,vscommodoresho:1.2,falconxr6:1.8,aufalconxr6:1.6,effalconxr6:1.4,falconxr6t:1.5,falconv8:1.2,
   gqpatrol:.3,lc80:.3,lc100:.25,gu:.3,territoryturbo:.6,adventrav8:.4,
   soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
-  lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5
+  lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5,
+  g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6
 };
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},

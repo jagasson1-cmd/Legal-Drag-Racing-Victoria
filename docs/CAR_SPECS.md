@@ -156,3 +156,30 @@ Quarter-mile check. "Game" is a typical stock run by a computer driver.
 
 The 135i and Stinger converters are set at 2,000 and 1,700 rpm. Both engines make full torque very low, and with a higher
 converter the game reads a full-stall launch as wheelspin, which costs nearly two seconds.
+
+## Aussie muscle cars
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Ford Falcon G6E Turbo (FG) | Published: 270 kW, 533 Nm, 1,789 kg (goauto) | ZF automatic only, as the BF Falcon (nextcar.com.au), 2.73 diff | 245/40R18 (carsales) |
+| FPV F6 Typhoon (BF) | Published: 270 kW, 550 Nm, 1,805 kg (goauto, carfolio) | T56 as listed by owners (fordforums.com, fordxr6turbo.com), 3.73 diff confirmed (australiancar.reviews); ZF as above | about 25.7 in |
+| FPV F6 (FG) | Published: 310 kW, 565 Nm (drive.com.au); 1,804 kg (aussiefords.com; others give 1,771 to 1,815) | TR-6060 as the FG XR6 Turbo (Wikipedia), 3.73 diff; ZF with 2.73 diff (aussiefords.com, which lists second as 1.87) | 245/35R19 |
+| HSV Maloo R8 (VE) | Published: 307 kW, 550 Nm (HSV), 1,832 kg (carfolio.com) | Confirmed, both gearboxes and diffs (HSV) | 275/35R19 rear |
+| Ford Cortina TD 4.1 | Published gross figures: 155 hp, 325 Nm (automobile-catalog.com); 2,580 lb and 2.76 diff from a test of the earlier TC (buysellcortina.co.uk) | Single rail four-speed from an owners' list, 2.84 first seen in the Cortina six (ozfalcon.com.au); automatic estimated as a Borg-Warner 35 | 175 x 13 |
+
+The Cortina uses a gross power figure, as the Torana, Falcon GT and Charger here do. No net figure was found.
+
+Still estimates for all five: drag, grip, power band, tuning value, reliability, converter stall speed and price; and redline.
+
+| Car | Game | Road test |
+|---|---|---|
+| G6E Turbo | 13.9 | 13.3 (carsales) |
+| F6 Typhoon | 14.0 manual, 13.9 automatic | 13.9 claimed for the 2004 car (autotrader.co.nz) |
+| F6 | 13.4 manual, 13.3 automatic | 13.3 automatic (Wheels, quoted on an owners' forum) |
+| Maloo R8 | 13.6 manual, 13.7 automatic | None found for this model; HSV claimed 13.3 to 13.5 for the lighter, slightly less powerful one before it |
+| Cortina TD 4.1 | 16.5 manual | 17.4 (road test of the TC with the same engine) |
+
+The G6E Turbo could be brought closer only by a grip figure of 0.85, where the game's traction rule steps up and it would
+run 13.1, quicker than the dearer Typhoon with the same power. It stays at 0.84.
+
+The turbo converters are set at 2,000 to 2,100 rpm for the reason given for the 135i and Stinger.
