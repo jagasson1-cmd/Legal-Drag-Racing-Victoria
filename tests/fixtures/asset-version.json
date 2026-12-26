@@ -1,7 +1,7 @@
 {
- "version": "2026.12.26-36",
+ "version": "2026.12.26-37",
  "files": {
-  "css/base.css": "1572206d878117f134a7589580da8cf735cc59c9a28f4cc9871641539a5a68d2",
+  "css/base.css": "9e29479be4bc6530c6fd9c21a3b754089f3570144cb14480bce8f63da9fb679e",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
   "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
@@ -29,6 +29,7 @@
   "js/systems/grudges.js": "9c0c5b0cf5d1620d88b96294f3695665d7469c6a3676fc7fbba8197f02ac781c",
   "js/systems/stories.js": "336be2aa6870a16fb5a376ad7e56174344cd933efe0b3cd5d16e31d32fa99702",
   "js/systems/car-club.js": "0e416ab92dc0929f0abec01cb0c4a4cc87b3dd5deb36c458e501c5486fc8d533",
+  "js/systems/nickname.js": "904538d3c852e26a70b4f0004beea9f896b3d110df5b37df8afa77d59d37a724",
   "js/systems/one-copy.js": "2d53e7ba740877199877d84b3d88e91242cf5a9c5178796df327b9073586123d",
   "js/systems/phone-messages.js": "41931e852f21106dd95ca371d0878bf07fb8ff3275608c5969c8071caf81c4f3",
   "js/systems/special-cars.js": "b95f82d0f8c5456a34316dc9ac7e1a9acc1b0a6c252305cbfeddea48278088bb"
