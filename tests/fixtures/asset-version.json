@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-13",
+ "version": "2026.12.26-14",
  "files": {
   "css/base.css": "5f17810771b8517d92fa5969e1d071496c96f3cf2e47a04b9e6d27c7926bd10f",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -20,7 +20,7 @@
   "js/systems/car-art.js": "eac9f205d338d3c191bc9358e4ae67b9ce51ca60200086ad150fa90d6afbe997",
   "js/systems/audio.js": "d3c06930d3df1a9ed7727f2d1d9912f96ab39f89de7175eab1ce481b4365c6aa",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
-  "js/systems/avalon.js": "5b6313a02cc9578ca3253c2c0924a3f64c260ff70e3788ec1f387e42e2535694",
+  "js/systems/avalon.js": "024cb525b8adafbeb0656738f77617e72ea2c88c2f8f6925299788d6397519de",
   "js/systems/avalon-scene.js": "d215c81a62d9afd35d4e9ce52b9f445d683ad93de40252b38ddcd23b1e9794e3"
  }
 }

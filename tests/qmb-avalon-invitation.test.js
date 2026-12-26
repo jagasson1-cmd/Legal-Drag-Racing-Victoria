@@ -11,8 +11,15 @@ const days = (box, n) => box.evaluate(`advanceGameDays(${n});render()`);
 const nights = (box, n) => box.evaluate(`for(let i=0;i<${n};i++)state.badgeHistory.racerEntries.push({id:'night_'+state.day+'_'+i,day:state.day,eventId:'calder_test'})`);
 const toInvite = box => { for (let i = 0; i < 20 && !av(box).invite; i++) days(box, 1); return av(box); };
 
-// Off, which is how it ships: nothing shown, nothing saved, no random draw, even for a player who qualifies.
-assert.equal(makeGameContext().evaluate('AVALON.enabled'), false, 'ships switched off');
+// Switched off: nothing shown, nothing saved, no random draw, even for a player who qualifies.
+assert.equal(makeGameContext().evaluate('AVALON.enabled'), true, 'ships switched on');
+// A save from before the event, opened with it on. Nothing else in it changes; the first invitation is 5 to 15 days away.
+for (const [ready, respect] of [[true, 340], [false, 340], [true, 299]]) {
+  const old = load(null, false); old.evaluate(READY); old.evaluate(`state.respect=${respect};${ready ? '' : "youYangsState().tiers.highSpeed='bronze';"}render()`); const save = old.evaluate('JSON.stringify(state)');
+  const now = load(save), want = JSON.parse(load(save, false).evaluate('JSON.stringify(state)')), got = JSON.parse(now.evaluate('JSON.stringify(state)')), a = got.specialEventPrestige.avalon; if (ready && respect >= 300) { assert.ok(a.nextInviteDay - got.day >= 5 && a.nextInviteDay - got.day <= 15); assert.equal(a.invite, null); }
+  delete got.specialEventPrestige.avalon; assert.deepEqual(got, want, 'the rest of the save is untouched'); assert.equal(!!a, ready && respect >= 300);
+  days(now, 15); assert.equal(!!(av(now) && av(now).invite), ready && respect >= 300, 'invited within 15 days, or not at all');
+}
 {
   const box = load(null, false); box.evaluate(READY); const draws = box.math.calls; box.evaluate('avCheckInvitation()'); assert.equal(box.math.calls, draws);
   box.evaluate('render()'); days(box, 40); assert.equal(av(box), null); assert.doesNotMatch(box.evaluate('event()'), /Avalon/); assert.equal(json(box, "state.notifications.filter(n=>n.event==='avalon').length"), 0);
