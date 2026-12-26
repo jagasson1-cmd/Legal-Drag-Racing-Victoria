@@ -52,48 +52,66 @@
     "inspected": false
    },
    {
-    "id": "bmw335i_9facbf8c",
+    "id": "beetle1600_c29614d1",
+    "carId": "beetle1600",
+    "trans": "manual",
+    "issues": [],
+    "price": 5611,
+    "inspected": false
+   },
+   {
+    "id": "is200_981cef6b",
+    "carId": "is200",
+    "trans": "auto",
+    "issues": [],
+    "price": 7995,
+    "inspected": false
+   },
+   {
+    "id": "bmw335i_23cb620a",
     "carId": "bmw335i",
     "trans": "auto",
     "issues": [],
-    "price": 17203,
+    "price": 17200,
     "inspected": false
    },
    {
-    "id": "bmw130i_459c5bbb",
+    "id": "bmw130i_8d221fc5",
     "carId": "bmw130i",
-    "trans": "auto",
+    "trans": "manual",
     "issues": [],
-    "price": 14299,
+    "price": 14349,
     "inspected": false
    },
    {
-    "id": "wrx_8f3daf84",
+    "id": "wrx_861c28d7",
     "carId": "wrx",
-    "trans": "manual",
+    "trans": "auto",
     "issues": [
      {
-      "name": "Minor body damage",
-      "discount": 350,
-      "effect": {},
-      "note": "Mostly cosmetic."
+      "name": "Worn tyres",
+      "discount": 450,
+      "effect": {
+       "grip": -0.08
+      },
+      "note": "Immediate traction penalty."
      }
     ],
-    "price": 14196,
+    "price": 13953,
     "inspected": false
    },
    {
-    "id": "m5_f3f9faec",
-    "carId": "m5",
-    "trans": "auto",
-    "issues": [],
-    "price": 33688,
-    "inspected": false
-   },
-   {
-    "id": "toranaslr5000_e8f987b2",
-    "carId": "toranaslr5000",
+    "id": "focusxr5_db75bc48",
+    "carId": "focusxr5",
     "trans": "manual",
+    "issues": [],
+    "price": 12527,
+    "inspected": false
+   },
+   {
+    "id": "starletgt_ad09be4b",
+    "carId": "starletgt",
+    "trans": "auto",
     "issues": [
      {
       "name": "Rough idle",
@@ -104,7 +122,91 @@
       "note": "Slight power consistency issue."
      }
     ],
-    "price": 89822,
+    "price": 14766,
+    "inspected": false
+   },
+   {
+    "id": "golfgti_f838f47c",
+    "carId": "golfgti",
+    "trans": "manual",
+    "issues": [],
+    "price": 13209,
+    "inspected": false
+   },
+   {
+    "id": "m5_1ac2abfc",
+    "carId": "m5",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 32974,
+    "inspected": false
+   },
+   {
+    "id": "toranaslr5000_cb3ddeb6",
+    "carId": "toranaslr5000",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Old auto fluid",
+      "discount": 450,
+      "effect": {},
+      "time": 1.007,
+      "autoOnly": true,
+      "note": "Auto shifts feel a little lazy."
+     }
+    ],
+    "price": 89748,
+    "inspected": false
+   },
+   {
+    "id": "i30n_6196a0d7",
+    "carId": "i30n",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Cheap previous mods",
+      "discount": 500,
+      "effect": {
+       "power": 0.02,
+       "reliability": -4
+      },
+      "note": "A tiny gain with a reliability question."
+     },
+     {
+      "name": "Worn tyres",
+      "discount": 450,
+      "effect": {
+       "grip": -0.08
+      },
+      "note": "Immediate traction penalty."
+     }
+    ],
+    "price": 25810,
+    "inspected": false
+   },
+   {
+    "id": "chargere49_459ebe0b",
+    "carId": "chargere49",
+    "trans": "manual",
+    "issues": [],
+    "price": 114998,
+    "inspected": false
+   },
+   {
+    "id": "r33gtst_6fe91d7b",
+    "carId": "r33gtst",
+    "trans": "manual",
+    "issues": [],
+    "price": 25040,
     "inspected": false
    }
   ],
@@ -126,6 +228,7 @@
   "accountingSeason": "all",
   "marketOffers": [],
   "pendingSale": null,
+  "circuit": [],
   "notifications": [
    {
     "id": "guidance_welcome",
@@ -450,6 +553,7 @@
   "eventSummaries": [],
   "accountingSeason": "all",
   "pendingSale": null,
+  "circuit": [],
   "specialEventPrestige": {
    "youYangs": {
     "invited": false,
@@ -5630,16 +5734,7 @@
     "cashDelta": -25,
     "respectDelta": 0,
     "moneyAfter": 41975,
-    "respectAfter": 34,
-    "details": [
-     "Entry $25",
-     "Travel/logistics $0",
-     "Total cost $25",
-     "Conditions Mild and dry / 18C",
-     "Runs available 0",
-     "Watch chances 44",
-     "Raceable cars 8"
-    ]
+    "respectAfter": 34
    }
   ],
   "eventSummaries": [
@@ -5772,7 +5867,8 @@
    "weekKey": "2025-12-29",
    "weeklyDates": [],
    "weeklyBonusClaimed": false
-  }
+  },
+  "circuit": []
  },
  "race-night": {
   "saveVersion": 2,
@@ -9268,7 +9364,8 @@
     "holeshot": false,
     "reactionModel": 1
    }
-  }
+  },
+  "circuit": []
  },
  "you-yangs-session": {
   "saveVersion": 2,
@@ -9829,7 +9926,8 @@
    "weekKey": "2025-12-29",
    "weeklyDates": [],
    "weeklyBonusClaimed": false
-  }
+  },
+  "circuit": []
  },
  "you-yangs-journey": {
   "saveVersion": 2,
@@ -10286,6 +10384,7 @@
    "weekKey": "2025-12-29",
    "weeklyDates": [],
    "weeklyBonusClaimed": false
-  }
+  },
+  "circuit": []
  }
 }
