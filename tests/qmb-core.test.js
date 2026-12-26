@@ -107,11 +107,11 @@ assert.equal(evaluate(`SPLASH_AWAY_MS`), 4*60*60*1000);
 assert.match(evaluate(`showSplashIfDue.toString()`), /last&&away<SPLASH_AWAY_MS/, 'splash is suppressed for short return visits');
 
 evaluate(`state=freshState();refreshListings()`);
-assert.equal(evaluate(`state.listings.length`), 8);
-assert.equal(evaluate(`new Set(state.listings.map(x=>x.carId)).size`), 8);
-assert.equal(evaluate(`state.listings.filter(x=>carById(x.carId).price<10000).length`), 3);
-assert.equal(evaluate(`state.listings.filter(x=>carById(x.carId).price>=10000&&carById(x.carId).price<25000).length`), 3);
-assert.equal(evaluate(`state.listings.filter(x=>carById(x.carId).price>=25000).length`), 2);
+assert.equal(evaluate(`state.listings.length`), 16);
+assert.equal(evaluate(`new Set(state.listings.map(x=>x.carId)).size`), 16);
+assert.equal(evaluate(`state.listings.filter(x=>carById(x.carId).price<10000).length`), 5);
+assert.equal(evaluate(`state.listings.filter(x=>carById(x.carId).price>=10000&&carById(x.carId).price<25000).length`), 6);
+assert.equal(evaluate(`state.listings.filter(x=>carById(x.carId).price>=25000).length`), 5);
 const firstClassifiedIds = evaluate(`state.listings.map(x=>x.id).join('|')`);
 evaluate(`advanceGameDays(1)`);
 assert.equal(evaluate(`state.day===2&&state.listingRotationDay===2`), true);

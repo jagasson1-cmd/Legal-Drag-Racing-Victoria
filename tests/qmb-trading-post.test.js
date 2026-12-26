@@ -23,12 +23,25 @@ const ad = (ctx, i = 0) => ctx.evaluate(`adHtml(state.listings[${i}])`);
   ctx.evaluate(`inspectAd('${id}')`); assert.equal(money(), 59850); assert.match(ad(ctx), /disabled>Inspected/);
   ctx.evaluate(`inspectAd('${id}')`); assert.equal(money(), 59850, 'a second tap is free');
   ctx.evaluate(`buyAd('${id}')`); assert.equal(money(), 59850 - price);
-  assert.deepEqual(JSON.parse(ctx.evaluate('JSON.stringify([state.owned.length,state.car.id,state.car.trans,state.screen,state.listings.length])')), [1, carId, trans, 'garage', 7]);
+  assert.deepEqual(JSON.parse(ctx.evaluate('JSON.stringify([state.owned.length,state.car.id,state.car.trans,state.screen,state.listings.length])')), [1, carId, trans, 'garage', 15]);
   ctx.evaluate("openTradingPost('buy')"); assert.match(ctx.evaluate('classifieds()'), /Garage full: 1\/1/); assert.match(ad(ctx), /disabled>Garage full/);
 }
 { // Too dear says by how much; an event stops the calendar but not the ads.
   const ctx = setup(100), price = ctx.evaluate('state.listings[0].price');
   assert.match(ad(ctx), new RegExp(`disabled>\\$${(price - 100).toLocaleString('en-AU')} short`)); assert.match(ad(ctx), /disabled>Inspect \$150/);
   ctx.evaluate(`buyAd(state.listings[0].id)`); assert.equal(ctx.evaluate('state.owned.length'), 0);
+}
+{ // Two pages, cheapest first. Every ad is on exactly one of them; buying one closes the gap; the page is never past the end.
+  const ctx = setup(), page = i => { ctx.evaluate(`showClassifiedPage(${i})`); return [...ctx.evaluate('classifieds()').matchAll(/openAd\('([^']+)'\)/g)].map(m => m[1]); }, sorted = JSON.parse(ctx.evaluate('JSON.stringify([...state.listings].sort((a,b)=>a.price-b.price).map(l=>l.id))'));
+  const saved = ctx.evaluate('JSON.stringify(state.listings)'); assert.deepEqual([...page(0), ...page(1)], sorted); assert.deepEqual([page(0).length, page(1).length], [8, 8]); assert.equal(ctx.evaluate('JSON.stringify(state.listings)'), saved, 'looking changes nothing'); assert.equal((ctx.evaluate('classifieds()').match(/showClassifiedPage/g) || []).length, 2);
+  ctx.evaluate(`buyAd('${sorted[0]}')`); assert.deepEqual([page(0).length, page(1).length], [8, 7]);
+  // A save from before this has eight ads until its next day: one page, no page buttons.
+  ctx.evaluate('state.listings=state.listings.slice(0,8)'); assert.equal(page(1).length, 8); assert.doesNotMatch(ctx.evaluate('classifieds()'), /showClassifiedPage/); ctx.evaluate('state.listings=[state.listings[0]]'); assert.equal(page(0).length, 1); ctx.evaluate('advanceGameDays(1)'); assert.equal(ctx.evaluate('state.listings.length'), 16);
+}
+{ // Respect and a known car help every ad in proportion: Quick and Fair as before, Optimistic and Dreaming less.
+  const ctx = setup(), chance = (mode, respect, scene = 0) => ctx.evaluate(`(()=>{let c=makeOwned(carById('is200'),'auto','D');state.owned=[c];state.car=c;state.activeCarId=c.uid;state.respect=${respect};c.listedForSale=true;c.saleMode='${mode}';calculateBuildEffects(c);normaliseState();c.sceneValue=${scene};const r=Math.random;let lo=0,hi=1;for(let i=0;i<14;i++){let mid=(lo+hi)/2,n=0;Math.random=()=>n++?.5:mid;let was=estimateCarValue;estimateCarValue=()=>({privateValue:8000,wholesaleValue:5000});let o=makeMarketOffer('classified',1);estimateCarValue=was;if(o)lo=mid;else hi=mid}Math.random=r;state.marketOffers=[];return lo})()`);
+  const near = (a, b) => assert.ok(Math.abs(a - b) < .003, `${a} vs ${b}`);
+  near(chance('quick', 0), .55); near(chance('fair', 0), .32); near(chance('optimistic', 0), .18); near(chance('dreaming', 0), .08);
+  for (const respect of [45, 300]) { near(chance('quick', respect), .73); near(chance('fair', respect), .50); near(chance('optimistic', respect), .18 + .18 * .5625); near(chance('dreaming', respect), .125); }
 }
 console.log('qmb-trading-post: ok');
