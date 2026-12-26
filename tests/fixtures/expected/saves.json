@@ -11,121 +11,107 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_5562844c",
+    "id": "volvos60t5_b0f9fca1",
     "carId": "volvos60t5",
-    "trans": "auto",
-    "issues": [],
-    "price": 9369,
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 8145,
     "inspected": false
    },
    {
-    "id": "camrysxv20_00af6035",
+    "id": "camrysxv20_8b55193f",
     "carId": "camrysxv20",
-    "trans": "auto",
-    "issues": [],
-    "price": 3901,
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 3251,
     "inspected": false
    },
    {
-    "id": "magnatj_4571fa54",
+    "id": "magnatj_09756187",
     "carId": "magnatj",
     "trans": "auto",
     "issues": [
      {
-      "name": "Worn tyres",
-      "discount": 450,
-      "effect": {
-       "grip": -0.08
-      },
-      "note": "Immediate traction penalty."
-     }
-    ],
-    "price": 6530,
-    "inspected": false
-   },
-   {
-    "id": "beetle1600_0eb7c31d",
-    "carId": "beetle1600",
-    "trans": "manual",
-    "issues": [
-     {
       "name": "Minor body damage",
       "discount": 350,
       "effect": {},
       "note": "Mostly cosmetic."
      }
     ],
-    "price": 5102,
+    "price": 6264,
     "inspected": false
    },
    {
-    "id": "is200_ca0a9c27",
+    "id": "beetle1600_e497563c",
+    "carId": "beetle1600",
+    "trans": "manual",
+    "issues": [],
+    "price": 5304,
+    "inspected": false
+   },
+   {
+    "id": "is200_528a4a7e",
     "carId": "is200",
     "trans": "auto",
-    "issues": [
-     {
-      "name": "Worn tyres",
-      "discount": 450,
-      "effect": {
-       "grip": -0.08
-      },
-      "note": "Immediate traction penalty."
-     }
-    ],
-    "price": 7922,
+    "issues": [],
+    "price": 7835,
     "inspected": false
    },
    {
-    "id": "bmw335i_1b39fd5f",
+    "id": "bmw335i_b184c129",
     "carId": "bmw335i",
     "trans": "manual",
     "issues": [],
-    "price": 16984,
+    "price": 16782,
     "inspected": false
    },
    {
-    "id": "bmw130i_2b025c9c",
+    "id": "bmw130i_c77995ef",
     "carId": "bmw130i",
-    "trans": "manual",
-    "issues": [],
-    "price": 14245,
-    "inspected": false
-   },
-   {
-    "id": "wrx_d51cce7e",
-    "carId": "wrx",
-    "trans": "manual",
-    "issues": [],
-    "price": 14083,
-    "inspected": false
-   },
-   {
-    "id": "focusxr5_4829ec52",
-    "carId": "focusxr5",
     "trans": "manual",
     "issues": [
      {
-      "name": "Minor body damage",
-      "discount": 350,
-      "effect": {},
-      "note": "Mostly cosmetic."
+      "name": "Rough idle",
+      "discount": 500,
+      "effect": {
+       "power": -0.02
+      },
+      "note": "Slight power consistency issue."
      }
     ],
-    "price": 12456,
+    "price": 13196,
     "inspected": false
    },
    {
-    "id": "starletgt_b184c129",
-    "carId": "starletgt",
+    "id": "wrx_07e2b06a",
+    "carId": "wrx",
     "trans": "auto",
     "issues": [
      {
-      "name": "Worn tyres",
-      "discount": 450,
+      "name": "Poor service history",
+      "discount": 650,
       "effect": {
-       "grip": -0.08
+       "reliability": -6
       },
-      "note": "Immediate traction penalty."
+      "note": "Reliability uncertainty."
      },
      {
       "name": "Cheap previous mods",
@@ -137,53 +123,36 @@
       "note": "A tiny gain with a reliability question."
      }
     ],
-    "price": 13832,
+    "price": 12930,
     "inspected": false
    },
    {
-    "id": "golfgti_c77995ef",
+    "id": "focusxr5_ebcbfde5",
+    "carId": "focusxr5",
+    "trans": "manual",
+    "issues": [],
+    "price": 12485,
+    "inspected": false
+   },
+   {
+    "id": "starletgt_2bb197ea",
+    "carId": "starletgt",
+    "trans": "auto",
+    "issues": [],
+    "price": 15016,
+    "inspected": false
+   },
+   {
+    "id": "golfgti_b8b3e604",
     "carId": "golfgti",
     "trans": "manual",
-    "issues": [
-     {
-      "name": "Rough idle",
-      "discount": 500,
-      "effect": {
-       "power": -0.02
-      },
-      "note": "Slight power consistency issue."
-     }
-    ],
-    "price": 12096,
+    "issues": [],
+    "price": 13211,
     "inspected": false
    },
    {
-    "id": "c63_2ba32db6",
+    "id": "c63_0e485d7f",
     "carId": "c63",
-    "trans": "auto",
-    "issues": [],
-    "price": 32765,
-    "inspected": false
-   },
-   {
-    "id": "f6typhoon_07e2b06a",
-    "carId": "f6typhoon",
-    "trans": "manual",
-    "issues": [],
-    "price": 29580,
-    "inspected": false
-   },
-   {
-    "id": "i30n_7bd6558a",
-    "carId": "i30n",
-    "trans": "auto",
-    "issues": [],
-    "price": 26568,
-    "inspected": false
-   },
-   {
-    "id": "xyfalcongt_b8b3e604",
-    "carId": "xyfalcongt",
     "trans": "auto",
     "issues": [
      {
@@ -193,25 +162,50 @@
       "time": 1.007,
       "autoOnly": true,
       "note": "Auto shifts feel a little lazy."
-     },
-     {
-      "name": "Rough idle",
-      "discount": 500,
-      "effect": {
-       "power": -0.02
-      },
-      "note": "Slight power consistency issue."
      }
     ],
-    "price": 104361,
+    "price": 32928,
     "inspected": false
    },
    {
-    "id": "evo8_5ed29859",
+    "id": "f6typhoon_cb15ce58",
+    "carId": "f6typhoon",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Tired clutch",
+      "discount": 850,
+      "effect": {},
+      "time": 1.012,
+      "manualOnly": true,
+      "note": "Manual launches are less consistent."
+     }
+    ],
+    "price": 29441,
+    "inspected": false
+   },
+   {
+    "id": "i30n_b52bced9",
+    "carId": "i30n",
+    "trans": "auto",
+    "issues": [],
+    "price": 26828,
+    "inspected": false
+   },
+   {
+    "id": "xyfalcongt_b023c3d5",
+    "carId": "xyfalcongt",
+    "trans": "auto",
+    "issues": [],
+    "price": 104828,
+    "inspected": false
+   },
+   {
+    "id": "evo8_53cf641e",
     "carId": "evo8",
     "trans": "manual",
     "issues": [],
-    "price": 29600,
+    "price": 29768,
     "inspected": false
    }
   ],
