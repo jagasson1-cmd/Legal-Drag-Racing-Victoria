@@ -18,7 +18,7 @@ function storyText(code){let [kind,what]=String(code).split(/_(.*)/s),n=Number(w
 // The bigger the feat, the higher the number. Only decides which one gets the message.
 const STORY_RANK=['pass_13','pass_12','pass_11','yangs_invite','grudge_3','legend','avalon_invite','yangs_250','pass_10','willowbank_win','yangs_275','avalon_3','yangs_300','avalon_4','pass_9','yangs_350','avalon_5'];
 function storyRank(s){return STORY_RANK.indexOf(s.code.startsWith('legend_')?'legend':s.code)}
-function storyTake(data){paddockStories=(data&&Array.isArray(data.stories)?data.stories:[]).filter(s=>s&&typeof s.code==='string'&&s.driver&&s.at&&Number.isFinite(Number(s.id))&&storyText(s.code))}
+function storyTake(data){paddockStories=namesClean(data&&Array.isArray(data.stories)?data.stories:[]).filter(s=>s&&typeof s.code==='string'&&s.driver&&s.at&&Number.isFinite(Number(s.id))&&storyText(s.code))}
 function storyLines(){return paddockStories.slice().sort((a,b)=>Number(b.id)-Number(a.id)).slice(0,2)}
 function storyRow(s){let car=carById(s.car_id);return `<li><span>${grudgeDriver(s.driver_id)?`<button type="button" class="driverLink" onclick="openCallOut('${s.driver_id}')">${esc(s.driver)}</button>`:`<b>${esc(s.driver)}</b>`} ${esc(storyText(s.code))}<small>${car?esc(car.name)+' \u00b7 ':''}${paddockWhen(s.at)}</small></span></li>`}
 

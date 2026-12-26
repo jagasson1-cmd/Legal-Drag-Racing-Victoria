@@ -7,7 +7,7 @@ const GRUDGE_OUTBOX='qmb_grudge_outbox';
 const GRUDGE_LINES={too_easy:'Too easy.',faster_car:'Bring a faster car.',good_race:'Good race.',next_time:'Next time.',my_clutch:'My clutch slipped.'};
 const GRUDGE_SAY={won:['too_easy','faster_car','good_race'],lost:['next_time','my_clutch','good_race'],tied:['good_race','next_time']};
 let grudgeBoard={drivers:[],open:[],results:[]},grudgeSlip=null,grudgeBusy=false;
-function grudgeTakeBoard(d){let list=x=>Array.isArray(x)?x.filter(Boolean):[];grudgeBoard={drivers:list(d.drivers),open:list(d.open),results:list(d.results)}}
+function grudgeTakeBoard(d){let list=x=>namesClean(Array.isArray(x)?x.filter(Boolean):[]);grudgeBoard={drivers:list(d.drivers),open:list(d.open),results:list(d.results)}}
 function grudgeDriver(id){return grudgeBoard.drivers.find(d=>d.id===id)||null}
 function callOutsLeft(){return Math.max(0,GRUDGES.perDay-grudgeBoard.drivers.filter(d=>d.called_today).length)}
 function grudgeScore(d,name=d&&d.driver){return d&&(d.you||d.them)?`You ${d.you}, ${name} ${d.them}`:''}
