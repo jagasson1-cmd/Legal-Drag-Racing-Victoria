@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-17">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-17">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-18">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-18">
 </head>
 <body>
 <header>
@@ -70,21 +70,21 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-17"></script>
-<script src="js/data/events.js?v=2026.12.26-17"></script>
-<script src="js/data/names.js?v=2026.12.26-17"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-17"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-17"></script>
-<script src="js/data/buyers.js?v=2026.12.26-17"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-17"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-17"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-17"></script>
-<script src="js/systems/audio.js?v=2026.12.26-17"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-17"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-17"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-17"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-17"></script>
-<script src="js/systems/karts.js?v=2026.12.26-17"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-18"></script>
+<script src="js/data/events.js?v=2026.12.26-18"></script>
+<script src="js/data/names.js?v=2026.12.26-18"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-18"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-18"></script>
+<script src="js/data/buyers.js?v=2026.12.26-18"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-18"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-18"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-18"></script>
+<script src="js/systems/audio.js?v=2026.12.26-18"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-18"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-18"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-18"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-18"></script>
+<script src="js/systems/karts.js?v=2026.12.26-18"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -292,10 +292,12 @@ function carFaults(c){let fitted=c.upgradeStages&&c.upgradeStages.transmission>0
 function faultTime(c){return carFaults(c).reduce((t,n)=>t*((ISSUES.find(x=>x.name===n)||{}).time||1),1)}
 function rollIssues(car,trans){let out=[]; if(Math.random()<.45){let candidates=ISSUES.filter(i=>(!i.manualOnly||trans==='manual')&&(!i.autoOnly||trans==='auto')); out.push(choice(candidates)); if(Math.random()<.22)out.push(choice(candidates.filter(x=>!out.includes(x))));} return out;}
 function rollListingTrans(car){if(car.manual&&car.auto)return Math.random()<.52?'manual':'auto';return car.manual?'manual':'auto'}
-const CLASSIFIED_MIX=[{min:0,max:10000,count:3},{min:10000,max:25000,count:3},{min:25000,max:Infinity,count:2}];
+const CLASSIFIED_MIX=[{min:0,max:10000,count:5},{min:10000,max:25000,count:6},{min:25000,max:Infinity,count:5}],CLASSIFIED_COUNT=CLASSIFIED_MIX.reduce((n,b)=>n+b.count,0),CLASSIFIEDS_PER_PAGE=8;
+// Which page of ads is showing. Not saved.
+let classifiedPage=0;
 function shuffledCars(cars){return cars.slice().sort(()=>Math.random()-.5)}
 function makeListing(car){let trans=rollListingTrans(car),issues=rollIssues(car,trans);return {id:car.id+'_'+Math.random().toString(16).slice(2),carId:car.id,trans,issues,price:listingPrice(car,issues),inspected:false}}
-function rotateClassifieds(day=state.day){let selected=[],used=new Set();for(let band of CLASSIFIED_MIX){let pool=shuffledCars(CARS.filter(c=>c.price>=band.min&&c.price<band.max&&!used.has(c.id)));for(let car of pool.slice(0,band.count)){selected.push(car);used.add(car.id)}}if(selected.length<8){for(let car of shuffledCars(CARS.filter(c=>!used.has(c.id))).slice(0,8-selected.length)){selected.push(car);used.add(car.id)}}state.listings=selected.map(makeListing);state.listingRotationDay=day;return state.listings}
+function rotateClassifieds(day=state.day){let selected=[],used=new Set();for(let band of CLASSIFIED_MIX){let pool=shuffledCars(CARS.filter(c=>c.price>=band.min&&c.price<band.max&&!used.has(c.id)));for(let car of pool.slice(0,band.count)){selected.push(car);used.add(car.id)}}if(selected.length<CLASSIFIED_COUNT){for(let car of shuffledCars(CARS.filter(c=>!used.has(c.id))).slice(0,CLASSIFIED_COUNT-selected.length)){selected.push(car);used.add(car.id)}}state.listings=selected.map(makeListing);state.listingRotationDay=day;return state.listings}
 function refreshListings(){return rotateClassifieds(state.day)}
 function advanceGameDays(days=1){let amount=Math.max(0,Math.floor(Number(days)||0));if(!amount)return false;state.day+=amount;state.workshopDayUsed=null;rotateClassifieds(state.day);completeWorkshopJob();deliverBuyerNews();expireCircuitAds();yyCheckIn();return true}
 function carById(id){return CARS.find(c=>c.id===id)}
@@ -351,7 +353,10 @@ home=function(){return onboardingHtml()+dailyBriefingHtml()+startLineBase()}
 function tyreWorkCooldown(){return state.lastTyreWorkDay===null?0:Math.max(0,(state.lastTyreWorkDay+14)-state.day)}
 function work(){normaliseState();let cooldown=tyreWorkCooldown(),busy=awayNow()||!!state.pendingArrival,available=!busy&&cooldown===0;let status=busy?'Finish travelling or the current event first.':cooldown?`Next shift available in ${cooldown} day${cooldown===1?'':'s'}.`:'';return `<section class="card workCard"><div class="row"><div><p class="small warning">Casual work</p><h2>Bob &amp; Jane's Tyre &amp; Suspension</h2></div><span class="pill">Wage: <b>$600</b></span></div><p class="muted">Change tyres, clean the workshop and grease suspension components.</p><p><b>7 days</b>, back on Day ${state.day+7}. Any race nights in between go ahead without you.</p>${listedCar()?'<p class="small warning">Your ad only gets one chance at an offer that week.</p>':''}${status?`<p class="warning">${status}</p>`:''}<div class="btns"><button class="btn" onclick="workTyreShopWeek()" ${available?'':'disabled'}>Work the week</button><button class="btn secondary" onclick="show('event')">Check the calendar</button></div></section>`}
 function workTyreShopWeek(){normaliseState();if(awayNow()||state.pendingArrival||tyreWorkCooldown()>0)return;let before=snapshot(),startDay=state.day;state.money+=600;advanceGameDays(7);state.lastTyreWorkDay=startDay;logChange("Completed a work week at Bob & Jane's Tyre & Suspension.",before,'money',[`Wage ${fmt(600)}`,'Seven days passed','Tyres changed and suspension work completed']);processMarketDay();state.screen='work';render()}
-function classifieds(){if(!state.listings.length)refreshListings();normaliseGarageState();let away=hasEventSession(),unread=unreadMarketOfferCount(),tab=(id,label)=>`<button type="button" onclick="openTradingPost('${id}')" aria-pressed="${tradingPostTab===id}">${label}</button>`,top=`<div class="tpTop"><h2 class="srOnly">Trading Post</h2><div class="tpTabs">${tab('buy','Buy')}${tab('sell','Sell'+(unread?` · ${unread} new`:''))}</div>${tradingPostTab==='sell'?'':`<button class="btn secondary" onclick="nextDayListings()" ${away?'disabled':''}>${away?'At an event':'Wait a day'}</button>`}</div>`;if(tradingPostTab==='sell')return top+market();let full=state.owned.length>=state.garageCapacity;return top+`<section class="tpAds${full?' tpFull':''}" aria-label="Cars for sale">${full?`<p class="warning small">Garage full: ${state.owned.length}/${state.garageCapacity}. Sell a car or earn more Respect to make room.</p>`:''}${circuitAds().map(circuitAdCard).join('')}${state.listings.map(listingCard).join('')}</section>`}
+function classifieds(){if(!state.listings.length)refreshListings();normaliseGarageState();let away=hasEventSession(),unread=unreadMarketOfferCount(),tab=(id,label)=>`<button type="button" onclick="openTradingPost('${id}')" aria-pressed="${tradingPostTab===id}">${label}</button>`,top=`<div class="tpTop"><h2 class="srOnly">Trading Post</h2><div class="tpTabs">${tab('buy','Buy')}${tab('sell','Sell'+(unread?` · ${unread} new`:''))}</div>${tradingPostTab==='sell'?'':`<button class="btn secondary" onclick="nextDayListings()" ${away?'disabled':''}>${away?'At an event':'Wait a day'}</button>`}</div>`;if(tradingPostTab==='sell')return top+market();let full=state.owned.length>=state.garageCapacity,ads=[...state.listings].sort((a,b)=>a.price-b.price),pages=Array.from({length:Math.max(1,Math.ceil(ads.length/CLASSIFIEDS_PER_PAGE))},(_,i)=>ads.slice(i*CLASSIFIEDS_PER_PAGE,(i+1)*CLASSIFIEDS_PER_PAGE));classifiedPage=Math.min(classifiedPage,pages.length-1);
+  let pager=pages.length>1?`<nav class="tpTabs tpPages" aria-label="Pages of cars, cheapest first">${pages.map((p,i)=>`<button type="button" onclick="showClassifiedPage(${i})" aria-pressed="${i===classifiedPage}">Page ${i+1}<small>${fmt(p[0].price)} to ${fmt(p.at(-1).price)}</small></button>`).join('')}</nav>`:'';
+  return top+`<section class="tpAds${full?' tpFull':''}${pager?' tpPaged':''}" aria-label="Cars for sale">${full?`<p class="warning small">Garage full: ${state.owned.length}/${state.garageCapacity}. Sell a car or earn more Respect to make room.</p>`:''}${circuitAds().map(circuitAdCard).join('')}${pages[classifiedPage].map(listingCard).join('')}</section>${pager}`}
+function showClassifiedPage(i){classifiedPage=i;render();revealScreen()}
 // One ad in the list. Tapping it opens the full ad (adHtml), where inspecting and buying happen.
 function listingTrans(l){if(!l.trans)l.trans=rollListingTrans(carById(l.carId));return l.trans==='manual'?'Manual':'Auto'}
 function listingCard(l){let car=carById(l.carId),trans=listingTrans(l);return `<button type="button" class="tpAd" onclick="openAd('${l.id}')" aria-haspopup="dialog">${carThumb(car.id)}<span class="tpAdText"><b>${esc(car.name)}</b><span class="tpAdLine"><span>${trans} · ${Math.round(car.power)} hp</span><span class="${l.price>state.money?'expensive':'price'}">${fmt(l.price)}</span></span>${l.issues.length?`<span class="tpAdFault">${l.issues.map(x=>esc(x.name)).join(' · ')}</span>`:''}</span></button>`}
@@ -465,7 +470,8 @@ function openBuyBack(story){let x=circuitAds().find(y=>y.story===story),c=circui
 function buyBack(story){normaliseGarageState();let x=circuitAds().find(y=>y.story===story),c=circuitCar(x);if(!c||state.money<x.ask||state.owned.length>=state.garageCapacity)return;closeCarSheet();let before=snapshot(),price=x.ask;c.shiftMode=c.trans==='auto'?'D':'manual';state.money-=price;state.circuit=state.circuit.filter(y=>y!==x);state.owned.push(c);state.activeCarId=c.uid;state.car=c;shedBay=c.uid;state.screen='garage';logChange(`Bought back your old ${c.name} for ${fmt(price)}.`,before,'money',[buyerStory(story).buyer]);dailyProgress('buy');render()}
 // A last look at the car before it goes to one of these buyers.
 function openLastLook(id){let o=(state.marketOffers||[]).find(x=>x.id===id&&!x.closed),c=o&&findOwnedCar(o.vehicleId);if(!c)return;openSheet(`<div class="settingsHead"><h2 id="carSheetTitle">Hand over the keys?</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><div class="adPhoto">${carArt(c.id)}</div><p><b>${esc(o.buyer)}</b><br>${esc((buyerStory(o.story)||{}).line||'')}</p><dl class="carSpecs"><div><dt>Best time</dt><dd>${c.bestET?c.bestET.toFixed(2)+' s':'No runs yet'}</dd></div><div><dt>Wins</dt><dd>${c.wins||0}</dd></div></dl><div class="adDo"><button class="btn secondary" onclick="closeCarSheet()">Keep it</button><button class="btn" onclick="closeCarSheet();acceptCarOffer('${o.id}')">Sell for ${fmt(o.amount)}</button></div>`)}
-function makeMarketOffer(kind='classified',bonus=1){normaliseState();let c=state.car;if(!c||!c.listedForSale)return null;let v=estimateCarValue(c);let mode=c.saleMode||'fair';let ask=v.privateValue*listingMultiplier(mode);let interest=mode==='quick'?.55:mode==='fair'?.32:mode==='optimistic'?.18:.08;interest+=Math.min(.18,(state.respect||0)*.004)+Math.min(.18,(c.sceneValue||0)*.025);if(Math.random()>interest*bonus)return null;let buyers=['Bloke from the pits','Local P-plater','Older racer','Facebook Marketplace buyer','Mate of a mate','Workshop regular','Cash buyer'];let ratio=mode==='quick'?rand(.88,1.02):mode==='fair'?rand(.9,1.08):mode==='optimistic'?rand(.82,1.02):rand(.7,.92);let amount=Math.round(Math.max(v.wholesaleValue*1.05,ask*ratio)/50)*50;let id='offer_'+Date.now()+'_'+Math.random().toString(16).slice(2);let message=kind==='pit'?`Saw the car run and wants to buy it while it has some hype.`:`Answered your ${listingLabel(mode)} ad.`;let offer={id,vehicleId:c.uid,carName:c.name,day:state.day,buyer:choice(buyers),amount,kind,message,closed:false,unread:true},story=pickBuyerStory(c,kind);if(story)Object.assign(offer,{story:story.id,buyer:story.buyer,message:story.line,amount:Math.round(amount*story.pays/50)*50});state.marketOffers.push(offer);log('New buyer offer for '+c.name+': '+fmt(offer.amount)+'.','money',[offer.buyer,kind]);notifyMarketOffer(offer,c.name);return offer;}
+// Respect and a well-known car bring more buyers, in proportion to the ad: in full for Quick and Fair, less for dearer asks (just over half for Optimistic, a quarter for Dreaming).
+function makeMarketOffer(kind='classified',bonus=1){normaliseState();let c=state.car;if(!c||!c.listedForSale)return null;let v=estimateCarValue(c);let mode=c.saleMode||'fair';let ask=v.privateValue*listingMultiplier(mode);let interest=mode==='quick'?.55:mode==='fair'?.32:mode==='optimistic'?.18:.08;interest+=(Math.min(.18,(state.respect||0)*.004)+Math.min(.18,(c.sceneValue||0)*.025))*Math.min(1,interest/.32);if(Math.random()>interest*bonus)return null;let buyers=['Bloke from the pits','Local P-plater','Older racer','Facebook Marketplace buyer','Mate of a mate','Workshop regular','Cash buyer'];let ratio=mode==='quick'?rand(.88,1.02):mode==='fair'?rand(.9,1.08):mode==='optimistic'?rand(.82,1.02):rand(.7,.92);let amount=Math.round(Math.max(v.wholesaleValue*1.05,ask*ratio)/50)*50;let id='offer_'+Date.now()+'_'+Math.random().toString(16).slice(2);let message=kind==='pit'?`Saw the car run and wants to buy it while it has some hype.`:`Answered your ${listingLabel(mode)} ad.`;let offer={id,vehicleId:c.uid,carName:c.name,day:state.day,buyer:choice(buyers),amount,kind,message,closed:false,unread:true},story=pickBuyerStory(c,kind);if(story)Object.assign(offer,{story:story.id,buyer:story.buyer,message:story.line,amount:Math.round(amount*story.pays/50)*50});state.marketOffers.push(offer);log('New buyer offer for '+c.name+': '+fmt(offer.amount)+'.','money',[offer.buyer,kind]);notifyMarketOffer(offer,c.name);return offer;}
 // Race focus: true from staging until the player leaves the race report. Notices wait until it ends, so nothing covers
 // the tree, the launch button or the time slip. In memory only.
 let raceFocus=false,marketToastHeld=false,lastRaceBadgeIds=[];
