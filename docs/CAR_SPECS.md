@@ -107,3 +107,21 @@ Again only the gearing changed, except that the Volvo S60 T5 manual is now a six
 | Adventra V8 | Not sold in the game | Confirmed, 3.46 diff (Holden brochure) |
 
 The S3 and Golf R gearboxes also use two final drives.
+
+## The rare cars at Avalon
+
+In `js/data/avalon-cars.js`, apart from `CARS`. Every figure came from search extracts, not full pages.
+
+| Car | Power and weight | Ratios | Drag |
+|---|---|---|---|
+| DeLorean DMC-12 | Published (motormatchup.com, auto-data.net) | Published (deloreandirectory.com, supercars.net) | 0.34 (auto-data.net) |
+| Lotus Esprit S1 | Published (supercars.net; weight media.lotuscars.com) | Estimate: the Citroen SM gearbox it used | Estimate |
+| Holden VL SS Group A SV | Published (walkinshaw.net; weight australiancar.reviews, other sources are lighter) | Final drive published (walkinshaw.net); gears estimated as an ordinary T5 | 0.32 (australiancar.reviews) |
+| Porsche 911 Turbo 3.0 | Published (ultimatespecs.com; weight auto-data.net, 1,140 to 1,195 kg) | Final drive published (stuttcars.com); gears estimated | Estimate |
+| Honda NSX | Published (acuranews.com) | Published (acuranews.com) | 0.32 (acuranews.com) |
+| Lamborghini Countach LP500 S | Published (ultimatespecs.com) | Published (lambocars.com) | 0.42 (autozine.org) |
+| Porsche 959 | Published (wikipedia.org; weight stuttcars.com, road tests were heavier) | Estimate | 0.31 (auto-data.net) |
+| HSV GTSR W1 | Published (caradvice.com.au; weight carsguide.com.au) | Published (hsv.com.au) | Estimate |
+| Jaguar XJ220 | Published (wikipedia.org) | Published (supercars.net) | 0.36 (motormatchup.com) |
+
+Still estimates for all nine: grip, power band and tyre diameter; and the redline, except the Jaguar, the 959 and the HSV.
