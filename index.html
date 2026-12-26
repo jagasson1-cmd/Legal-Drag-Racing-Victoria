@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-22">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-22">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.26-24">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.26-24">
 </head>
 <body>
 <header>
@@ -61,6 +61,7 @@
       <label class="soundRow" for="volEngine"><span>Engine</span><input id="volEngine" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('engine',this.value)"><output id="volEngineOut" for="volEngine">80</output></label>
     </div>
     <div class="settingsSaves"><h3>Saves</h3><p class="small muted" id="autosaveNote">Saves automatically on this device.</p><div id="socialPanel" class="small">Connecting to the paddock...</div></div>
+    <div id="installPanel" class="small"></div>
     <button class="settingsReset" id="settingsReset" type="button" onclick="resetGame()">Reset career</button>
   </div>
 </dialog>
@@ -70,21 +71,21 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.26-22"></script>
-<script src="js/data/events.js?v=2026.12.26-22"></script>
-<script src="js/data/names.js?v=2026.12.26-22"></script>
-<script src="js/data/car-profiles.js?v=2026.12.26-22"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.26-22"></script>
-<script src="js/data/buyers.js?v=2026.12.26-22"></script>
-<script src="js/data/soundscapes.js?v=2026.12.26-22"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.26-22"></script>
-<script src="js/systems/car-art.js?v=2026.12.26-22"></script>
-<script src="js/systems/audio.js?v=2026.12.26-22"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.26-22"></script>
-<script src="js/systems/avalon.js?v=2026.12.26-22"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.26-22"></script>
-<script src="js/systems/kart-race.js?v=2026.12.26-22"></script>
-<script src="js/systems/karts.js?v=2026.12.26-22"></script>
+<script src="js/data/vehicles.js?v=2026.12.26-24"></script>
+<script src="js/data/events.js?v=2026.12.26-24"></script>
+<script src="js/data/names.js?v=2026.12.26-24"></script>
+<script src="js/data/car-profiles.js?v=2026.12.26-24"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.26-24"></script>
+<script src="js/data/buyers.js?v=2026.12.26-24"></script>
+<script src="js/data/soundscapes.js?v=2026.12.26-24"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.26-24"></script>
+<script src="js/systems/car-art.js?v=2026.12.26-24"></script>
+<script src="js/systems/audio.js?v=2026.12.26-24"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.26-24"></script>
+<script src="js/systems/avalon.js?v=2026.12.26-24"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.26-24"></script>
+<script src="js/systems/kart-race.js?v=2026.12.26-24"></script>
+<script src="js/systems/karts.js?v=2026.12.26-24"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -335,17 +336,22 @@ function openTradingPost(tab='buy'){tradingPostTab=tab==='sell'?'sell':'buy';if(
    The iPhone version may open with separate storage, so the recovery code comes first. Nothing here is in the save. */
 const QMB_INSTALL_HIDDEN='qmb_install_card_hidden';
 let installPromptEvent=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPromptEvent=e;if(state.screen==='home'&&!raceFocus)render()});
-window.addEventListener('appinstalled',()=>{installPromptEvent=null;hideInstallCard()});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPromptEvent=e;renderInstallPanel();if(state.screen==='home'&&!raceFocus)render()});
+window.addEventListener('appinstalled',()=>{installPromptEvent=null;hideInstallCard();renderInstallPanel()});
 function mediaMatches(q){return typeof matchMedia==='function'&&matchMedia(q).matches}
 function runningInstalled(){return mediaMatches('(display-mode: standalone)')||navigator.standalone===true}
 function isAppleMobile(){let ua=navigator.userAgent||'';return /iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1)}
-function installCard(){if(!mediaMatches('(hover: none) and (pointer: coarse)')||runningInstalled()||localStorage.getItem(QMB_INSTALL_HIDDEN))return '';
-  let hasCode=!!localStorage.getItem(QMB_RECOVERY_STORAGE),apple=isAppleMobile();
-  let code=hasCode?`<li>In <button class="driverLink" onclick="show('social')">Car Club</button>, tap <b>Sync now</b>, then <b>Copy recovery code</b> and keep it somewhere safe.</li>`:`<li><button class="driverLink" onclick="show('social')">Create an online garage</button> and save your recovery code. It carries your career across.</li>`;
+function canInstall(){return mediaMatches('(hover: none) and (pointer: coarse)')&&!runningInstalled()}
+function installCard(){return canInstall()&&!localStorage.getItem(QMB_INSTALL_HIDDEN)?installHtml(false):''}
+// The same steps stay in Settings after the Start Line card is hidden.
+function renderInstallPanel(){let box=document.getElementById('installPanel');if(!box)return;box.innerHTML=canInstall()?installHtml(true):''}
+function installHtml(inSettings){
+  let hasCode=!!localStorage.getItem(QMB_RECOVERY_STORAGE),apple=isAppleMobile(),club=inSettings?"closeSettings();show('social')":"show('social')";
+  let code=hasCode?`<li>In <button class="driverLink" onclick="${club}">Car Club</button>, tap <b>Sync now</b>, then <b>Copy recovery code</b> and keep it somewhere safe.</li>`:`<li><button class="driverLink" onclick="${club}">Create an online garage</button> and save your recovery code. It carries your career across.</li>`;
   let steps=apple?`<ol>${code}<li>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>.</li><li>Open the game from its new icon. If your career is not there, tap <b>Use recovery code</b> in Car Club.</li></ol>`:`<ol>${code}<li>${installPromptEvent?'Tap Install below.':'Open your browser menu and tap <b>Install app</b> or <b>Add to Home screen</b>.'}</li></ol>`;
+  if(inSettings)return `<div class="settingsSaves installCard"><h3>Install on Home Screen</h3>${steps}${!apple&&installPromptEvent?'<button class="btn" onclick="installGame()">Install</button>':''}</div>`;
   return `<section class="card installCard"><h2>Put the game on your Home Screen</h2><p class="muted">Get an icon and race without the browser bars.</p>${steps}<div class="btns">${!apple&&installPromptEvent?'<button class="btn" onclick="installGame()">Install</button>':''}<button class="btn secondary" onclick="hideInstallCard()">Hide this</button></div></section>`}
-async function installGame(){let e=installPromptEvent;if(!e)return;installPromptEvent=null;try{e.prompt();await e.userChoice}catch{}if(state.screen==='home')render()}
+async function installGame(){let e=installPromptEvent;if(!e)return;installPromptEvent=null;try{e.prompt();await e.userChoice}catch{}renderInstallPanel();if(state.screen==='home')render()}
 function hideInstallCard(){localStorage.setItem(QMB_INSTALL_HIDDEN,'1');if(state.screen==='home')render()}
 function home(){let carText=state.car?`your current car is a <b>${state.car.name}</b>`:'no car';return `<section class="card homeCard"><h2>Start Line</h2><p>You have <b>${fmt(state.money)}</b>, ${carText}, and a flyer for legal street drags sitting next to a pile of classifieds.</p><div class="grid"><div class="listing"><h3>Trading Post</h3><button class="btn" onclick="openTradingPost('buy')">Browse cars</button></div><div class="listing"><h3>Calendar</h3><button class="btn" onclick="show('event')">Open calendar</button></div><div class="listing"><h3>Bob &amp; Jane's Tyre &amp; Suspension</h3><p class="muted">Short on cash? A week on the tools pays $600.</p><button class="btn secondary" onclick="show('work')">Check available work</button></div></div></section>${installCard()}`}
 const startLineBase=home;
@@ -1641,7 +1647,7 @@ function rivalCards(rows){if(!rows||!rows.length)return '<p class="muted">Add a 
 function enhanceSocialGarage(){if(state.screen!=='social'||!socialData)return;let screen=document.getElementById('screen');if(!screen||document.getElementById('rivalSnapshots'))return;let heading=[...screen.querySelectorAll('h3')].find(h=>h.textContent==='Friends leaderboard');if(!heading)return;let block=document.createElement('section');block.id='rivalSnapshots';block.innerHTML=`<div class="hr"></div><div class="row"><div><h3>Rival snapshots</h3><p class="muted small">Tap a driver to compare wealth, Respect, performance and build progress.</p></div><button class="btn secondary" onclick="refreshCompetitiveData()">Refresh stats</button></div>${rivalCards(socialData.friends||[])}`;heading.parentNode.insertBefore(block,heading)}
 // The online part of Settings: sync for drivers with a garage, a way to the Car Club for everyone else.
 function renderSocialPanel(){let box=document.getElementById('socialPanel');if(!box)return;if(socialBusy&&!socialData){box.innerHTML='<span class="onlineDot"></span>Connecting...';return}if(!socialData){box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<button class="btn secondary" onclick="closeSettings();show('social')">Set up online saves</button>`;return}let at=socialData.save&&socialData.save.updatedAt;box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<p class="muted"><b>${esc(socialData.profile.displayName)}</b> · ${at?`online copy from ${new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`:'nothing saved online yet'}</p><button class="btn secondary" onclick="cloudSave(true)" ${socialBusy?'disabled':''}>${socialBusy?'Syncing...':'Sync online now'}</button>`}
-function openSettings(){let d=document.getElementById('settings');renderSocialPanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
+function openSettings(){let d=document.getElementById('settings');renderSocialPanel();renderInstallPanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
 function closeSettings(){let d=document.getElementById('settings');if(d&&d.open)d.close()}
 function social(){
   if(!socialData){let invited=new URLSearchParams(location.search).get('invite');return `<section class="card"><h2>Social Garage</h2>${invited?'<p class="socialNotice goodText"><b>You have been invited to race.</b> Create a garage below and the driver who invited you will be added automatically.</p>':''}<p class="muted">${socialBusy?'Connecting to the paddock...':esc(socialError||'Create an anonymous garage to sync progress and compare with friends.')}</p><div class="grid"><div class="listing"><h3>${invited?'Accept invitation':'New driver'}</h3><p>No email, name or personal details required. You will receive one private recovery code.</p><button class="btn" onclick="createAnonymousGarage()">${invited?'Accept invite & create garage':'Create anonymous garage'}</button></div><div class="listing"><h3>Returning driver</h3><p>Paste the recovery code you saved previously to restore your online garage.</p><button class="btn secondary" onclick="recoverGarage()">Use recovery code</button></div></div></section>`}
