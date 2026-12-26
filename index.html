@@ -1045,6 +1045,8 @@ function autoLaunchRead(c,rpm){
   let summary=wheelspin?`The hit looks too aggressive for the current tyres/diff, so expect wheelspin.`:nearSweet?(atLimit?`That is about as hard as this converter can launch.`:`This looks close to the converter launch sweet spot.`):rpm<target?`This is conservative and may leave a little soft, but should be stable.`:`This is aggressive; it may be quick if it hooks.`;
   return {wheelspin,score,gripHold,torqueHit,ideal,diff,tyre,summary};
 }
+// A computer driver uses all of the converter, or backs off just far enough to hook up when that would spin the tyres.
+function npcStallRpm(c){let stall=converterStall(c),idle=idleRpm(c);for(let rpm=stall;rpm>=idle;rpm-=50)if(!autoLaunchRead(c,rpm).wheelspin)return rpm;return stall}
 function launchPhysics(c,launchData=null,npc=false){
   let isAuto=c.trans==='auto';
   let style=launchData?launchData.style:(isAuto?(Math.random()<.65?'brake stall':'normal'):(Math.random()<.55?'slip':'dump'));
@@ -1060,7 +1062,7 @@ function launchPhysics(c,launchData=null,npc=false){
       if(c.asp==='turbo')launchMod+=.035;
       feedback+='Normal idle launch. Converter flashed up after the car started moving. ';
     }else{
-      let chosen=launchData&&launchData.launch?Math.max(idle,Math.min(stall,launchData.launch)):stall;
+      let chosen=launchData&&launchData.launch?Math.max(idle,Math.min(stall,launchData.launch)):npcStallRpm(c);
       effectiveLaunchRpm=chosen;
       let read=autoLaunchRead(c,chosen);
       profile={kind:'auto',style:'brake stall',startRpm:chosen,holdRpm:chosen,flashRpm:chosen,converterFloorRpm:chosen,blendTime:.65,converterLockedToStall:true,wheelspin:read.wheelspin};
