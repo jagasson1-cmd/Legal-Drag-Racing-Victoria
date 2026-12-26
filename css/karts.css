@@ -1,0 +1,39 @@
+@charset "UTF-8";
+/* Take a Sickie: the hire kart racing, a layer over the whole page (added by feature/take-a-sickie). Everything is scoped to .kart. */
+.kartOpen{overflow:hidden}
+.kart{--bg:#14161b;--panel:#1d2129;--line:#39404c;--ink:#f1f3f5;--soft:#aab3be;--hot:#ffb02e;--good:#6fdc8c;color-scheme:dark;position:fixed;inset:0;z-index:200;display:flex;flex-direction:column;overflow:hidden;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none;overscroll-behavior:none}
+.kart *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+.kart button{font:inherit;color:inherit;border:1px solid var(--line);background:var(--panel);border-radius:12px;min-height:44px;margin:0;padding:0 14px;box-shadow:none;cursor:pointer;touch-action:manipulation}
+.kart button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.kart [hidden]{display:none!important}
+.kart #kr_view{position:relative;flex:1 1 0;min-height:0;overflow:hidden}
+.kart #kr_game{display:block;width:100%;height:100%}
+.kart #kr_hud{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;gap:14px;padding:max(10px,env(safe-area-inset-top)) 12px 10px;background:linear-gradient(#0b0d11d9,#0b0d1100);padding-bottom:26px;pointer-events:none;font-variant-numeric:tabular-nums}
+.kart #kr_hud div{line-height:1.15}.kart #kr_hud span{display:block;font-size:13px;color:var(--soft)}.kart #kr_hud b{font-size:20px;font-weight:700}
+.kart #kr_hud button{margin-left:auto;pointer-events:auto;background:#1d2129cc}
+.kart #kr_map{position:absolute;right:12px;top:66px;width:92px;height:92px;pointer-events:none}
+.kart #kr_flash{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:30px;font-weight:800;text-shadow:0 2px 12px #000;pointer-events:none;opacity:0;transition:opacity .25s}
+.kart #kr_flash.on{opacity:1}.kart #kr_flash.best{color:var(--good)}
+.kart #kr_lamps{position:absolute;left:50%;top:18%;transform:translateX(-50%);display:flex;gap:10px;padding:10px 14px;border-radius:14px;background:#0b0d11;border:1px solid var(--line)}
+.kart #kr_lamps i{width:26px;height:26px;border-radius:50%;background:#33181a}.kart #kr_lamps i.on{background:#ff4438;box-shadow:0 0 16px #ff4438}.kart #kr_lamps.go i{background:#38e06b;box-shadow:0 0 16px #38e06b}
+.kart #kr_lamps span{position:absolute;left:50%;top:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;font-weight:800;font-size:22px;text-shadow:0 2px 10px #000}
+.kart #kr_lamps[hidden],.kart #kr_menu[hidden]{display:none}
+.kart #kr_menu{position:absolute;inset:0;display:grid;place-items:safe center center;touch-action:pan-y;background:#0b0d1199;padding:12px;overflow:auto}
+.kart #kr_card{width:min(100%,340px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.kart #kr_card h1{margin:0;font-size:28px;line-height:1.05;font-weight:800}.kart #kr_card p{margin:6px 0 12px;color:var(--soft);font-size:15px}
+.kart .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 10px;padding:0;border:0}.kart .pick.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.kart .pick legend{font-size:14px;color:var(--soft);padding:0 0 4px}.kart .pick button{padding:0 4px;font-size:15px}.kart .pick button[aria-pressed=true]{background:#3a2f17;border-color:var(--hot);color:#ffd58a}
+.kart #kr_go{width:100%;min-height:52px;background:var(--hot);border-color:var(--hot);color:#1a1205;font-weight:800;font-size:18px}
+.kart #kr_order{position:absolute;left:12px;top:64px;margin:0;padding:0;list-style:none;pointer-events:none;font-size:14px;font-weight:600;text-shadow:0 1px 4px #000,0 0 2px #000}.kart #kr_order li,.kart #kr_result li{display:flex;align-items:center;gap:7px;line-height:1.5}.kart #kr_order i,.kart #kr_result i{width:10px;height:10px;border-radius:50%;flex:none}.kart #kr_order .me{color:#ffd58a}
+.kart #kr_result{margin:8px 0 10px;padding:0;list-style:none}.kart #kr_result li{min-height:30px;font-size:16px}.kart #kr_result b{width:1.1em}.kart #kr_result span{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--soft)}.kart #kr_result .me{color:#ffd58a;font-weight:700}.kart #kr_result[hidden]{display:none}
+.kart #kr_card:not([data-at=start]) fieldset{display:none}.kart #kr_track button{min-height:74px;display:grid;justify-items:center;align-content:center;gap:2px}.kart #kr_track svg{height:38px;width:60px;pointer-events:none}.kart #kr_track span{pointer-events:none}.kart #kr_track path{fill:none;stroke:currentColor;stroke-width:3.4;stroke-linejoin:round}.kart #kr_result small{width:46px;text-align:right;color:var(--ink);font-size:14px;font-weight:600}
+.kart #kr_row{display:flex;gap:8px;margin-top:8px}.kart #kr_row button{flex:1}
+@media(max-height:680px){.kart #kr_pad{width:min(80vw,270px)}.kart #kr_card{padding:10px 14px}.kart #kr_card h1{font-size:22px}.kart #kr_card p{margin:3px 0 6px;font-size:14px}.kart .pick{margin-bottom:6px}.kart #kr_go{min-height:46px}.kart #kr_result{margin:4px 0 6px}.kart #kr_result li{min-height:25px;font-size:15px}.kart #kr_menu{position:fixed;z-index:5}.kart #kr_track button{min-height:62px}.kart #kr_track svg{height:30px}}
+.kart #kr_pad{max-width:100%}
+
+.kart #kr_deck{flex:none;display:grid;place-items:end center;padding:10px 12px max(30px,env(safe-area-inset-bottom));background:#0e1014;border-top:1px solid #262b34}
+.kart #kr_pad{position:relative;width:min(92vw,340px,46vh);aspect-ratio:2/1.06;touch-action:none;cursor:pointer}
+.kart #kr_pad svg{display:block;width:100%;height:100%;overflow:visible}
+/* A third plaque in the Shed: on a shorter screen they get smaller and pair up, to stay on the wall and clear of the car. */
+@media(max-height:760px){.shedRight:has(.kartPlaque){width:70px;grid-template-columns:52px 52px;justify-content:end;gap:6px}.shedRight:has(.kartPlaque) .shedDriving{grid-column:1/-1}.shedRight:has(.kartPlaque) .kartPlaque{grid-column:2}.shedRight:has(.kartPlaque) .yyPlaque{width:52px;padding:3px 4px}.shedRight:has(.kartPlaque) .yyPlaque span{margin-top:0;font-size:7px}}
+@media (prefers-reduced-motion:reduce){.kart *{transition:none!important}}
