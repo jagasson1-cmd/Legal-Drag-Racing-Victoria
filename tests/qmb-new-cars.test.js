@@ -16,7 +16,12 @@ const cars = {
   f6typhoon: { price: 30000, manual: 6, auto: 6, et: [13.6, 14.4] },
   fpvf6: { price: 42000, manual: 6, auto: 6, et: [13.0, 13.8], collector: true },
   malooute: { price: 33000, manual: 6, auto: 6, et: [13.3, 14.0] },
-  cortinatd: { price: 22000, manual: 4, auto: 3, et: [16.2, 17.5] }
+  cortinatd: { price: 22000, manual: 4, auto: 3, et: [16.2, 17.5] },
+  s2000: { price: 32000, manual: 6, et: [13.9, 14.7] },
+  wrxsti: { price: 33000, manual: 6, et: [13.2, 14.0] },
+  r32gtr: { price: 75000, manual: 5, et: [12.8, 13.6], collector: true },
+  supraturbo: { price: 85000, manual: 6, auto: 4, et: [12.8, 14.1], collector: true },
+  r34gtr: { price: 160000, manual: 6, et: [12.2, 13.0], collector: true }
 };
 
 for (const [id, want] of Object.entries(cars)) {
@@ -35,6 +40,8 @@ for (const [id, want] of Object.entries(cars)) {
     assert.ok(typical > want.et[0] && typical < want.et[1], `${id} ${box} runs ${typical.toFixed(2)}`);
   }
 }
-assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('gt86')`), true, 'the 86 has the locked Toyota computer');
+for (const id of ['gt86', 'supraturbo']) assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('${id}')`), true, `${id} has the locked Toyota computer`);
+// Every car can turn up for sale, the dearest included.
+assert.deepEqual(JSON.parse(ev(`JSON.stringify(CARS.filter(c=>!CLASSIFIED_MIX.some(b=>c.price>=b.min&&c.price<b.max)).map(c=>c.id))`)), []);
 
 console.log('New cars checks passed.');

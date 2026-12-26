@@ -29,5 +29,6 @@ const CAR_PROFILES={
   territoryturbo:['wagon','#4c6a86'],adventrav8:['wagon','#6f7a52'],
   excelx3:['hatch','#c8442f'],barinasb:['hatch','#d9b52e'],laserkj:['hatch','#5c8f6b'],pulsarn15:['hatch','#5b78b0'],camrysxv20:['sedan','#b7a98a'],magnatj:['sedan','#7a2f3c'],hilux2wd:['ute','#dfe3e6'],beetle1600:['bubble','#6fa8a0'],
   lasertx3:['hatch','#b8302f'],velosterturbo:['hatch','#d9a51f'],gt86:['coupe','#d2582b'],bmw135i:['coupe','#35538a'],stingergt:['sedan','#9d2430'],
-  g6eturbo:['sedan','#5d6b7a'],f6typhoon:['sedan','#e07a1f'],fpvf6:['sedan','#2f6fc0'],malooute:['ute','#c4a01f'],cortinatd:['sedan','#c9a13b']
+  g6eturbo:['sedan','#5d6b7a'],f6typhoon:['sedan','#e07a1f'],fpvf6:['sedan','#2f6fc0'],malooute:['ute','#c4a01f'],cortinatd:['sedan','#c9a13b'],
+  s2000:['roadster','#e0c02c'],wrxsti:['sedan','#dfe3e6'],r32gtr:['coupe','#5b6068'],supraturbo:['fastback','#a8231f'],r34gtr:['coupe','#2458c9']
 };

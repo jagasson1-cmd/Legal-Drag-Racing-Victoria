@@ -74,7 +74,12 @@ const GEARING={
   f6typhoon:{manual:[2.66,1.78,1.3,1,.8,.63,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
   fpvf6:{manual:[2.98,1.78,1.3,1,.71,.55,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
   malooute:{manual:[3.01,2.07,1.43,1,.84,.57,3.7],auto:[4.03,2.36,1.53,1.15,.85,.67,3.27]},
-  cortinatd:{manual:[2.84,1.84,1.32,1,2.76],auto:[2.39,1.45,1,2.76]}
+  cortinatd:{manual:[2.84,1.84,1.32,1,2.76],auto:[2.39,1.45,1,2.76]},
+  s2000:{manual:[3.133,2.045,1.481,1.161,.97,.81,4.756]},
+  wrxsti:{manual:[3.636,2.375,1.761,1.346,.971,.756,3.9]},
+  r32gtr:{manual:[3.214,1.925,1.302,1,.752,4.111]},
+  supraturbo:{manual:[3.827,2.36,1.685,1.312,1,.793,3.133],auto:[2.804,1.531,1,.705,3.769]},
+  r34gtr:{manual:[3.827,2.36,1.685,1.312,1,.793,3.545]}
 };
 const CARS=[
   {
@@ -824,7 +829,12 @@ const CARS=[
   {"id":"f6typhoon","name":"FPV F6 Typhoon","cat":"Australian Cars","type":"Turbo Six Hero","price":30000,"weight":1805,"power":362,"torque":550,"drive":"RWD","aero":0.33,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[2000,5800],"asp":"turbo","baseGrip":0.83,"upgradeMult":1.15,"reliability":82,"engine":"Barra 270T","disp":4.0},
   {"id":"fpvf6","name":"FPV F6 FG","cat":"Australian Cars","type":"Factory Turbo Weapon","price":42000,"weight":1804,"power":416,"torque":565,"drive":"RWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5500,"band":[1950,5800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.2,"reliability":82,"engine":"Barra 310T","disp":4.0},
   {"id":"malooute","name":"HSV Maloo R8","cat":"Australian Cars","type":"V8 Performance Ute","price":33000,"weight":1832,"power":412,"torque":550,"drive":"RWD","aero":0.36,"manual":true,"auto":true,"gears":6,"red":6500,"peak":6000,"band":[3200,6300],"asp":"NA","baseGrip":0.84,"upgradeMult":1.15,"reliability":86,"engine":"LS2","disp":6.0},
-  {"id":"cortinatd","name":"Ford Cortina TD 4.1","cat":"Australian Classics","type":"Big Six Small Car","price":22000,"weight":1170,"power":155,"torque":325,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":4,"red":5000,"peak":4000,"band":[1400,4600],"asp":"NA","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Ford 250 Six","disp":4.1}
+  {"id":"cortinatd","name":"Ford Cortina TD 4.1","cat":"Australian Classics","type":"Big Six Small Car","price":22000,"weight":1170,"power":155,"torque":325,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":4,"red":5000,"peak":4000,"band":[1400,4600],"asp":"NA","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Ford 250 Six","disp":4.1},
+  {"id":"s2000","name":"Honda S2000","cat":"Japanese Performance","type":"9,000 rpm Roadster","price":32000,"weight":1259,"power":237,"torque":208,"drive":"RWD","aero":0.33,"manual":true,"auto":false,"gears":6,"red":9000,"peak":8300,"band":[6000,8900],"asp":"NA","baseGrip":0.84,"upgradeMult":1.2,"reliability":90,"engine":"F20C","disp":2.0},
+  {"id":"wrxsti","name":"Subaru WRX STI","cat":"Japanese Performance","type":"AWD Rally Hero","price":33000,"weight":1495,"power":276,"torque":392,"drive":"AWD","aero":0.33,"manual":true,"auto":false,"gears":6,"red":7000,"peak":5600,"band":[3000,6500],"asp":"turbo","baseGrip":0.93,"upgradeMult":1.25,"reliability":80,"engine":"EJ257","disp":2.5},
+  {"id":"r32gtr","name":"Nissan Skyline R32 GT-R","cat":"Japanese Performance","type":"Godzilla","price":75000,"weight":1480,"power":276,"torque":353,"drive":"AWD","aero":0.4,"manual":true,"auto":false,"gears":5,"red":7500,"peak":6800,"band":[4000,7300],"asp":"turbo","baseGrip":0.95,"upgradeMult":1.4,"reliability":78,"engine":"RB26DETT","disp":2.6},
+  {"id":"supraturbo","name":"Toyota Supra Turbo","cat":"Japanese Performance","type":"Twin-Turbo Legend","price":85000,"weight":1565,"power":320,"torque":427,"drive":"RWD","aero":0.31,"manual":true,"auto":true,"gears":6,"red":6800,"peak":5600,"band":[3500,6500],"asp":"turbo","baseGrip":0.89,"upgradeMult":1.45,"reliability":88,"engine":"2JZ-GTE","disp":3.0},
+  {"id":"r34gtr","name":"Nissan Skyline R34 GT-R","cat":"Japanese Performance","type":"Six-Speed AWD Icon","price":160000,"weight":1560,"power":327,"torque":392,"drive":"AWD","aero":0.34,"manual":true,"auto":false,"gears":6,"red":8000,"peak":6800,"band":[4000,7600],"asp":"turbo","baseGrip":0.96,"upgradeMult":1.5,"reliability":82,"engine":"RB26DETT","disp":2.6}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -898,7 +908,12 @@ g6eturbo:{"tyreDia":25.7,"shiftBuffer":250},
 f6typhoon:{"tyreDia":25.7,"shiftBuffer":300},
 fpvf6:{"tyreDia":25.8,"shiftBuffer":300},
 malooute:{"tyreDia":26.6,"shiftBuffer":300},
-cortinatd:{"tyreDia":24.3,"shiftBuffer":300}
+cortinatd:{"tyreDia":24.3,"shiftBuffer":300},
+s2000:{"tyreDia":24.9,"shiftBuffer":200},
+wrxsti:{"tyreDia":25.0,"shiftBuffer":250},
+r32gtr:{"tyreDia":24.9,"shiftBuffer":250},
+supraturbo:{"tyreDia":25.0,"shiftBuffer":250},
+r34gtr:{"tyreDia":25.7,"shiftBuffer":250}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -964,7 +979,8 @@ const STALL_RPM={
   "f6typhoon":2100,
   "fpvf6":2000,
   "malooute":2300,
-  "cortinatd":1900
+  "cortinatd":1900,
+  "supraturbo":2400
 };
 for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
@@ -979,7 +995,8 @@ const CAR_TURNOUT={
   gqpatrol:.3,lc80:.3,lc100:.25,gu:.3,territoryturbo:.6,adventrav8:.4,
   soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
   lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5,
-  g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6
+  g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6,
+  s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3
 };
 const ISSUES=[
 {name:'Worn tyres',discount:450,effect:{grip:-.08},note:'Immediate traction penalty.'},
@@ -1043,4 +1060,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo'];

@@ -165,7 +165,7 @@ converter the game reads a full-stall launch as wheelspin, which costs nearly tw
 | FPV F6 Typhoon (BF) | Published: 270 kW, 550 Nm, 1,805 kg (goauto, carfolio) | T56 as listed by owners (fordforums.com, fordxr6turbo.com), 3.73 diff confirmed (australiancar.reviews); ZF as above | about 25.7 in |
 | FPV F6 (FG) | Published: 310 kW, 565 Nm (drive.com.au); 1,804 kg (aussiefords.com; others give 1,771 to 1,815) | TR-6060 as the FG XR6 Turbo (Wikipedia), 3.73 diff; ZF with 2.73 diff (aussiefords.com, which lists second as 1.87) | 245/35R19 |
 | HSV Maloo R8 (VE) | Published: 307 kW, 550 Nm (HSV), 1,832 kg (carfolio.com) | Confirmed, both gearboxes and diffs (HSV) | 275/35R19 rear |
-| Ford Cortina TD 4.1 | Published gross figures: 155 hp, 325 Nm (automobile-catalog.com); 2,580 lb and 2.76 diff from a test of the earlier TC (buysellcortina.co.uk) | Single rail four-speed from an owners' list, 2.84 first seen in the Cortina six (ozfalcon.com.au); automatic estimated as a Borg-Warner 35 | 175 x 13 |
+| Ford Cortina TD 4.1 | Published gross figures: 155 hp, 325 Nm (automobile-catalog.com); 2,580 lb and 2.76 diff from a test of the earlier TC (buysellcortina.co.uk) | Single rail four-speed from an owners' list, 2.84 first seen in the Cortina six (ozfalcon.com.au); automatic is the Borg-Warner 35 at 2.39 and 1.45 (rwautoclassics.com, from the Falcon XD figures); the FMX is 2.40 and 1.47 and the C4 2.46 and 1.46 | 175 x 13 |
 
 The Cortina uses a gross power figure, as the Torana, Falcon GT and Charger here do. No net figure was found.
 
@@ -183,3 +183,24 @@ The G6E Turbo could be brought closer only by a grip figure of 0.85, where the g
 run 13.1, quicker than the dearer Typhoon with the same power. It stays at 0.84.
 
 The turbo converters are set at 2,000 to 2,100 rpm for the reason given for the 135i and Stinger.
+
+## Japanese heroes
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Honda S2000 (AP1) | Published: 240 PS, 208 Nm (Honda), 1,259 kg (carsales) | Confirmed (hondanews.com). The 4.756 diff here is the 4.1 diff times the car's 1.16 reduction gear | 225/50R16 rear |
+| Subaru WRX STI (2006) | Published: 206 kW, 392 Nm, 1,495 kg (carsales) | 2004 to 2006 STI (subimods.com), 3.9 diff | 225/45R17 |
+| Nissan Skyline R32 GT-R | Published: 206 kW, 353 Nm, 1,480 kg (Nissan catalogue on goo-net-exchange.com) | Confirmed (same) | 225/50R16 |
+| Toyota Supra Turbo (A80) | Published export figures: 320 hp, 427 Nm, 1,565 kg (supercars.net). Japanese cars were rated at 276 hp | Confirmed: V160 six-speed, 3.133 diff; A340E automatic, 3.769 diff (supraforums.com) | 255/40R17 rear |
+| Nissan Skyline R34 GT-R V-spec | Published: 392 Nm, 1,560 kg. Power is 327 hp, the figure usually measured; Nissan claimed 276 (fantasycars.com, quoting Top Gear) | Confirmed: Getrag six-speed, 3.545 diff (j-garage.com) | 245/40R18 |
+
+Drag is published for the STI (0.33), the R32 (0.40) and the R34 (0.34). Redline is published for the S2000, Supra and R34.
+Still estimates: the other drag and redline figures, grip, power band, tuning value, reliability, converter stall speed and price.
+
+| Car | Game | Road test |
+|---|---|---|
+| S2000 | 14.3 | 14.0 (retrorides.com.au); Honda claimed 14.5 |
+| WRX STI | 13.6 | 13.6 for the 300 hp US car (Road and Track, on cars101.com) |
+| R32 GT-R | 13.2 | 13.1 (whichcar) |
+| Supra Turbo | 13.2 manual, 13.8 automatic | 13.1 (Car and Driver) and 13.5 (Road and Track), manual |
+| R34 GT-R | 12.6 | 12.2 (magazine tests, Wikipedia) |

@@ -43,8 +43,8 @@ const automaticOnly = ['bafairmontv8','territoryturbo','adventrav8'];
 const autoRolloutIds = rolloutIds.filter(id => !manualOnly.includes(id));
 const requiredFields = ['id','name','cat','type','price','weight','power','torque','drive','aero','manual','auto','gears','red','peak','band','asp','baseGrip','upgradeMult','reliability','engine','disp'];
 
-assert.equal(evaluate('CARS.length'), 72);
-assert.equal(evaluate('new Set(CARS.map(c=>c.id)).size'), 72);
+assert.equal(evaluate('CARS.length'), 77);
+assert.equal(evaluate('new Set(CARS.map(c=>c.id)).size'), 77);
 assert.deepEqual(Array.from(evaluate(`CARS.filter(c=>${JSON.stringify(rolloutIds)}.includes(c.id)).map(c=>c.id)`)), rolloutIds);
 
 for (const id of rolloutIds) {
