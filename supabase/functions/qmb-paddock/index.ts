@@ -13,6 +13,9 @@ const db = createClient(
   { auth: { persistSession: false, autoRefreshToken: false } },
 );
 
+// Grudge wins pay Respect, so they can't be raced without end. The day turns over at midnight in Melbourne.
+const CALL_OUTS_A_DAY = 3;
+
 function json(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -137,6 +140,14 @@ Deno.serve(async (request) => {
         .eq("status", "open");
       if (countError) throw countError;
       if ((count ?? 0) >= 5) return json({ error: "Settle the grudges you already have first." }, 409);
+      const today = new Intl.DateTimeFormat("en-CA", { timeZone: "Australia/Melbourne" }).format(new Date());
+      const { count: calledToday, error: todayError } = await db
+        .from("qmb_grudges")
+        .select("id", { count: "exact", head: true })
+        .eq("challenger_id", id)
+        .eq("called_on", today);
+      if (todayError) throw todayError;
+      if ((calledToday ?? 0) >= CALL_OUTS_A_DAY) return json({ error: "Three call-outs a day. Try tomorrow." }, 409);
       const { error } = await db
         .from("qmb_grudges")
         .insert({ challenger_id: id, rival_id: rivalId, rival_car: car });
