@@ -135,7 +135,7 @@ assert.equal(sceneOnly.evaluate("typeof state+typeof garageCapacityForRespect"),
 
 // ---------- Avalon: one constant and its functions, does nothing at load ----------
 const avalonSource = src.scripts.find(s => s.name === 'js/systems/avalon.js').source;
-assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish'], 'avalon.js declares exactly these globals');
+assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish', 'avQualifies', 'avRoll', 'avRaceNights', 'avState', 'avInvite', 'avCloseInvite', 'avCheckInvitation', 'avOpenInvitation', 'avCalendarRow', 'avalon'], 'avalon.js declares exactly these globals');
 const avalonOnly = createSandbox({ seed: 3 });
 vm.runInContext(avalonSource, avalonOnly.context, { filename: 'js/systems/avalon.js' });
 assert.equal(avalonOnly.evaluate('Math.calls'), 0, 'avalon.js draws no random numbers when it loads');
