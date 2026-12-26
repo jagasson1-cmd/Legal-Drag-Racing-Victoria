@@ -103,7 +103,7 @@ const screen = box => box.element('screen').innerHTML, sheet = box => box.elemen
 }
 // Trophies: hidden while the event is off, one for going, two for the time, one for the Jaguar.
 {
-  assert.doesNotMatch(load(null, false).evaluate('badges()'), /Avalon|29<\/|\/ 33/); const box = invited(); assert.match(box.evaluate('badges()'), /\/ 34 unlocked/); assert.match(box.evaluate('badges()'), /Spend a day at Avalon/);
+  assert.doesNotMatch(load(null, false).evaluate('badges()'), /Avalon|29<\/|\/ 36/); const box = invited(); assert.match(box.evaluate('badges()'), /\/ 37 unlocked/); assert.match(box.evaluate('badges()'), /Spend a day at Avalon/);
   const has = () => json(box, "Object.keys(state.badges).filter(k=>k.startsWith('avalon_'))"); box.evaluate("avEnter('m3_1')"); assert.deepEqual(has(), ['avalon_guest']); drive(box); assert.deepEqual(has(), ['avalon_guest'], 'a stock M3 runs Bronze');
   const at = (time, jag = false) => { box.evaluate(`checkRelevantBadges('avalon_run',{time:${time},beatJaguar:${jag}})`); return has().slice(1); }; assert.deepEqual(at(32.01), []); assert.deepEqual(at(32), ['avalon_mile_silver']); assert.deepEqual(at(29), ['avalon_mile_silver', 'avalon_mile_gold']); assert.deepEqual(at(40, true).at(-1), 'avalon_beat_xj220');
   const save = box.evaluate('JSON.stringify(state)'), off = load(save, false); assert.equal(json(off, "Object.keys(state.badges).filter(k=>k.startsWith('avalon_')).length"), 4, 'kept if the event is off'); off.evaluate('badges()');

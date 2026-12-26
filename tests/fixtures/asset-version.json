@@ -1,7 +1,7 @@
 {
- "version": "2026.12.26-27",
+ "version": "2026.12.26-28",
  "files": {
-  "css/base.css": "b2aaf43c6850e4774ca34a85732c85cafa40e2f2d04cb8a4e6a1ada9ad43181d",
+  "css/base.css": "f06c1ac036ec61ab89c17f2ea5965abada8d3dffa452b582c122110bbdaee5dc",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
   "css/race-night.css": "b15e45e00a8f19f164df378d740307548b4a64c97c1488efa337686d411c4da3",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
@@ -26,6 +26,7 @@
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
   "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54",
   "js/systems/paddock.js": "a67b144a2e67172e1a748e7b37e6be2619b89d163a02b969974935470ca17600",
-  "js/systems/grudges.js": "28f626b1f81973f277ba438ae4efd40d7bc576e2ea75bcc79e115ec786a59318"
+  "js/systems/grudges.js": "28f626b1f81973f277ba438ae4efd40d7bc576e2ea75bcc79e115ec786a59318",
+  "js/systems/special-cars.js": "b95f82d0f8c5456a34316dc9ac7e1a9acc1b0a6c252305cbfeddea48278088bb"
  }
 }
