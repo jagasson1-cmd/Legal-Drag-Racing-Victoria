@@ -15,7 +15,7 @@ const screen = box => box.element('screen').innerHTML, sheet = box => box.elemen
 
 // Entering: the fee, the ledger, one visit, the invitation used, and the next one 45 to 75 days off.
 {
-  const box = invited(); assert.match(screen(box), /Through the gate/); box.evaluate("avPickCar('excel_1')"); assert.match(screen(box), /aria-pressed="true" aria-label="Hyundai Excel/); box.evaluate("avPickCar('m3_1');avEnter('m3_1')");
+  const box = invited(); assert.match(screen(box), /Drive to Avalon/); box.evaluate("avPickCar('excel_1')"); assert.match(screen(box), /aria-pressed="true" aria-label="Hyundai Excel/); box.evaluate("avPickCar('m3_1');avEnter('m3_1')");
   const a = av(box), day = box.evaluate('state.day'); assert.equal(box.evaluate('state.money'), 15000); assert.equal(a.visits, 1); assert.equal(a.invite, null); assert.equal(a.session.runsLeft, 5); assert.ok(a.nextInviteDay - day >= 45 && a.nextInviteDay - day <= 75);
   const row = json(box, 'state.accounting').at(-1); assert.deepEqual([row.kind, row.cashDelta, row.respectDelta], ['money', -5000, 0]); assert.match(row.label, /Entered Avalon with BMW M3/); assert.equal(stored(box).specialEventPrestige.avalon.session.runsLeft, 5, 'saved at once');
   box.evaluate("avEnter('m3_1')"); assert.equal(box.evaluate('state.money'), 15000, 'charged once');
@@ -87,6 +87,31 @@ const screen = box => box.element('screen').innerHTML, sheet = box => box.elemen
   // Hovering around the edge doesn't flick it back and forth.
   assert.equal(at(Array.from({ length: 600 }, (_, i) => 27 + 3 * Math.sin(i / 9))).filter((c, i, a) => i && c.lost !== a[i - 1].lost).length, 1); assert.equal(at([...Array(200).fill(40), ...Array(200).fill(15)]).at(-1).both, 1);
   assert.deepEqual(json(box, '[[500,480],[500,512],[500,500.2]].map(([a,b])=>avGapText({distance:a,rival:{distance:b}}))'), ['20 m up', '12 m down', 'Level']);
+}
+// The drive there: free until you arrive. Turning back, opening another page or closing the game on the road costs nothing.
+{
+  const box = invited(), money = () => box.evaluate('state.money'); box.evaluate("avPickCar('excel_1');avDrive()"); assert.equal(box.evaluate('state.screen'), 'avTravel'); assert.equal(box.evaluate("state.notifications.some(n=>n.event==='avalon'&&!n.dismissed)"), false, 'the invitation is answered'); assert.match(screen(box), /Leg 1 of 5[\s\S]*Hyundai Excel[\s\S]*Entry on arrival[\s\S]*\$5,000/); assert.equal(money(), 20000);
+  box.evaluate('avTurnBack()'); assert.deepEqual([box.evaluate('state.screen'), money(), av(box).session], ['avalon', 20000, null]); assert.ok(av(box).invite);
+  box.evaluate("avDrive();show('garage')"); assert.equal(box.evaluate('travelClock'), null); box.evaluate('avArrive()'); assert.equal(av(box).session, null, 'a trip you left never arrives');
+  box.evaluate("show('avalon');avDrive()"); const road = load(box.evaluate('JSON.stringify(state)')); assert.match(screen(road), /Trip paused/); assert.equal(road.evaluate('state.money'), 20000); road.evaluate('avArrive()'); assert.ok(av(road).session); assert.equal(road.evaluate('state.money'), 15000);
+  box.evaluate('avArrive()'); assert.equal(av(box).session.carUid, 'excel_1'); assert.equal(money(), 15000); box.evaluate('avArrive();avDrive()'); assert.equal(money(), 15000, 'charged once'); assert.equal(box.evaluate('state.screen'), 'avalon');
+  // And home, to the Shed. A reload on the way is simply home.
+  box.evaluate('avLeave(false)'); assert.match(sheet(box), /avDriveHome\(\)/); box.evaluate('avDriveHome()'); assert.equal(box.evaluate('state.screen'), 'avHome'); assert.match(screen(box), /Straight home/); assert.doesNotMatch(screen(box), /Turn back/); assert.equal(load(box.evaluate('JSON.stringify(state)')).evaluate('state.screen'), 'garage');
+  const day = box.evaluate('state.day'); box.evaluate('avGetHome()'); assert.deepEqual([box.evaluate('state.screen'), box.evaluate('state.day')], ['garage', day]);
+  // Missing the last day on the road isn't possible: no day passes. Going without the fee isn't either.
+  const poor = invited(4000); poor.evaluate('avDrive()'); assert.equal(poor.evaluate('state.screen'), 'avalon');
+}
+// Trophies: hidden while the event is off, one for going, two for the time, one for the Jaguar.
+{
+  assert.doesNotMatch(load(null, false).evaluate('badges()'), /Avalon|29<\/|\/ 33/); const box = invited(); assert.match(box.evaluate('badges()'), /\/ 33 unlocked/); assert.match(box.evaluate('badges()'), /Spend a day at Avalon/);
+  const has = () => json(box, "Object.keys(state.badges).filter(k=>k.startsWith('avalon_'))"); box.evaluate("avEnter('m3_1')"); assert.deepEqual(has(), ['avalon_guest']); drive(box); assert.deepEqual(has(), ['avalon_guest'], 'a stock M3 runs Bronze');
+  const at = (time, jag = false) => { box.evaluate(`checkRelevantBadges('avalon_run',{time:${time},beatJaguar:${jag}})`); return has().slice(1); }; assert.deepEqual(at(32.01), []); assert.deepEqual(at(32), ['avalon_mile_silver']); assert.deepEqual(at(29), ['avalon_mile_silver', 'avalon_mile_gold']); assert.deepEqual(at(40, true).at(-1), 'avalon_beat_xj220');
+  const save = box.evaluate('JSON.stringify(state)'), off = load(save, false); assert.equal(json(off, "Object.keys(state.badges).filter(k=>k.startsWith('avalon_')).length"), 4, 'kept if the event is off'); off.evaluate('badges()');
+  // The notice waits until you leave the runway, so the page there stays one screen tall.
+  const note = invited(), due = () => note.evaluate("(pendingGuidanceNotification()||{}).type"); note.evaluate("for(let n of state.notifications)n.dismissed=true;avEnter('m3_1')"); assert.notEqual(due(), 'badge'); note.evaluate('avLeave(false);avDriveHome()'); assert.equal(due(), 'badge');
+  // Beating the Jaguar for real, in a car that can.
+  const fast = invited(); fast.evaluate("(()=>{let c=makeOwned(carById('m5'),'auto','Manual');c.uid='m5_1';for(const p of Object.keys(UPGRADE_PATHS))c.upgradeStages[p]=UPGRADE_PATHS[p].stages.length-1;c.tuneFresh=true;c.tuneSignature=buildSignature(c);c.dynoQuality=1.1;state.owned.push(c);avEnter('m5_1')})()"); for (let i = 0; i < 5; i++) drive(fast);
+  assert.deepEqual(json(fast, "Object.keys(state.badges).filter(k=>k.startsWith('avalon_')).sort()"), ['avalon_beat_xj220', 'avalon_guest', 'avalon_mile_gold', 'avalon_mile_silver']); fast.evaluate('avLeave(false);avDriveHome()'); assert.match(screen(fast), /plaque rides/); assert.equal(av(fast).mostWins, 5);
 }
 // Who can't enter, and why.
 for (const [name, setup, text] of [['short of money', 'state.money=4999', /Entry is \$5,000/], ['race night open', "state.lastEvent={kind:'race',dayAdvanced:false,opponents:[],raceSlots:[],eventDef:EVENT_CALENDAR[0]}", /Finish Race Night first/], ['at the You Yangs', 'youYangsState().entered=true', /Finish at the You Yangs first/], ['no car ready', "state.owned.forEach(c=>{c.inWorkshop=true;c.unavailableUntilDay=state.day+9});state.workshopJob={vehicleId:'m3_1',completeDay:state.day+9}", /No car ready/]]) {

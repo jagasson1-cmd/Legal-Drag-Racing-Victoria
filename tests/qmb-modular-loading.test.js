@@ -135,13 +135,13 @@ assert.equal(sceneOnly.evaluate("typeof state+typeof garageCapacityForRespect"),
 
 // ---------- Avalon: its settings and functions, does nothing at load unless ?avalon=try is asked for ----------
 const avalonSource = src.scripts.find(s => s.name === 'js/systems/avalon.js').source;
-assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish', 'avQualifies', 'avRoll', 'avRaceNights', 'avState', 'avInvite', 'avCloseInvite', 'avCheckInvitation', 'avOpenInvitation', 'avCalendarRow', 'AV_NOEL', 'avSession', 'awayNow', 'avTier', 'avNext', 'avTime', 'avSpeed', 'avSave', 'avSays', 'avEntryCar', 'avPickCar', 'avReadyCars', 'avEnter', 'avPrepare', 'avLaunched', 'avTick', 'avFinishRun', 'avResultHtml', 'avLeave', 'avVisitBest', 'avDrawField', 'avRivalCar', 'avOpponent', 'avRivalRun', 'avRivalTime', 'avMoveRival', 'avRivalSound', 'avGapText', 'avWon', 'avVerdict', 'avRunList', 'avPlaque', 'avCarsButton', 'avOpenCars', 'avalon', 'avTrialStart', 'avTrialSetup'], 'avalon.js declares exactly these globals');
+assert.deepEqual([...avalonSource.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AVALON', 'avMileRun', 'avAdvance', 'avCheckFinish', 'avQualifies', 'avRoll', 'avRaceNights', 'avState', 'avInvite', 'avCloseInvite', 'avMedalTime', 'AVALON_TROPHIES', 'avCheckInvitation', 'avOpenInvitation', 'avCalendarRow', 'AV_NOEL', 'avSession', 'awayNow', 'avTier', 'avNext', 'avTime', 'avSpeed', 'avSave', 'avSays', 'avEntryCar', 'avPickCar', 'avPicked', 'avReadyCars', 'avEnter', 'avPrepare', 'avLaunched', 'avTick', 'avFinishRun', 'avResultHtml', 'avLeave', 'avVisitBest', 'avDrawField', 'avRivalCar', 'avOpponent', 'avRivalRun', 'avRivalTime', 'avMoveRival', 'avRivalSound', 'avGapText', 'avWon', 'avVerdict', 'avRunList', 'avPlaque', 'avCarsButton', 'avOpenCars', 'avalon', 'avTrip', 'avStopTrip', 'avSetOff', 'avDrive', 'avArrive', 'avTurnBack', 'avTravel', 'avDriveHome', 'avGetHome', 'avHome', 'avTrialStart', 'avTrialSetup'], 'avalon.js declares exactly these globals');
 const avalonOnly = createSandbox({ seed: 3 });
 vm.runInContext(avalonSource, avalonOnly.context, { filename: 'js/systems/avalon.js' });
 assert.equal(avalonOnly.evaluate('Math.calls'), 0, 'avalon.js draws no random numbers when it loads');
 assert.equal(avalonOnly.evaluate('AVALON.enabled||AVALON.trial'), false, 'off');
 const avalonScene = src.scripts.find(s => s.name === 'js/systems/avalon-scene.js').source;
-assert.deepEqual([...avalonScene.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AV_RUNWAY', 'avScene', 'avHero', 'avCamera', 'avMoveView'], 'avalon-scene.js declares exactly these globals');
+assert.deepEqual([...avalonScene.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AV_RUNWAY', 'avScene', 'avRoadArt', 'avHero', 'avCamera', 'avMoveView'], 'avalon-scene.js declares exactly these globals');
 
 // ---------- Soundscape data is plain data ----------
 const scapeSource = src.scripts.find(s => s.name === 'js/data/soundscapes.js').source;

@@ -15,3 +15,10 @@
 .yyGoal .avMark{position:absolute;top:-3px;width:4px;height:14px;margin-left:-2px;border-radius:2px;background:#fff;text-decoration:none}.yyGoal .avBar{position:relative;overflow:visible}.yyGoal .avBar i{border-radius:999px}
 .avRuns{display:grid;margin:0;padding:0 4px;list-style:none}.avRuns li{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:10px;min-height:42px;border-bottom:1px solid #2b323c;font-size:14px}.avRuns li:last-child{border:0}
 .avRuns .carThumb{width:54px}.avRuns b{font-weight:600;line-height:1.2}.avRuns span{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.avRuns small{display:block;font-size:12px;font-weight:600;color:var(--muted)}.avRuns .won small{color:var(--good)}.avRuns .todo{opacity:.6}
+.tvScene-airfield,.tvScene-airhome{--tv-speed:.9s;height:132px;--tv-sky:linear-gradient(#18203c,#574a68 48%,#d98f62 84%,#a5705a);--tv-land:none}
+.tvScene-airhome{--tv-sky:linear-gradient(#070a14,#141a30 60%,#2c2a48)}
+.avTrip{position:absolute;left:0;bottom:22px;width:100%;height:110px;animation:avTrip linear both;animation-timing-function:cubic-bezier(.35,.1,.6,.95)}.avTrip svg{display:block}
+.avTripHeld{animation:none;transform:translateX(calc(100% - 1300px))}.avTripHome{filter:brightness(.62) saturate(.8)}.avTripHome svg{transform:scaleX(-1)}
+.avTripCar{position:absolute;left:50%;bottom:7px;z-index:1;width:104px;transform:translateX(-50%)}.avTripCar .carArt{display:block;width:100%}
+@keyframes avTrip{from{transform:none}to{transform:translateX(calc(100% - 1300px))}}
+@media(prefers-reduced-motion:reduce){.avTrip{animation:none;transform:translateX(calc(100% - 1300px))}}
