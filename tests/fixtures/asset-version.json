@@ -1,5 +1,5 @@
 {
- "version": "2026.12.26-10",
+ "version": "2026.12.26-11",
  "files": {
   "css/base.css": "5f17810771b8517d92fa5969e1d071496c96f3cf2e47a04b9e6d27c7926bd10f",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -15,12 +15,12 @@
   "js/data/car-profiles.js": "0ddda1bf4630cd5709d2e9056a8905d12d792da18ffa6b8c632f57dd95815e36",
   "js/data/avalon-cars.js": "2dfe9a9b9a88571d2f885edea46d57b52becadd2d4a54f7dbcabe4d65df3b2df",
   "js/data/buyers.js": "856d62d07e0d2dc67d5ba2be4bdfd8f6eb82bdd3b2238ad2df9c7152c1ad8885",
-  "js/data/soundscapes.js": "ec3d9ea3b798fa76fd133a0f1c489a97059d92153ffd7598c72bfb6806c6afe7",
+  "js/data/soundscapes.js": "511c8128972be0f7df05915a5cbb67308c1130cf22d27ba8feebe7f2cb0fd590",
   "js/systems/opponent-generation.js": "751b732541f07bb1a37d47447a1631f0a483bd6fb45a70ac3e83f3c9d073afaa",
   "js/systems/car-art.js": "61ba40759e9d1a3dfcf74336a68c13d750455c37f19f96bec8586acca97865f2",
-  "js/systems/audio.js": "626c4b43222a121f338e37d2f9c37f1dee868618a39e969e10bce0cb92c66411",
+  "js/systems/audio.js": "d3c06930d3df1a9ed7727f2d1d9912f96ab39f89de7175eab1ce481b4365c6aa",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
-  "js/systems/avalon.js": "6c0dc10abe2cdd3c163428e33a97e2c43902b4b1f1c4d863e46502565a4e44ea",
+  "js/systems/avalon.js": "0ad253a211287568d11d4830cfd33920a9e3917aecd9d614406152031740dba7",
   "js/systems/avalon-scene.js": "6726675ad4798d1c7e12218305c553506e297089e871129fc49526a1e7c933ab"
  }
 }

@@ -83,7 +83,14 @@ function avRivalRun(x){let b=avRivalCar(x.id),c={...b,trans:'manual',shiftMode:'
 // The same run, driven to the end before the start, so the result never depends on what is on screen.
 function avRivalTime(x){let r=avRivalRun(x);while(!avAdvance(r,AVALON.maxFrameSeconds));return r.finish.time}
 // Both cars leave together. Past the line the other car lifts and brakes as the player's does.
-function avMoveRival(r,t){let o=r.rival;if(!o)return;t=Math.min(AVALON.maxFrameSeconds,Math.max(0,t));if(!o.finish){avAdvance(o,t);return}o.past=(o.past||0)+t;o.speed=Math.max(0,o.speed-(o.past>=2?.34:.075)*9.81*t*3.6);o.distance+=o.speed/3.6*t}
+function avMoveRival(r,t){let o=r.rival;if(!o)return;t=Math.min(AVALON.maxFrameSeconds,Math.max(0,t));if(!o.finish)avAdvance(o,t);else{o.past=(o.past||0)+t;o.speed=Math.max(0,o.speed-(o.past>=2?.34:.075)*9.81*t*3.6);o.distance+=o.speed/3.6*t;o.rpm=Math.max(idleRpm(o.car),rpmFromSpeed(o.car,o.gear,o.speed))}avRivalSound(r)}
+// The other car's engine: quieter than the player's, fading with the gap and heard from the side it is on. It belongs to the player's engine voice, so whatever stops that stops both.
+function avRivalSound(r){let e=engineAudio;if(!e||e.car!==r.car)return;let o=r.rival,now=e.ctx.currentTime,s=e.other;
+  if(!s){let out=e.ctx.createGain(),filter=e.ctx.createBiquadFilter(),a=e.ctx.createOscillator(),b=e.ctx.createOscillator(),pan=typeof e.ctx.createStereoPanner==='function'?e.ctx.createStereoPanner():null;out.gain.value=.0001;filter.type='lowpass';filter.frequency.value=700;a.type='sawtooth';b.type='triangle';a.connect(filter);b.connect(filter);filter.connect(out);let end=out;if(pan){out.connect(pan);end=pan}end.connect(gameAudio.bus('engine')||e.ctx.destination);a.start();b.start();
+    s=e.other={out,filter,a,b,pan,gear:o.gear,stop(){let t=e.ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(.0001,t,.05);try{a.stop(t+.25);b.stop(t+.25)}catch{}}}}
+  let gap=o.distance-(r.distance+(r.phase==='shutdown'?r.shutdownDistance:0)),far=Math.abs(gap),tone=engineTone(o.car,o.rpm),near=1/(1+far/14),load=o.finish?.45:1;
+  s.a.frequency.setTargetAtTime(tone,now,.035);s.b.frequency.setTargetAtTime(tone*1.505,now,.035);s.filter.frequency.setTargetAtTime(420+Math.min(1500,o.rpm*.2)*near,now,.08);if(s.pan)s.pan.pan.setTargetAtTime(Math.max(-.75,Math.min(.75,gap/16)),now,.12);
+  if(s.gear!==o.gear){s.gear=o.gear;s.out.gain.setTargetAtTime(.006,now,.02);s.quietUntil=now+.12}else if(!(now<s.quietUntil))s.out.gain.setTargetAtTime(far>150?.0001:.046*near*load,now,.06)}
 function avGapText(r){let g=Math.round(r.distance-(r.rival?r.rival.distance:r.distance));return g?`${Math.abs(g)} m ${g>0?'up':'down'}`:'Level'}
 function avWon(x){return !!x&&Number.isFinite(x.time)&&Number.isFinite(x.rivalTime)&&x.time<x.rivalTime}
 function avVerdict(x){if(!x||!Number.isFinite(x.rivalTime))return '';if(!Number.isFinite(x.time))return 'Lost';return `${avWon(x)?'Won':'Lost'} by ${Math.abs(x.time-x.rivalTime).toFixed(2)} s`}
