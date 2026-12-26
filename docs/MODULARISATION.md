@@ -83,12 +83,13 @@ Garage styles have no file of their own yet. They're interleaved through `base.c
 | `tests/fixtures/expected/cloud-save.json` | Requests a cloud save makes (captured by a fetch stub, never sent) | `qmb-save-compat` |
 | `tests/fixtures/expected/opponent-generation.json` | Driver names produced for fixed rolls; night sizes at every band edge with each event's `fieldMult`, `opponentBoost` and `reqRespect`; complete opponent records for Heathcote, Mildura and The Bend; call-ups with and without a player car, including the 0.88 slower-car boundary; NPC pairing; random-draw counts per stage; travel, arrival, queueing, save and reload | `qmb-opponent-generation` |
 | `tests/fixtures/expected/race-baseline.json` | `simulate()` for four cars (player and NPC paths, auto and manual), and `eventProfile`/`makeOpponents`/`pickRaceSlots` for three events, with random-draw counts | `qmb-race-baseline` |
+| `tests/fixtures/expected/you-yangs-runs.json` | You Yangs runs for eight car and driver combinations in all three challenges, from launch to the saved result, at uneven frame times | `qmb-run-step` |
 
 **The input saves are frozen historical snapshots and are never regenerated.** They were built from the game at `55b5307`; the v1 save uses the pre-garage shape from before `GARAGE_SAVE_VERSION`.
 
 **To change a golden on purpose:**
 1. Make the reviewed rule change.
-2. Run `node tests/helpers/regenerate-goldens.js saves|cloud|race|opponents`, naming only the affected golden.
+2. Run `node tests/helpers/regenerate-goldens.js saves|cloud|race|opponents|runs`, naming only the affected golden.
 3. Review the diff.
 4. Commit the regenerated file separately with the reason.
 
