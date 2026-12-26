@@ -1,9 +1,9 @@
 // Avalon Invitational: the invitation, the visit and the standing mile. Classic script: loads before the inline game script and uses its helpers when called.
-// enabled: off until the event is finished. While it is off nothing is shown and nothing is written to a save.
+// enabled: the event's switch. With it off nothing is shown and nothing is written to a save; what players already have is kept.
 // Days are game days, [least, most]. raceNights: nights entered as a racer since the last invitation, so skipping days alone never brings the next one.
 // stepSeconds: the mile is always worked out in steps this long, whatever the screen refresh rate. maxFrameSeconds: a longer gap (a locked phone) counts as this much.
 // limitSeconds: a safety stop; every car is home well inside it when it is shifted.
-const AVALON={enabled:false,respectRequired:300,entryFee:5000,runs:5,firstDelay:[5,15],returnDelay:[45,75],missedDelay:[20,30],windowDays:14,raceNights:3,trial:false,
+const AVALON={enabled:true,respectRequired:300,entryFee:5000,runs:5,firstDelay:[5,15],returnDelay:[45,75],missedDelay:[20,30],windowDays:14,raceNights:3,trial:false,
   label:'Standing mile',shutdownSeconds:5.5,medals:[['gold',29],['silver',32],['bronze',36]],
   mileMetres:1609.344,stepSeconds:1/120,maxFrameSeconds:.1,limitSeconds:180};
 // A run ready to go, for the player (who presses launch) or for a car nobody is driving on screen.
