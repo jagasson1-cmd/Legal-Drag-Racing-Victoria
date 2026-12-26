@@ -74,10 +74,18 @@ const screen = box => box.element('screen').innerHTML, sheet = box => box.elemen
   for (const id of ids) { assert.equal(box.evaluate(`!!carById('${id}')`), false); assert.ok(json(box, 'Object.keys(CAR_SHAPES)').includes(json(box, `avRivalCar('${id}').look[0]`))); assert.doesNotMatch(box.evaluate(`carArt('${id}')+carThumb('${id}')`), /undefined|NaN/); assert.match(box.evaluate(`carArt('${id}')`), new RegExp(json(box, `avRivalCar('${id}').look[1]`))); }
   for (let i = 0; i < 40; i++) assert.ok(json(box, 'rotateClassifieds().map(l=>l.carId)').every(id => !ids.includes(id))); assert.ok(json(box, 'makeOpponents(300).map(o=>o.id)').every(id => !ids.includes(id)));
 }
-// The camera holds both cars while they are close, then comes back to the player, without flicking between the two.
+// The camera holds both cars while they are close, never shrinking them below 60%, then takes two seconds to come back to the player.
 {
-  const box = load(null); const cam = gap => json(box, `(()=>{let r={road:500,rival:{distance:500+${gap}}},c;for(let i=0;i<200;i++)c=avCamera(r,388,i/30);return [c.lost,c.scale,c.centre]})()`);
-  const [l0, near] = cam(0), [l1, wide, mid] = cam(20), [l2, back, home] = cam(80); assert.deepEqual([l0, l1, l2], [false, false, true]); assert.ok(wide < near * .5 && wide >= 9.9); assert.ok(Math.abs(mid - 10) < .5); assert.ok(Math.abs(back - near) < .5 && Math.abs(home) < .5); assert.deepEqual(cam(-20).map(x => typeof x === 'number' ? Math.round(x) : x), [false, Math.round(wide), -10]);
+  const box = load(null); const W = 388, at = (gaps, w = W) => json(box, `(()=>{let r={road:500,rival:{distance:500}};return ${JSON.stringify(gaps)}.map((g,i)=>{r.rival.distance=500+g;let c=avCamera(r,${w},i/60);return {lost:c.lost,scale:c.scale,apart:c.apart,off:c.off,both:c.both}})})()`), hold = (g, n = 300) => at(Array(n).fill(g)).at(-1);
+  const near = hold(0).scale; assert.ok(Math.abs(near - W * .6 / 4.6) < 1e-9);
+  for (const w of [336, 388, 736]) for (const g of [1, 5, 10, 20, 27.9, -27.9]) { const c = at(Array(60).fill(g), w).at(-1), size = 4.6 * c.scale, you = w / 2 - c.off, other = you + c.apart; assert.equal(c.lost, false); assert.ok(c.scale >= w * .6 / 4.6 * .6 - 1e-9); for (const x of [you, other]) assert.ok(x - size / 2 >= 0 && x + size / 2 <= w, `${w} ${g}: both in view`); }
+  const spread = [0, 2, 5, 10, 20, 27.9].map(g => hold(g)); for (let i = 1; i < spread.length; i++) { assert.ok(spread[i].apart > spread[i - 1].apart, 'a bigger gap always looks bigger'); assert.ok(spread[i].scale < spread[i - 1].scale); }
+  // Pulling away at 6 m/s: smooth all the way, and two seconds from letting go to the player filling the view again.
+  const run = at(Array.from({ length: 600 }, (_, i) => i / 10)), go = run.findIndex(c => c.lost), done = run.findIndex(c => c.lost && c.both <= 1e-9); assert.ok(Math.abs((done - go) / 60 - 2) < .05); assert.ok(Math.abs(run[done].scale - near) < .01 && Math.abs(run[done].off) < .01);
+  for (const [i, c] of run.entries()) { const x = W / 2 - c.off, size = 4.6 * c.scale; assert.ok(x - size / 2 >= 0 && x + size / 2 <= W, `frame ${i}: the player is always fully in view`); } assert.ok(run[done].apart - 4.6 * near / 2 > W / 2, 'the other car has left the view by then');
+  for (let i = 1; i < run.length; i++) { assert.ok(run[i].apart > run[i - 1].apart - .01, `frame ${i}: it only ever drifts further away`); assert.ok(Math.abs(run[i].scale - run[i - 1].scale) < near * .012, `frame ${i}`); assert.ok(Math.abs(run[i].off - run[i - 1].off) < 6, `frame ${i}: ${run[i].off - run[i - 1].off}`); }
+  // Hovering around the edge doesn't flick it back and forth.
+  assert.equal(at(Array.from({ length: 600 }, (_, i) => 27 + 3 * Math.sin(i / 9))).filter((c, i, a) => i && c.lost !== a[i - 1].lost).length, 1); assert.equal(at([...Array(200).fill(40), ...Array(200).fill(15)]).at(-1).both, 1);
   assert.deepEqual(json(box, '[[500,480],[500,512],[500,500.2]].map(([a,b])=>avGapText({distance:a,rival:{distance:b}}))'), ['20 m up', '12 m down', 'Level']);
 }
 // Who can't enter, and why.
