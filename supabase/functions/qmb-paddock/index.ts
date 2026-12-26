@@ -1,4 +1,4 @@
-// Paddock news for Street to Strip. Separate from qmb-api-v2, which it does not change.
+// Paddock news and grudge races for Street to Strip. Separate from qmb-api-v2, which it does not change.
 // Callers prove who they are with the same recovery code as qmb-api-v2, so the platform JWT check is off here too.
 import { createClient } from "npm:@supabase/supabase-js@2";
 
@@ -52,6 +52,23 @@ function cleanText(value: unknown, fallback: string) {
   return text.length >= 2 ? text : fallback;
 }
 
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+// The only things one driver can say to another. The wording is in js/systems/grudges.js.
+const lines = new Set(["too_easy", "faster_car", "good_race", "next_time", "my_clutch"]);
+
+// Just what is needed to rebuild the car. The game checks every value again before using it.
+const carFields = [
+  "id", "trans", "upgradeStages", "issueNames", "basePower", "baseWeight", "baseGrip", "basePeak",
+  "baseReliability", "tuneFresh", "tuneSignature", "tuneVariance", "dynoQuality",
+];
+function carSnapshot(value: unknown) {
+  const car = value as Record<string, unknown> | null;
+  if (!car || typeof car !== "object" || !/^[a-z0-9_]{2,40}$/.test(String(car.id ?? ""))) return null;
+  const kept: Record<string, unknown> = {};
+  for (const field of carFields) if (car[field] !== undefined) kept[field] = car[field];
+  return JSON.stringify(kept).length <= 6000 ? kept : null;
+}
+
 Deno.serve(async (request) => {
   if (request.method === "OPTIONS") return new Response("ok", { headers: corsHeaders });
   if (request.method !== "POST") return json({ error: "POST required." }, 405);
@@ -86,6 +103,100 @@ Deno.serve(async (request) => {
       });
       if (error) throw error;
       return json({ recorded: true }, 201);
+    }
+
+    if (payload.action === "board") {
+      const { data, error } = await db.rpc("qmb_paddock_board", { p_account: id });
+      if (error) throw error;
+      return json(data);
+    }
+
+    if (payload.action === "callOut") {
+      const rivalId = String(payload.rivalId ?? "");
+      if (!uuid.test(rivalId) || rivalId === id) return json({ error: "Pick another driver." }, 400);
+      const { data: save, error: saveError } = await db
+        .from("qmb_game_saves")
+        .select("car:state_json->car")
+        .eq("account_id", rivalId)
+        .maybeSingle();
+      if (saveError) throw saveError;
+      const car = carSnapshot(save?.car);
+      if (!car) return json({ error: "They have no car to race right now." }, 404);
+      const old = new Date(Date.now() - 14 * 86_400_000).toISOString();
+      const { error: expireError } = await db
+        .from("qmb_grudges")
+        .update({ status: "expired" })
+        .eq("challenger_id", id)
+        .eq("status", "open")
+        .lt("created_at", old);
+      if (expireError) throw expireError;
+      const { count, error: countError } = await db
+        .from("qmb_grudges")
+        .select("id", { count: "exact", head: true })
+        .eq("challenger_id", id)
+        .eq("status", "open");
+      if (countError) throw countError;
+      if ((count ?? 0) >= 5) return json({ error: "Settle the grudges you already have first." }, 409);
+      const { error } = await db
+        .from("qmb_grudges")
+        .insert({ challenger_id: id, rival_id: rivalId, rival_car: car });
+      if (error?.code === "23505") return json({ error: "One call-out per driver a day." }, 409);
+      if (error) throw error;
+      const { data: board, error: boardError } = await db.rpc("qmb_paddock_board", { p_account: id });
+      if (boardError) throw boardError;
+      return json(board, 201);
+    }
+
+    // Safe to repeat: a grudge already settled stays as it was first reported.
+    if (payload.action === "grudgeResult") {
+      const grudgeId = String(payload.id ?? "");
+      const result = String(payload.result ?? "");
+      const rivalEt = inRange(payload.rivalEt, 5, 40);
+      if (!uuid.test(grudgeId) || !["won", "lost", "tied"].includes(result) || rivalEt === null) {
+        return json({ error: "That result is not valid." }, 400);
+      }
+      const eventId = String(payload.eventId ?? "");
+      const { error } = await db
+        .from("qmb_grudges")
+        .update({
+          status: "done",
+          result,
+          challenger_et: payload.et == null ? null : inRange(payload.et, 5, 40),
+          rival_et: rivalEt,
+          margin: payload.margin == null ? null : inRange(payload.margin, 0, 40),
+          event_id: /^[a-z0-9_]{2,40}$/.test(eventId) ? eventId : null,
+          ran_at: new Date().toISOString(),
+        })
+        .eq("id", grudgeId)
+        .eq("challenger_id", id)
+        .eq("status", "open");
+      if (error) throw error;
+      return json({ settled: true });
+    }
+
+    if (payload.action === "grudgeLine") {
+      const line = String(payload.line ?? "");
+      if (!uuid.test(String(payload.id ?? "")) || !lines.has(line)) return json({ error: "Unknown line." }, 400);
+      const { error } = await db
+        .from("qmb_grudges")
+        .update({ line })
+        .eq("id", String(payload.id))
+        .eq("challenger_id", id)
+        .eq("status", "done")
+        .is("line", null);
+      if (error) throw error;
+      return json({ sent: true });
+    }
+
+    if (payload.action === "grudgeSeen") {
+      if (!uuid.test(String(payload.id ?? ""))) return json({ error: "Unknown grudge." }, 400);
+      const { error } = await db
+        .from("qmb_grudges")
+        .update({ seen_by_rival: true })
+        .eq("id", String(payload.id))
+        .eq("rival_id", id);
+      if (error) throw error;
+      return json({ seen: true });
     }
     return json({ error: "Unknown action." }, 400);
   } catch (error) {
