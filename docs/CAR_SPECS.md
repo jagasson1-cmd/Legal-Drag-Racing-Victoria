@@ -227,6 +227,6 @@ auctions of about US$800,000 to US$1,045,000 (supercars.net).
 | Jensen Interceptor | 15.2 | 15.0 (carfolio.com) and 15.7 (Autocar, earlier 3.07 diff car) |
 | Triumph TR7 | 17.6 | 17.0 (carfolio.com) |
 | MGB | 17.9 | 18.7 (carfolio.com) |
-| Rover SD1 | 17.4 manual, 17.2 automatic | 17 (carpeek.wordpress.com) |
+| Rover SD1 | 17.3 manual, 17.1 automatic | 17 (carpeek.wordpress.com) |
 | Toyota 2000GT | 16.3 | 16.6 (Road and Track) |
 | Mazda 929 | 19.8 manual, 20.4 automatic | 18.9 (fastestlaps.com) |
