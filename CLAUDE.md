@@ -38,6 +38,7 @@ Preserve these principles unless the assigned task explicitly changes one:
 - Respect represents experience, reputation, and standing—not merely another currency or generic XP total.
 - Progression should reward learning and increasingly serious builds without erasing the value of earlier cars or events.
 - Avoid forced waiting, energy systems, daily-login pressure, unlimited repetitive grinding, and arbitrary progress gates.
+- Skipping days is always allowed, but never free for long. Racing earns days off.
 - Do not introduce loot boxes, gambling-style mechanics, manipulative engagement systems, or monetisation-shaped design.
 - Prefer credible vehicle behaviour and coherent engineering relationships over spectacle that contradicts the simulation.
 - Do not replace established Australian/Victorian character with generic racing-game language or systems.
