@@ -124,6 +124,17 @@ async function messageBeaten(account: string, race: number) {
   if (error) return console.error(error);
   for (const beaten of (data ?? []) as string[]) await message(beaten, "best");
 }
+// Messages kept overnight, for players whose morning it now is. Each still has to pass the same hours and one-a-day checks.
+async function morning() {
+  const { data, error } = await db.rpc("qmb_push_due");
+  if (error) return console.error(error);
+  for (const due of (data ?? []) as { account_id: string; kind: Kind }[]) await message(due.account_id, due.kind);
+}
+// A player who has opened the game has seen the news, so nothing needs to wait for them.
+async function forgetHeld(account: string) {
+  const { error } = await db.from("qmb_push_held").delete().eq("account_id", account);
+  if (error) console.error(error);
+}
 // ---- Paddock stories (supabase/migrations/*_qmb_stories.sql) ----
 // The feats the game reports itself. The rest are worked out here from races and grudges.
 const told = /^(yangs_(invite|250|275|300|350)|avalon_(invite|3|4|5)|legend_(xyfalcongt|chargere49|toranaslr5000|r34gtr|r32gtr|toyota2000gt))$/;
@@ -145,6 +156,11 @@ Deno.serve(async (request) => {
   if (request.method !== "POST") return json({ error: "POST required." }, 405);
   try {
     const payload = (await request.json()) as Record<string, unknown>;
+    // From the database's timer. It needs no secret: all it can ever do is send what is already due, once, and it says nothing back.
+    if (payload.action === "morning") {
+      later(morning());
+      return json({ ok: true });
+    }
     const id = await accountId(payload.recoveryCode);
     if (!id) return json({ error: "That recovery code is not valid." }, 401);
 
@@ -182,6 +198,7 @@ Deno.serve(async (request) => {
       const { data, error } = await db.rpc("qmb_paddock_board", { p_account: id });
       if (error) throw error;
       const phone = await phoneOffer(id);
+      if (phone) later(forgetHeld(id));
       const stories = await story("qmb_paddock_stories", { p_account: id });
       return json({ ...data, ...(phone ? { phone } : {}), ...(stories?.length ? { stories } : {}) });
     }

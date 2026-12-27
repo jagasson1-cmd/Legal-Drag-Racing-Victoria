@@ -35,10 +35,11 @@ const PHONE = { p256dh: 'BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXv
 
   // ---- The function itself ----
   const ME = '00000000-0000-4000-8000-000000000001', RIVAL = '00000000-0000-4000-8000-000000000002', G = '00000000-0000-4000-8000-00000000000a', code = 'QMB-0123ABCD-' + 'A'.repeat(32);
-  const boot = async ({ mode = 'on', open = true, fail = {}, status = 201, stories = [], clash = false } = {}) => {
+  const boot = async ({ mode = 'on', open = true, fail = {}, status = 201, stories = [], clash = false, due = [] } = {}) => {
     const log = [], posts = [], waits = []; let handler, stored = null;
     const rpc = async (name, args) => { log.push([name, args]); if (fail[name]) return { data: null, error: new Error(name) };
       if (name === 'qmb_push_allowed') return { data: mode, error: null }; if (name === 'qmb_push_key') { if (!stored && args) stored = args.p_new; return { data: stored, error: null }; }
+      if (name === 'qmb_push_due') return { data: due, error: null };
       if (name === 'qmb_paddock_stories') return { data: stories, error: null };
       if (name === 'qmb_push_claim') return { data: mode ? [{ endpoint: good[0], ...PHONE }] : [], error: null }; if (name === 'qmb_push_beaten') return { data: [RIVAL], error: null };
       return { data: name === 'qmb_push_on' ? !!mode : { news: [], drivers: [] }, error: null }; };
@@ -72,6 +73,14 @@ const PHONE = { p256dh: 'BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXv
   { // A phone that has turned messages off is forgotten; one that is only having trouble is not.
     const s = await boot({ status: 410 }); await s.call({ action: 'grudgeResult', id: G, result: 'won', rivalEt: 13 }); assert.deepEqual(s.did('qmb_push_devices').map(x => [x[1].op, x[1].where]), [['delete', { endpoint: good[0] }]]);
     const t = await boot({ status: 503 }); await t.call({ action: 'grudgeResult', id: G, result: 'won', rivalEt: 13 }); assert.equal(t.did('qmb_push_devices').length, 0);
+  }
+  { // Morning: what was kept overnight goes through the same checks, nobody's code is needed, and the caller learns nothing.
+    const s = await boot({ due: [{ account_id: RIVAL, kind: 'grudge' }, { account_id: ME, kind: 'best' }] }), r = await s.call({ action: 'morning', recoveryCode: null, account_id: ME, kind: 'test' }); assert.deepEqual(r, { status: 200, body: { ok: true } });
+    assert.deepEqual(s.did('qmb_push_claim').map(x => x[1]), [{ p_account: RIVAL, p_kind: 'grudge' }, { p_account: ME, p_kind: 'best' }]); assert.equal(s.posts.length, 2); assert.equal(s.did('qmb_accounts').length, 0);
+    const none = await boot(); assert.deepEqual((await none.call({ action: 'morning' })).body, { ok: true }); assert.equal(none.posts.length, 0);
+    const broken = await boot({ fail: { qmb_push_due: 1 } }); assert.equal((await broken.call({ action: 'morning' })).status, 200); assert.equal(broken.posts.length, 0);
+    // Opening the game drops the caller's own waiting message.
+    await s.call({ action: 'board' }); assert.deepEqual(s.did('qmb_push_held').map(x => [x[1].op, x[1].where]), [['delete', { account_id: ME }]]);
   }
   { // Signing up is checked; signing off only ever touches the caller's own phone.
     const s = await boot(); assert.deepEqual((await s.call({ action: 'phoneOn', device, grudge: true, best: 'yes', zone: 'Europe/London' })).body, { on: true }); assert.deepEqual(s.did('qmb_push_on')[0][1], { p_account: ME, p_endpoint: good[0], p_p256dh: PHONE.p256dh, p_auth: PHONE.auth, p_grudge: true, p_best: false, p_zone: 'Europe/London' });
