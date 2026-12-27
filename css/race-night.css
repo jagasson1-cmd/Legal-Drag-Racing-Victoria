@@ -228,6 +228,8 @@
     .oppRow .oppMeta{color:var(--text)}
     .oppPace{display:inline-block;margin-right:3px;padding:1px 7px;border:1px solid var(--line);border-radius:999px;font-size:12px;font-weight:800}
     .oppQuicker{color:var(--bad);border-color:var(--bad)}.oppClose{color:var(--accent);border-color:var(--accent)}.oppSlower{color:var(--good);border-color:var(--good)}
+    .oppPays{font-weight:700;white-space:nowrap}
+    .payLine{margin:12px 0 0;font-size:16px}
     .oppRow.oppOwed{border-color:var(--accent);background:#2b2415}
     .oppRow .oppHistory{color:var(--warn)}
     .oppRow .btn.oppRace{width:auto;min-width:68px;min-height:52px}
