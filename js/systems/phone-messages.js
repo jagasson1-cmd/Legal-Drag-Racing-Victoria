@@ -5,6 +5,8 @@ let phoneOffer=null,phoneBusy=false,phoneNote='',phoneSyncedAs='';
 function phoneChoice(){try{let c=JSON.parse(localStorage.getItem(PHONE_CHOICE));return c&&(c.grudge===true||c.best===true)?{grudge:c.grudge===true,best:c.best===true}:null}catch{return null}}
 function phoneIsPhone(){return mediaMatches('(hover: none) and (pointer: coarse)')}
 function phoneAble(){return phoneIsPhone()&&!!navigator.serviceWorker&&typeof PushManager==='function'&&typeof Notification==='function'}
+// The phone's own time zone, sent each visit, so messages keep to daytime wherever the player is.
+function phoneZone(){try{return Intl.DateTimeFormat().resolvedOptions().timeZone||null}catch{return null}}
 function phoneBlocked(){return typeof Notification==='function'&&Notification.permission==='denied'}
 async function phoneCurrent(){let reg=await navigator.serviceWorker.getRegistration('./');return {reg,sub:reg?await reg.pushManager.getSubscription():null}}
 function phoneKeyBytes(key){return Uint8Array.from(atob(key.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))}
@@ -13,7 +15,7 @@ function phoneSameKey(sub,key){let has=sub.options&&sub.options.applicationServe
 // From every board. Once per visit, a phone that is on is confirmed with the server; one the player has since blocked goes back to off.
 function phoneTake(data){let p=data&&data.phone;phoneOffer=p&&typeof p.key==='string'&&/^[\w-]{87}$/.test(p.key)?{key:p.key,test:p.test===true}:null;renderPhonePanel();return phoneSync()}
 async function phoneSync(){let choice=phoneChoice(),code=localStorage.getItem(QMB_RECOVERY_STORAGE);if(!phoneOffer||!choice||!phoneAble()||!code||phoneBusy||phoneSyncedAs===code)return;phoneSyncedAs=code;
-  try{let {sub}=await phoneCurrent();if(!sub||Notification.permission!=='granted'||!phoneSameKey(sub,phoneOffer.key))await phoneOff();else await callPaddock({action:'phoneOn',device:sub.toJSON(),...choice})}catch{}renderPhonePanel()}
+  try{let {sub}=await phoneCurrent();if(!sub||Notification.permission!=='granted'||!phoneSameKey(sub,phoneOffer.key))await phoneOff();else await callPaddock({action:'phoneOn',device:sub.toJSON(),zone:phoneZone(),...choice})}catch{}renderPhonePanel()}
 
 async function phoneSet(choice){if(phoneBusy||!phoneOffer||!phoneAble())return;phoneBusy=true;phoneNote='';let kept=phoneChoice();
   // The phone only allows its own question straight after a tap, so that comes before anything else.
@@ -22,7 +24,7 @@ async function phoneSet(choice){if(phoneBusy||!phoneOffer||!phoneAble())return;p
     renderPhonePanel();await navigator.serviceWorker.register('sw.js',{scope:'./'});let reg=await navigator.serviceWorker.ready,sub=await reg.pushManager.getSubscription();
     if(sub&&!phoneSameKey(sub,phoneOffer.key)){await sub.unsubscribe();sub=null}
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:phoneKeyBytes(phoneOffer.key)});
-    await callPaddock({action:'phoneOn',device:sub.toJSON(),...choice});localStorage.setItem(PHONE_CHOICE,JSON.stringify(choice));phoneSyncedAs=localStorage.getItem(QMB_RECOVERY_STORAGE)}
+    await callPaddock({action:'phoneOn',device:sub.toJSON(),zone:phoneZone(),...choice});localStorage.setItem(PHONE_CHOICE,JSON.stringify(choice));phoneSyncedAs=localStorage.getItem(QMB_RECOVERY_STORAGE)}
   catch{if(!kept)await phoneOff();phoneNote='That didn\u2019t work. Try again later.'}
   finally{phoneBusy=false;renderPhonePanel()}}
 // Off means gone: the server forgets this phone, the phone drops its address and the message script is removed. Works even if the server can't be reached.

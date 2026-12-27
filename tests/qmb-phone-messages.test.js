@@ -31,10 +31,14 @@ const storageKey = /QMB_RECOVERY_STORAGE='([^']+)'/.exec(fs.readFileSync(path.jo
   }
   { // Yes: the phone is asked first, then it is set up, then the server is told.
     const g = on(); await g.board(); g.slip(); await g.evaluate('phoneAnswer(true)'); assert.deepEqual(g.log, ['ask', 'register:sw.js:./', 'subscribe:true']);
-    assert.deepEqual(g.sent('phoneOn').map(r => [r.body.device.endpoint, r.body.grudge, r.body.best]), [[ADDRESS, true, true]]); assert.deepEqual(g.choice(), { grudge: true, best: true }); assert.equal(g.ask(), ''); assert.doesNotMatch(g.html(), /Send a test/);
+    assert.deepEqual(g.sent('phoneOn').map(r => [r.body.device.endpoint, r.body.grudge, r.body.best, r.body.zone]), [[ADDRESS, true, true, Intl.DateTimeFormat().resolvedOptions().timeZone]]); assert.deepEqual(g.choice(), { grudge: true, best: true }); assert.equal(g.ask(), ''); assert.doesNotMatch(g.html(), /Send a test/);
     await g.board(); assert.equal(g.sent('phoneOn').length, 1, 'not repeated on every board');
     await g.evaluate(`phoneTicked('best',false)`); assert.deepEqual(g.choice(), { grudge: true, best: false }); assert.equal(g.log.filter(x => x === 'ask').length, 1);
     await g.evaluate(`phoneTicked('grudge',false)`); assert.equal(g.choice(), null); assert.deepEqual(g.sent('phoneOff').map(r => r.body.endpoint), [ADDRESS]); assert.deepEqual(g.log.slice(-2), ['unsubscribe', 'unregister']);
+  }
+  { // The time zone goes along every visit, so it follows a player who travels, and a phone that won't say doesn't stop anything.
+    const g = on(); await g.board(); g.evaluate("phoneZone=()=>'Europe/London'"); await g.evaluate('phoneSet({grudge:true,best:true})'); g.evaluate("phoneZone=()=>'Australia/Perth';phoneSyncedAs=''"); await g.board(); assert.deepEqual(g.sent('phoneOn').map(r => r.body.zone), ['Europe/London', 'Australia/Perth']);
+    const h = on(); h.evaluate("Intl={DateTimeFormat(){throw new Error('old')}}"); assert.equal(h.evaluate('phoneZone()'), null);
   }
   { // The phone says no: nothing is set up or sent, and Settings says where to change it.
     const g = on({ answer: 'denied' }); await g.board(); await g.evaluate('phoneAnswer(true)'); assert.deepEqual(g.log, ['ask']); assert.equal(g.requests.length, 0); assert.equal(g.choice(), null); assert.match(g.html(), /Blocked in your phone/);
