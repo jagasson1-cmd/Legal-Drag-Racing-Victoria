@@ -196,7 +196,7 @@ Deno.serve(async (request) => {
         return json({ error: "This phone can't be set up for messages." }, 400);
       }
       const { data, error } = await db.rpc("qmb_push_on", {
-        p_account: id, p_endpoint: device.endpoint, p_p256dh: p256dh, p_auth: auth, p_grudge: grudge, p_best: best,
+        p_account: id, p_endpoint: device.endpoint, p_p256dh: p256dh, p_auth: auth, p_grudge: grudge, p_best: best, p_zone: typeof payload.zone === "string" ? payload.zone.slice(0, 40) : null,
       });
       if (error) throw error;
       return data ? json({ on: true }) : json({ error: "Phone messages are not available yet." }, 403);

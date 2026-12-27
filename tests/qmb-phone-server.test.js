@@ -74,7 +74,7 @@ const PHONE = { p256dh: 'BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXv
     const t = await boot({ status: 503 }); await t.call({ action: 'grudgeResult', id: G, result: 'won', rivalEt: 13 }); assert.equal(t.did('qmb_push_devices').length, 0);
   }
   { // Signing up is checked; signing off only ever touches the caller's own phone.
-    const s = await boot(); assert.deepEqual((await s.call({ action: 'phoneOn', device, grudge: true, best: 'yes' })).body, { on: true }); assert.deepEqual(s.did('qmb_push_on')[0][1], { p_account: ME, p_endpoint: good[0], p_p256dh: PHONE.p256dh, p_auth: PHONE.auth, p_grudge: true, p_best: false });
+    const s = await boot(); assert.deepEqual((await s.call({ action: 'phoneOn', device, grudge: true, best: 'yes', zone: 'Europe/London' })).body, { on: true }); assert.deepEqual(s.did('qmb_push_on')[0][1], { p_account: ME, p_endpoint: good[0], p_p256dh: PHONE.p256dh, p_auth: PHONE.auth, p_grudge: true, p_best: false, p_zone: 'Europe/London' });
     for (const wrong of [{ device }, { grudge: true }, { grudge: true, device: { ...device, endpoint: 'https://evil.com/x' } }, { grudge: true, device: { endpoint: good[0], keys: { p256dh: 'x', auth: PHONE.auth } } }, { grudge: true, device: { endpoint: good[0] } }]) assert.equal((await s.call({ action: 'phoneOn', ...wrong })).status, 400);
     assert.equal(s.did('qmb_push_on').length, 1); await s.call({ action: 'phoneOff', endpoint: good[1] }); assert.deepEqual(s.did('qmb_push_devices')[0][1].where, { account_id: ME, endpoint: good[1] });
   }
