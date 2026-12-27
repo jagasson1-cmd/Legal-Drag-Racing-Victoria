@@ -69,7 +69,7 @@ function avPrepare(){let s=avSession(),c=s&&findOwnedCar(s.carUid);if(!c||s.runs
 // The run is used up the moment the car leaves, and saved then, so closing the game never gives it back.
 function avLaunched(){let s=avSession();if(!s)return;s.runsLeft=Math.max(0,s.runsLeft-1);avSave()}
 function avTick(ts){let r=yyRun,t=(ts-r.lastTs)/1000,over=avAdvance(r,t);avMoveRival(r,t);r.lastTs=ts;if(over&&r.finish.time!==null){r.elapsed=r.finish.time;r.speed=r.finish.speed}yyUpdateDashboard();if(over)return yyBeginShutdown();r.raf=requestAnimationFrame(yyTick)}
-function avFinishRun(){let r=yyRun,a=avState(),s=a&&a.session;if(!r)return;raceEarnsDayOff();r.finished=true;if(r.raf)cancelAnimationFrame(r.raf);yyRun=null;if(!s)return render();
+function avFinishRun(){let r=yyRun,a=avState(),s=a&&a.session;if(!r)return;raceEarnsDayOff(s);r.finished=true;if(r.raf)cancelAnimationFrame(r.raf);yyRun=null;if(!s)return render();
   let c=r.car,f=r.finish||{time:null,speed:null},x={time:f.time,speed:f.speed,rival:r.rivalId,rivalTime:r.rivalTime},rec=a.carRecords[c.uid]||{carId:c.id,name:c.name,runs:0,best:null},was=a.best,wasCar=rec.best;
   s.results.push(x);rec.name=c.name;rec.runs=(Number(rec.runs)||0)+1;rec.lastDay=state.day;
   if(x.time!==null){let mark={time:x.time,speed:x.speed,day:state.day,power:Math.round(c.power),weight:Math.round(c.weight)};if(!wasCar||x.time<wasCar.time)rec.best=mark;if(!was||x.time<was.time)a.best={...mark,carUid:c.uid,carId:c.id,car:c.name}}
