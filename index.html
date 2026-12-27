@@ -10,15 +10,15 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/race-night.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/shed.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/avalon.css?v=2026.12.27-41">
-  <link rel="stylesheet" href="css/karts.css?v=2026.12.27-41">
+  <link rel="stylesheet" href="css/base.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/race-night.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/shed.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/avalon.css?v=2026.12.27-42">
+  <link rel="stylesheet" href="css/karts.css?v=2026.12.27-42">
 </head>
 <body>
 <header>
@@ -61,6 +61,7 @@
       <label class="soundRow" for="volEngine"><span>Engine</span><input id="volEngine" type="range" min="0" max="100" step="5" value="80" aria-valuetext="80%" oninput="setAudioLevel('engine',this.value)"><output id="volEngineOut" for="volEngine">80</output></label>
     </div>
     <div class="settingsSaves"><h3>Saves</h3><p class="small muted" id="autosaveNote">Saves automatically on this device.</p><div id="socialPanel" class="small">Connecting to the paddock...</div></div>
+    <div id="awakePanel" class="small"></div>
     <div id="phonePanel" class="small"></div>
     <div id="installPanel" class="small"></div>
     <button class="settingsReset" id="settingsReset" type="button" onclick="resetGame()">Reset career</button>
@@ -73,30 +74,31 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2026.12.27-41"></script>
-<script src="js/data/events.js?v=2026.12.27-41"></script>
-<script src="js/data/names.js?v=2026.12.27-41"></script>
-<script src="js/data/car-profiles.js?v=2026.12.27-41"></script>
-<script src="js/data/avalon-cars.js?v=2026.12.27-41"></script>
-<script src="js/data/buyers.js?v=2026.12.27-41"></script>
-<script src="js/data/soundscapes.js?v=2026.12.27-41"></script>
-<script src="js/systems/opponent-generation.js?v=2026.12.27-41"></script>
-<script src="js/systems/car-art.js?v=2026.12.27-41"></script>
-<script src="js/systems/audio.js?v=2026.12.27-41"></script>
-<script src="js/systems/garage-scene.js?v=2026.12.27-41"></script>
-<script src="js/systems/avalon.js?v=2026.12.27-41"></script>
-<script src="js/systems/avalon-scene.js?v=2026.12.27-41"></script>
-<script src="js/systems/kart-race.js?v=2026.12.27-41"></script>
-<script src="js/systems/karts.js?v=2026.12.27-41"></script>
-<script src="js/systems/paddock.js?v=2026.12.27-41"></script>
-<script src="js/systems/grudges.js?v=2026.12.27-41"></script>
-<script src="js/systems/stories.js?v=2026.12.27-41"></script>
-<script src="js/systems/car-club.js?v=2026.12.27-41"></script>
-<script src="js/systems/name-filter.js?v=2026.12.27-41"></script>
-<script src="js/systems/nickname.js?v=2026.12.27-41"></script>
-<script src="js/systems/one-copy.js?v=2026.12.27-41"></script>
-<script src="js/systems/phone-messages.js?v=2026.12.27-41"></script>
-<script src="js/systems/special-cars.js?v=2026.12.27-41"></script>
+<script src="js/data/vehicles.js?v=2026.12.27-42"></script>
+<script src="js/data/events.js?v=2026.12.27-42"></script>
+<script src="js/data/names.js?v=2026.12.27-42"></script>
+<script src="js/data/car-profiles.js?v=2026.12.27-42"></script>
+<script src="js/data/avalon-cars.js?v=2026.12.27-42"></script>
+<script src="js/data/buyers.js?v=2026.12.27-42"></script>
+<script src="js/data/soundscapes.js?v=2026.12.27-42"></script>
+<script src="js/systems/opponent-generation.js?v=2026.12.27-42"></script>
+<script src="js/systems/car-art.js?v=2026.12.27-42"></script>
+<script src="js/systems/audio.js?v=2026.12.27-42"></script>
+<script src="js/systems/garage-scene.js?v=2026.12.27-42"></script>
+<script src="js/systems/avalon.js?v=2026.12.27-42"></script>
+<script src="js/systems/avalon-scene.js?v=2026.12.27-42"></script>
+<script src="js/systems/kart-race.js?v=2026.12.27-42"></script>
+<script src="js/systems/karts.js?v=2026.12.27-42"></script>
+<script src="js/systems/paddock.js?v=2026.12.27-42"></script>
+<script src="js/systems/grudges.js?v=2026.12.27-42"></script>
+<script src="js/systems/stories.js?v=2026.12.27-42"></script>
+<script src="js/systems/car-club.js?v=2026.12.27-42"></script>
+<script src="js/systems/name-filter.js?v=2026.12.27-42"></script>
+<script src="js/systems/nickname.js?v=2026.12.27-42"></script>
+<script src="js/systems/one-copy.js?v=2026.12.27-42"></script>
+<script src="js/systems/keep-awake.js?v=2026.12.27-42"></script>
+<script src="js/systems/phone-messages.js?v=2026.12.27-42"></script>
+<script src="js/systems/special-cars.js?v=2026.12.27-42"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -336,7 +338,7 @@ function autosaveNow(){if(autosaveBlocked())return false;let data=JSON.stringify
   let bar=document.getElementById('saveAlert');if(bar)bar.hidden=true;if(note)note.textContent=AUTOSAVE_NOTE;autosaveLast=data;return true}
 const AUTOSAVE_NOTE='Saves automatically on this device.';
 // Started after the saved game has loaded, so nothing is written before then.
-function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true;copyWatch();careerCars=careerCarKey()}
+function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true;copyWatch();awakeWatch();careerCars=careerCarKey()}
 function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span>${AVALON.trial||KARTS.trial?'<span class="pill"><b>Test drive</b></span>':`<span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span>`}<span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
@@ -1694,7 +1696,7 @@ let socialData=null,socialError='',socialBusy=false,recoveryCodeRevealed=false,o
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 // The online part of Settings: sync for drivers with a garage, a way to the Car Club for everyone else.
 function renderSocialPanel(){let box=document.getElementById('socialPanel');if(!box)return;if(socialBusy&&!socialData){box.innerHTML='<span class="onlineDot"></span>Connecting...';return}if(!socialData){box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<button class="btn secondary" onclick="closeSettings();show('social')">Set up online saves</button>`;return}let at=socialData.save&&socialData.save.updatedAt;box.innerHTML=`${socialError?`<p class="warning">${esc(socialError)}</p>`:''}<p class="muted"><b>${esc(socialData.profile.displayName)}</b> · ${at?`online copy from ${new Date(at).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}`:'nothing saved online yet'}</p><button class="btn secondary" onclick="cloudSave(true)" ${socialBusy?'disabled':''}>${socialBusy?'Syncing...':'Sync online now'}</button>`}
-function openSettings(){let d=document.getElementById('settings');renderSocialPanel();renderInstallPanel();phoneNote='';renderPhonePanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
+function openSettings(){let d=document.getElementById('settings');renderSocialPanel();renderInstallPanel();phoneNote='';renderPhonePanel();renderAwakePanel();updateSoundPanel();document.getElementById('settingsReset').disabled=autosaveBlocked();if(!d.open)d.showModal()}
 function closeSettings(){let d=document.getElementById('settings');if(d&&d.open)d.close()}
 function social(){
   if(!socialData){let invited=new URLSearchParams(location.search).get('invite');return `<section class="card"><h2>Car Club</h2>${invited?'<p class="socialNotice goodText"><b>You have been invited to race.</b> Create a garage below and the driver who invited you will be added automatically.</p>':''}<p class="muted">${socialBusy?'Connecting to the paddock...':esc(socialError||'Create an anonymous garage to sync progress and compare with friends.')}</p><div class="grid"><div class="listing"><h3>${invited?'Accept invitation':'New driver'}</h3><p>No email, name or personal details required. You will receive one private recovery code.</p><button class="btn" onclick="createAnonymousGarage()">${invited?'Accept invite & create garage':'Create anonymous garage'}</button></div><div class="listing"><h3>Returning driver</h3><p>Paste the recovery code you saved previously to restore your online garage.</p><button class="btn secondary" onclick="recoverGarage()">Use recovery code</button></div></div></section>`}
