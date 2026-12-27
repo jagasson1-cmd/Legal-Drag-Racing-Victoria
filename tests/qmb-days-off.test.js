@@ -1,5 +1,5 @@
 'use strict';
-// Skipping days: seven free after a race, then each costs double the last in Respect. Racing brings the free days back.
+// Skipping days: seven free, then each costs double the last in Respect. Each race takes one skip off the count.
 const assert = require('node:assert/strict');
 const { makeGameContext } = require('./helpers/game-context');
 const game = (respect = 200) => { const g = makeGameContext({ seed: 4 }); g.evaluate(`state=freshState();state.car=makeOwned(carById('civic'),'manual','Manual');state.owned=[state.car];state.activeCarId=state.car.uid;state.respect=${respect};state.money=9000;globalThis.asked=[];openSheet=h=>asked.push(h)`); return g; };
@@ -15,7 +15,7 @@ const R = g => g.evaluate('state.respect'), D = g => g.evaluate('state.day');
 }
 { // It asks before the first one that costs, and before any over ten. Asking changes nothing.
   const g = game(); for (let i = 0; i < 7; i++) g.evaluate('skipCalendarDay()'); assert.equal(g.evaluate('asked.length'), 0);
-  g.evaluate('skipCalendarDay()'); assert.equal(D(g), 8); assert.equal(R(g), 200); assert.match(g.evaluate('asked[0]'), /No free days left[\s\S]*costs 1 Respect[\s\S]*7 free days again[\s\S]*skipCalendarDay\(true\)/);
+  g.evaluate('skipCalendarDay()'); assert.equal(D(g), 8); assert.equal(R(g), 200); assert.match(g.evaluate('asked[0]'), /No free days left[\s\S]*costs 1 Respect[\s\S]*Each race winds the cost back one step[\s\S]*skipCalendarDay\(true\)/);
   assert.equal(g.evaluate('nextDayListings()'), false); assert.match(g.evaluate('asked[1]'), /nextDayListings\(true\)/);
   g.evaluate('skipCalendarDay(true);skipCalendarDay();skipCalendarDay();skipCalendarDay()'); assert.equal(200 - R(g), 15); assert.equal(g.evaluate('asked.length'), 2);
   g.evaluate('skipCalendarDay()'); assert.equal(200 - R(g), 15); assert.match(g.evaluate('asked[2]'), /Skip another day\?[\s\S]*costs 16 Respect\. You have 185/);
@@ -32,8 +32,12 @@ const R = g => g.evaluate('state.respect'), D = g => g.evaluate('state.day');
   g.evaluate("state.day=1;let ev=eventById('heathcote_legal');state.lastEvent={kind:'race',eventId:ev.id,eventDef:ev,eventName:ev.name,opponents:[],raceSlots:[],busy:{name:'Quiet night'},runsLeft:2};endEvent()"); assert.equal(D(g), 2); assert.equal(g.evaluate('state.skipStreak'), 7, 'going without racing gives nothing back');
 }
 { // A finished race does, at any event. So do runs at the You Yangs and Avalon.
-  const src = name => game().evaluate(`${name}.toString()`); for (const f of ['finishLiveRace', 'yyFinishRunBase', 'avFinishRun']) assert.match(src(f), /raceEndsDaysOff\(\)/, f);
-  assert.doesNotMatch(src('missQueuedPlayerRace'), /raceEndsDaysOff/); const g = game(); g.evaluate('state.skipStreak=12;raceEndsDaysOff()'); assert.equal(g.evaluate('skipLabel()'), '<small class="skipNote">7 free</small>');
+  const src = name => game().evaluate(`${name}.toString()`); for (const f of ['finishLiveRace', 'yyFinishRunBase', 'avFinishRun']) assert.match(src(f), /raceEarnsDayOff\(\)/, f);
+  assert.doesNotMatch(src('missQueuedPlayerRace'), /raceEarnsDayOff/); const g = game(); g.evaluate('state.skipStreak=12'); const after = []; for (let i = 0; i < 14; i++) { g.evaluate('raceEarnsDayOff()'); after.push(g.evaluate('skipLabel()').replace(/<[^>]+>/g, '')); }
+  assert.deepEqual(after, ['\u221216 Respect', '\u22128 Respect', '\u22124 Respect', '\u22122 Respect', '\u22121 Respect', '1 free', '2 free', '3 free', '4 free', '5 free', '6 free', '7 free', '7 free', '7 free'], 'one step a race, never past seven');
+}
+{ // Skips that couldn't be charged leave no debt behind for when there is Respect to lose.
+  const g = game(0); for (let i = 0; i < 40; i++) g.evaluate('skipCalendarDay()'); assert.equal(D(g), 41); assert.equal(g.evaluate('state.skipStreak'), 7); g.evaluate('raceEarnsDayOff();state.respect=20'); assert.equal(g.evaluate('skipLabel()'), '<small class="skipNote">1 free</small>');
 }
 { // Saves from before this, or with a damaged count, start with the full seven.
   for (const v of ['undefined', 'null', '"x"', '-4', 'NaN']) { const g = game(); g.evaluate(`state.skipStreak=${v}`); assert.equal(g.evaluate('skipStreak()'), 0, v); g.evaluate('skipCalendarDay()'); assert.equal(R(g), 200); }
