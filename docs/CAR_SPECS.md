@@ -241,8 +241,8 @@ game price set so players can reach it; real ones sell for about US$800,000 to U
 | TMR 380 (2008) | Published: 230 kW, 442 Nm (carsales; a 2025 listing says 422). Weight is an estimate: carsales lists only a 1,607 kg tare, below the ordinary VRX | As the 380 automatic, the gearbox it kept | 225/45R19 (tradeuniquecars.com.au; carsales gives 225/40) |
 
 Still estimates for all three: drag, redline, grip, power band, tuning value, reliability, converter stall speed and price. The
-TMR price follows a 2025 asking price of $49,000 (carsales). It is marked `guest`: one of 20 built, so it is only met as
-a special car.
+TMR price follows a 2025 asking price of $49,000 (carsales). It is marked `rare`: one of 20 built, so it is met as a
+special car or, now and then, for sale as a rare find.
 
 | Car | Game | Road test |
 |---|---|---|
@@ -252,3 +252,41 @@ a special car.
 
 The real TMR had its low-down power cut to calm the front wheels. The game has no setting for that, so a 1,700 rpm converter
 stands in for a little of it and the game's car is still quicker than the tests.
+
+## Rare finds
+
+Special versions, marked `rare`, for sale only through `js/systems/rare-finds.js`.
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Soarer 2.5GT-T manual | Published: 206 kW, 378 Nm, 1,560 kg (Toyota catalogue on goo-net-exchange.com) | Confirmed, 4.083 diff (same) | 225/55R16 |
+| Lexus IS200 TTE | Published: 153 kW (Wikipedia; TTE's sheet says 150), 247 Nm (TTE sheet on scribd.com). Weight is the game's IS200 plus 20 kg for the kit, an estimate | As the IS200 | As the IS200 |
+| Triumph TR7 Sprint | Published: 127 bhp, 1,083 kg; 165 Nm estimated (Wikipedia) | Rover SD1 five-speed, 3.9 diff (motorsportmagazine.com) | 185/70R13 |
+| Ralliart Magna | Published: 180 kW, 333 Nm; 1,470 kg worked out from its published 122.4 kW a tonne (carsales) | Manual confirmed, 3.736 diff (Mitsubishi brochure). Automatic closest: the 2005 Magna five-speed | 225/50R17 |
+| Mazda MX-5 SP | Published: 157 kW, 289 Nm, 1,119 kg, 7,000 rpm redline (autospeed.com.au). WhichCar lists 150 kW and 280 Nm | Published six-speed (mx5oc.co.uk); 3.636 diff as other facelift six-speeds, not confirmed for the SP | 205/45R16 |
+| HSV Coupe 4 | Published: 270 kW, 475 Nm (HSV), 1,830 kg (carfolio; others say 1,802) | Closest: the Adventra, whose driveline it used | 245/35R19 |
+| HSV VS GTS-R | Published: 215 kW, 475 Nm, 1,619 kg (carfolio) | T56 with the 0.50 sixth and 3.45 diff published for the GTS 215i (Shannons); the other gears are that gearbox's usual ones | 235/45R17 |
+| FPV F6X | Published: 270 kW, 550 Nm, 2,155 kg (carsales) | As the Territory Turbo, confirmed (carsales) | 235/55R18 |
+| Mazda RX-4 coupe | Published: 100.7 kW, 157 Nm (carsales), 1,130 kg (carfolio; others up to 1,170). Carfolio gives 85 kW | Australian 13B car, both gearboxes, 3.9 diff (ausrotary.com) | estimate |
+| Torana A9X hatch | As the game's SL/R 5000, whose engine it shared: gross figures. About 1,300 kg (motrs.au; WhichCar gives 1,242) | As the SL/R 5000, 3.08 diff (acttoranaclub.org) | estimate |
+| Subaru 22B STI | Published: 206 kW, 363 Nm, 1,270 kg | Confirmed, 4.444 diff (goo-net-exchange.com) | 235/40R17 |
+| Jensen FF | Net power as the game's Interceptor, which had the same engine; 1,830 kg (carfolio; others 1,727) | TorqueFlite as the Interceptor, 3.07 diff (carfolio) | As the Interceptor |
+
+Still estimates for all: drag, redline (except the MX-5), grip, power band, tuning value, reliability, converter stall speed and price.
+
+| Car | Game | Road test |
+|---|---|---|
+| Soarer manual | 14.6 | None found |
+| IS200 TTE | 15.6 manual, 15.7 automatic | None found |
+| TR7 Sprint | 17.0 | None found; 0-60 mph in 8.5 s |
+| Ralliart Magna | 15.0 manual, 15.7 automatic | 14.8 and 15.1 (Motor, on supercars.net) |
+| MX-5 SP | 14.4 | Low to mid 14s (autospeed.com.au) |
+| Coupe 4 | 14.2 | 14.3 (HSV estimate) |
+| GTS-R | 14.7 | 14.2 (press figures on hsvdatabase.com.au); 14.8 for the GTS 215i (Shannons) |
+| F6X | 14.0 | None found; 0-100 km/h in 5.9 s |
+| RX-4 coupe | 17.0 manual, 17.3 automatic | None found |
+| Torana A9X | 14.6 | 15.4 (acttoranaclub.org) |
+| 22B STI | 13.7 | 13.8 (WhichCar) |
+| Jensen FF | 15.7 | 16.1 (carfolio) |
+
+The game's times drop sharply where grip passes 0.85 and 0.93, so six of these cars sit at 0.84 to land near their road tests.

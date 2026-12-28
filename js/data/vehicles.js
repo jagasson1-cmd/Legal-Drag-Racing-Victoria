@@ -89,9 +89,21 @@ const GEARING={
   mazda929:{manual:[3.683,2.263,1.397,1,3.9],auto:[2.458,1.458,1,3.9]},
   magnaawd:{auto:[3.789,2.057,1.421,1,.731,3.684]},
   mitsu380:{manual:[3.333,2.105,1.407,1.031,.804,4.111],auto:[3.789,2.162,1.421,1,.686,3.325]},
-  tmr380:{auto:[3.789,2.162,1.421,1,.686,3.325]}
+  tmr380:{auto:[3.789,2.162,1.421,1,.686,3.325]},
+  soarermanual:{manual:[3.251,1.955,1.31,1,.753,4.083]},
+  is200tte:{manual:[3.874,2.175,1.484,1.223,1,.869,3.909],auto:[2.804,1.531,1,.705,3.909]},
+  tr7sprint:{manual:[3.321,2.087,1.396,1,.833,3.9]},
+  ralliartmagna:{manual:[3.333,2.105,1.407,1.031,.804,3.736],auto:[3.789,2.057,1.421,1,.731,3.684]},
+  mx5sp:{manual:[3.76,2.269,1.645,1.257,1,.843,3.636]},
+  hsvcoupe4:{auto:[3.06,1.63,1,.7,3.46]},
+  hsvgtsr:{manual:[2.66,1.78,1.3,1,.74,.5,3.45]},
+  fpvf6x:{auto:[4.171,2.34,1.521,1.143,.867,.691,3.46]},
+  rx4coupe:{manual:[3.38,2.077,1.39,1,3.9],auto:[2.458,1.458,1,3.9]},
+  toranaa9x:{manual:[2.54,1.83,1.38,1,3.08]},
+  sti22b:{manual:[3.083,2.062,1.545,1.151,.825,4.444]},
+  jensenff:{auto:[2.45,1.45,1,3.07]}
 };
-// guest: only ever met as a special car (js/systems/special-cars.js), so never for sale and never in the ordinary field.
+// rare: only for sale as a rare find (js/systems/rare-finds.js), and never in an ordinary field.
 const CARS=[
   {
     "id": "corolla",
@@ -855,7 +867,19 @@ const CARS=[
   {"id":"mazda929","name":"Mazda 929","cat":"Small / Lightweight","type":"Seventies Coupe","price":18000,"weight":1055,"power":79,"torque":132,"drive":"RWD","aero":0.44,"manual":true,"auto":true,"gears":4,"red":6000,"peak":5000,"band":[2200,5600],"asp":"NA","baseGrip":0.76,"upgradeMult":1.05,"reliability":84,"engine":"VC 1800","disp":1.8},
   {"id":"magnaawd","name":"Mitsubishi Magna VR-X AWD","cat":"Australian Cars","type":"All-Paw Family Sedan","price":8900,"weight":1686,"power":213,"torque":318,"drive":"AWD","aero":0.32,"manual":false,"auto":true,"gears":5,"red":6000,"peak":5500,"band":[3000,5800],"asp":"NA","baseGrip":0.91,"upgradeMult":0.95,"reliability":79,"engine":"6G74 3.5 V6","disp":3.5},
   {"id":"mitsu380","name":"Mitsubishi 380","cat":"Australian Cars","type":"Last of the Line","price":8500,"weight":1625,"power":235,"torque":343,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3000,5700],"asp":"NA","baseGrip":0.81,"upgradeMult":0.95,"reliability":84,"engine":"6G75 3.8 V6","disp":3.8},
-  {"id":"tmr380","name":"Mitsubishi TMR 380","cat":"Australian Cars","type":"One of Twenty","price":49000,"weight":1690,"power":308,"torque":442,"drive":"FWD","aero":0.33,"manual":false,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3200,5700],"asp":"supercharged","baseGrip":0.81,"upgradeMult":1.3,"reliability":80,"engine":"6G75 3.8 V6","disp":3.8,"guest":true}
+  {"id":"tmr380","name":"Mitsubishi TMR 380","cat":"Australian Cars","type":"One of Twenty","price":49000,"weight":1690,"power":308,"torque":442,"drive":"FWD","aero":0.33,"manual":false,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3200,5700],"asp":"supercharged","baseGrip":0.81,"upgradeMult":1.3,"reliability":80,"engine":"6G75 3.8 V6","disp":3.8,"rare":true},
+  {"id":"soarermanual","name":"Toyota Soarer Manual","cat":"Japanese Performance","type":"Three-Pedal GT","price":28000,"weight":1560,"power":276,"torque":378,"drive":"RWD","aero":0.32,"manual":true,"auto":false,"gears":5,"red":7000,"peak":6200,"band":[2400,6800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.2,"reliability":84,"engine":"1JZ-GTE","disp":2.5,"rare":true},
+  {"id":"is200tte","name":"Lexus IS200 TTE","cat":"Japanese Performance","type":"Factory-Blown Six","price":14500,"weight":1400,"power":205,"torque":247,"drive":"RWD","aero":0.31,"manual":true,"auto":true,"gears":6,"red":6500,"peak":6200,"band":[3200,6400],"asp":"supercharged","baseGrip":0.84,"upgradeMult":1.1,"reliability":84,"engine":"1G-FE + Eaton","disp":2.0,"rare":true},
+  {"id":"tr7sprint","name":"Triumph TR7 Sprint","cat":"European / Luxury","type":"Sixteen-Valve Wedge","price":32000,"weight":1083,"power":127,"torque":165,"drive":"RWD","aero":0.4,"manual":true,"auto":false,"gears":5,"red":6800,"peak":5700,"band":[3000,6400],"asp":"NA","baseGrip":0.79,"upgradeMult":1.25,"reliability":76,"engine":"Slant-Four 16V","disp":2.0,"rare":true},
+  {"id":"ralliartmagna","name":"Mitsubishi Ralliart Magna","cat":"Australian Cars","type":"Winged Family Sedan","price":12500,"weight":1470,"power":241,"torque":333,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6500,"peak":5500,"band":[3200,6100],"asp":"NA","baseGrip":0.84,"upgradeMult":1.0,"reliability":80,"engine":"6G74 3.5 V6","disp":3.5,"rare":true},
+  {"id":"mx5sp","name":"Mazda MX-5 SP","cat":"Small / Lightweight","type":"Turbo Roadster","price":26000,"weight":1119,"power":211,"torque":289,"drive":"RWD","aero":0.36,"manual":true,"auto":false,"gears":6,"red":7000,"peak":6800,"band":[3400,6950],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.15,"reliability":80,"engine":"BP Turbo","disp":1.8,"rare":true},
+  {"id":"hsvcoupe4","name":"HSV Coupe 4","cat":"Australian Cars","type":"All-Paw V8 Coupe","price":62000,"weight":1830,"power":362,"torque":475,"drive":"AWD","aero":0.34,"manual":false,"auto":true,"gears":4,"red":6200,"peak":5700,"band":[3600,6000],"asp":"NA","baseGrip":0.84,"upgradeMult":1.2,"reliability":80,"engine":"LS1","disp":5.7,"rare":true},
+  {"id":"hsvgtsr","name":"HSV GTS-R","cat":"Australian Cars","type":"Big Yellow Stroker","price":150000,"weight":1619,"power":288,"torque":475,"drive":"RWD","aero":0.35,"manual":true,"auto":false,"gears":6,"red":5600,"peak":4800,"band":[2600,5300],"asp":"NA","baseGrip":0.84,"upgradeMult":1.3,"reliability":80,"engine":"Holden 355 Stroker","disp":5.7,"rare":true},
+  {"id":"fpvf6x","name":"FPV F6X","cat":"4WD / Heavy","type":"School Run Special","price":19500,"weight":2155,"power":362,"torque":550,"drive":"AWD","aero":0.38,"manual":false,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[2000,5700],"asp":"turbo","baseGrip":0.92,"upgradeMult":1.25,"reliability":80,"engine":"Barra 270T","disp":4.0,"rare":true},
+  {"id":"rx4coupe","name":"Mazda RX-4 Coupe","cat":"Japanese Performance","type":"Rotary Hardtop","price":42000,"weight":1130,"power":135,"torque":157,"drive":"RWD","aero":0.44,"manual":true,"auto":true,"gears":4,"red":7000,"peak":6500,"band":[3500,6900],"asp":"NA","baseGrip":0.78,"upgradeMult":1.3,"reliability":76,"engine":"13B Rotary","disp":1.3,"rare":true},
+  {"id":"toranaa9x","name":"Holden Torana A9X","cat":"Australian Classics","type":"Bathurst Hatchback","price":330000,"weight":1300,"power":240,"torque":427,"drive":"RWD","aero":0.41,"manual":true,"auto":false,"gears":4,"red":6000,"peak":4800,"band":[2400,5600],"asp":"NA","baseGrip":0.8,"upgradeMult":1.5,"reliability":76,"engine":"Holden 308","disp":5.0,"rare":true},
+  {"id":"sti22b","name":"Subaru Impreza 22B STI","cat":"Japanese Performance","type":"Rally Royalty","price":380000,"weight":1270,"power":276,"torque":363,"drive":"AWD","aero":0.36,"manual":true,"auto":false,"gears":5,"red":7300,"peak":6000,"band":[3000,6900],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.5,"reliability":78,"engine":"EJ22G","disp":2.2,"rare":true},
+  {"id":"jensenff","name":"Jensen FF","cat":"European / Luxury","type":"Four-Wheel-Drive Pioneer","price":160000,"weight":1830,"power":270,"torque":569,"drive":"AWD","aero":0.4,"manual":false,"auto":true,"gears":3,"red":5200,"peak":4600,"band":[2200,5000],"asp":"NA","baseGrip":0.84,"upgradeMult":1.5,"reliability":76,"engine":"Chrysler 383","disp":6.3,"rare":true}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -944,7 +968,19 @@ toyota2000gt:{"tyreDia":25.7,"shiftBuffer":300},
 mazda929:{"tyreDia":24.0,"shiftBuffer":300},
 magnaawd:{"tyreDia":26.2,"shiftBuffer":300},
 mitsu380:{"tyreDia":26.2,"shiftBuffer":300},
-tmr380:{"tyreDia":26.5,"shiftBuffer":300}
+tmr380:{"tyreDia":26.5,"shiftBuffer":300},
+soarermanual:{"tyreDia":25.7,"shiftBuffer":250},
+is200tte:{"tyreDia":24.9,"shiftBuffer":220},
+tr7sprint:{"tyreDia":23.2,"shiftBuffer":300},
+ralliartmagna:{"tyreDia":25.9,"shiftBuffer":300},
+mx5sp:{"tyreDia":23.3,"shiftBuffer":220},
+hsvcoupe4:{"tyreDia":25.8,"shiftBuffer":300},
+hsvgtsr:{"tyreDia":25.3,"shiftBuffer":300},
+fpvf6x:{"tyreDia":28.2,"shiftBuffer":300},
+rx4coupe:{"tyreDia":24.0,"shiftBuffer":300},
+toranaa9x:{"tyreDia":24.0,"shiftBuffer":300},
+sti22b:{"tyreDia":24.4,"shiftBuffer":250},
+jensenff:{"tyreDia":26.9,"shiftBuffer":300}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -1017,7 +1053,13 @@ const STALL_RPM={
   "mazda929":2000,
   "magnaawd":2100,
   "mitsu380":2100,
-  "tmr380":1700
+  "tmr380":1700,
+  "is200tte":2200,
+  "ralliartmagna":2100,
+  "hsvcoupe4":2400,
+  "fpvf6x":2400,
+  "rx4coupe":2200,
+  "jensenff":1800
 };
 for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
@@ -1100,4 +1142,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo','toyota2000gt'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo','toyota2000gt','soarermanual','is200tte'];
