@@ -22,7 +22,7 @@ for (let salt = 1; salt <= 20; salt++) {
     for (const l of rares) { if (!runs[l.rare]) { runs[l.rare] = 0; seen.push(l.carId); starts++; if (finds.find(f => f.id === l.carId).dream) dreams++; if (l.sly) slyOnes++; } runs[l.rare]++; assert.deepEqual(l.issues, []); assert.ok(l.price > 0); }
   }
   assert.ok(Object.values(runs).every(r => r <= 3), 'gone within three days');
-  const usual = seen.filter(id => !finds.find(f => f.id === id).dream); assert.equal(new Set(usual.slice(0, 10)).size, Math.min(10, usual.length), 'all ten before any repeats');
+  const usual = seen.filter(id => !finds.find(f => f.id === id).dream); assert.equal(new Set(usual.slice(0, 11)).size, Math.min(11, usual.length), 'all eleven before any repeats');
 }
 assert.ok(starts / days > 1 / 26 && starts / days < 1 / 17, `one every ${(days / starts).toFixed(1)} days`);
 assert.ok(dreams / starts > .13 && dreams / starts < .27, `${dreams} dreams of ${starts}`); assert.ok(slyOnes > 20 && slyOnes / starts < .3, `${slyOnes} sly of ${starts}`);

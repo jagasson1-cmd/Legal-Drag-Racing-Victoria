@@ -26,7 +26,7 @@ const CAR_PROFILES={
   m3:['coupe','#6d89b8'],m5:['sedan','#55606e'],c63:['sedan','#a9aeb4'],'300csrt':['sedan','#6b4a55'],
   aufalconxr6:['sedan','#8a4a9c'],effalconxr6:['sedan','#2f8070'],bafairmontv8:['sedan','#6f7f6a'],vncommodorev6:['sedan','#d8d3c4'],vscommodoresho:['sedan','#5563a8'],vtcommodoresho:['sedan','#d3a72f'],vesv6:['sedan','#4f8f3f'],
   vlturbo:['sedan','#c8ccd0'],toranaslr5000:['sedan','#d9772b'],chargere49:['coupe','#7fa335'],xyfalcongt:['sedan','#d4b13a'],
-  starletgt:['hatch','#dfe2e4'],mr2sw20t:['coupe','#b5302b'],chaserjzx100:['sedan','#e3e4e0'],r33gtst:['coupe','#6a5a8c'],r34gtt:['coupe','#3d6fb0'],nissan350z:['coupe','#b08a3e'],evo8:['sedan','#d3a52b'],rx8:['coupe','#7566a6'],
+  starletgt:['hatch','#dfe2e4'],mr2sw20:['midengine','#5f7f94'],mr2sw20t:['midengine','#b5302b'],chaserjzx100:['sedan','#e3e4e0'],r33gtst:['coupe','#6a5a8c'],r34gtt:['coupe','#3d6fb0'],nissan350z:['coupe','#b08a3e'],evo8:['sedan','#d3a52b'],rx8:['coupe','#7566a6'],
   bmw335i:['sedan','#7f8b99'],bmw130i:['hatch','#3f5f86'],audis3_8p:['hatch','#c5a02c'],meganers250:['coupe','#d4b62f'],volvos60t5:['sedan','#8c6a4a'],golfrmk6:['hatch','#3a62a8'],audirs4b7:['sedan','#98a2ad'],
   territoryturbo:['wagon','#4c6a86'],adventrav8:['wagon','#6f7a52'],
   excelx3:['hatch','#c8442f'],barinasb:['hatch','#d9b52e'],laserkj:['hatch','#5c8f6b'],pulsarn15:['hatch','#5b78b0'],camrysxv20:['sedan','#b7a98a'],magnatj:['sedan','#7a2f3c'],hilux2wd:['ute','#dfe3e6'],beetle1600:['bubble','#6fa8a0'],

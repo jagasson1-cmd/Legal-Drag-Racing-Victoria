@@ -38,13 +38,13 @@ const rolloutIds = [
   'r34gtt','nissan350z','evo8','rx8','bmw335i','bmw130i','audis3_8p','meganers250','volvos60t5',
   'golfrmk6','audirs4b7','territoryturbo','adventrav8'
 ];
-const manualOnly = ['chargere49','meganers250','audirs4b7'];
+const manualOnly = ['chargere49','mr2sw20t','meganers250','audirs4b7'];
 const automaticOnly = ['bafairmontv8','territoryturbo','adventrav8'];
 const autoRolloutIds = rolloutIds.filter(id => !manualOnly.includes(id));
 const requiredFields = ['id','name','cat','type','price','weight','power','torque','drive','aero','manual','auto','gears','red','peak','band','asp','baseGrip','upgradeMult','reliability','engine','disp'];
 
-assert.equal(evaluate('CARS.length'), 99);
-assert.equal(evaluate('new Set(CARS.map(c=>c.id)).size'), 99);
+assert.equal(evaluate('CARS.length'), 100);
+assert.equal(evaluate('new Set(CARS.map(c=>c.id)).size'), 100);
 assert.deepEqual(Array.from(evaluate(`CARS.filter(c=>${JSON.stringify(rolloutIds)}.includes(c.id)).map(c=>c.id)`)), rolloutIds);
 
 for (const id of rolloutIds) {
@@ -80,7 +80,7 @@ const manualGearCounts = {
 };
 const autoGearCounts = {
   aufalconxr6:4,effalconxr6:4,bafairmontv8:4,vncommodorev6:4,vscommodoresho:4,vtcommodoresho:4,
-  vesv6:6,vlturbo:4,toranaslr5000:3,xyfalcongt:3,starletgt:4,mr2sw20t:4,chaserjzx100:4,
+  vesv6:6,vlturbo:4,toranaslr5000:3,xyfalcongt:3,starletgt:4,chaserjzx100:4,
   r33gtst:4,r34gtt:4,nissan350z:5,evo8:5,rx8:6,bmw335i:6,bmw130i:6,audis3_8p:6,
   volvos60t5:5,golfrmk6:6,territoryturbo:6,adventrav8:4
 };
@@ -91,7 +91,8 @@ for (const id of rolloutIds) {
   assert.ok(tech, `missing TECH_DATA entry for ${id}`);
   assert.ok(tech.tyreDia > 0 && tech.shiftBuffer > 0);
   assert.equal(Object.hasOwn(tech, 'manualMax'), car.manual);
-  assert.equal(Object.hasOwn(tech, 'autoMax'), car.auto);
+  // The MR2 Turbo is no longer sold as an automatic, but some players own one, so its figures stay.
+  assert.equal(Object.hasOwn(tech, 'autoMax'), car.auto || id === 'mr2sw20t');
   if (car.manual) {
     assert.equal(tech.manualMax.length, manualGearCounts[id]);
     assert.ok(tech.manualMax.every((v, i, a) => i === 0 || v > a[i - 1]));
@@ -104,7 +105,7 @@ for (const id of rolloutIds) {
 
 assert.equal(evaluate(`Object.keys(STALL_RPM).filter(id=>${JSON.stringify(rolloutIds)}.includes(id)).length`), 25);
 for (const id of autoRolloutIds) assert.ok(evaluate(`Number.isFinite(STALL_RPM['${id}'])&&STALL_RPM['${id}']>=1700&&STALL_RPM['${id}']<=3000`));
-for (const id of manualOnly) assert.equal(evaluate(`Object.hasOwn(STALL_RPM,'${id}')`), false);
+for (const id of manualOnly) assert.equal(evaluate(`Object.hasOwn(STALL_RPM,'${id}')`), id === 'mr2sw20t');
 for (const id of manualOnly) assert.equal(evaluate(`rollListingTrans(CARS.find(c=>c.id==='${id}'))`), 'manual');
 for (const id of automaticOnly) assert.equal(evaluate(`rollListingTrans(CARS.find(c=>c.id==='${id}'))`), 'auto');
 assert.ok(['manual','auto'].includes(evaluate(`rollListingTrans(CARS.find(c=>c.id==='aufalconxr6'))`)));

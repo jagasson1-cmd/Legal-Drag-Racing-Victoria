@@ -1,7 +1,7 @@
 {
- "version": "2026.12.28-48",
+ "version": "2026.12.28-49",
  "files": {
-  "css/base.css": "1f5ed7e96e089f8f6354499c955479fba669c8d6820370345882a5c10da83fa2",
+  "css/base.css": "adf968c813ada5fe7cc8e2b16fc35f3510eda3d246d6f550b2bc38b9f03a126d",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
   "css/race-night.css": "33859468dad3494da41a46584d4fbe9111ba5a2f35c55251dc449f57624d70bd",
   "css/event-presentation.css": "5279234637bb808dbadff47d16eb8480396820422112edc96ba254628d502bf8",
@@ -10,10 +10,10 @@
   "css/shed.css": "3ffd4888aa2c00534764ae01a324d25c1846886a92ea94a506f4866804afcfeb",
   "css/avalon.css": "e86c36696ad6644f9bc9d778378fd8a9d0fcf9dd38328bc68d5d7bbd70ee0da2",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
-  "js/data/vehicles.js": "c75148d52e65c07426e6d984d4b20e4a593ce92381813251dd2927f1b848f3ba",
+  "js/data/vehicles.js": "626d6128bb6316c52971636fdd669ffb9e5d71934301065d7da83a19a1c64ba0",
   "js/data/events.js": "1cc07065c100ed6f4816f478732c2e1fddda7c350cf0cf520aedb9a114704b03",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
-  "js/data/car-profiles.js": "b1675f1a59da3a284769ed446d9df8af303b7977a02a42c5c83add854d7d9f4a",
+  "js/data/car-profiles.js": "0d845c0885de8a62ccf4e87816de71a694a4a7cdb8c836e39393472abf75238a",
   "js/data/avalon-cars.js": "2dfe9a9b9a88571d2f885edea46d57b52becadd2d4a54f7dbcabe4d65df3b2df",
   "js/data/buyers.js": "856d62d07e0d2dc67d5ba2be4bdfd8f6eb82bdd3b2238ad2df9c7152c1ad8885",
   "js/data/soundscapes.js": "511c8128972be0f7df05915a5cbb67308c1130cf22d27ba8feebe7f2cb0fd590",
@@ -35,6 +35,7 @@
   "js/systems/keep-awake.js": "67626534007d7ba39f0c85484637378408e93c79dac2cab8ca71673fd20e64fa",
   "js/systems/phone-messages.js": "38aa01d38f8ba84e32e3831f632ede3db8803d42926e9ff240ae6d79519255fb",
   "js/systems/special-cars.js": "a543d0cb5f59a47d57ea714dd6190e65f7a5b50f1e2216a704ec4616b7c285ac",
-  "js/systems/rare-finds.js": "f95e17be55e5c7df2eeb0dbd4dcc14abb6a871234af89d45643b1ac1ce166ce8"
+  "js/systems/rare-finds.js": "faba0b1ca0e1014d9b2fd4d8f41cceec86bf5b62224173063114d4fcf6d09c0a",
+  "js/systems/buying.js": "640f704aa1775d37264faad1697b3fd7bd61391f78642a1863bcefa59d75e6c4"
  }
 }

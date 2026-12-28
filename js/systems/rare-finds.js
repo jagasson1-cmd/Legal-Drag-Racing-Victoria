@@ -8,6 +8,7 @@ const RARE_FINDS=[
   {id:'tr7sprint',base:'tr7',says:'One of about sixty. Sixteen valves, and most of them seal.',sly:"Dad's old Triumph. He always said the engine was out of something else."},
   {id:'tmr380',says:"Paid nearly sixty for it new. They told me I was mad. I'd do it again."},
   {id:'ralliartmagna',base:'magnatj',says:'One of 500. The wing stays on.',sly:"Nan's Magna. No idea why she wanted the big wing."},
+  {id:'mr2sw20t',base:'mr2sw20',says:'Straight off the boat from Japan. Keep it straight in the wet, too.',sly:"Dad's MR2. Seems quicker than the reviews say."},
   {id:'mx5sp',base:'mx5',says:'One of a hundred. It will try to bite you.',sly:'Weekend toy. Goes harder than I remember.'},
   {id:'hsvcoupe4',says:'Drives all four wheels. Drinks for all eight cylinders.'},
   {id:'hsvgtsr',says:"Yes, it's meant to be that yellow. No, it was never a taxi."},
@@ -21,7 +22,8 @@ function rareFind(id){return RARE_FINDS.find(x=>x.id===id)||null}
 // state.rareFinds is optional. salt makes each career's calendar its own; shown is the start day of each car's latest ad; sold is the ad already bought.
 function rareState(){let r=state.rareFinds;if(!r||typeof r!=='object'||Array.isArray(r))r=state.rareFinds={salt:hashSeed(String(Date.now())),shown:{},sold:null};if(!r.shown||typeof r.shown!=='object'||Array.isArray(r.shown))r.shown={};return r}
 // 0 to 1, settled by the career, the day and the question, so reloading changes nothing and no random draws are used.
-function rareRoll(day,what){let n=hashSeed(`${rareState().salt}|${what}|${day}`);n=Math.imul(n^n>>>16,0x85ebca6b);n=Math.imul(n^n>>>13,0xc2b2ae35);return ((n^n>>>16)>>>0)/4294967296}
+function rareRoll(day,what){return hashRoll(`${rareState().salt}|${what}|${day}`)}
+function hashRoll(text){let n=hashSeed(text);n=Math.imul(n^n>>>16,0x85ebca6b);n=Math.imul(n^n>>>13,0xc2b2ae35);return ((n^n>>>16)>>>0)/4294967296}
 // The ad running on a day, if there is one: when it began and how long it runs. Never two at once.
 function rareSpell(day){let live=null;for(let s=day-2;s<=day;s++){if(live&&s<live.start+live.days)continue;live=s>=RARE_ODDS.firstDay&&rareRoll(s,'start')<RARE_ODDS.start?{start:s,days:rareRoll(s,'days')<.5?2:3}:null}return live}
 // Each car is shown once before any comes round again.
