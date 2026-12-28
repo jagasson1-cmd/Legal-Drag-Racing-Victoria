@@ -19,7 +19,7 @@ function homeSetOff(trip,id,car){cancelWatchRun();homeTrip=trip;trip.profile=TRA
 // ---------- After a race night ----------
 // No drive if the car was sold there: the buyer has it. With no car at all, a mate drops you home.
 function homeFromEvent(e,sentHome=false){if(!e||!e.dayAdvanced)return false;let c=findOwnedCar(e.vehicleId);if(e.vehicleId&&!c)return false;
-  let faults=c?carFaults(c).filter(n=>HOME_FEELS[n]&&!(c.parts||{})[n]):[],key=`home|${e.eventId}|${state.day}`,fault=faults[Math.floor(hashRoll(key)*faults.length)];
+  let faults=c?carFaults(c).filter(n=>HOME_FEELS[n]&&!(c.parts||{})[n]):[],key=`home|${e.eventId}|${state.day}`,tonight=(e.raceReports||[]).map(r=>r.wore).filter(n=>faults.includes(n)).pop(),fault=tonight||faults[Math.floor(hashRoll(key)*faults.length)];
   homeSetOff({kind:'event',uid:c?c.uid:null,carId:c?c.id:'mate',from:(e.eventDef&&e.eventDef.venue)||e.eventName||'The strip',title:e.eventName||'Race night',story:homeStory(e,c,sentHome,key),feels:fault?homeLine(HOME_FEELS[fault],key+fault):'',summary:e.eventSummary||null},'home_'+travelProfile(e.eventId,e.eventDef).scene,c);return true}
 function homeStory(e,c,sentHome,key){if(!c)return 'A mate drops you home.';if(sentHome)return 'Nobody says much at the gate.';let s=e.eventSummary||{},races=s.raceCount||0,wins=s.winCount||0;
   if(!races)return homeLine(['Good racing. You\'d have driven it differently, of course.','Your ears are still ringing.'],key);
