@@ -6,10 +6,12 @@ const WEAR={least:60,spread:80,perReliability:.04,soundAt:88,slowest:.6,fastest:
   'Worn tyres':{row:'Tyre wear',base:.75,stress:.9,says:'The tyres are worn out.',tip:'Every pass takes some. Wheelspin takes more.'},
   'Tired clutch':{row:'Clutch wear',base:.2,stress:2.7,says:'The clutch is starting to slip.',tip:'Clutches hate slip and shock.'},
   'Old auto fluid':{row:'Fluid wear',base:.2,stress:2.7,says:'The gearbox is slow to change.',tip:'Hard launches cook the fluid.'},
-  'Rough idle':{row:'Engine wear',base:.15,limiter:3,penalty:.5,says:'The engine won\'t idle cleanly.',tip:'Go easy on the limiter.'}
+  'Rough idle':{row:'Engine wear',base:.15,limiter:3,penalty:.5,says:'The engine won\'t idle cleanly.',tip:'Go easy on the limiter.'},
+  'Whining diff':{row:'Diff wear',base:.1,stress:2,says:'The diff has started to whine.',tip:'Sticky tyres and hard launches do that.'}
 }};
+// The diff only suffers behind sticky tyres, and an upgraded one doesn't.
 // A stronger clutch or a rebuilt auto shrugs it off, as carFaults already has it.
-function wearParts(c){let fitted=c.upgradeStages&&c.upgradeStages.transmission>0;return Object.keys(WEAR.parts).filter(n=>{let i=ISSUES.find(x=>x.name===n);return !(i.manualOnly&&(c.trans!=='manual'||fitted)||i.autoOnly&&(c.trans!=='auto'||fitted))})}
+function wearParts(c){let fitted=c.upgradeStages&&c.upgradeStages.transmission>0;let sticky=c.upgradeStages&&c.upgradeStages.tyres>0&&!(c.upgradeStages.diff>0);return Object.keys(WEAR.parts).filter(n=>{if(n==='Whining diff')return !!sticky;let i=ISSUES.find(x=>x.name===n);return !(i.manualOnly&&(c.trans!=='manual'||fitted)||i.autoOnly&&(c.trans!=='auto'||fitted))})}
 function wearLimit(c,name){return WEAR.least+WEAR.spread*hashRoll(`${c.uid}|${name}|${(c.wear&&c.wear.n)||0}`)}
 function wearRate(c){return Math.max(WEAR.slowest,Math.min(WEAR.fastest,1+(WEAR.soundAt-(Number(c.reliability)||WEAR.soundAt))*WEAR.perReliability))}
 // The opposite of cureFault: exactly what makeOwned does for a car bought with the fault.

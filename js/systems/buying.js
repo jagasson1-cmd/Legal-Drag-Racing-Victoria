@@ -6,7 +6,7 @@ function adRoll(l,what){return hashRoll(`${l.id}|${what}`)}
 function adSay(l,what,lines){return lines[Math.floor(adRoll(l,what)*lines.length)]}
 // One fault the ad left out, on about one ordinary ad in five. Owners of rare finds have nothing to hide, or no idea what they have.
 function hiddenFault(l){if(l.rare!==undefined||adRoll(l,'hidden')>=BUYING.hidden)return null;listingTrans(l);
-  let pool=ISSUES.filter(i=>!l.issues.some(x=>x.name===i.name)&&!(i.manualOnly&&l.trans!=='manual')&&!(i.autoOnly&&l.trans!=='auto'));return pool[Math.floor(adRoll(l,'fault')*pool.length)]||null}
+  let pool=ISSUES.filter(i=>!i.trackOnly&&!l.issues.some(x=>x.name===i.name)&&!(i.manualOnly&&l.trans!=='manual')&&!(i.autoOnly&&l.trans!=='auto'));return pool[Math.floor(adRoll(l,'fault')*pool.length)]||null}
 function adFaults(l){let h=hiddenFault(l);return h?[...l.issues,h]:l.issues}
 // The ad as makeOwned should see it: with every fault the car really has.
 function adAsBought(l){return {...l,issues:adFaults(l)}}
@@ -14,7 +14,7 @@ function adAsBought(l){return {...l,issues:adFaults(l)}}
 // ---------- The report ----------
 const REPORT_ROWS=[
   ['Tyres',{'Worn tyres':'Worn out. Budget for a set.'},'Plenty of tread'],
-  ['Gearbox',{'Tired clutch':'Clutch is slipping.','Old auto fluid':'Fluid is burnt. Lazy shifts.'},'Shifts as it should'],
+  ['Gearbox',{'Tired clutch':'Clutch is slipping.','Old auto fluid':'Fluid is burnt. Lazy shifts.','Whining diff':'Diff whines under load.'},'Shifts as it should'],
   ['Engine',{'Rough idle':'Rough idle. Down a little on power.'},'Healthy'],
   ['History',{'Poor service history':'Hardly any service records.'},'Books up to date'],
   ['Body',{'Minor body damage':'Repaired, not very well.'},'Straight'],
