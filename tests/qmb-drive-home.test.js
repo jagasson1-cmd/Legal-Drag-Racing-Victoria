@@ -34,7 +34,7 @@ const ad = (g, want) => g.evaluate(`(()=>{for(let i=0;i<3000;i++){let l={id:'t'+
   const r = make(); r.evaluate(`state.screen='driveHome';state=migrateGameState(JSON.parse(JSON.stringify(state)));render()`); assert.equal(r.evaluate('state.screen'), 'garage');
 }
 { // Bought blind: you feel it on the way. Skip before that and you find it in the shed. Inspected, or sound: nothing.
-  const blind = "f&&f.name==='Tired clutch'"; const g = make(), id = ad(g, blind); g.evaluate(`buyCar('${id}')`); assert.equal(g.evaluate('state.screen'), 'driveHome'); assert.match(page(g), /homeFeel[\s\S]*didn't mention that/); assert.equal(g.evaluate('sheet'), '');
+  const blind = "f&&f.name==='Tired clutch'"; const g = make(), id = ad(g, blind); g.evaluate(`buyCar('${id}')`); assert.equal(g.evaluate('state.screen'), 'driveHome'); assert.match(page(g), /homeFeel[\s\S]*didn't mention that/); assert.doesNotMatch(page(g), /&amp;/, 'nothing escaped twice'); assert.equal(g.evaluate('sheet'), '');
   g.evaluate('homeArrive()'); assert.match(g.evaluate('sheet'), /Clutch is slipping/); assert.deepEqual(json(g, '[state.screen,shedBay===state.owned[1].uid]'), ['garage', true]);
   const w = make(), wid = ad(w, blind); w.evaluate(`buyCar('${wid}')`); w.clock.t += 5000; w.evaluate('homeArrive()'); assert.equal(w.evaluate('sheet'), '', 'you already know');
   const k = make(), kid = ad(k, blind); k.evaluate(`state.listings[0].inspected=true;buyCar('${kid}')`); assert.doesNotMatch(page(k), /homeFeel/); k.evaluate('homeArrive()'); assert.equal(k.evaluate('sheet'), '');
