@@ -23,7 +23,7 @@ const ad = (ctx, i = 0) => ctx.evaluate(`adHtml(state.listings[${i}])`);
   ctx.evaluate(`inspectAd('${id}')`); assert.equal(money(), 59850); assert.match(ad(ctx), /adReport/); assert.doesNotMatch(ad(ctx), /inspectAd/);
   ctx.evaluate(`inspectAd('${id}')`); assert.equal(money(), 59850, 'a second tap is free');
   ctx.evaluate(`buyAd('${id}')`); assert.equal(money(), 59850 - price);
-  assert.deepEqual(JSON.parse(ctx.evaluate('JSON.stringify([state.owned.length,state.car.id,state.car.trans,state.screen,state.listings.length])')), [1, carId, trans, 'garage', 15]);
+  assert.deepEqual(JSON.parse(ctx.evaluate('homeArrive();JSON.stringify([state.owned.length,state.car.id,state.car.trans,state.screen,state.listings.length])')), [1, carId, trans, 'garage', 15]);
   ctx.evaluate("openTradingPost('buy')"); assert.match(ctx.evaluate('classifieds()'), /Garage full: 1\/1/); assert.match(ad(ctx), /disabled>Garage full/);
 }
 { // Too dear says by how much; an event stops the calendar but not the ads.
