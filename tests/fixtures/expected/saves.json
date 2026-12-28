@@ -11,33 +11,26 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_07e2b06a",
+    "id": "volvos60t5_7bd6558a",
     "carId": "volvos60t5",
     "trans": "manual",
     "issues": [
      {
-      "name": "Tired clutch",
-      "discount": 850,
-      "effect": {},
-      "time": 1.012,
-      "manualOnly": true,
-      "note": "Manual launches are less consistent."
+      "name": "Cheap previous mods",
+      "discount": 500,
+      "effect": {
+       "power": 0.02,
+       "reliability": -4
+      },
+      "note": "A tiny gain with a reliability question."
      }
     ],
-    "price": 7730,
+    "price": 8568,
     "inspected": false
    },
    {
-    "id": "camrysxv20_7bd6558a",
+    "id": "camrysxv20_b8b3e604",
     "carId": "camrysxv20",
-    "trans": "auto",
-    "issues": [],
-    "price": 4268,
-    "inspected": false
-   },
-   {
-    "id": "magnatj_b8b3e604",
-    "carId": "magnatj",
     "trans": "auto",
     "issues": [
      {
@@ -57,13 +50,52 @@
       "note": "Slight power consistency issue."
      }
     ],
-    "price": 6261,
+    "price": 3561,
     "inspected": false
    },
    {
-    "id": "beetle1600_0e485d7f",
+    "id": "magnatj_5ed29859",
+    "carId": "magnatj",
+    "trans": "manual",
+    "issues": [],
+    "price": 6500,
+    "inspected": false
+   },
+   {
+    "id": "beetle1600_45d6eb57",
     "carId": "beetle1600",
     "trans": "manual",
+    "issues": [],
+    "price": 5190,
+    "inspected": false
+   },
+   {
+    "id": "is200_ddb45674",
+    "carId": "is200",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Minor body damage",
+      "discount": 350,
+      "effect": {},
+      "note": "Mostly cosmetic."
+     }
+    ],
+    "price": 8096,
+    "inspected": false
+   },
+   {
+    "id": "nissan350z_a33a0f53",
+    "carId": "nissan350z",
+    "trans": "auto",
+    "issues": [],
+    "price": 18182,
+    "inspected": false
+   },
+   {
+    "id": "rx8_53cf641e",
+    "carId": "rx8",
+    "trans": "auto",
     "issues": [
      {
       "name": "Rough idle",
@@ -74,69 +106,28 @@
       "note": "Slight power consistency issue."
      }
     ],
-    "price": 5378,
+    "price": 9768,
     "inspected": false
    },
    {
-    "id": "is200_cb15ce58",
-    "carId": "is200",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Tired clutch",
-      "discount": 850,
-      "effect": {},
-      "time": 1.012,
-      "manualOnly": true,
-      "note": "Manual launches are less consistent."
-     }
-    ],
-    "price": 7641,
-    "inspected": false
-   },
-   {
-    "id": "bmw335i_b52bced9",
-    "carId": "bmw335i",
-    "trans": "auto",
-    "issues": [],
-    "price": 17328,
-    "inspected": false
-   },
-   {
-    "id": "bmw130i_b023c3d5",
-    "carId": "bmw130i",
-    "trans": "auto",
-    "issues": [],
-    "price": 13828,
-    "inspected": false
-   },
-   {
-    "id": "wrx_53cf641e",
-    "carId": "wrx",
+    "id": "golfgti_acd7f9d",
+    "carId": "golfgti",
     "trans": "manual",
     "issues": [],
-    "price": 14268,
+    "price": 12834,
     "inspected": false
    },
    {
-    "id": "focusxr5_99247f0a",
+    "id": "focusxr5_3dd968a8",
     "carId": "focusxr5",
     "trans": "manual",
     "issues": [],
-    "price": 12658,
+    "price": 12714,
     "inspected": false
    },
    {
-    "id": "starletgt_3dd968a8",
-    "carId": "starletgt",
-    "trans": "manual",
-    "issues": [],
-    "price": 15214,
-    "inspected": false
-   },
-   {
-    "id": "golfgti_1fe8f879",
-    "carId": "golfgti",
+    "id": "vtcommodoresho_1fe8f879",
+    "carId": "vtcommodoresho",
     "trans": "manual",
     "issues": [
      {
@@ -148,60 +139,20 @@
       "note": "Reliability uncertainty."
      }
     ],
-    "price": 12299,
+    "price": 13399,
     "inspected": false
    },
    {
-    "id": "chargere49_a8d48ac9",
-    "carId": "chargere49",
-    "trans": "manual",
-    "issues": [],
-    "price": 115114,
-    "inspected": false
-   },
-   {
-    "id": "wrxsti_b65ac34a",
-    "carId": "wrxsti",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Poor service history",
-      "discount": 650,
-      "effect": {
-       "reliability": -6
-      },
-      "note": "Reliability uncertainty."
-     }
-    ],
-    "price": 32361,
-    "inspected": false
-   },
-   {
-    "id": "datsun1600_50fc2c92",
-    "carId": "datsun1600",
-    "trans": "manual",
-    "issues": [],
-    "price": 28428,
-    "inspected": false
-   },
-   {
-    "id": "m5_3979ae2d",
-    "carId": "m5",
+    "id": "wrx_a08435b2",
+    "carId": "wrx",
     "trans": "auto",
-    "issues": [
-     {
-      "name": "Minor body damage",
-      "discount": 350,
-      "effect": {},
-      "note": "Mostly cosmetic."
-     }
-    ],
-    "price": 33643,
+    "issues": [],
+    "price": 14120,
     "inspected": false
    },
    {
-    "id": "stingergt_88d9a81f",
-    "carId": "stingergt",
+    "id": "c63_8307f37",
+    "carId": "c63",
     "trans": "auto",
     "issues": [
      {
@@ -214,7 +165,48 @@
       "note": "A tiny gain with a reliability question."
      }
     ],
-    "price": 32900,
+    "price": 32676,
+    "inspected": false
+   },
+   {
+    "id": "fpvf6_1020f3de",
+    "carId": "fpvf6",
+    "trans": "manual",
+    "issues": [],
+    "price": 42236,
+    "inspected": false
+   },
+   {
+    "id": "toyota2000gt_39b6537e",
+    "carId": "toyota2000gt",
+    "trans": "manual",
+    "issues": [
+     {
+      "name": "Tired clutch",
+      "discount": 850,
+      "effect": {},
+      "time": 1.012,
+      "manualOnly": true,
+      "note": "Manual launches are less consistent."
+     }
+    ],
+    "price": 279469,
+    "inspected": false
+   },
+   {
+    "id": "xyfalcongt_f1dbb659",
+    "carId": "xyfalcongt",
+    "trans": "auto",
+    "issues": [],
+    "price": 104700,
+    "inspected": false
+   },
+   {
+    "id": "s2000_2c89837d",
+    "carId": "s2000",
+    "trans": "manual",
+    "issues": [],
+    "price": 31588,
     "inspected": false
    }
   ],
