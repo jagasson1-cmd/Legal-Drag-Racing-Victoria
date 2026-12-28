@@ -1,4 +1,4 @@
-// Buying a car: faults the seller kept quiet about, the $150 inspection report, and making an offer. Classic script: loads after rare-finds.js, before the inline game script.
+// Buying a car: faults the seller kept quiet about, the $150 inspection report, and making an offer. Classic script: loads after repairs.js, before the inline game script.
 // Everything here is settled by the ad's own ID, so no random draws are used and reloading gives the same car, the same faults and the same answers.
 // Optional fields on an ad: offers (made so far), counter (the seller's price), agreed, firm (won't bargain).
 const BUYING={hidden:.2,giveMin:.01,giveMax:.07,reportExtra:.02,lowest:.75,insult:.05,tries:2,steps:[.03,.06,.1]};
@@ -21,7 +21,7 @@ const REPORT_ROWS=[
   ['Mods',{'Cheap previous mods':'Cheap parts, badly fitted.'},'All standard']
 ];
 // What the car is worth as it stands: its usual price, less the going rate for each fault.
-function fairPrice(l){let car=carById(l.carId);return Math.max(900,Math.round((car.price-adFaults(l).reduce((s,i)=>s+i.discount,0))/50)*50)}
+function fairPrice(l){let car=carById(l.carId);return Math.max(900,Math.round((car.price-faultsCost(adFaults(l).map(i=>i.name),car.id))/50)*50)}
 let adTab='report';
 function reportHtml(l){let faults=adFaults(l).map(i=>i.name),hidden=hiddenFault(l),find=l.rare!==undefined&&rareFind(l.carId);
   let rows=REPORT_ROWS.map(([part,bad,good])=>{let hit=faults.find(n=>bad[n]);return `<div${hit?' class="adFault"':''}><dt>${part}</dt><dd>${hit?bad[hit]:good}${hit&&hidden&&hit===hidden.name?' <small>Not in the ad</small>':''}</dd></div>`});
@@ -32,10 +32,10 @@ function showAdTab(tab,id){adTab=tab;openAd(id)}
 // ---------- Offers ----------
 // The least the seller will take. A report is worth a little more off, and the price of any fault it turned up. Never so low that a quick resale would pay.
 function sellerFloor(l){let car=l.sly?carById(rareFind(l.carId).base):carById(l.carId),h=l.inspected?hiddenFault(l):null,give=BUYING.giveMin+(BUYING.giveMax-BUYING.giveMin)*adRoll(l,'give')+(l.inspected?BUYING.reportExtra:0);
-  return Math.max(l.price*(1-give)-(h?h.discount:0),(car.price-l.issues.reduce((s,i)=>s+i.discount,0)-(h?h.discount:0))*BUYING.lowest)}
+  return Math.max(l.price*(1-give)-(h?faultCost(h.name,car.id):0),(car.price-faultsCost(l.issues.map(i=>i.name),car.id)-(h?faultCost(h.name,car.id):0))*BUYING.lowest)}
 function dreamAd(l){let f=l.rare!==undefined&&rareFind(l.carId);return !!(f&&f.dream)}
 function canOffer(l){return !l.agreed&&!l.firm&&!dreamAd(l)&&(l.offers||0)<BUYING.tries}
-function offerSteps(l){let h=l.inspected?hiddenFault(l):null,top=l.counter||l.price,to=x=>Math.round(x/50)*50;return [...new Set(BUYING.steps.map(s=>to(l.price*(1-s)-(h?h.discount:0))))].filter(x=>x>0&&x<top)}
+function offerSteps(l){let h=l.inspected?hiddenFault(l):null,top=l.counter||l.price,to=x=>Math.round(x/50)*50;return [...new Set(BUYING.steps.map(s=>to(l.price*(1-s)-(h?faultCost(h.name,l.carId):0))))].filter(x=>x>0&&x<top)}
 // Take it, meet in the middle, or dig in. An offer far below the seller's least ends the bargaining, but the car stays for sale.
 function makeOffer(id,amount){let l=state.listings.find(x=>x.id===id);if(!l||!canOffer(l)||!offerSteps(l).includes(amount))return null;
   let floor=sellerFloor(l),answer;l.offers=(l.offers||0)+1;

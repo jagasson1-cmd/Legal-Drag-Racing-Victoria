@@ -37,6 +37,7 @@
 .carSpecs div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #2b323c;font-size:14px}
 .carSpecs dt{color:var(--muted)}
 .carSpecs dd{margin:0;text-align:right;font-weight:600}
+.repairJob{padding:12px 0;border-bottom:1px solid #2b323c}.repairJob .slimHead{display:flex;justify-content:space-between;gap:12px;font-size:15px}.repairJob p{margin:6px 0 0}.repairJob>.btn,.repairAll .btn{width:100%;min-height:52px;margin-top:10px}.repairPick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.repairPick .btn{min-height:56px;padding:6px}.repairPick .btn span,.repairJob>.btn span,.repairAll .btn span{display:block;margin-top:2px;font-size:12px;font-weight:400}.repairAll{margin-top:4px}.offerWants{color:var(--warn);font-weight:600}
 .carSheetShift{width:100%;min-height:46px;margin-top:14px}
 @keyframes shedIn{from{opacity:0;transform:translateX(calc(-50% + 26px))}}
 @media(max-width:640px){.shed{border-radius:14px}
