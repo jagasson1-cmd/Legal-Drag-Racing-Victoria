@@ -68,7 +68,7 @@ Again only the gearing changed. "Catalogue" means the Japanese factory figures o
 | Monaro VZ | Confirmed: M12 gearbox (australiancar.reviews) | Closest: 4L60-E ratios; 3.46 diff confirmed (carfolio.com) |
 | BA Fairmont Ghia V8 | Not sold in the game | Closest: the six-cylinder BTR ratios; 3.23 diff confirmed (goauto.com.au) |
 | Starlet GT Turbo | Closest: Glanza V catalogue, same engine | Closest: Glanza V catalogue |
-| MR2 Turbo | Confirmed: catalogue | Not researched further: no turbo automatic was found, so the original figures stay |
+| MR2 Turbo | Confirmed: catalogue | No turbo automatic was found, so it is no longer sold with one. Cars already owned keep theirs |
 | Chaser JZX100 | Confirmed: catalogue | Confirmed: catalogue |
 | Skyline R33 GTS-t | Confirmed: catalogue | Owners (sau.com.au), with first gear taken from the R34 catalogue |
 | Skyline R34 GT-T | Confirmed: catalogue | Closest: R34 25GT catalogue |
@@ -231,6 +231,13 @@ game price set so players can reach it; real ones sell for about US$800,000 to U
 | Rover SD1 | 17.3 manual, 17.1 automatic | 17 (carpeek.wordpress.com) |
 | Toyota 2000GT | 16.3 | 16.6 (Road and Track) |
 | Mazda 929 | 19.8 manual, 20.4 automatic | 18.9 (fastestlaps.com) |
+
+## Toyota MR2
+
+The Australian car, 1994 on: 125 kW, 186 Nm, 1,278 kg, manual only (carsales). S54 gearbox and 4.176 diff from owners
+(toyotanation.com); the diff may differ for Australia. The game runs 15.2; no quarter-mile test was found, 0-100 km/h is 7.4 s
+(carsales). Tyre size, drag, redline, grip, power band, tuning value, reliability and price are estimates. The Turbo was never
+officially sold here (Wheels, on magzter.com), so it is now a rare find.
 
 ## The last Australian Mitsubishis
 

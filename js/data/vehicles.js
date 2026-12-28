@@ -37,6 +37,7 @@ const GEARING={
   monaro:{manual:[2.97,2.07,1.43,1,.84,.57,3.46],auto:[3.06,1.63,1,.7,3.46]},
   bafairmontv8:{auto:[2.39,1.45,1,.68,3.23]},
   starletgt:{manual:[3.166,1.904,1.31,.969,.815,3.722],auto:[3.643,2.008,1.296,.892,2.821]},
+  mr2sw20:{manual:[3.285,1.96,1.322,1.028,.82,4.176]},
   mr2sw20t:{manual:[3.23,1.913,1.258,.918,.731,4.285]},
   chaserjzx100:{manual:[3.251,1.955,1.31,1,.753,3.727],auto:[2.531,1.531,1,.705,3.909]},
   r33gtst:{manual:[3.214,1.925,1.302,1,.752,4.111],auto:[2.785,1.545,1,.694,4.3]},
@@ -819,7 +820,7 @@ const CARS=[
   {"id":"chargere49","name":"Chrysler VH Charger R/T E49","cat":"Australian Classics","type":"Six-Pack Hero","price":115000,"weight":1370,"power":302,"torque":441,"drive":"RWD","aero":0.43,"manual":true,"auto":false,"gears":4,"red":6200,"peak":5600,"band":[3300,6000],"asp":"NA","baseGrip":0.79,"upgradeMult":1.45,"reliability":74,"engine":"Hemi 265 Six Pack","disp":4.3},
   {"id":"xyfalcongt","name":"Ford XY Falcon GT","cat":"Australian Classics","type":"Big-Cleveland Hero","price":105000,"weight":1570,"power":300,"torque":515,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":4,"red":6200,"peak":5400,"band":[2800,5900],"asp":"NA","baseGrip":0.78,"upgradeMult":1.4,"reliability":76,"engine":"351 Cleveland 4V","disp":5.8},
   {"id":"starletgt","name":"Toyota Starlet GT Turbo","cat":"Japanese Performance","type":"Tiny Turbo Hatch","price":15000,"weight":890,"power":133,"torque":157,"drive":"FWD","aero":0.34,"manual":true,"auto":true,"gears":5,"red":7200,"peak":6400,"band":[3800,6900],"asp":"turbo","baseGrip":0.82,"upgradeMult":1.0,"reliability":83,"engine":"4E-FTE","disp":1.3},
-  {"id":"mr2sw20t","name":"Toyota MR2 Turbo","cat":"Japanese Performance","type":"Mid-Engine Turbo","price":22000,"weight":1270,"power":242,"torque":304,"drive":"RWD","aero":0.31,"manual":true,"auto":true,"gears":5,"red":7200,"peak":6000,"band":[3200,6900],"asp":"turbo","baseGrip":0.88,"upgradeMult":1.15,"reliability":81,"engine":"3S-GTE Gen 3","disp":2.0},
+  {"id":"mr2sw20t","name":"Toyota MR2 Turbo","cat":"Japanese Performance","type":"Mid-Engine Turbo","price":22000,"weight":1270,"power":242,"torque":304,"drive":"RWD","aero":0.31,"manual":true,"auto":false,"rare":true,"gears":5,"red":7200,"peak":6000,"band":[3200,6900],"asp":"turbo","baseGrip":0.88,"upgradeMult":1.15,"reliability":81,"engine":"3S-GTE Gen 3","disp":2.0},
   {"id":"chaserjzx100","name":"Toyota Chaser JZX100","cat":"Japanese Performance","type":"Turbo Sedan Sleeper","price":24000,"weight":1480,"power":276,"torque":378,"drive":"RWD","aero":0.31,"manual":true,"auto":true,"gears":5,"red":7000,"peak":6200,"band":[2200,6700],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.18,"reliability":82,"engine":"1JZ-GTE VVT-i","disp":2.5},
   {"id":"r33gtst","name":"Nissan Skyline R33 GTS-t","cat":"Japanese Performance","type":"Turbo Skyline Coupe","price":25000,"weight":1370,"power":247,"torque":294,"drive":"RWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":7000,"peak":6400,"band":[3300,6800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.2,"reliability":80,"engine":"RB25DET","disp":2.5},
   {"id":"r34gtt","name":"Nissan Skyline R34 GT-T","cat":"Japanese Performance","type":"Late Turbo Skyline","price":32000,"weight":1410,"power":276,"torque":343,"drive":"RWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":7000,"peak":6400,"band":[2800,6800],"asp":"turbo","baseGrip":0.85,"upgradeMult":1.25,"reliability":81,"engine":"RB25DET NEO","disp":2.5},
@@ -879,7 +880,8 @@ const CARS=[
   {"id":"rx4coupe","name":"Mazda RX-4 Coupe","cat":"Japanese Performance","type":"Rotary Hardtop","price":42000,"weight":1130,"power":135,"torque":157,"drive":"RWD","aero":0.44,"manual":true,"auto":true,"gears":4,"red":7000,"peak":6500,"band":[3500,6900],"asp":"NA","baseGrip":0.78,"upgradeMult":1.3,"reliability":76,"engine":"13B Rotary","disp":1.3,"rare":true},
   {"id":"toranaa9x","name":"Holden Torana A9X","cat":"Australian Classics","type":"Bathurst Hatchback","price":330000,"weight":1300,"power":240,"torque":427,"drive":"RWD","aero":0.41,"manual":true,"auto":false,"gears":4,"red":6000,"peak":4800,"band":[2400,5600],"asp":"NA","baseGrip":0.8,"upgradeMult":1.5,"reliability":76,"engine":"Holden 308","disp":5.0,"rare":true},
   {"id":"sti22b","name":"Subaru Impreza 22B STI","cat":"Japanese Performance","type":"Rally Royalty","price":380000,"weight":1270,"power":276,"torque":363,"drive":"AWD","aero":0.36,"manual":true,"auto":false,"gears":5,"red":7300,"peak":6000,"band":[3000,6900],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.5,"reliability":78,"engine":"EJ22G","disp":2.2,"rare":true},
-  {"id":"jensenff","name":"Jensen FF","cat":"European / Luxury","type":"Four-Wheel-Drive Pioneer","price":160000,"weight":1830,"power":270,"torque":569,"drive":"AWD","aero":0.4,"manual":false,"auto":true,"gears":3,"red":5200,"peak":4600,"band":[2200,5000],"asp":"NA","baseGrip":0.84,"upgradeMult":1.5,"reliability":76,"engine":"Chrysler 383","disp":6.3,"rare":true}
+  {"id":"jensenff","name":"Jensen FF","cat":"European / Luxury","type":"Four-Wheel-Drive Pioneer","price":160000,"weight":1830,"power":270,"torque":569,"drive":"AWD","aero":0.4,"manual":false,"auto":true,"gears":3,"red":5200,"peak":4600,"band":[2200,5000],"asp":"NA","baseGrip":0.84,"upgradeMult":1.5,"reliability":76,"engine":"Chrysler 383","disp":6.3,"rare":true},
+  {"id":"mr2sw20","name":"Toyota MR2","cat":"Japanese Performance","type":"Mid-Engine Coupe","price":13500,"weight":1278,"power":168,"torque":186,"drive":"RWD","aero":0.31,"manual":true,"auto":false,"gears":5,"red":7300,"peak":7000,"band":[4300,7200],"asp":"NA","baseGrip":0.87,"upgradeMult":1.0,"reliability":87,"engine":"3S-GE","disp":2.0}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -980,7 +982,8 @@ fpvf6x:{"tyreDia":28.2,"shiftBuffer":300},
 rx4coupe:{"tyreDia":24.0,"shiftBuffer":300},
 toranaa9x:{"tyreDia":24.0,"shiftBuffer":300},
 sti22b:{"tyreDia":24.4,"shiftBuffer":250},
-jensenff:{"tyreDia":26.9,"shiftBuffer":300}
+jensenff:{"tyreDia":26.9,"shiftBuffer":300},
+mr2sw20:{"tyreDia":23.9,"shiftBuffer":250}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -1072,7 +1075,7 @@ const CAR_TURNOUT={
   corolla:1.6,civic:1.4,lancer:1.6,mx5:1.2,golfgti:1.2,wrx:1.4,silvia:1.3,
   commodorev6:2,vncommodorev6:1.6,vesv6:1.6,commodoresho:1.5,vtcommodoresho:1.4,vscommodoresho:1.2,falconxr6:1.8,aufalconxr6:1.6,effalconxr6:1.4,falconxr6t:1.5,falconv8:1.2,
   gqpatrol:.3,lc80:.3,lc100:.25,gu:.3,territoryturbo:.6,adventrav8:.4,
-  soarer:.7,suprana:.7,mr2sw20t:.6,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
+  soarer:.7,suprana:.7,mr2sw20:.8,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
   lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5,
   g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6,
   s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3,
@@ -1142,4 +1145,4 @@ const UPGRADE_PATHS={
   ]}
 };
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
-const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo','toyota2000gt','soarermanual','is200tte'];
+const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo','toyota2000gt','soarermanual','is200tte'];
