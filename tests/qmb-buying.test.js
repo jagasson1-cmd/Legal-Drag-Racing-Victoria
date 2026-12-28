@@ -17,10 +17,10 @@ const g = make();
 { // Buying blind: the car has the fault, and the drive home says so. The ad had said nothing.
   const h = make(), id = h.evaluate(`find(l=>{let f=hiddenFault(l);return f&&f.name==='Tired clutch'})`);
   assert.doesNotMatch(h.evaluate('adHtml(state.listings[0])+listingCard(state.listings[0])'), /clutch/i);
-  h.evaluate(`buyCar('${id}')`); assert.deepEqual(json(h, 'state.car.issueNames'), ['Tired clutch']); assert.match(h.evaluate('sheet'), /Clutch is slipping[\s\S]*didn't mention/);
+  h.evaluate(`buyCar('${id}')`); assert.deepEqual(json(h, 'state.car.issueNames'), ['Tired clutch']); h.evaluate('homeArrive()'); assert.match(h.evaluate('sheet'), /Clutch is slipping[\s\S]*didn't mention/);
   // Inspected first: the report says it, the ad left it out, and there is no surprise. A sound car has none either way.
-  h.evaluate(`find(l=>l.id==='${id}');sheet='';inspectAd('${id}')`); assert.match(h.evaluate('sheet'), /Clutch is slipping\. <small>Not in the ad/); h.evaluate(`sheet='';buyCar('${id}')`); assert.equal(h.evaluate('sheet'), ''); assert.deepEqual(json(h, 'state.car.issueNames'), ['Tired clutch']);
-  const sound = h.evaluate('find(l=>!hiddenFault(l))'); h.evaluate(`buyCar('${sound}')`); assert.equal(h.evaluate('sheet'), ''); assert.deepEqual(json(h, 'state.car.issueNames'), []);
+  h.evaluate(`find(l=>l.id==='${id}');sheet='';inspectAd('${id}')`); assert.match(h.evaluate('sheet'), /Clutch is slipping\. <small>Not in the ad/); h.evaluate(`sheet='';buyCar('${id}');homeArrive()`); assert.equal(h.evaluate('sheet'), ''); assert.deepEqual(json(h, 'state.car.issueNames'), ['Tired clutch']);
+  const sound = h.evaluate('find(l=>!hiddenFault(l))'); h.evaluate(`buyCar('${sound}');homeArrive()`); assert.equal(h.evaluate('sheet'), ''); assert.deepEqual(json(h, 'state.car.issueNames'), []);
 }
 { // The report: six parts, a value that counts every fault, the specs a tap away, and an unaware seller's car named.
   const h = make(), id = h.evaluate(`find(l=>{let f=hiddenFault(l);return f&&f.name==='Rough idle'},{issues:[ISSUES[0]]})`), price = h.evaluate('state.listings[0].price');

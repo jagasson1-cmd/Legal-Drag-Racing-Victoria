@@ -139,3 +139,13 @@
       .svBoard,.svAuto i{animation:none}.svAuto{display:none}
       .svStage *{transition:none!important}
     }
+    /* THE DRIVE HOME (js/systems/drive-home.js): your car, headlights on, and the shed sliding in at the end. */
+    .tvScene:has(.homeShed){height:120px}
+    .homeCar{bottom:9px}
+    .homeBeam{position:absolute;left:calc(50% + 48px);bottom:11px;width:120px;height:30px;background:linear-gradient(90deg,rgba(255,240,200,.5),transparent);clip-path:polygon(0 42%,100% 0,100% 100%,0 58%)}
+    .homeShed{position:absolute;left:calc(50% - 85px);bottom:14px;animation:homeShed linear both}.homeShed svg{display:block}
+    .homeShedHeld{animation:none}
+    @keyframes homeShed{0%,72%{transform:translateX(100vw);animation-timing-function:cubic-bezier(.2,.6,.4,1)}100%{transform:none}}
+    .homeFeel{margin:0 0 12px;font-weight:700;color:var(--warn);animation:homeFeel .5s ease-out both}.homeFeel span{display:block;font-weight:400;color:var(--muted)}
+    @keyframes homeFeel{from{opacity:0;transform:translateY(6px)}}
+    @media(prefers-reduced-motion:reduce){.homeShed,.homeFeel{animation:none}}

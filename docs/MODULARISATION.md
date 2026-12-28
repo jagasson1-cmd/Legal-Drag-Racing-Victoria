@@ -65,6 +65,7 @@ Also decided during the inspection:
 | `js/systems/rare-finds.js` | `RARE_FINDS` (each car's ad and, for some, the ordinary car its seller takes it for), `RARE_ODDS`, and the functions that settle by calendar day when one is for sale. Saved in the optional `state.rareFinds` |
 | `js/systems/repairs.js` | `REPAIRS` and `REPAIR_COSTS`: what each fault costs on a given car, fixing it yourself or at the mechanic, and buyers who point at faults. The optional saved fields are listed at the top of the file |
 | `js/systems/buying.js` | `BUYING`: faults an ad leaves out, the inspection report, and offers. Settled by the ad's ID; the optional ad fields are listed at the top of the file |
+| `js/systems/drive-home.js` | `HOME_FEELS` (what you notice at the wheel for each fault) and the `home…` functions: the skippable drive home after a race night or in a car just bought, on the shared travel screen. Presentation only; nothing is saved |
 | `index.html` | Markup, the rest of the game script and the startup line. This includes `platformBrand` and the upgrade helpers; the shared helpers `rand`, `choice` and `makeOwned`; travel and arrival (`travelToEvent`, `finishTravel`); event story text (`hashSeed`, `seededPick`, `eventSeed`, `eventNarrative`, `weatherForEvent`); round management (`chooseRoundOpponent`, `prepareSpectatorRound` and the queue); race-slot display and race records; and everything that reads vehicle or event data | — |
 
 Each CSS file starts with two added lines:
