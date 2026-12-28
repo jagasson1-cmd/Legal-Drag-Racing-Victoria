@@ -10,7 +10,7 @@ const g = make();
 
 { // About one ordinary ad in five hides a fault: never one the ad already lists, never the wrong gearbox's, never on a rare find.
   const r = json(g, `(()=>{let n=0,h=0,names={};for(let d=1;d<=150;d++)for(const l of rotateClassifieds(d)){let f=hiddenFault(l);if(l.rare!==undefined){if(f)throw new Error('rare');continue}n++;if(f){h++;names[f.name]=1;if(l.issues.some(i=>i.name===f.name)||f.manualOnly&&l.trans!=='manual'||f.autoOnly&&l.trans!=='auto')throw new Error(f.name)}}return [h/n,Object.keys(names).length]})()`);
-  assert.ok(r[0] > .15 && r[0] < .25, `${r[0]}`); assert.equal(r[1], json(g, 'ISSUES.length'));
+  assert.ok(r[0] > .15 && r[0] < .25, `${r[0]}`); assert.equal(r[1], json(g, 'ISSUES.filter(i=>!i.trackOnly).length'));
   // Every fault has a line in the report.
   for (const n of json(g, 'ISSUES.map(i=>i.name)')) assert.equal(g.evaluate(`REPORT_ROWS.filter(r=>r[1]['${n}']).length`), 1, n);
 }

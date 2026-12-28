@@ -1090,7 +1090,9 @@ const ISSUES=[
 {name:'Rough idle',discount:500,effect:{power:-.02},note:'Slight power consistency issue.'},
 {name:'Old auto fluid',discount:450,effect:{},time:1.007,autoOnly:true,note:'Auto shifts feel a little lazy.'},
 {name:'Minor body damage',discount:350,effect:{},note:'Mostly cosmetic.'},
-{name:'Cheap previous mods',discount:500,effect:{power:.02,reliability:-4},note:'A tiny gain with a reliability question.'}
+{name:'Cheap previous mods',discount:500,effect:{power:.02,reliability:-4},note:'A tiny gain with a reliability question.'},
+// trackOnly: only racing brings it on, so it is never in an ad (js/systems/wear.js).
+{name:'Whining diff',discount:600,effect:{},trackOnly:true,note:'Hard launches on sticky tyres.'}
 ];
 // launchGain: share of the quarter mile time a part saves on an average car (tractionNeed in index.html scales it). shiftBenefit: share saved by quicker shifts, the same on any car.
 // grip and launchBonus still decide wheelspin, forgiveness on a rough launch, and You Yangs runs.

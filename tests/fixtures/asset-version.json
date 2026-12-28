@@ -1,16 +1,16 @@
 {
- "version": "2026.12.29-52",
+ "version": "2026.12.29-53",
  "files": {
   "css/base.css": "adf968c813ada5fe7cc8e2b16fc35f3510eda3d246d6f550b2bc38b9f03a126d",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
   "css/race-night.css": "456ce19f8a662094b09b47d365f0839aac2d9a0c282db848f27a4c7bc58c2654",
-  "css/event-presentation.css": "73e09075efcda170d4d105fc7915d11d46ff93068dbf21b43bc98f0dfad06bae",
+  "css/event-presentation.css": "68534ff4510064a2b57b85a97d0e98cb771752d16a71dd5064850938e80889ae",
   "css/sound-panel.css": "e462364ed193ec9a5a5209102b47d24972ba1727339f611ebaa6c0ea797f9d46",
   "css/garage-scene.css": "ada50d140c49903aaf2b5fcb75abee9d0184d07e31c765224ef2b943143d62eb",
   "css/shed.css": "8a6111313d72ad538021940f01e7768a85e08f38242010bea975266d26919697",
   "css/avalon.css": "e86c36696ad6644f9bc9d778378fd8a9d0fcf9dd38328bc68d5d7bbd70ee0da2",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
-  "js/data/vehicles.js": "626d6128bb6316c52971636fdd669ffb9e5d71934301065d7da83a19a1c64ba0",
+  "js/data/vehicles.js": "f634776b234dcbf71380db32f50df74dac66fc8d4a419b41d2b5f72fcf454174",
   "js/data/events.js": "1cc07065c100ed6f4816f478732c2e1fddda7c350cf0cf520aedb9a114704b03",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "0d845c0885de8a62ccf4e87816de71a694a4a7cdb8c836e39393472abf75238a",
@@ -36,9 +36,10 @@
   "js/systems/phone-messages.js": "38aa01d38f8ba84e32e3831f632ede3db8803d42926e9ff240ae6d79519255fb",
   "js/systems/special-cars.js": "a543d0cb5f59a47d57ea714dd6190e65f7a5b50f1e2216a704ec4616b7c285ac",
   "js/systems/rare-finds.js": "faba0b1ca0e1014d9b2fd4d8f41cceec86bf5b62224173063114d4fcf6d09c0a",
-  "js/systems/repairs.js": "1481dde37106e07802512b6363a158c32a1522e809c75a54b94d30392620ec7a",
-  "js/systems/wear.js": "594d379f2cc7a89e2c83d9030603c89f515988f50c3a6a4024a9667a9273c22b",
-  "js/systems/buying.js": "5cfcefcd087b90f92b2ed9f61e0e2775412afa329b589188f3e170c4bea18760",
-  "js/systems/drive-home.js": "7830fdffe59a1c0b0d445c42c92dd775b0208fb8b6fb14815ccd670bdf1d1b80"
+  "js/systems/repairs.js": "6b535b9cca09ba5cf75d022cae8aca2cf3d5dd44e492b48ca37dda3b156ac11e",
+  "js/systems/wear.js": "77254567506ce8767e83c3ce17f90dff77830a6202673e1c6e03b04b7692b3ff",
+  "js/systems/breakdowns.js": "660abb63d44c0f5537bb1f02bf8dc6829ea1d63ad534a68ce33b1f60deb47516",
+  "js/systems/buying.js": "8323f67f58fcdfcab37386ba7272fe1833607a498fe7afa2e48349d3618d7f44",
+  "js/systems/drive-home.js": "b27d38497dee6663bacf25ccfea9873ecf891f2d03f72d9fc9f315ac44ddaabe"
  }
 }
