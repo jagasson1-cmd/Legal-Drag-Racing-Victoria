@@ -85,16 +85,16 @@
     "inspected": false
    },
    {
-    "id": "nissan350z_a33a0f53",
-    "carId": "nissan350z",
+    "id": "rx8_a33a0f53",
+    "carId": "rx8",
     "trans": "auto",
     "issues": [],
-    "price": 18182,
+    "price": 10682,
     "inspected": false
    },
    {
-    "id": "rx8_53cf641e",
-    "carId": "rx8",
+    "id": "bmw335i_53cf641e",
+    "carId": "bmw335i",
     "trans": "auto",
     "issues": [
      {
@@ -106,7 +106,7 @@
       "note": "Slight power consistency issue."
      }
     ],
-    "price": 9768,
+    "price": 16268,
     "inspected": false
    },
    {
