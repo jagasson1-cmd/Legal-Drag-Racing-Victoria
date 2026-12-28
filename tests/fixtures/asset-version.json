@@ -1,5 +1,5 @@
 {
- "version": "2026.12.28-46",
+ "version": "2026.12.28-48",
  "files": {
   "css/base.css": "1f5ed7e96e089f8f6354499c955479fba669c8d6820370345882a5c10da83fa2",
   "css/you-yangs.css": "8d4674d0491d5c7bbfe92bea7deded12fdc58db39aca65dd04fc19d209f71507",
@@ -10,14 +10,14 @@
   "css/shed.css": "3ffd4888aa2c00534764ae01a324d25c1846886a92ea94a506f4866804afcfeb",
   "css/avalon.css": "e86c36696ad6644f9bc9d778378fd8a9d0fcf9dd38328bc68d5d7bbd70ee0da2",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
-  "js/data/vehicles.js": "aff2870322b8a1e6c6fc4ed306e0515b0f7adf1f135c0a5d6c68b19eaf4eabdc",
+  "js/data/vehicles.js": "c75148d52e65c07426e6d984d4b20e4a593ce92381813251dd2927f1b848f3ba",
   "js/data/events.js": "1cc07065c100ed6f4816f478732c2e1fddda7c350cf0cf520aedb9a114704b03",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
-  "js/data/car-profiles.js": "97dbd0c22f7cf43b383c0a4658972bf312dfb71e2d1e9078c3682712bddbc34c",
+  "js/data/car-profiles.js": "b1675f1a59da3a284769ed446d9df8af303b7977a02a42c5c83add854d7d9f4a",
   "js/data/avalon-cars.js": "2dfe9a9b9a88571d2f885edea46d57b52becadd2d4a54f7dbcabe4d65df3b2df",
   "js/data/buyers.js": "856d62d07e0d2dc67d5ba2be4bdfd8f6eb82bdd3b2238ad2df9c7152c1ad8885",
   "js/data/soundscapes.js": "511c8128972be0f7df05915a5cbb67308c1130cf22d27ba8feebe7f2cb0fd590",
-  "js/systems/opponent-generation.js": "561be03e8c328eb2bb00663b78d5c7210cb1c0dcb8b53914c33896821bffce10",
+  "js/systems/opponent-generation.js": "17dc9addb4e87e4b9e263a61cf33a875a817fbfaac3a22005ec3c3f6dd9f9cf0",
   "js/systems/car-art.js": "eac9f205d338d3c191bc9358e4ae67b9ce51ca60200086ad150fa90d6afbe997",
   "js/systems/audio.js": "d3c06930d3df1a9ed7727f2d1d9912f96ab39f89de7175eab1ce481b4365c6aa",
   "js/systems/garage-scene.js": "8cc71778cdffd6a79208cca55d0a2f335f2d98e071ae8bfe8e20de5cb631c11a",
@@ -34,6 +34,7 @@
   "js/systems/one-copy.js": "2d53e7ba740877199877d84b3d88e91242cf5a9c5178796df327b9073586123d",
   "js/systems/keep-awake.js": "67626534007d7ba39f0c85484637378408e93c79dac2cab8ca71673fd20e64fa",
   "js/systems/phone-messages.js": "38aa01d38f8ba84e32e3831f632ede3db8803d42926e9ff240ae6d79519255fb",
-  "js/systems/special-cars.js": "b95f82d0f8c5456a34316dc9ac7e1a9acc1b0a6c252305cbfeddea48278088bb"
+  "js/systems/special-cars.js": "a543d0cb5f59a47d57ea714dd6190e65f7a5b50f1e2216a704ec4616b7c285ac",
+  "js/systems/rare-finds.js": "f95e17be55e5c7df2eeb0dbd4dcc14abb6a871234af89d45643b1ac1ce166ce8"
  }
 }

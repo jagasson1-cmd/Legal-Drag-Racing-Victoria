@@ -28,15 +28,31 @@ const cars = {
   mgb: { price: 22000, manual: 4, et: [17.4, 18.7] },
   roversd1: { price: 16000, manual: 5, auto: 3, et: [16.8, 17.8] },
   toyota2000gt: { price: 280000, manual: 5, et: [15.9, 16.8], collector: true },
-  mazda929: { price: 18000, manual: 4, auto: 3, et: [18.9, 20.8] }
+  mazda929: { price: 18000, manual: 4, auto: 3, et: [18.9, 20.8] },
+  magnaawd: { price: 8900, auto: 5, et: [15.3, 16.3] },
+  mitsu380: { price: 8500, manual: 5, auto: 5, et: [15.2, 16.1] },
+  tmr380: { price: 49000, auto: 5, et: [14.4, 15.4], rare: true },
+  soarermanual: { price: 28000, manual: 5, et: [14.0, 15.2], rare: true },
+  is200tte: { price: 14500, manual: 6, auto: 4, et: [15.0, 16.4], rare: true },
+  tr7sprint: { price: 32000, manual: 5, et: [16.4, 17.5], rare: true },
+  ralliartmagna: { price: 12500, manual: 5, auto: 5, et: [14.4, 16.1], rare: true },
+  mx5sp: { price: 26000, manual: 6, et: [13.9, 14.9], rare: true },
+  hsvcoupe4: { price: 62000, auto: 4, et: [13.9, 14.8], rare: true },
+  hsvgtsr: { price: 150000, manual: 6, et: [14.2, 15.1], rare: true },
+  fpvf6x: { price: 19500, auto: 6, et: [13.5, 14.6], rare: true },
+  rx4coupe: { price: 42000, manual: 4, auto: 3, et: [16.4, 17.8], rare: true },
+  toranaa9x: { price: 330000, manual: 4, et: [14.2, 15.4], rare: true },
+  sti22b: { price: 380000, manual: 5, et: [13.3, 14.2], rare: true },
+  jensenff: { price: 160000, auto: 3, et: [15.2, 16.5], rare: true }
 };
 
 for (const [id, want] of Object.entries(cars)) {
   assert.equal(ev(`carById('${id}').price`), want.price);
-  assert.equal(want.price < 34000, !want.collector, `${id} is an opponent unless it is a collector car`);
+  if (!want.rare) assert.equal(want.price < 34000, !want.collector, `${id} is an opponent unless it is a collector car`);
   assert.equal(ev(`Object.hasOwn(CAR_PROFILES,'${id}')`), true, `${id} has a body shape and colour`);
   assert.ok(ev(`REPRESENTATIVE_MODEL_YEARS['${id}']`) > 1960, `${id} has a model year`);
-  assert.ok(ev(`CAR_TURNOUT['${id}']`) > 0, `${id} turns up at events`);
+  assert.equal(!!ev(`carById('${id}').rare`), !!want.rare);
+  if (!want.rare) assert.ok(ev(`CAR_TURNOUT['${id}']`) > 0, `${id} turns up at events`);
   for (const [box, mode] of [['manual', 'Manual'], ['auto', 'D']]) {
     assert.equal(ev(`carById('${id}').${box}`), !!want[box]);
     if (!want[box]) continue;
@@ -47,8 +63,12 @@ for (const [id, want] of Object.entries(cars)) {
     assert.ok(typical > want.et[0] && typical < want.et[1], `${id} ${box} runs ${typical.toFixed(2)}`);
   }
 }
-for (const id of ['gt86', 'supraturbo', 'toyota2000gt']) assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('${id}')`), true, `${id} has the locked Toyota computer`);
+for (const id of ['gt86', 'supraturbo', 'toyota2000gt', 'soarermanual', 'is200tte']) assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('${id}')`), true, `${id} has the locked Toyota computer`);
 // Every car can turn up for sale, the dearest included.
 assert.deepEqual(JSON.parse(ev(`JSON.stringify(CARS.filter(c=>!CLASSIFIED_MIX.some(b=>c.price>=b.min&&c.price<b.max)).map(c=>c.id))`)), []);
+
+// A rare car is never in an ordinary ad (tests/qmb-rare-finds.test.js has the special ones) or an ordinary field, even where dear cars race.
+const seen = JSON.parse(ev(`(()=>{state=freshState();let sale=new Set(),field=new Set();for(let i=0;i<400;i++)rotateClassifieds(i+1).filter(l=>l.rare===undefined).forEach(l=>sale.add(l.carId));for(let i=0;i<150;i++)for(const e of ['bend_open','heathcote_legal'])makeOpponents(34,eventById(e)).forEach(o=>field.add(o.id));return JSON.stringify([[...sale],[...field]])})()`));
+for (const [i, list] of seen.entries()) { assert.ok(!list.some(x => cars[x] && cars[x].rare), 'rare cars stay rare'); for (const id of ['magnaawd', 'mitsu380']) assert.ok(list.some(x => x.startsWith(id)), `${id} missing from ${i ? 'the field' : 'the Trading Post'}`); }
 
 console.log('New cars checks passed.');

@@ -33,5 +33,8 @@ const CAR_PROFILES={
   lasertx3:['hatch','#b8302f'],velosterturbo:['hatch','#d9a51f'],gt86:['coupe','#d2582b'],bmw135i:['coupe','#35538a'],stingergt:['sedan','#9d2430'],
   g6eturbo:['sedan','#5d6b7a'],f6typhoon:['sedan','#e07a1f'],fpvf6:['sedan','#2f6fc0'],malooute:['ute','#c4a01f'],cortinatd:['sedan','#c9a13b'],
   s2000:['roadster','#e0c02c'],wrxsti:['sedan','#dfe3e6'],r32gtr:['coupe','#5b6068'],supraturbo:['fastback','#a8231f'],r34gtr:['coupe','#2458c9'],
-  datsun1600:['boxsedan','#e3dccb'],interceptor:['fastback','#6b2f3a'],tr7:['wedge','#c9a227'],mgb:['roadster','#2f5d3f'],roversd1:['fastback','#8a9a5b'],toyota2000gt:['fastback','#eceae4'],mazda929:['coupe','#8a5a2c']
+  datsun1600:['boxsedan','#e3dccb'],interceptor:['fastback','#6b2f3a'],tr7:['wedge','#c9a227'],mgb:['roadster','#2f5d3f'],roversd1:['fastback','#8a9a5b'],toyota2000gt:['fastback','#eceae4'],mazda929:['coupe','#8a5a2c'],
+  magnaawd:['sedan','#3b5a78'],mitsu380:['sedan','#a7adb3'],tmr380:['sedan','#b3202a'],
+  soarermanual:['coupe','#1f5a45'],is200tte:['sedan','#2b4470'],tr7sprint:['wedge','#e4e3da'],ralliartmagna:['sedan','#c02530'],mx5sp:['roadster','#2f49a0'],hsvcoupe4:['coupe','#8b949c'],
+  hsvgtsr:['sedan','#f0d21c'],fpvf6x:['wagon','#3a3f46'],rx4coupe:['coupe','#c65a1e'],toranaa9x:['fastback','#e3b92e'],sti22b:['coupe','#2747b8'],jensenff:['fastback','#4a6350']
 };
