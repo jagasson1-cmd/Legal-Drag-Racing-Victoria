@@ -25,7 +25,7 @@ const g = make();
 { // The report: six parts, a value that counts every fault, the specs a tap away, and an unaware seller's car named.
   const h = make(), id = h.evaluate(`find(l=>{let f=hiddenFault(l);return f&&f.name==='Rough idle'},{issues:[ISSUES[0]]})`), price = h.evaluate('state.listings[0].price');
   h.evaluate(`inspectAd('${id}')`); const s = h.evaluate('sheet');
-  assert.match(s, /Worn out/); assert.doesNotMatch(s, /Worn out[^<]*<small>/); assert.match(s, /Rough idle\. Down a little on power\. <small>/); assert.match(s, /Straight/); assert.match(s, new RegExp(`Worth</dt><dd>\\$${(Math.round((price - 950) / 50) * 50).toLocaleString('en-AU')}<`)); assert.doesNotMatch(s, /<dt>Torque/);
+  assert.match(s, /Worn out/); assert.doesNotMatch(s, /Worn out[^<]*<small>/); assert.match(s, /Rough idle\. Down a little on power\. <small>/); assert.match(s, /Straight/); assert.match(s, new RegExp(`Worth</dt><dd>\\$${(Math.round((price - h.evaluate(`faultsCost(['Worn tyres','Rough idle'],'commodorev6')`)) / 50) * 50).toLocaleString('en-AU')}<`)); assert.doesNotMatch(s, /<dt>Torque/);
   h.evaluate(`showAdTab('specs','${id}')`); assert.match(h.evaluate('sheet'), /<dt>Torque/); assert.doesNotMatch(h.evaluate('sheet'), /undefined|NaN/);
   h.evaluate(`put('r',{carId:'mr2sw20t',rare:9,sly:true,price:13500});adTab='report';inspectAd('r')`); assert.match(h.evaluate('sheet'), /genuine Toyota MR2 Turbo[\s\S]*\$22,000/);
 }
@@ -49,7 +49,7 @@ const g = make();
   assert.equal(h.evaluate('state.listings[0].price'), 20000); assert.doesNotMatch(h.evaluate('adHtml(state.listings[0])'), /openOffer/); assert.match(h.evaluate('adHtml(state.listings[0])'), /Buy \$20,000/);
 }
 { // A fault the report found comes off the offers. Dream finds don't bargain.
-  const h = make(); h.evaluate(`find(l=>{let f=hiddenFault(l);return f&&f.discount===850},{price:20000,carId:'monaro'})`); const blind = json(h, 'offerSteps(state.listings[0])'); h.evaluate('state.listings[0].inspected=true'); assert.deepEqual(json(h, 'offerSteps(state.listings[0])'), blind.map(x => x - 850));
+  const h = make(); h.evaluate(`find(l=>{let f=hiddenFault(l);return f&&f.name==='Tired clutch'},{price:20000,carId:'monaro'})`); const blind = json(h, 'offerSteps(state.listings[0])'); h.evaluate('state.listings[0].inspected=true'); assert.deepEqual(json(h, 'offerSteps(state.listings[0])'), blind.map(x => x - h.evaluate(`faultCost('Tired clutch','monaro')`)));
   h.evaluate(`put('d',{carId:'toranaa9x',rare:9,sly:false})`); assert.doesNotMatch(h.evaluate('adHtml(state.listings[0])'), /openOffer/); assert.equal(h.evaluate(`makeOffer('d',300000)`), null);
 }
 { // Bargaining never makes a same-day resale pay. The wholesaler gives 72% at the very most.
