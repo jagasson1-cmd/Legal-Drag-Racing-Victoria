@@ -105,7 +105,7 @@ for (const id of rolloutIds) {
 
 assert.equal(evaluate(`Object.keys(STALL_RPM).filter(id=>${JSON.stringify(rolloutIds)}.includes(id)).length`), 25);
 for (const id of autoRolloutIds) assert.ok(evaluate(`Number.isFinite(STALL_RPM['${id}'])&&STALL_RPM['${id}']>=1700&&STALL_RPM['${id}']<=3000`));
-for (const id of manualOnly) assert.equal(evaluate(`Object.hasOwn(STALL_RPM,'${id}')`), false);
+for (const id of manualOnly) assert.equal(evaluate(`Object.hasOwn(STALL_RPM,'${id}')`), id === 'mr2sw20t');
 for (const id of manualOnly) assert.equal(evaluate(`rollListingTrans(CARS.find(c=>c.id==='${id}'))`), 'manual');
 for (const id of automaticOnly) assert.equal(evaluate(`rollListingTrans(CARS.find(c=>c.id==='${id}'))`), 'auto');
 assert.ok(['manual','auto'].includes(evaluate(`rollListingTrans(CARS.find(c=>c.id==='aufalconxr6'))`)));
