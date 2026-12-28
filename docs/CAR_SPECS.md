@@ -231,3 +231,24 @@ game price set so players can reach it; real ones sell for about US$800,000 to U
 | Rover SD1 | 17.3 manual, 17.1 automatic | 17 (carpeek.wordpress.com) |
 | Toyota 2000GT | 16.3 | 16.6 (Road and Track) |
 | Mazda 929 | 19.8 manual, 20.4 automatic | 18.9 (fastestlaps.com) |
+
+## The last Australian Mitsubishis
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| Magna VR-X AWD (2004) | Published: 159 kW, 318 Nm, 1,686 kg (Mitsubishi brochure, 2005; carsales gives 1,694 kg) | Confirmed, automatic only, 3.684 diff (same) | 215/60R16 |
+| Mitsubishi 380 | Published: 175 kW, 343 Nm (goauto), 1,625 kg manual (brochure; the automatic is 1,665) | Confirmed, both gearboxes and diffs (Mitsubishi Series III brochure, 2008) | 215/60R16 |
+| TMR 380 (2008) | Published: 230 kW, 442 Nm (carsales; a 2025 listing says 422). Weight is an estimate: carsales lists only a 1,607 kg tare, below the ordinary VRX | As the 380 automatic, the gearbox it kept | 225/45R19 (tradeuniquecars.com.au; carsales gives 225/40) |
+
+Still estimates for all three: drag, redline, grip, power band, tuning value, reliability, converter stall speed and price. The
+TMR price follows a 2025 asking price of $49,000 (carsales). It is marked `guest`: one of 20 built, so it is only met as
+a special car.
+
+| Car | Game | Road test |
+|---|---|---|
+| Magna VR-X AWD | 15.6 | 15.8 simulated (automobile-catalog.com) |
+| Mitsubishi 380 | 15.6 manual, 15.8 automatic | 15.5 to 15.6 automatic, Mitsubishi's own testing (goauto) |
+| TMR 380 | 14.8 | 15.7 (tradeuniquecars.com.au), 15.4 (Wheels, quoted on a forum); 14.0 was predicted for the show car |
+
+The real TMR had its low-down power cut to calm the front wheels. The game has no setting for that, so a 1,700 rpm converter
+stands in for a little of it and the game's car is still quicker than the tests.

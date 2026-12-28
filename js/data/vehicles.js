@@ -86,8 +86,12 @@ const GEARING={
   mgb:{manual:[3.64,2.214,1.374,1,3.909]},
   roversd1:{manual:[3.321,2.087,1.396,1,.833,3.08],auto:[2.39,1.45,1,3.08]},
   toyota2000gt:{manual:[3.143,1.636,1.179,1,.844,4.375]},
-  mazda929:{manual:[3.683,2.263,1.397,1,3.9],auto:[2.458,1.458,1,3.9]}
+  mazda929:{manual:[3.683,2.263,1.397,1,3.9],auto:[2.458,1.458,1,3.9]},
+  magnaawd:{auto:[3.789,2.057,1.421,1,.731,3.684]},
+  mitsu380:{manual:[3.333,2.105,1.407,1.031,.804,4.111],auto:[3.789,2.162,1.421,1,.686,3.325]},
+  tmr380:{auto:[3.789,2.162,1.421,1,.686,3.325]}
 };
+// guest: only ever met as a special car (js/systems/special-cars.js), so never for sale and never in the ordinary field.
 const CARS=[
   {
     "id": "corolla",
@@ -848,7 +852,10 @@ const CARS=[
   {"id":"mgb","name":"MGB Roadster","cat":"European / Luxury","type":"Sunday Roadster","price":22000,"weight":920,"power":95,"torque":149,"drive":"RWD","aero":0.46,"manual":true,"auto":false,"gears":4,"red":6000,"peak":5400,"band":[2400,5700],"asp":"NA","baseGrip":0.76,"upgradeMult":1.1,"reliability":78,"engine":"B-Series 1800","disp":1.8},
   {"id":"roversd1","name":"Rover 3500 SD1","cat":"European / Luxury","type":"V8 Executive Hatch","price":16000,"weight":1372,"power":153,"torque":269,"drive":"RWD","aero":0.39,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[2200,5600],"asp":"NA","baseGrip":0.8,"upgradeMult":1.25,"reliability":76,"engine":"Rover V8","disp":3.5},
   {"id":"toyota2000gt","name":"Toyota 2000GT","cat":"Japanese Performance","type":"Sixties Halo Coupe","price":280000,"weight":1120,"power":148,"torque":175,"drive":"RWD","aero":0.37,"manual":true,"auto":false,"gears":5,"red":7000,"peak":6600,"band":[4000,6900],"asp":"NA","baseGrip":0.81,"upgradeMult":1.6,"reliability":82,"engine":"3M twin-cam six","disp":2.0},
-  {"id":"mazda929","name":"Mazda 929","cat":"Small / Lightweight","type":"Seventies Coupe","price":18000,"weight":1055,"power":79,"torque":132,"drive":"RWD","aero":0.44,"manual":true,"auto":true,"gears":4,"red":6000,"peak":5000,"band":[2200,5600],"asp":"NA","baseGrip":0.76,"upgradeMult":1.05,"reliability":84,"engine":"VC 1800","disp":1.8}
+  {"id":"mazda929","name":"Mazda 929","cat":"Small / Lightweight","type":"Seventies Coupe","price":18000,"weight":1055,"power":79,"torque":132,"drive":"RWD","aero":0.44,"manual":true,"auto":true,"gears":4,"red":6000,"peak":5000,"band":[2200,5600],"asp":"NA","baseGrip":0.76,"upgradeMult":1.05,"reliability":84,"engine":"VC 1800","disp":1.8},
+  {"id":"magnaawd","name":"Mitsubishi Magna VR-X AWD","cat":"Australian Cars","type":"All-Paw Family Sedan","price":8900,"weight":1686,"power":213,"torque":318,"drive":"AWD","aero":0.32,"manual":false,"auto":true,"gears":5,"red":6000,"peak":5500,"band":[3000,5800],"asp":"NA","baseGrip":0.91,"upgradeMult":0.95,"reliability":79,"engine":"6G74 3.5 V6","disp":3.5},
+  {"id":"mitsu380","name":"Mitsubishi 380","cat":"Australian Cars","type":"Last of the Line","price":8500,"weight":1625,"power":235,"torque":343,"drive":"FWD","aero":0.32,"manual":true,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3000,5700],"asp":"NA","baseGrip":0.81,"upgradeMult":0.95,"reliability":84,"engine":"6G75 3.8 V6","disp":3.8},
+  {"id":"tmr380","name":"Mitsubishi TMR 380","cat":"Australian Cars","type":"One of Twenty","price":49000,"weight":1690,"power":308,"torque":442,"drive":"FWD","aero":0.33,"manual":false,"auto":true,"gears":5,"red":6000,"peak":5250,"band":[3200,5700],"asp":"supercharged","baseGrip":0.81,"upgradeMult":1.3,"reliability":80,"engine":"6G75 3.8 V6","disp":3.8,"guest":true}
 ];
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
@@ -934,7 +941,10 @@ tr7:{"tyreDia":23.2,"shiftBuffer":300},
 mgb:{"tyreDia":23.6,"shiftBuffer":300},
 roversd1:{"tyreDia":24.2,"shiftBuffer":300},
 toyota2000gt:{"tyreDia":25.7,"shiftBuffer":300},
-mazda929:{"tyreDia":24.0,"shiftBuffer":300}
+mazda929:{"tyreDia":24.0,"shiftBuffer":300},
+magnaawd:{"tyreDia":26.2,"shiftBuffer":300},
+mitsu380:{"tyreDia":26.2,"shiftBuffer":300},
+tmr380:{"tyreDia":26.5,"shiftBuffer":300}
 };
 const STALL_RPM={
   "corolla":1900,
@@ -1004,7 +1014,10 @@ const STALL_RPM={
   "supraturbo":2400,
   "interceptor":1800,
   "roversd1":1900,
-  "mazda929":2000
+  "mazda929":2000,
+  "magnaawd":2100,
+  "mitsu380":2100,
+  "tmr380":1700
 };
 for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
 CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
@@ -1022,6 +1035,7 @@ const CAR_TURNOUT={
   g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6,
   s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3,
   datsun1600:.6,interceptor:.3,tr7:.4,mgb:.5,roversd1:.4,toyota2000gt:.05,mazda929:.4,
+  magnaawd:.7,mitsu380:1.2,
   m5:.5,audirs4b7:.5,vlturbo:.4,toranaslr5000:.1,chargere49:.08,xyfalcongt:.1
 };
 const ISSUES=[

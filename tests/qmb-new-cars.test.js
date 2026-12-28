@@ -28,7 +28,10 @@ const cars = {
   mgb: { price: 22000, manual: 4, et: [17.4, 18.7] },
   roversd1: { price: 16000, manual: 5, auto: 3, et: [16.8, 17.8] },
   toyota2000gt: { price: 280000, manual: 5, et: [15.9, 16.8], collector: true },
-  mazda929: { price: 18000, manual: 4, auto: 3, et: [18.9, 20.8] }
+  mazda929: { price: 18000, manual: 4, auto: 3, et: [18.9, 20.8] },
+  magnaawd: { price: 8900, auto: 5, et: [15.3, 16.3] },
+  mitsu380: { price: 8500, manual: 5, auto: 5, et: [15.2, 16.1] },
+  tmr380: { price: 49000, auto: 5, et: [14.4, 15.4], collector: true, guest: true }
 };
 
 for (const [id, want] of Object.entries(cars)) {
@@ -36,7 +39,8 @@ for (const [id, want] of Object.entries(cars)) {
   assert.equal(want.price < 34000, !want.collector, `${id} is an opponent unless it is a collector car`);
   assert.equal(ev(`Object.hasOwn(CAR_PROFILES,'${id}')`), true, `${id} has a body shape and colour`);
   assert.ok(ev(`REPRESENTATIVE_MODEL_YEARS['${id}']`) > 1960, `${id} has a model year`);
-  assert.ok(ev(`CAR_TURNOUT['${id}']`) > 0, `${id} turns up at events`);
+  assert.equal(!!ev(`carById('${id}').guest`), !!want.guest);
+  if (!want.guest) assert.ok(ev(`CAR_TURNOUT['${id}']`) > 0, `${id} turns up at events`);
   for (const [box, mode] of [['manual', 'Manual'], ['auto', 'D']]) {
     assert.equal(ev(`carById('${id}').${box}`), !!want[box]);
     if (!want[box]) continue;
@@ -50,5 +54,9 @@ for (const [id, want] of Object.entries(cars)) {
 for (const id of ['gt86', 'supraturbo', 'toyota2000gt']) assert.equal(ev(`TOYOTA_LEXUS_IDS.includes('${id}')`), true, `${id} has the locked Toyota computer`);
 // Every car can turn up for sale, the dearest included.
 assert.deepEqual(JSON.parse(ev(`JSON.stringify(CARS.filter(c=>!CLASSIFIED_MIX.some(b=>c.price>=b.min&&c.price<b.max)).map(c=>c.id))`)), []);
+
+// A guest car is never for sale and never in an ordinary field, even where dear cars race. Its neighbours are both.
+const seen = JSON.parse(ev(`(()=>{state=freshState();let sale=new Set(),field=new Set();for(let i=0;i<400;i++)rotateClassifieds(i+1).forEach(l=>sale.add(l.carId||l.id));for(let i=0;i<150;i++)for(const e of ['bend_open','heathcote_legal'])makeOpponents(34,eventById(e)).forEach(o=>field.add(o.id));return JSON.stringify([[...sale],[...field]])})()`));
+for (const [i, list] of seen.entries()) { assert.ok(!list.some(x => x.startsWith('tmr380')), 'the TMR stays a guest'); for (const id of ['magnaawd', 'mitsu380']) assert.ok(list.some(x => x.startsWith(id)), `${id} missing from ${i ? 'the field' : 'the Trading Post'}`); }
 
 console.log('New cars checks passed.');
