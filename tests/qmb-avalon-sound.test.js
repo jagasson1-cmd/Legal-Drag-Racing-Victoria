@@ -23,9 +23,12 @@ const running = box => box.audio.made.sources.filter(s => s.kind === 'oscillator
   assert.ok(box.evaluate('engineAudio.other.pan').outputs.includes(box.evaluate("QmbAudio.bus('engine')")));
   const level = () => box.evaluate('engineAudio.other.out.gain.target'), pan = () => box.evaluate('engineAudio.other.pan.pan.target'), settle = until => { go(box, until); box.ctx().currentTime += 1; go(box, 'yyRun.n2=(yyRun.n2||0)+1,yyRun.n2%4===0'); };
   settle('yyRun.distance>60'); const close = level(); assert.ok(close > .02 && close < box.evaluate('engineAudio.master.gain.target') * .7, `quieter than the player's: ${close}`);
+  // Wind joins the two engines, on the same bus.
+  assert.ok(box.evaluate('engineAudio.wind.out').outputs.includes(box.evaluate("QmbAudio.bus('engine')"))); const calm = box.evaluate('engineAudio.wind.out.gain.target');
   // It fades as the gap grows, and comes from the side the car is on.
   settle('yyRun.distance>250'); assert.ok(box.evaluate('yyRun.rival.distance>yyRun.distance') && pan() > 0, 'ahead, on the right'); settle('yyRun.distance>1200'); assert.ok(pan() < -.7, 'behind, on the left'); assert.ok(level() < close * .5);
-  go(box, "yyRun.phase==='shutdown'"); go(box, 'yyRun.shutdownElapsed>1'); assert.equal(running(box), 4); go(box, 'false'); assert.equal(box.evaluate('yyRun'), null); assert.equal(running(box), 0, 'both stop with the run');
+  assert.ok(box.evaluate('engineAudio.wind.out.gain.target') > calm * 3); box.evaluate('globalThis.gusts=0;(w=>{let was=w.stop;w.stop=()=>{gusts++;was()}})(engineAudio.wind)');
+  go(box, "yyRun.phase==='shutdown'"); go(box, 'yyRun.shutdownElapsed>1'); assert.equal(running(box), 4); go(box, 'false'); assert.equal(box.evaluate('yyRun'), null); assert.equal(running(box), 0, 'both stop with the run'); assert.equal(box.evaluate('gusts'), 1, 'and so does the wind');
   // Leaving part way, backing out before launch, and muting: never an engine left behind.
   await start(box); go(box, 'yyRun.distance>100'); assert.equal(running(box), 4); box.evaluate("show('garage')"); assert.equal(running(box), 0);
   box.evaluate("show('avalon');avPrepare()"); await tick(); await tick(); box.evaluate('yyQuit()'); assert.equal(running(box), 0);

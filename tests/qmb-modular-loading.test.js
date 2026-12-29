@@ -141,7 +141,7 @@ vm.runInContext(avalonSource, avalonOnly.context, { filename: 'js/systems/avalon
 assert.equal(avalonOnly.evaluate('Math.calls'), 0, 'avalon.js draws no random numbers when it loads');
 assert.equal(avalonOnly.evaluate('AVALON.enabled&&!AVALON.trial'), true, 'on, and never as a test drive by itself');
 const avalonScene = src.scripts.find(s => s.name === 'js/systems/avalon-scene.js').source;
-assert.deepEqual([...avalonScene.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AV_RUNWAY', 'avScene', 'avRoadArt', 'avHero', 'avCamera', 'avMoveView'], 'avalon-scene.js declares exactly these globals');
+assert.deepEqual([...avalonScene.matchAll(/^(?:const|let|var|function|class) (\w+)/gm)].map(m => m[1]), ['AV_RUNWAY', 'avScene', 'avRoadArt', 'avHero', 'avCamera', 'avDrawTar', 'avMoveView'], 'avalon-scene.js declares exactly these globals');
 
 // ---------- Karts: two files, nothing happens at load, never a test drive by itself ----------
 const kartRace = src.scripts.find(s => s.name === 'js/systems/kart-race.js').source, kartGame = src.scripts.find(s => s.name === 'js/systems/karts.js').source;

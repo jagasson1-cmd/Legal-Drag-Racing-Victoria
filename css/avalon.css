@@ -5,9 +5,9 @@
 .avGrass{position:absolute;inset:56% 0 34%;background:linear-gradient(180deg,#20281f,#2b3324)}
 .avFuel{position:absolute;left:0;bottom:33%;width:170px;height:52px;transform:translateX(-400px)}
 .avTar{position:absolute;inset:66% 0 0;overflow:hidden;border-top:3px solid #ddd8c4;background:linear-gradient(180deg,#25282e,#32353c)}
-.avTar i{position:absolute;display:block}
-.avLights{inset:0 0 auto;height:9px;background:radial-gradient(circle at 6px 4px,#fffbe6 0 2.2px,rgba(255,226,150,.65) 3px,transparent 7px) 0 0/90px 100% repeat-x}
-.avDash{inset:46% 0 auto;height:3px;background:linear-gradient(90deg,#d8d4c4 60%,transparent 60%) 0 0/110px 100% repeat-x}
+.avTar i{position:absolute;display:block}.avTarLive{position:absolute;inset:0;display:block;width:100%;height:100%}
+.avLights{inset:0 0 auto;height:9px;background:radial-gradient(ellipse calc(7px + var(--blur,0px)) 7px at 50% 4px,#fffbe6 0 31%,rgba(255,226,150,.65) 43%,transparent) 0 0/90px 100% repeat-x}
+.avDash{inset:46% 0 auto;height:3px;background:linear-gradient(90deg,transparent,#d8d4c4 var(--blur,0px) 60%,transparent calc(60% + var(--blur,0px))) 0 0/110px 100% repeat-x}
 .avKeys{left:-12%;top:14%;bottom:8%;width:74%;background:repeating-linear-gradient(180deg,#e9e6da 0 9%,transparent 9% 18.2%)}
 .avAim{top:20%;bottom:14%;background:linear-gradient(180deg,#e9e6da 26%,transparent 26% 74%,#e9e6da 74%)}
 .avLine{top:0;bottom:0;background:repeating-linear-gradient(180deg,#f4f1e6 0 12.5%,#15171b 12.5% 25%)}
