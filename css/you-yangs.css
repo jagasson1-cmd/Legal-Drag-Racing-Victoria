@@ -28,6 +28,7 @@
     .yyRunHead{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}.yyRunHead b{display:block;font-size:18px}.yyRunHead div span{font-size:13.5px;color:var(--muted)}.telemetryStage [hidden]{display:none}
     .yyFar{position:absolute;left:0;bottom:34%;width:200%;height:42%}.yyFar svg{display:block;width:100%;height:100%}
     .yyRoad{position:absolute;inset:66% 0 0;background:repeating-linear-gradient(90deg,#cfc9b0 0 60px,transparent 60px 180px) 0 78%/180px 3px repeat-x,linear-gradient(180deg,#23241f 0 16%,#d8d2b8 16% 19%,#2c2f36 19%)}
+    .yyRoadLive{position:absolute;inset:0;display:block;width:100%;height:100%}
     .yyView .carArt{position:absolute;left:50%;bottom:9%;width:min(66%,320px);transform:translateX(-50%)}
     .yyGoal{display:grid;grid-template-columns:1fr auto;gap:5px 10px;font-size:13px;font-variant-numeric:tabular-nums}.yyGoal div{grid-column:1/-1;height:8px;border-radius:999px;background:#232a33;overflow:hidden}.yyGoal i{display:block;width:0;height:100%;background:var(--accent)}.yyGoal span:last-child{color:#ffd68c}
     .telemetryTop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center}
