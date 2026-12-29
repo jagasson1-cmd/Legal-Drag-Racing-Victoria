@@ -36,11 +36,16 @@ assert.equal(box.yyWindLevel(0).gain, 0); assert.ok(box.yyWindLevel(100).gain < 
   const tick = () => new Promise(r => setImmediate(r)), { audioSandbox } = require('./helpers/fake-audio'), b = audioSandbox({ seed: 5 });
   b.evaluate('refreshListings();loadGame(false)'); b.fire('pointerdown'); await tick();
   b.evaluate(`(()=>{let c=makeOwned(carById('m3'),'manual','Manual');c.uid='m3_1';state.owned=[c];state.car=c;state.activeCarId=c.uid;Object.assign(youYangsState(),{invited:true,entered:true,entryCarId:'m3_1',attempts:yyFreshAttempts()})})()`);
-  const winds = () => b.audio.made.sources.filter(x => x.kind === 'buffer' && x.loop && x.stopAt === null && x.outputs.some(f => f === b.evaluate('engineAudio&&engineAudio.other&&engineAudio.other.filter'))).length;
+  const winds = () => b.audio.made.sources.filter(x => x.kind === 'buffer' && x.loop && x.stopAt === null && x.outputs.some(f => f === b.evaluate('engineAudio&&engineAudio.wind&&engineAudio.wind.filter'))).length;
   const start = async () => { b.clock.t += 1000; b.evaluate("yyPrepare('highSpeed')"); await tick(); await tick(); b.evaluate('globalThis.T=performance.now();handleYouYangsInput()'); };
   const go = until => b.evaluate(`(()=>{let n=0;while(yyRun&&!(${until})&&n++<20000){T+=1000/60;yyTick(T);if(yyRun&&yyRun.phase==='timed'&&yyRun.rpm>=shiftTarget(yyRun.car)&&!(yyRun.shiftPause>0))yyShift(yyRun)}})()`);
-  await start(); go('yyRun.speed>90'); assert.equal(winds(), 1); const slow = b.evaluate('engineAudio.other.out.gain.target'); assert.ok(b.evaluate('engineAudio.other.out').outputs.includes(b.evaluate("QmbAudio.bus('engine')")), 'the Sound panel governs it');
-  go('yyRun.speed>200'); assert.equal(winds(), 1); assert.ok(b.evaluate('engineAudio.other.out.gain.target') > slow * 3);
-  b.evaluate('globalThis.last=engineAudio.other;globalThis.ended=0;(s=>last.stop=()=>{ended++;s()})(last.stop)'); go('false'); assert.equal(b.evaluate('yyRun'), null); assert.equal(b.evaluate('ended'), 1, 'it stops with the run');
+  await start(); go('yyRun.speed>90'); assert.equal(winds(), 1); const slow = b.evaluate('engineAudio.wind.out.gain.target'); assert.ok(b.evaluate('engineAudio.wind.out').outputs.includes(b.evaluate("QmbAudio.bus('engine')")), 'the Sound panel governs it');
+  go('yyRun.speed>200'); assert.equal(winds(), 1); assert.ok(b.evaluate('engineAudio.wind.out.gain.target') > slow * 3);
+  b.evaluate('globalThis.last=engineAudio.wind;globalThis.ended=0;(s=>last.stop=()=>{ended++;s()})(last.stop)'); go('false'); assert.equal(b.evaluate('yyRun'), null); assert.equal(b.evaluate('ended'), 1, 'it stops with the run');
   console.log('You Yangs road: checks passed');
 })().catch(e => { console.error(e); process.exit(1); });
+
+// Avalon's tarmac uses the same scale and blur, with only runway things on it.
+{ const av = vm.createContext({}); vm.runInContext(['avalon-scene.js', 'yangs-scene.js'].map(f => fs.readFileSync(path.join(__dirname, '../js/systems', f), 'utf8')).join('\n') + '\nthis.tar=avDrawTar', av);
+  const joints = (road, blur) => { const out = [], ctx = { clearRect() {}, fillRect(x, y, w, h) { for (const n of [x, y, w, h]) assert.ok(Number.isFinite(n)); assert.ok(this.globalAlpha > 0 && this.globalAlpha <= 1); if (this.fillStyle === '#15171b') out.push([x + w / 2, w]); } }; av.tar(ctx, 390, 160, { road, x: m => 195 + (m - road) * 48, s: 48, blur }); return out; };
+  const a = joints(300, 0), b = joints(301, 0); assert.ok(Math.abs(a[0][0] - b[0][0] - 48) < 1e-6, 'a metre is a metre'); assert.ok(Math.abs(joints(300, 60)[0][1] - a[0][1] - 60) < 1e-6, 'blur widens it'); joints(1609, 90); joints(0, 0); }

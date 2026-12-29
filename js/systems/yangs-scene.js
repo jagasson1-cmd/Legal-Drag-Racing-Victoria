@@ -43,10 +43,10 @@ function yyMoveView(metres){let r=yyRun,el=id=>document.getElementById(id),view=
   if(road&&road.getContext&&W&&H){let dpr=Math.min(2,window.devicePixelRatio||1),w=Math.round(W*dpr),h=Math.round(H*dpr);if(road.width!==w||road.height!==h){road.width=w;road.height=h}let ctx=road.getContext('2d'),shake=still?0:Math.min(1,r.speed/300)**2*(Math.sin(time*61)+Math.sin(time*89+2))*.45;
     ctx.setTransform(dpr,0,0,dpr,0,shake*dpr);yyDrawRoad(ctx,W,H,{car:Math.min(W*.66,320),metres:still?0:metres,speed:still?0:r.speed,lean,finish:({standingKilometre:1000,highSpeed:3000})[r.challenge]})}
   if(still)return;if(far&&far.style)far.style.transform=`translateX(${-(metres*.12%360)/7.2}%)`;let car=view&&view.querySelector&&view.querySelector('.carArt');if(car&&car.style)car.style.transform=`translateX(calc(-50% + ${lean.toFixed(1)}px))`;carMove(view,m,{speed:r.speed,g:r.accelG,time,rough:.8})}
-// Wind and tyre noise on the run: next to nothing around town, then it takes over from the engine as speed builds. It stops with the engine.
+// Wind and tyre noise on the run, here and at Avalon: next to nothing around town, then it takes over from the engine as speed builds. It stops with the engine.
 function yyWindLevel(speed){let v=Math.max(0,Math.min(1.25,speed/280));return {gain:.11*v*v,tone:260+1500*v}}
-function yyWind(r){let e=engineAudio;if(!e||e.car!==r.car)return;let {gain,tone}=yyWindLevel(r.speed),ctx=e.ctx,now=ctx.currentTime,w=e.other;
+function yyWind(r){let e=engineAudio;if(!e||e.car!==r.car)return;let {gain,tone}=yyWindLevel(r.speed),ctx=e.ctx,now=ctx.currentTime,w=e.wind;if(r.rival)gain*=.7;/* so the other car can still be heard */
   if(!w){let len=Math.floor(ctx.sampleRate*2),buffer=ctx.createBuffer(1,len,ctx.sampleRate),d=buffer.getChannelData(0),x=1;for(let i=0;i<len;i++){x=x*16807%2147483647;d[i]=x/1073741823.5-1}
     let src=ctx.createBufferSource(),filter=ctx.createBiquadFilter(),out=ctx.createGain();src.buffer=buffer;src.loop=true;filter.type='lowpass';filter.frequency.value=tone;out.gain.value=0;src.connect(filter);filter.connect(out);out.connect(gameAudio.bus('engine')||ctx.destination);src.start();
-    w=e.other={out,filter,stop(){let t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,.05);try{src.stop(t+.25)}catch{}}}}
+    w=e.wind={out,filter,stop(){let t=ctx.currentTime;out.gain.cancelScheduledValues(t);out.gain.setTargetAtTime(0,t,.05);try{src.stop(t+.25)}catch{}}}}
   w.out.gain.setTargetAtTime(gain,now,.12);w.filter.frequency.setTargetAtTime(tone,now,.12)}
