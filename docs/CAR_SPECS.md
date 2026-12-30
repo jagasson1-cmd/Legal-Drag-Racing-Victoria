@@ -321,3 +321,32 @@ Typical runs by a computer driver, manual gearboxes except the M5. Full build is
 | RS4 | 11.8 | 11.6 | 9.4 | 27.6 s | 311 km/h |
 | GT-P | 13.2 | 12.3 | 9.3 | 24.8 s | 359 km/h |
 | Barra Cortina | 12.1 | 11.9 | 9.2 | 26.1 s | 287 km/h |
+
+## Carby cars
+
+Sixteen cars were built with carburettors (`CARBY_CARS` in `js/data/vehicles.js`) and have their own intake, exhaust and ignition parts.
+
+| Car | What was found |
+|---|---|
+| Torana SL/R 5000, A9X | Rochester Quadrajet on the 308 (classiccarbs.com.au) |
+| Falcon XY GT | Autolite 4300 four-barrel (supercars.net) |
+| Charger E49 | Three Weber 45 DCOE (uniquecarsandparts.com) |
+| Rover SD1 | Twin Zenith-Strombergs in Australia, 1979 and 1981; fuel injected cars followed (roversd1australia.com). The game's 153 hp is the carburettor car |
+| MGB | A Weber 45 DCOE conversion is sold for it (mossmotors.com) |
+| Sniper EFI | Two-barrel (350 hp) and four-barrel (650 hp) versions, about $3,200 to $3,700 as a kit in Australia (enginemaster.com.au, trademe.co.nz) |
+| Throttle bodies | Made to bolt on in place of a Weber DCOE (jenvey.co.uk) |
+
+The other cars' original carburettors, and which aftermarket part suits which car, are general knowledge and not looked up one by one.
+
+Gains and part prices are balance, not data: a full build makes about what it did with EFI parts, except the E49 and 2000GT, which already have triple
+carburettors and make about 3% less. The conversion adds no power because back-to-back dyno tests found almost none (enginelabs.com).
+
+Best quarter mile with every intake, exhaust and ignition part and an average dyno tune, stock tyres:
+
+| Car | Stock | With EFI parts (before) | With carby parts |
+|---|---|---|---|
+| Beetle 1600 | 20.33 | 19.03 | 19.02 |
+| Cortina TD | 16.41 | 15.37 | 15.36 |
+| Torana SL/R 5000 | 14.74 | 13.80 | 13.79 |
+| Charger E49 | 13.81 | 12.93 | 13.01 |
+| 2000GT | 16.22 | 15.21 | 15.28 |

@@ -63,7 +63,7 @@ const lines = new Set(["too_easy", "faster_car", "good_race", "next_time", "my_c
 // Just what is needed to rebuild the car. The game checks every value again before using it.
 const carFields = [
   "id", "trans", "upgradeStages", "issueNames", "basePower", "baseWeight", "baseGrip", "basePeak",
-  "baseReliability", "tuneFresh", "tuneSignature", "tuneVariance", "dynoQuality",
+  "baseReliability", "tuneFresh", "tuneSignature", "tuneVariance", "dynoQuality", "efi",
 ];
 function carSnapshot(value: unknown) {
   const car = value as Record<string, unknown> | null;
