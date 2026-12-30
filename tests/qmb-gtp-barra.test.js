@@ -64,7 +64,7 @@ for (const [how, trans, cost, days] of [['diy', 'manual', 18000, 10], ['shop', '
   assert.equal(g.evaluate('findOwnedCar(uid).id'), 'cortinatd', 'not a day early');
   wait(g, 1); g.evaluate('state=migrateGameState(JSON.parse(JSON.stringify(state)));globalThis.car=findOwnedCar(uid)');
   assert.deepEqual(json(g, `[car.id,car.uid,car.name,car.trans,car.wins,car.bestET,car.gears,car.asp,carListingBlocked(car),state.workshopJob||null,car.mechanic||null]`),
-    ['cortinabarra', g.evaluate('uid'), 'Ford Cortina TD Barra', trans, 7, 14.2, 6, 'turbo', false, null, null]);
+    ['cortinabarra', g.evaluate('uid'), 'TD Cortina', trans, 7, 14.2, 6, 'turbo', false, null, null]);
   assert.deepEqual(json(g, 'car.upgradeStages'), { intake: 0, exhaust: 0, ecu: 0, tyres: 4, diff: 1, transmission: 2, weight: 1 });
   assert.deepEqual(json(g, '[car.issueNames,car.installed,car.mods]'), [['Worn tyres'], ['tyres:4'], ['Drag Radials', 'Barra swap']]);
   assert.equal(Math.round(g.evaluate('car.power')), 416); assert.equal(g.evaluate('car.weight'), 1225);
@@ -108,5 +108,16 @@ for (const [how, trans, cost, days] of [['diy', 'manual', 18000, 10], ['shop', '
   const g = make(), best = json(g, `Object.fromEntries([['cortinabarra','manual'],['fpvgtp','manual'],['m5','auto'],['audirs4b7','manual']].map(([id,t])=>[id,typical(fit(put(id,t),${FULL}))]))`);
   assert.equal(Object.keys(best).sort((a, b) => best[a] - best[b])[0], 'cortinabarra', JSON.stringify(best));
   assert.ok(best.cortinabarra > 8.9);
+}
+// ---------- Other players are left to wonder ----------
+{
+  const g = make(); assert.equal(g.evaluate(`carById('cortinabarra').name`), 'TD Cortina');
+  // A car swapped, or a pass made, under the old name goes by the new one. Everything else about the car stays.
+  g.evaluate(`(c=>{state.owned=[c];state.car=c;state.activeCarId=c.uid})(put('cortinabarra','manual'));state.car.name='Ford Cortina TD Barra';state.car.type='Barra-Swapped Six';state.car.bestET=9.8;state=JSON.parse(JSON.stringify(state));normaliseGarageState()`);
+  assert.deepEqual(json(g, '[state.car.name,state.car.type,state.car.bestET,state.car.id,state.owned[0].name]'), ['TD Cortina', 'Big Six Small Car', 9.8, 'cortinabarra', 'TD Cortina']);
+  assert.equal(g.evaluate(`builtCarName('Ford Cortina TD Barra')`), 'TD Cortina'); assert.equal(g.evaluate(`builtCarName('Ford Cortina TD 4.1')`), 'Ford Cortina TD 4.1');
+  // What a rival sees on race night and in the Car Club.
+  assert.doesNotMatch(g.evaluate(`(()=>{let o=grudgeCar(JSON.parse(JSON.stringify(state.car)));Object.assign(o,{driver:'Someone',label:'grudge race',visible:visibleClues(o)});return opponentBrief(o)+svLaneMeta(o)+o.visible})()`), /barra|swap/i);
+  assert.doesNotMatch(g.evaluate(`(()=>{clubTake({ladder:[{id:'a',driver:'Someone',best_et:9.8,best_car:'Ford Cortina TD Barra',car_id:'cortinabarra',garage:[]}]});return clubLadderHtml()+clubCarName(clubRows[0])})()`), /barra/i);
 }
 console.log('GT-P and Barra Cortina checks passed.');

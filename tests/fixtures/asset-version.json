@@ -1,5 +1,5 @@
 {
- "version": "2026.12.31-59",
+ "version": "2026.12.31-60",
  "files": {
   "css/base.css": "9021885963e07b708f479da06bd0868f56e5a734d69ff9a53bdbe52628ca51b4",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
@@ -10,7 +10,7 @@
   "css/shed.css": "dbd6bc4ff130d771350a98022e696d504d9adc604d29c29f253c82ca2158d7e8",
   "css/avalon.css": "13193e99508cbd98e385fc8cd3a9abb387c4a136be6920ae3647d27f4d394552",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
-  "js/data/vehicles.js": "285dccbf5dfdaec59fe95319c42bf027d2b5cd78049dc1f04684cb2c451fafae",
+  "js/data/vehicles.js": "0c3f27f71c5544c05bfa3590d011dd606e1b3b78395d06af62e84b32eaa01160",
   "js/data/events.js": "afb69e5cf21256d930aaefafc2ada270a6f77b4bc512dc58e3735b84693878a6",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "7f3c679bd97a9a15ed015172e0894b6bd4f63f4fed2ed2d56dbbfbfba367c30e",
@@ -26,10 +26,10 @@
   "js/systems/yangs-scene.js": "2344c7fa7e908ddddc5b44bae24edfd0da356a9562fca57e10743412e26c0aff",
   "js/systems/kart-race.js": "3c03117bc2af755172b8de297314842f996904de547c860c74091461550e62b8",
   "js/systems/karts.js": "96ccda74eadd0c6eccd621b4116242d0eb932c8f2668fd7360904f80c6302c54",
-  "js/systems/paddock.js": "10ef9d6d56104552bbf181b05754f03c19e35345d2511705b6b83aabbde86644",
+  "js/systems/paddock.js": "7c267496a5081d1879cf38a1cbf26338b76efb0aa437018d7c229009d5ead615",
   "js/systems/grudges.js": "23478fdab9b0e39d02f516a678dd97c93604c96fb85c6fdf019e6a365e367e2a",
   "js/systems/stories.js": "280a47b70364b1b4092f9c49a10d04f5b9b635b7715d57461555d7915fb09f8b",
-  "js/systems/car-club.js": "d071e8ed8f9ab92c9664365d213832ccc7e35bb6b160412472cd8c3e5d6869c9",
+  "js/systems/car-club.js": "174a3539a1938ece315dae6efdbc3fdc64f7284aa7766f6e1bede4f36fc94d47",
   "js/systems/name-filter.js": "5945d7136b2e9abbd96c3be824fd150df32c18faf0f12ab1983516b68fe514d3",
   "js/systems/nickname.js": "0a903683bdc52a7266d25cdf85e347e0aa311e9404bc11abd4b992257605e7c7",
   "js/systems/one-copy.js": "2d53e7ba740877199877d84b3d88e91242cf5a9c5178796df327b9073586123d",
