@@ -78,7 +78,21 @@ for (const [how, trans, cost, days] of [['diy', 'manual', 18000, 10], ['shop', '
   assert.match(g.evaluate('swapHtml(car)'), /nothing else to drive/); assert.doesNotMatch(g.evaluate('swapHtml(car)'), /Goes with the old engine/);
   assert.match(g.evaluate(`fit(car,{ecu:1});put('m5','auto');swapHtml(car)`), /Goes with the old engine<\/dt><dd>ECU/); assert.doesNotMatch(g.evaluate('swapHtml(car)'), /nothing else to drive/);
   g.evaluate(`state.workshopJob={vehicleId:'x',upgradeName:'x',completeDay:99}`); assert.equal(can('diy'), 'Workshop busy'); assert.equal(can('shop'), '$15,000 short');
-  assert.equal(g.evaluate(`swapRow(put('m5','auto'))`), '');
+}
+// ---------- Never on the parts list: the tuner calls you over ----------
+{
+  const g = make('cortinatd', 'manual', 500), shop = () => g.evaluate('upgrades()'), open = () => g.evaluate('shown.pop()||""');
+  g.evaluate(`globalThis.shown=[];openSheet=h=>shown.push(h);panelOpen=()=>false`);
+  assert.doesNotMatch(shop(), /Barra/);
+  assert.equal(g.evaluate('swapMeet()'), true, 'even without the money'); assert.match(open(), /Come have a look at this/);
+  assert.doesNotMatch(shop(), /Barra/, 'no spoilers before you follow him'); assert.match(shop(), /wants to show you something/);
+  g.evaluate('swapLook(car.uid)'); assert.match(open(), /He looks at you.*Then the Cortina.*Then the Barra.*Hey\.\.\. hey/);
+  assert.match(shop(), /still in the corner/); assert.doesNotMatch(shop(), /18,000/);
+  g.evaluate('state=migrateGameState(JSON.parse(JSON.stringify(state)))');
+  assert.equal(g.evaluate('swapMeet()'), false, 'once for each car, and it is saved'); assert.match(shop(), /still in the corner/);
+  g.evaluate(`state.car=put('cortinatd','auto');state.activeCarId=state.car.uid`); assert.equal(g.evaluate('swapMeet()'), true, 'a second Cortina gets the same treatment');
+  g.evaluate(`state.car=put('cortinatd','auto');repairsShut=()=>true`); assert.equal(g.evaluate('swapMeet()'), false, 'not during an event');
+  g.evaluate(`repairsShut=()=>false;state.car=put('m5','auto');state.activeCarId=state.car.uid`); assert.equal(g.evaluate('swapMeet()'), false); assert.doesNotMatch(shop(), /swapLine/);
 }
 // A blown Cortina is a good excuse.
 {

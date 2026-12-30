@@ -44,3 +44,15 @@
   #carSheet{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0;border-width:1px 0 0}}
 @media(min-width:861px){.shedBay{height:clamp(260px,calc(100vh - 340px),460px)}.shedSign h2{font-size:34px}.shedDo{grid-template-columns:minmax(200px,1fr) minmax(0,2fr);align-items:center}.shedBays{grid-column:1/-1}.shedBays>*{height:60px}.shedBays .carThumb{width:96px}}
 @media(prefers-reduced-motion:reduce){.shedBay .carArt{animation:none}}
+
+/* The tuner and the Barra (js/systems/engine-swap.js). Without motion everything is simply there, with him looking at you. */
+.swapCorner{overflow:hidden;border-radius:12px;margin:4px 0 10px}.swapCorner>svg{display:block;width:100%;height:auto}
+.swapCar,.swapBarra{opacity:0}.swapLooks{margin:8px 0;min-height:1.5em}.swapHey{font-size:20px}
+.swapLine{display:block;grid-column:1/-1;width:100%;min-height:44px;padding:6px 14px;border:0;background:none;color:var(--muted);font:inherit;font-size:13px;text-align:left;cursor:pointer}.swapLine i{color:var(--warn)}
+@media(prefers-reduced-motion:no-preference){
+  .swapLooks span,.swapHey{animation:swapSay .35s 1s both}.swapLooks span:nth-child(2){animation-delay:2.2s}.swapLooks span:nth-child(3){animation-delay:3.4s}.swapHey{animation-delay:5s}
+  .swapLooking .swapYou{animation:swapYou 5s step-end both}.swapLooking .swapCar{animation:swapCar 5s step-end both}.swapLooking .swapBarra{animation:swapBarra 5s step-end both}}
+@keyframes swapSay{from{opacity:0}}
+@keyframes swapYou{0%{opacity:1}44%{opacity:0}94%,100%{opacity:1}}
+@keyframes swapCar{0%{opacity:0}44%{opacity:1}68%,100%{opacity:0}}
+@keyframes swapBarra{0%{opacity:0}68%{opacity:1}94%,100%{opacity:0}}
