@@ -31,7 +31,7 @@ function bringGrudges(e){if(!socialData||!e||e.kind!=='race')return;let here=[];
     Object.assign(c,{driver:g.driver,grudge:{id:g.id,rivalId:g.rival_id},eventIndex:index,entryId:'grudge_'+g.id,label:'grudge race',visible:visibleClues(c)});e.opponents[index]=c;here.push(index)}
   if(here.length){e.raceSlots=[...here,...e.raceSlots.filter(i=>!here.includes(i))];e.grudgeHello={index:here[0],seen:false}}}
 function openGrudgeHello(){let e=state.lastEvent,h=e&&e.grudgeHello,o=h&&e.opponents[h.index];if(!h||h.seen||!o||!o.grudge||panelOpen())return;h.seen=true;
-  openSheet(grudgeSheet(`${esc(o.driver)} is here`,o.id,[['Car',o.name],['Power',Math.round(o.power)+' hp'],['Score',grudgeScore(grudgeDriver(o.grudge.rivalId))]],'',`<button class="btn secondary" onclick="closeCarSheet()">Later</button><button class="btn" onclick="closeCarSheet();chooseRoundOpponent(${h.index})">Race ${esc(o.driver)}</button>`))}
+  openSheet(grudgeSheet(`${esc(o.driver)} is here`,o.id,[['Car',o.name],['Power',rivalPower(o.id,o.power)],['Score',grudgeScore(grudgeDriver(o.grudge.rivalId))]],'',`<button class="btn secondary" onclick="closeCarSheet()">Later</button><button class="btn" onclick="closeCarSheet();chooseRoundOpponent(${h.index})">Race ${esc(o.driver)}</button>`))}
 function grudgeRewards(win){return {cash:0,respect:win?GRUDGES.respectWin:GRUDGES.respectLoss,details:['Grudge race: no prize money'],cashMult:0,respectMult:1}}
 // Called once a grudge race has a result. One race settles it, so the rival leaves tonight's list.
 function grudgeFinish(rival,report){let g=rival&&rival.grudge,e=state.lastEvent;grudgeSlip=null;if(!g||grudgeSettled(g.id))return;
@@ -51,7 +51,9 @@ async function grudgeSayLine(line){let s=grudgeSlip;if(!s||s.said||!GRUDGE_LINES
 
 // ---- Calling someone out ----
 function grudgeSheet(title,carId,rows,quote,buttons,one=false){return `<div class="settingsHead"><h2 id="carSheetTitle">${title}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div>${carById(carId)?`<div class="adPhoto">${carArt(carId)}</div>`:''}${quote?`<p class="helloSays">“${esc(quote)}”</p>`:''}<dl class="carSpecs">${rows.filter(r=>r[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl><div class="adDo${one?' adOne':''}">${buttons}</div>`}
-function grudgeRows(d){let car=carById(d.car_id);return [['Car',car?car.name:''],['Power',d.power?Math.round(d.power)+' hp':''],['Best time',d.best_et?Number(d.best_et).toFixed(2)+' s':''],['Score',grudgeScore(d)]]}
+// Someone else's engine swap is theirs to tell, so its power isn't shown.
+function rivalPower(id,power){return power&&!BUILT_CARS.some(c=>c.id===id)?Math.round(power)+' hp':''}
+function grudgeRows(d){let car=carById(d.car_id);return [['Car',car?car.name:''],['Power',rivalPower(d.car_id,d.power)],['Best time',d.best_et?Number(d.best_et).toFixed(2)+' s':''],['Score',grudgeScore(d)]]}
 function openCallOut(id,error=''){let d=grudgeDriver(id);if(!d)return;let waiting=grudgeOpen().some(g=>g.rival_id===id),shut=waiting||d.called_today||!callOutsLeft();
   openSheet(grudgeSheet(waiting?`${esc(d.driver)} is on`:`Call out ${esc(d.driver)}?`,d.car_id,grudgeRows(d),'',shut?`<button class="btn" onclick="closeCarSheet()">${waiting?'See them at your next race night':d.called_today?'Once a day. Try tomorrow.':'Three call-outs a day. Try tomorrow.'}</button>`:`<button class="btn secondary" onclick="closeCarSheet()">Not now</button><button class="btn" onclick="grudgeCallOut('${d.id}')" ${grudgeBusy?'disabled':''}>Call them out</button>`,shut)+(error?`<p class="small warning" role="alert">${esc(error)}</p>`:''))}
 async function grudgeCallOut(id){if(grudgeBusy||!grudgeDriver(id))return;grudgeBusy=true;openCallOut(id);let error='';await grudgeSend();try{grudgeTakeBoard(await callPaddock({action:'callOut',rivalId:id}))}catch(err){error=err&&err.message||'The paddock is not answering.'}grudgeBusy=false;

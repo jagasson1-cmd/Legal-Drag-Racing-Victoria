@@ -116,6 +116,10 @@ for (const [how, trans, cost, days] of [['diy', 'manual', 18000, 10], ['shop', '
   g.evaluate(`(c=>{state.owned=[c];state.car=c;state.activeCarId=c.uid})(put('cortinabarra','manual'));state.car.name='Ford Cortina TD Barra';state.car.type='Barra-Swapped Six';state.car.bestET=9.8;state=JSON.parse(JSON.stringify(state));normaliseGarageState()`);
   assert.deepEqual(json(g, '[state.car.name,state.car.type,state.car.bestET,state.car.id,state.owned[0].name]'), ['TD Cortina', 'Big Six Small Car', 9.8, 'cortinabarra', 'TD Cortina']);
   assert.equal(g.evaluate(`builtCarName('Ford Cortina TD Barra')`), 'TD Cortina'); assert.equal(g.evaluate(`builtCarName('Ford Cortina TD 4.1')`), 'Ford Cortina TD 4.1');
+  // The call-out sheet leaves out its power, and only its.
+  const sheet = id => g.evaluate(`grudgeSheet('x','${id}',grudgeRows({id:'a',driver:'Someone',car_id:'${id}',power:612,best_et:9.8}),'','')`);
+  assert.doesNotMatch(sheet('cortinabarra'), /612|Power|barra/i); assert.match(sheet('cortinabarra'), /TD Cortina/); assert.match(sheet('cortinatd'), /612 hp/);
+  assert.equal(g.evaluate(`rivalPower('cortinabarra',612)`), ''); assert.doesNotMatch(g.evaluate('openGrudgeHello.toString()'), /Math\.round\(o\.power/);
   // What a rival sees on race night and in the Car Club.
   assert.doesNotMatch(g.evaluate(`(()=>{let o=grudgeCar(JSON.parse(JSON.stringify(state.car)));Object.assign(o,{driver:'Someone',label:'grudge race',visible:visibleClues(o)});return opponentBrief(o)+svLaneMeta(o)+o.visible})()`), /barra|swap/i);
   assert.doesNotMatch(g.evaluate(`(()=>{clubTake({ladder:[{id:'a',driver:'Someone',best_et:9.8,best_car:'Ford Cortina TD Barra',car_id:'cortinabarra',garage:[]}]});return clubLadderHtml()+clubCarName(clubRows[0])})()`), /barra/i);
