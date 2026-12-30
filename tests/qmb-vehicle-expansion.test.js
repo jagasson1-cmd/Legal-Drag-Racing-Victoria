@@ -43,8 +43,8 @@ const automaticOnly = ['bafairmontv8','territoryturbo','adventrav8'];
 const autoRolloutIds = rolloutIds.filter(id => !manualOnly.includes(id));
 const requiredFields = ['id','name','cat','type','price','weight','power','torque','drive','aero','manual','auto','gears','red','peak','band','asp','baseGrip','upgradeMult','reliability','engine','disp'];
 
-assert.equal(evaluate('CARS.length'), 100);
-assert.equal(evaluate('new Set(CARS.map(c=>c.id)).size'), 100);
+assert.equal(evaluate('CARS.length'), 101);
+assert.equal(evaluate('new Set(CARS.map(c=>c.id)).size'), 101);
 assert.deepEqual(Array.from(evaluate(`CARS.filter(c=>${JSON.stringify(rolloutIds)}.includes(c.id)).map(c=>c.id)`)), rolloutIds);
 
 for (const id of rolloutIds) {
@@ -128,7 +128,7 @@ assert.equal(evaluate('state.car.id'), 'corolla');
 const sourceSections = {
   cars: script.slice(script.indexOf('const CARS=['), script.indexOf('const TECH_DATA=')),
   tech: script.slice(script.indexOf('const TECH_DATA='), script.indexOf('const STALL_RPM=')),
-  stall: script.slice(script.indexOf('const STALL_RPM='), script.indexOf('CARS.forEach'))
+  stall: script.slice(script.indexOf('const STALL_RPM='), script.indexOf('const STRIP_SHARE='))
 };
 const duplicateKeys = (text, pattern) => {
   const keys = Array.from(text.matchAll(pattern), match => match[1] || match[2] || match[3]);

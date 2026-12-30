@@ -74,8 +74,10 @@ const GEARING={
   g6eturbo:{auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
   f6typhoon:{manual:[2.66,1.78,1.3,1,.8,.63,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
   fpvf6:{manual:[2.98,1.78,1.3,1,.71,.55,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
+  fpvgtp:{manual:[2.98,1.78,1.3,1,.71,.55,3.73],auto:[4.171,2.34,1.521,1.143,.867,.691,2.73]},
   malooute:{manual:[3.01,2.07,1.43,1,.84,.57,3.7],auto:[4.03,2.36,1.53,1.15,.85,.67,3.27]},
   cortinatd:{manual:[2.84,1.84,1.32,1,2.76],auto:[2.39,1.45,1,2.76]},
+  cortinabarra:{manual:[2.98,1.78,1.3,1,.71,.55,3.25],auto:[4.171,2.34,1.521,1.143,.867,.691,3.25]},
   s2000:{manual:[3.133,2.045,1.481,1.161,.97,.81,4.756]},
   wrxsti:{manual:[3.636,2.375,1.761,1.346,.971,.756,3.9]},
   r32gtr:{manual:[3.214,1.925,1.302,1,.752,4.111]},
@@ -852,6 +854,7 @@ const CARS=[
   {"id":"g6eturbo","name":"Ford Falcon G6E Turbo","cat":"Australian Cars","type":"Quiet Turbo Six","price":18000,"weight":1789,"power":362,"torque":533,"drive":"RWD","aero":0.31,"manual":false,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[2000,5800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.15,"reliability":84,"engine":"Barra 270T","disp":4.0},
   {"id":"f6typhoon","name":"FPV F6 Typhoon","cat":"Australian Cars","type":"Turbo Six Hero","price":30000,"weight":1805,"power":362,"torque":550,"drive":"RWD","aero":0.33,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5250,"band":[2000,5800],"asp":"turbo","baseGrip":0.83,"upgradeMult":1.15,"reliability":82,"engine":"Barra 270T","disp":4.0},
   {"id":"fpvf6","name":"FPV F6 FG","cat":"Australian Cars","type":"Factory Turbo Weapon","price":42000,"weight":1804,"power":416,"torque":565,"drive":"RWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5500,"band":[1950,5800],"asp":"turbo","baseGrip":0.84,"upgradeMult":1.2,"reliability":82,"engine":"Barra 310T","disp":4.0},
+  {"id":"fpvgtp","name":"FPV GT-P","cat":"Australian Cars","type":"Supercharged Sleeper","price":50000,"weight":1855,"power":449,"torque":570,"drive":"RWD","aero":0.32,"manual":true,"auto":true,"gears":6,"red":6500,"peak":5750,"band":[2200,6300],"asp":"supercharged","baseGrip":0.84,"upgradeMult":1.7,"reliability":82,"engine":"Boss 335","disp":5.0},
   {"id":"malooute","name":"HSV Maloo R8","cat":"Australian Cars","type":"V8 Performance Ute","price":33000,"weight":1832,"power":412,"torque":550,"drive":"RWD","aero":0.36,"manual":true,"auto":true,"gears":6,"red":6500,"peak":6000,"band":[3200,6300],"asp":"NA","baseGrip":0.84,"upgradeMult":1.15,"reliability":86,"engine":"LS2","disp":6.0},
   {"id":"cortinatd","name":"Ford Cortina TD 4.1","cat":"Australian Classics","type":"Big Six Small Car","price":22000,"weight":1170,"power":155,"torque":325,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":4,"red":5000,"peak":4000,"band":[1400,4600],"asp":"NA","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Ford 250 Six","disp":4.1},
   {"id":"s2000","name":"Honda S2000","cat":"Japanese Performance","type":"9,000 rpm Roadster","price":32000,"weight":1259,"power":237,"torque":208,"drive":"RWD","aero":0.33,"manual":true,"auto":false,"gears":6,"red":9000,"peak":8300,"band":[6000,8900],"asp":"NA","baseGrip":0.84,"upgradeMult":1.2,"reliability":90,"engine":"F20C","disp":2.0},
@@ -883,6 +886,14 @@ const CARS=[
   {"id":"jensenff","name":"Jensen FF","cat":"European / Luxury","type":"Four-Wheel-Drive Pioneer","price":160000,"weight":1830,"power":270,"torque":569,"drive":"AWD","aero":0.4,"manual":false,"auto":true,"gears":3,"red":5200,"peak":4600,"band":[2200,5000],"asp":"NA","baseGrip":0.84,"upgradeMult":1.5,"reliability":76,"engine":"Chrysler 383","disp":6.3,"rare":true},
   {"id":"mr2sw20","name":"Toyota MR2","cat":"Japanese Performance","type":"Mid-Engine Coupe","price":13500,"weight":1278,"power":168,"torque":186,"drive":"RWD","aero":0.31,"manual":true,"auto":false,"gears":5,"red":7300,"peak":7000,"band":[4300,7200],"asp":"NA","baseGrip":0.87,"upgradeMult":1.0,"reliability":87,"engine":"3S-GE","disp":2.0}
 ];
+// Cars that only exist because a player built one (ENGINE_SWAPS below). Kept apart from CARS, so they are never for sale new or in a field. carById finds both.
+// price is what the finished car is worth, always less than the donor and the swap cost.
+const BUILT_CARS=[
+  {"id":"cortinabarra","name":"Ford Cortina TD Barra","cat":"Australian Classics","type":"Barra-Swapped Six","price":36000,"weight":1250,"power":416,"torque":565,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5500,"band":[1950,5800],"asp":"turbo","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Barra 310T","disp":4.0}
+];
+// Donor car ID -> what it can become. diy uses your own workshop; shop is a specialist who takes the car away. loses: upgrades that belonged to the old engine.
+const ENGINE_SWAPS={cortinatd:{to:'cortinabarra',name:'Barra swap',desc:'Out of an FPV F6. The six-speed comes with it, and he has a nine-inch diff to suit.',
+  scene:{call:['The tuner sees the Cortina roll in and puts his coffee down.','Come have a look at this...'],corner:'Bundled in the corner of the workshop: a Barra turbo, its transmission and the wiring loom.',looks:['He looks at you.','Then the Cortina.','Then the Barra.'],says:'Hey... hey...',deal:'It nearly fits.',called:'The tuner still wants to show you something',waiting:"The Barra's still in the corner"},diy:{cost:18000,days:10},shop:{cost:35000,days:5},loses:['intake','exhaust','ecu']}};
 const TECH_DATA={
   corolla:{tyreDia:24.2,shiftBuffer:250},
   civic:{tyreDia:23.4,shiftBuffer:180},
@@ -954,8 +965,10 @@ stingergt:{"tyreDia":26.0,"shiftBuffer":250},
 g6eturbo:{"tyreDia":25.7,"shiftBuffer":250},
 f6typhoon:{"tyreDia":25.7,"shiftBuffer":300},
 fpvf6:{"tyreDia":25.8,"shiftBuffer":300},
+fpvgtp:{"tyreDia":25.8,"shiftBuffer":300},
 malooute:{"tyreDia":26.6,"shiftBuffer":300},
 cortinatd:{"tyreDia":24.3,"shiftBuffer":300},
+cortinabarra:{"tyreDia":24.3,"shiftBuffer":300},
 s2000:{"tyreDia":24.9,"shiftBuffer":200},
 wrxsti:{"tyreDia":25.0,"shiftBuffer":250},
 r32gtr:{"tyreDia":24.9,"shiftBuffer":250},
@@ -1048,8 +1061,10 @@ const STALL_RPM={
   "g6eturbo":2050,
   "f6typhoon":2100,
   "fpvf6":2000,
+  "fpvgtp":1900,
   "malooute":2300,
   "cortinatd":1900,
+  "cortinabarra":2000,
   "supraturbo":2400,
   "interceptor":1800,
   "roversd1":1900,
@@ -1064,8 +1079,8 @@ const STALL_RPM={
   "rx4coupe":2200,
   "jensenff":1800
 };
-for(const c of CARS)for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
-CARS.forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
+for(const c of [...CARS,...BUILT_CARS])for(const k of ['manual','auto']){let g=(GEARING[c.id]||{})[k];if(g)TECH_DATA[c.id][k+'Max']=g.slice(0,-1).map(x=>Math.round(c.red*TECH_DATA[c.id].tyreDia*.0254*Math.PI*.06/(x*g[g.length-1])))}
+[...CARS,...BUILT_CARS].forEach(c=>Object.assign(c,TECH_DATA[c.id]||{},{stallRpm:STALL_RPM[c.id]||2200}));
 // The lightest cars have less interior to strip, so each weight reduction step takes only this share of its usual kilos.
 const STRIP_SHARE={barinasb:.75,beetle1600:.75,excelx3:.85};
 // How common a car is at events: 1 is ordinary, 2 turns up twice as often, .25 a quarter as often. Cars not listed are 1.
@@ -1077,7 +1092,7 @@ const CAR_TURNOUT={
   gqpatrol:.3,lc80:.3,lc100:.25,gu:.3,territoryturbo:.6,adventrav8:.4,
   soarer:.7,suprana:.7,mr2sw20:.8,chaserjzx100:.7,starletgt:.6,r34gtt:.7,evo8:.8,m3:.6,c63:.4,'300csrt':.5,i30n:.8,meganers250:.6,volvos60t5:.6,bmw335i:.8,bmw130i:.7,audis3_8p:.7,golfrmk6:.7,
   lasertx3:.7,velosterturbo:.9,gt86:1.1,bmw135i:.7,stingergt:.5,
-  g6eturbo:.9,f6typhoon:.6,fpvf6:.5,malooute:.7,cortinatd:.6,
+  g6eturbo:.9,f6typhoon:.6,fpvf6:.5,fpvgtp:.3,malooute:.7,cortinatd:.6,
   s2000:.7,wrxsti:.8,r32gtr:.4,supraturbo:.4,r34gtr:.3,
   datsun1600:.6,interceptor:.3,tr7:.4,mgb:.5,roversd1:.4,toyota2000gt:.05,mazda929:.4,
   magnaawd:.7,mitsu380:1.2,
@@ -1096,18 +1111,19 @@ const ISSUES=[
 ];
 // launchGain: share of the quarter mile time a part saves on an average car (tractionNeed in index.html scales it). shiftBenefit: share saved by quicker shifts, the same on any car.
 // grip and launchBonus still decide wheelspin, forgiveness on a rough launch, and You Yangs runs.
+// forCar: a car that answers to this part differently from every other.
 const UPGRADE_PATHS={
   intake:{label:'Intake',stages:[
     {name:'Stock Intake'},
-    {name:'K&N Filter',cost:300,day:0,desc:'Drop-in filter. Small, safe airflow improvement with decent resale appeal.',hpMult:1.008,scene:0.2,resale:.45},
-    {name:'Cold Air Intake',cost:700,day:0,desc:'Better intake path. Tune-sensitive: can help, or run slightly unevenly until dyno tuned.',hpMult:1.018,tuneSensitive:true,variance:.018,scene:0.35,resale:.45},
+    {name:'K&N Filter',cost:300,day:0,desc:'Drop-in filter. Small, safe airflow improvement with decent resale appeal.',hpMult:1.008,forCar:{fpvgtp:{hpMult:1.01}},scene:0.2,resale:.45},
+    {name:'Cold Air Intake',cost:700,day:0,desc:'Better intake path. Tune-sensitive: can help, or run slightly unevenly until dyno tuned.',hpMult:1.018,forCar:{fpvgtp:{hpMult:1.025}},tuneSensitive:true,variance:.018,scene:0.35,resale:.45},
     {name:'EGR Delete',cost:850,day:1,desc:'Deletes EGR hardware. Tune-sensitive and a little unpredictable until dyno tuned.',hpMult:1.012,tuneSensitive:true,unstable:true,variance:.035,scene:0.25,resale:.25,tag:'EGR delete'}
   ]},
   exhaust:{label:'Exhaust',stages:[
     {name:'Stock Exhaust'},
-    {name:'Cat-back Exhaust',cost:750,day:0,desc:'Better sound and a small flow gain.',hpMult:1.025,scene:0.4,resale:.5,tag:'Cat-back'},
-    {name:'High-flow Exhaust',cost:1200,day:1,desc:'More flow. Tune-sensitive on many cars, especially with intake or ECU work.',hpMult:1.035,tuneSensitive:true,variance:.018,scene:0.55,resale:.55,tag:'High-flow exhaust'},
-    {name:'Full Exhaust System',cost:2100,day:1,desc:'Full system with stronger gains. Needs a dyno tune to get the best from it.',hpMult:1.05,tuneSensitive:true,variance:.025,scene:0.75,resale:.5,tag:'Full exhaust'}
+    {name:'Cat-back Exhaust',cost:750,day:0,desc:'Better sound and a small flow gain.',hpMult:1.025,forCar:{fpvgtp:{hpMult:1.03}},scene:0.4,resale:.5,tag:'Cat-back'},
+    {name:'High-flow Exhaust',cost:1200,day:1,desc:'More flow. Tune-sensitive on many cars, especially with intake or ECU work.',hpMult:1.035,forCar:{fpvgtp:{hpMult:1.045}},tuneSensitive:true,variance:.018,scene:0.55,resale:.55,tag:'High-flow exhaust'},
+    {name:'Full Exhaust System',cost:2100,day:1,desc:'Full system with stronger gains. Needs a dyno tune to get the best from it.',hpMult:1.05,forCar:{fpvgtp:{hpMult:1.06}},tuneSensitive:true,variance:.025,scene:0.75,resale:.5,tag:'Full exhaust'}
   ]},
   tyres:{label:'Tyres',stages:[
     {name:'Basic Street Tyres'},
@@ -1124,8 +1140,8 @@ const UPGRADE_PATHS={
   ]},
   ecu:{label:'ECU / Control',stages:[
     {name:'Stock ECU'},
-    {name:'Piggyback ECU',cost:950,day:1,desc:'Adds control without replacing the factory ECU. Tune-sensitive until dyno tuned.',hpMult:1.025,tuneSensitive:true,variance:.025,scene:0.45,resale:.45,tag:'Piggyback ECU'},
-    {name:'Flash Tune',cost:1300,day:1,desc:'Factory ECU reflash.',hpMult:1.045,tuneSensitive:true,variance:.018,scene:0.6,resale:.55,tag:'Flash tune',
+    {name:'Piggyback ECU',cost:950,day:1,desc:'Adds control without replacing the factory ECU. Tune-sensitive until dyno tuned.',hpMult:1.025,forCar:{fpvgtp:{hpMult:1.08}},tuneSensitive:true,variance:.025,scene:0.45,resale:.45,tag:'Piggyback ECU'},
+    {name:'Flash Tune',cost:1300,day:1,desc:'Factory ECU reflash.',hpMult:1.045,forCar:{fpvgtp:{hpMult:1.28,desc:'Factory ECU reflash. The supercharger has been waiting for this.'}},tuneSensitive:true,variance:.018,scene:0.6,resale:.55,tag:'Flash tune',
       forLockedEcu:{name:'Interceptor ECU',cost:1700,desc:'More control than a piggyback.',hpMult:1.035,resale:.5,tag:'Interceptor ECU'}},
     {name:'Haltech Standalone ECU',cost:3200,day:2,desc:'Serious standalone ECU. Powerful, but very tune-sensitive until dyno tuned.',hpMult:1.065,tuneSensitive:true,unstable:true,variance:.045,scene:1.15,resale:.6,tag:'Haltech standalone',
       forLockedEcu:{name:'Wire-in Haltech ECU',cost:3600,day:3,desc:'Serious standalone ECU.'}}

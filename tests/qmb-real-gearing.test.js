@@ -5,7 +5,7 @@ const { makeGameContext } = require('./helpers/game-context');
 const box = makeGameContext({ seed: 1 });
 box.evaluate('refreshListings();loadGame(false)');
 const json = e => JSON.parse(box.evaluate(`JSON.stringify(${e})`));
-const gearing = json('GEARING'), cars = json('CARS');
+const gearing = json('GEARING'), cars = json('[...CARS,...BUILT_CARS]');
 for (const c of cars) assert.ok(gearing[c.id], `${c.id} has real gearing`);
 for (const [id, boxes] of Object.entries(gearing)) {
   const c = cars.find(x => x.id === id);

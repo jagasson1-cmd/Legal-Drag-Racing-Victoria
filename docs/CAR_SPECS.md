@@ -297,3 +297,27 @@ Still estimates for all: drag, redline (except the MX-5), grip, power band, tuni
 | Jensen FF | 15.7 | 16.1 (carfolio) |
 
 The game's times drop sharply where grip passes 0.85 and 0.93, so six of these cars sit at 0.84 to land near their road tests.
+
+## The GT-P and the Barra Cortina
+
+| Car | Power, torque, weight | Ratios | Tyre |
+|---|---|---|---|
+| FPV GT-P (FG, supercharged 5.0) | Published: 335 kW at 5,750 rpm, 570 Nm at 2,200 to 5,500 rpm; 1,845 kg (carsales) and 1,863 kg (goauto), 1,855 used | Closest: FPV F6 (FG), both gearboxes and diffs. No published ratios found | 245/35R19 (goauto) |
+| Cortina TD with a Barra | The FPV F6 engine above. 1,250 kg is an estimate: the TD plus 80 kg | FPV F6 gearboxes; 3.25 nine-inch diff as in a real Barra TD (streetmachine.com.au) | As the Cortina TD |
+
+Still estimates: drag, redline, grip, power band, converter stall speed, reliability and price.
+
+The GT-P gains more from intake, exhaust and ECU parts than other cars (`forCar` in `UPGRADE_PATHS`). This is a design choice, aimed at just
+over 400 kW at the wheels from a flash tune and dyno, as an owner of one reported. No published dyno sheet was found. The full build is balance, not data.
+
+Swap prices follow published Australian costs: about $15,000 to $20,000 doing it yourself (driftpartsclassifieds.com) and $35,000 to $40,000 for a
+finished job (4x4australia.com.au).
+
+Typical runs by a computer driver, manual gearboxes except the M5. Full build is every upgrade and a dyno tune.
+
+| Car | Stock | Flash tune | Full build | Full build, Avalon mile | Full build, You Yangs top speed |
+|---|---|---|---|---|---|
+| M5 | 12.3 | 12.1 | 9.5 | 26.7 s | 340 km/h |
+| RS4 | 11.8 | 11.6 | 9.4 | 27.6 s | 311 km/h |
+| GT-P | 13.2 | 12.3 | 9.3 | 24.8 s | 359 km/h |
+| Barra Cortina | 12.1 | 11.9 | 9.2 | 26.1 s | 287 km/h |

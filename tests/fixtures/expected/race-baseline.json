@@ -1250,22 +1250,22 @@
      "visible": "street tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "g6eturbo",
+     "id": "300csrt",
      "trans": "auto",
-     "power": 425.8409673181176,
-     "weight": 1789,
-     "grip": 0.8574330332700628,
+     "power": 499.95141190662974,
+     "weight": 1995,
+     "grip": 0.8274330332700629,
      "label": "local car",
      "driver": "Rania",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
+     "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "f6typhoon",
+     "id": "r34gtt",
      "trans": "manual",
-     "power": 458.514260520935,
-     "weight": 1775.1421228284016,
-     "grip": 0.8228901041892822,
+     "power": 349.5854582977294,
+     "weight": 1380.1421228284016,
+     "grip": 0.8428901041892822,
      "label": "local car",
      "driver": "Macca",
      "mods": [
@@ -1274,15 +1274,15 @@
      "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
     },
     {
-     "id": "focusxr5",
-     "trans": "manual",
-     "power": 242.92270061362535,
-     "weight": 1390,
-     "grip": 0.8066992147522978,
+     "id": "bafairmontv8",
+     "trans": "auto",
+     "power": 322.80268775234,
+     "weight": 1785,
+     "grip": 0.7866992147522979,
      "label": "local car",
      "driver": "Tayla",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
+     "visible": "street tyres, non-factory exhaust"
     },
     {
      "id": "focusxr5",
@@ -1321,138 +1321,84 @@
      "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "xyfalcongt",
+     "id": "territoryturbo",
      "trans": "auto",
-     "power": 365.5203499280082,
-     "weight": 1510,
-     "grip": 0.97,
-     "label": "built car",
-     "driver": "Kaz",
-     "mods": [
-      "K&N Filter",
-      "Cold Air Intake",
-      "Cat-back Exhaust",
-      "High-flow Exhaust",
-      "Good Street Tyres",
-      "Performance Street Tyres",
-      "LSD",
-      "Piggyback ECU",
-      "Flash Tune",
-      "Shift Kit",
-      "Mild Stall Converter",
-      "Stage 1 Weight Reduction",
-      "Rear Seat Delete"
-     ],
-     "visible": "built car, good street tyres, stripped interior, big exhaust"
-    },
-    {
-     "id": "i30n",
-     "trans": "manual",
-     "power": 320.2226592807471,
-     "weight": 1450,
-     "grip": 0.9207264143798966,
+     "power": 356.0946637558005,
+     "weight": 2110,
+     "grip": 0.9368257200892549,
      "label": "local car",
-     "driver": "Bilal",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "m3",
-     "trans": "auto",
-     "power": 466.1696639953298,
-     "weight": 1510,
-     "grip": 1.12,
-     "label": "built car",
-     "driver": "Jono",
-     "mods": [
-      "K&N Filter",
-      "Cold Air Intake",
-      "EGR Delete",
-      "Cat-back Exhaust",
-      "High-flow Exhaust",
-      "Full Exhaust System",
-      "Good Street Tyres",
-      "Performance Street Tyres",
-      "Semi Slicks",
-      "LSD",
-      "Mini Spool",
-      "Piggyback ECU",
-      "Flash Tune",
-      "Haltech Standalone ECU",
-      "Shift Kit",
-      "Mild Stall Converter",
-      "Stage 1 Weight Reduction",
-      "Rear Seat Delete"
-     ],
-     "visible": "built car, drag tyres, stripped interior, big exhaust"
-    },
-    {
-     "id": "m5",
-     "trans": "auto",
-     "power": 568.6638991162181,
-     "weight": 1830,
-     "grip": 0.8783444684499409,
-     "label": "local car",
-     "driver": "Alessia",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "evo8",
-     "trans": "auto",
-     "power": 308.3834707058966,
-     "weight": 1410,
-     "grip": 0.9630781810183543,
-     "label": "local car",
-     "driver": "Vasili",
+     "driver": "Ruby",
      "mods": [],
      "visible": "serious tyres, non-factory exhaust, possible intercooler"
     },
     {
-     "id": "falconxr6",
-     "trans": "auto",
-     "power": 277.473737222597,
-     "weight": 1690,
-     "grip": 0.8480291406414471,
-     "label": "local car",
-     "driver": "Abdullahi",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "aufalconxr6",
+     "id": "magnatj",
      "trans": "manual",
-     "power": 249.4288509248942,
-     "weight": 1565,
-     "grip": 0.8574721760489046,
+     "power": 228.3017376580834,
+     "weight": 1468,
+     "grip": 0.7696094319841359,
      "label": "local car",
-     "driver": "Yianni",
+     "driver": "Ivan",
      "mods": [],
      "visible": "street tyres, non-factory exhaust"
     },
     {
      "id": "commodoresho",
      "trans": "auto",
-     "power": 410.6343016982078,
-     "weight": 1504.8545492067933,
-     "grip": 0.8236182748281863,
+     "power": 414.8642549633979,
+     "weight": 1512.458430613624,
+     "grip": 0.8083503787114751,
      "label": "local car",
-     "driver": "Joon",
+     "driver": "Tony",
      "mods": [
       "Light interior strip"
      ],
      "visible": "street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "wrx",
+     "id": "corolla",
      "trans": "auto",
-     "power": 266.3646531940194,
+     "power": 129.52045372128487,
+     "weight": 1120,
+     "grip": 0.7954429274215362,
+     "label": "local car",
+     "driver": "Franco",
+     "mods": [],
+     "visible": "street tyres"
+    },
+    {
+     "id": "nissan350z",
+     "trans": "manual",
+     "power": 288.1069820896983,
+     "weight": 1515,
+     "grip": 0.9465233487018849,
+     "label": "local car",
+     "driver": "Jin",
+     "mods": [],
+     "visible": "serious tyres"
+    },
+    {
+     "id": "focusxr5",
+     "trans": "manual",
+     "power": 288.5929752979427,
      "weight": 1390,
+     "grip": 0.8615926411456893,
+     "label": "local car",
+     "driver": "Ananya",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "monaro",
+     "trans": "auto",
+     "power": 422.74169607454337,
+     "weight": 1632,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Ruby",
+     "driver": "Abdi",
      "mods": [
       "K&N Filter",
+      "Cold Air Intake",
       "Cat-back Exhaust",
       "High-flow Exhaust",
       "Good Street Tyres",
@@ -1470,41 +1416,73 @@
      "visible": "built car, drag tyres, stripped interior, big exhaust"
     },
     {
-     "id": "monaro",
+     "id": "commodoresho",
      "trans": "auto",
-     "power": 387.6815099843591,
-     "weight": 1692,
-     "grip": 0.9022768414835445,
+     "power": 413.87327069640156,
+     "weight": 1590,
+     "grip": 0.8094490588468034,
      "label": "local car",
-     "driver": "Farah",
+     "driver": "Nikhil",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
+     "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "vtcommodoresho",
+     "id": "r34gtr",
      "trans": "manual",
-     "power": 412.40347114127553,
-     "weight": 1585,
+     "power": 359.6535121748596,
+     "weight": 1560,
+     "grip": 1.0406643284484745,
+     "label": "local car",
+     "driver": "Rohan",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "fpvf6",
+     "trans": "manual",
+     "power": 508.6397395111321,
+     "weight": 1779,
+     "grip": 1.03,
+     "label": "built car",
+     "driver": "Loz",
+     "mods": [
+      "K&N Filter",
+      "Cold Air Intake",
+      "Cat-back Exhaust",
+      "High-flow Exhaust",
+      "Good Street Tyres",
+      "Performance Street Tyres",
+      "LSD",
+      "Piggyback ECU",
+      "Flash Tune",
+      "HD Clutch",
+      "Performance Clutch",
+      "Stage 1 Weight Reduction"
+     ],
+     "visible": "built car, good street tyres, big exhaust"
+    },
+    {
+     "id": "r34gtt",
+     "trans": "manual",
+     "power": 345.9841563025989,
+     "weight": 1350,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Lucia",
+     "driver": "Tegan",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
       "EGR Delete",
       "Cat-back Exhaust",
       "High-flow Exhaust",
-      "Full Exhaust System",
       "Good Street Tyres",
       "Performance Street Tyres",
       "Semi Slicks",
       "Drag Radials",
       "LSD",
       "Mini Spool",
-      "Full Spool",
       "Piggyback ECU",
       "Flash Tune",
-      "Haltech Standalone ECU",
       "HD Clutch",
       "Performance Clutch",
       "Stage 1 Weight Reduction",
@@ -1513,76 +1491,100 @@
      "visible": "built car, drag tyres, stripped interior, big exhaust"
     },
     {
-     "id": "m3",
+     "id": "audis3_8p",
      "trans": "auto",
-     "power": 378.2545905569605,
+     "power": 309.59600540177263,
+     "weight": 1395,
+     "grip": 1.12,
+     "label": "built car",
+     "driver": "Josh",
+     "mods": [
+      "K&N Filter",
+      "Cat-back Exhaust",
+      "High-flow Exhaust",
+      "Good Street Tyres",
+      "Performance Street Tyres",
+      "LSD",
+      "Mini Spool",
+      "Piggyback ECU",
+      "Flash Tune",
+      "Shift Kit",
+      "Stage 1 Weight Reduction",
+      "Rear Seat Delete"
+     ],
+     "visible": "built car, good street tyres, stripped interior, big exhaust"
+    },
+    {
+     "id": "m3",
+     "trans": "manual",
+     "power": 359.880063727688,
      "weight": 1570,
-     "grip": 0.8907635126553941,
+     "grip": 0.8635707135137636,
      "label": "local car",
-     "driver": "Reza",
+     "driver": "Jono",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "malooute",
+     "trans": "auto",
+     "power": 456.4408031705767,
+     "weight": 1832,
+     "grip": 0.9165221112559083,
+     "label": "local car",
+     "driver": "Ahmed",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
     {
-     "id": "s2000",
-     "trans": "manual",
-     "power": 256.0627304863818,
-     "weight": 1170.6869634145405,
-     "grip": 0.8372064202919136,
-     "label": "local car",
-     "driver": "Simran",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "starletgt",
+     "id": "malooute",
      "trans": "auto",
-     "power": 149.72156153460963,
-     "weight": 810.6974252033979,
-     "grip": 0.8125523621239699,
-     "label": "local car",
-     "driver": "Kofi",
+     "power": 500.8226877268724,
+     "weight": 1772,
+     "grip": 1.12,
+     "label": "built car",
+     "driver": "Rhea",
      "mods": [
-      "Light interior strip"
+      "K&N Filter",
+      "Cold Air Intake",
+      "Cat-back Exhaust",
+      "High-flow Exhaust",
+      "Good Street Tyres",
+      "Performance Street Tyres",
+      "Semi Slicks",
+      "LSD",
+      "Mini Spool",
+      "Piggyback ECU",
+      "Flash Tune",
+      "Shift Kit",
+      "Mild Stall Converter",
+      "High Stall Converter",
+      "Stage 1 Weight Reduction",
+      "Rear Seat Delete"
      ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
+     "visible": "built car, drag tyres, stripped interior, big exhaust"
     },
     {
-     "id": "r33gtst",
+     "id": "evo8",
      "trans": "auto",
-     "power": 287.7934650490805,
-     "weight": 1370,
-     "grip": 0.856109879539581,
-     "label": "local car",
-     "driver": "Miguel",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "civic",
-     "trans": "manual",
-     "power": 172.92605831593275,
-     "weight": 1051.280152190011,
-     "grip": 0.8746637468645349,
-     "label": "local car",
-     "driver": "Amani",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "good street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "commodorev6",
-     "trans": "manual",
-     "power": 219.52662547780574,
-     "weight": 1522,
-     "grip": 0.9025427527341525,
-     "label": "local car",
+     "power": 304.22696836852936,
+     "weight": 1350,
+     "grip": 1.12,
+     "label": "built car",
      "driver": "Katerina",
-     "mods": [],
-     "visible": "good street tyres"
+     "mods": [
+      "K&N Filter",
+      "Cold Air Intake",
+      "Cat-back Exhaust",
+      "Good Street Tyres",
+      "Performance Street Tyres",
+      "LSD",
+      "Piggyback ECU",
+      "Shift Kit",
+      "Stage 1 Weight Reduction",
+      "Rear Seat Delete"
+     ],
+     "visible": "built car, good street tyres, stripped interior"
     },
     {
      "id": "malooute",
@@ -1596,60 +1598,15 @@
      "visible": "good street tyres"
     },
     {
-     "id": "falconxr6t",
-     "trans": "auto",
-     "power": 365.71033519426294,
-     "weight": 1700,
-     "grip": 1.01,
-     "label": "built car",
-     "driver": "Hassan",
-     "mods": [
-      "K&N Filter",
-      "Cat-back Exhaust",
-      "High-flow Exhaust",
-      "Good Street Tyres",
-      "Performance Street Tyres",
-      "LSD",
-      "Piggyback ECU",
-      "Shift Kit",
-      "Mild Stall Converter",
-      "Stage 1 Weight Reduction"
-     ],
-     "visible": "built car, good street tyres, big exhaust"
-    },
-    {
-     "id": "laserkj",
+     "id": "meganers250",
      "trans": "manual",
-     "power": 109.97848860191553,
-     "weight": 1099,
-     "grip": 0.847342147002928,
-     "label": "local car",
-     "driver": "Tendai",
-     "mods": [],
-     "visible": "street tyres"
-    },
-    {
-     "id": "magnaawd",
-     "trans": "auto",
-     "power": 234.0123660932109,
-     "weight": 1686,
-     "grip": 0.9619425560522359,
-     "label": "local car",
-     "driver": "Duc",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust"
-    },
-    {
-     "id": "falconxr6t",
-     "trans": "auto",
-     "power": 396.07780366981507,
-     "weight": 1665,
-     "grip": 1.08,
+     "power": 276.25978088416485,
+     "weight": 1330,
+     "grip": 1.12,
      "label": "built car",
-     "driver": "Mila",
+     "driver": "Luke",
      "mods": [
       "K&N Filter",
-      "Cold Air Intake",
       "Cat-back Exhaust",
       "High-flow Exhaust",
       "Good Street Tyres",
@@ -1657,90 +1614,6 @@
       "LSD",
       "Mini Spool",
       "Piggyback ECU",
-      "Flash Tune",
-      "Shift Kit",
-      "Stage 1 Weight Reduction",
-      "Rear Seat Delete"
-     ],
-     "visible": "built car, good street tyres, stripped interior, big exhaust"
-    },
-    {
-     "id": "fpvf6",
-     "trans": "manual",
-     "power": 458.14148026883595,
-     "weight": 1764.8172567933798,
-     "grip": 0.8068577390292193,
-     "label": "local car",
-     "driver": "Hiba",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
-    },
-    {
-     "id": "m5",
-     "trans": "auto",
-     "power": 535.9693517442793,
-     "weight": 1830,
-     "grip": 0.8690773998072836,
-     "label": "local car",
-     "driver": "Jordan",
-     "mods": [],
-     "visible": "street tyres"
-    },
-    {
-     "id": "gt86",
-     "trans": "manual",
-     "power": 209.95590739308295,
-     "weight": 1257,
-     "grip": 0.8340920971310697,
-     "label": "local car",
-     "driver": "Ethan",
-     "mods": [],
-     "visible": "street tyres"
-    },
-    {
-     "id": "magnatj",
-     "trans": "manual",
-     "power": 231.49434593391416,
-     "weight": 1400.2426014207304,
-     "grip": 0.8323792597372085,
-     "label": "local car",
-     "driver": "Selam",
-     "mods": [
-      "Light interior strip"
-     ],
-     "visible": "street tyres, non-factory exhaust, looks stripped"
-    },
-    {
-     "id": "bafairmontv8",
-     "trans": "auto",
-     "power": 381.6499581426382,
-     "weight": 1785,
-     "grip": 0.788118958362611,
-     "label": "local car",
-     "driver": "Tuan",
-     "mods": [],
-     "visible": "street tyres, non-factory exhaust"
-    },
-    {
-     "id": "silvia",
-     "trans": "manual",
-     "power": 302.4671213502703,
-     "weight": 1200,
-     "grip": 1.05,
-     "label": "built car",
-     "driver": "Tao",
-     "mods": [
-      "K&N Filter",
-      "Cold Air Intake",
-      "Cat-back Exhaust",
-      "High-flow Exhaust",
-      "Good Street Tyres",
-      "Performance Street Tyres",
-      "LSD",
-      "Piggyback ECU",
-      "Flash Tune",
       "HD Clutch",
       "Performance Clutch",
       "Stage 1 Weight Reduction",
@@ -1749,20 +1622,29 @@
      "visible": "built car, good street tyres, stripped interior, big exhaust"
     },
     {
-     "id": "commodoresho",
+     "id": "malooute",
+     "trans": "manual",
+     "power": 509.1813656474649,
+     "weight": 1832,
+     "grip": 0.8220769827673211,
+     "label": "local car",
+     "driver": "Luca",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust"
+    },
+    {
+     "id": "stingergt",
      "trans": "auto",
-     "power": 418.7877320262499,
-     "weight": 1470,
+     "power": 444.2427764202192,
+     "weight": 1660,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Loz",
+     "driver": "Kaz",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
-      "EGR Delete",
       "Cat-back Exhaust",
       "High-flow Exhaust",
-      "Full Exhaust System",
       "Good Street Tyres",
       "Performance Street Tyres",
       "Semi Slicks",
@@ -1779,26 +1661,143 @@
      "visible": "built car, drag tyres, stripped interior, big exhaust"
     },
     {
-     "id": "suprana",
+     "id": "m3",
      "trans": "auto",
-     "power": 251.2387600895166,
-     "weight": 1490,
-     "grip": 0.861394696944626,
+     "power": 368.0679116072617,
+     "weight": 1570,
+     "grip": 0.844050285423873,
      "label": "local car",
-     "driver": "Simmo",
+     "driver": "Mick",
      "mods": [],
      "visible": "street tyres, non-factory exhaust"
     },
     {
-     "id": "fpvf6",
+     "id": "meganers250",
+     "trans": "manual",
+     "power": 265.73856476172807,
+     "weight": 1364.033975704806,
+     "grip": 0.9463286137604154,
+     "label": "local car",
+     "driver": "Simmo",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "serious tyres, possible intercooler, looks stripped"
+    },
+    {
+     "id": "s2000",
+     "trans": "manual",
+     "power": 260.9210718956999,
+     "weight": 1205.8797521002125,
+     "grip": 0.8672179289639461,
+     "label": "local car",
+     "driver": "Layla",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "street tyres, non-factory exhaust, looks stripped"
+    },
+    {
+     "id": "vlturbo",
+     "trans": "manual",
+     "power": 252.6616805383935,
+     "weight": 1360,
+     "grip": 0.8008385654306039,
+     "label": "local car",
+     "driver": "Brooke",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "bafairmontv8",
      "trans": "auto",
-     "power": 482.94889615714544,
-     "weight": 1804,
-     "grip": 0.8216597690840717,
+     "power": 354.7969915747642,
+     "weight": 1785,
+     "grip": 0.8948006043559872,
+     "label": "local car",
+     "driver": "Jun",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust"
+    },
+    {
+     "id": "g6eturbo",
+     "trans": "auto",
+     "power": 404.0463574425131,
+     "weight": 1789,
+     "grip": 0.8241371136752422,
+     "label": "local car",
+     "driver": "Yianni",
+     "mods": [],
+     "visible": "street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "evo8",
+     "trans": "auto",
+     "power": 324.8332125766575,
+     "weight": 1362.5278531829827,
+     "grip": 1.0064933270541951,
+     "label": "local car",
+     "driver": "Mila",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler, looks stripped"
+    },
+    {
+     "id": "bmw335i",
+     "trans": "manual",
+     "power": 364.5037633868679,
+     "weight": 1600,
+     "grip": 0.927286408819491,
+     "label": "local car",
+     "driver": "Deng",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "evo8",
+     "trans": "auto",
+     "power": 357.8248832358419,
+     "weight": 1410,
+     "grip": 1.0199325066851452,
+     "label": "local car",
+     "driver": "Duc",
+     "mods": [],
+     "visible": "serious tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "rx8",
+     "trans": "auto",
+     "power": 273.9089227469063,
+     "weight": 1345,
+     "grip": 1.1099999999999999,
+     "label": "built car",
+     "driver": "Tez",
+     "mods": [
+      "K&N Filter",
+      "Cat-back Exhaust",
+      "High-flow Exhaust",
+      "Good Street Tyres",
+      "Performance Street Tyres",
+      "LSD",
+      "Mini Spool",
+      "Piggyback ECU",
+      "Flash Tune",
+      "Shift Kit",
+      "Stage 1 Weight Reduction"
+     ],
+     "visible": "built car, good street tyres, big exhaust"
+    },
+    {
+     "id": "300csrt",
+     "trans": "auto",
+     "power": 493.39730977592984,
+     "weight": 1995,
+     "grip": 0.7916597690840718,
      "label": "local car",
      "driver": "Panos",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
+     "visible": "street tyres, non-factory exhaust"
     },
     {
      "id": "falconxr6t",
@@ -1807,7 +1806,7 @@
      "weight": 1635.3447187668644,
      "grip": 0.8217983435571659,
      "label": "local car",
-     "driver": "Tez",
+     "driver": "Robbo",
      "mods": [
       "Light interior strip"
      ],
@@ -1856,120 +1855,106 @@
      "visible": "good street tyres, non-factory exhaust, looks stripped"
     },
     {
-     "id": "m3",
-     "trans": "manual",
-     "power": 372.8113137348667,
-     "weight": 1570,
-     "grip": 0.9010751555499155,
-     "label": "local car",
-     "driver": "Tevita",
-     "mods": [],
-     "visible": "good street tyres, non-factory exhaust"
-    },
-    {
-     "id": "supraturbo",
-     "trans": "manual",
-     "power": 394.0248601138591,
-     "weight": 1565,
-     "grip": 0.9555322927085217,
-     "label": "local car",
-     "driver": "Ahmed",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "audis3_8p",
+     "id": "stingergt",
      "trans": "auto",
-     "power": 289.0862819549628,
-     "weight": 1455,
-     "grip": 1.0010360234987457,
-     "label": "local car",
-     "driver": "Rohan",
-     "mods": [],
-     "visible": "serious tyres, non-factory exhaust, possible intercooler"
-    },
-    {
-     "id": "bmw335i",
-     "trans": "auto",
-     "power": 420.5712685818788,
-     "weight": 1480,
+     "power": 421.4021715622896,
+     "weight": 1755,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Rosa",
+     "driver": "Jiwoo",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
       "Cat-back Exhaust",
       "High-flow Exhaust",
-      "Full Exhaust System",
       "Good Street Tyres",
       "Performance Street Tyres",
-      "Semi Slicks",
-      "Drag Radials",
       "LSD",
       "Mini Spool",
       "Piggyback ECU",
-      "Flash Tune",
-      "Haltech Standalone ECU",
       "Shift Kit",
       "Mild Stall Converter",
-      "Stage 1 Weight Reduction",
-      "Rear Seat Delete",
-      "Full Interior Strip"
+      "Stage 1 Weight Reduction"
      ],
-     "visible": "built car, drag tyres, stripped interior, big exhaust"
+     "visible": "built car, good street tyres, big exhaust"
     },
     {
      "id": "m3",
-     "trans": "manual",
-     "power": 354.0472776142694,
+     "trans": "auto",
+     "power": 379.0923879876584,
      "weight": 1570,
-     "grip": 0.848096229386283,
+     "grip": 0.9301349825283978,
      "label": "local car",
-     "driver": "Aroha",
+     "driver": "Kenji",
      "mods": [],
-     "visible": "street tyres"
+     "visible": "serious tyres, non-factory exhaust"
     },
     {
-     "id": "wrxsti",
+     "id": "malooute",
+     "trans": "auto",
+     "power": 482.0765784577279,
+     "weight": 1796.5696604531258,
+     "grip": 0.9166937830520328,
+     "label": "local car",
+     "driver": "Wei",
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "good street tyres, non-factory exhaust, looks stripped"
+    },
+    {
+     "id": "silvia",
+     "trans": "auto",
+     "power": 275.6030226189643,
+     "weight": 1260,
+     "grip": 0.8793240178085397,
+     "label": "local car",
+     "driver": "Rosa",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "stingergt",
+     "trans": "auto",
+     "power": 465.72867782488464,
+     "weight": 1780,
+     "grip": 0.8886154842714313,
+     "label": "local car",
+     "driver": "Minh",
+     "mods": [],
+     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+    },
+    {
+     "id": "r34gtr",
      "trans": "manual",
-     "power": 387.50605319546133,
-     "weight": 1375,
+     "power": 381.76255743786,
+     "weight": 1500,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Rahul",
+     "driver": "Mele",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
-      "EGR Delete",
       "Cat-back Exhaust",
-      "High-flow Exhaust",
-      "Full Exhaust System",
       "Good Street Tyres",
       "Performance Street Tyres",
-      "Semi Slicks",
-      "Drag Radials",
       "LSD",
       "Mini Spool",
-      "Full Spool",
       "Piggyback ECU",
       "Flash Tune",
-      "Haltech Standalone ECU",
       "HD Clutch",
       "Performance Clutch",
-      "Twin Plate Clutch",
       "Stage 1 Weight Reduction",
-      "Rear Seat Delete",
-      "Full Interior Strip"
+      "Rear Seat Delete"
      ],
-     "visible": "built car, drag tyres, stripped interior, big exhaust"
+     "visible": "built car, good street tyres, stripped interior"
     },
     {
-     "id": "vlturbo",
+     "id": "monaro",
      "trans": "manual",
-     "power": 237.57307831276867,
-     "weight": 1300,
-     "grip": 1,
+     "power": 391.0033790833095,
+     "weight": 1632,
+     "grip": 1.08,
      "label": "built car",
      "driver": "Jay",
      "mods": [
@@ -1979,8 +1964,8 @@
       "Good Street Tyres",
       "Performance Street Tyres",
       "LSD",
+      "Mini Spool",
       "Piggyback ECU",
-      "Flash Tune",
       "HD Clutch",
       "Performance Clutch",
       "Stage 1 Weight Reduction",
@@ -1989,15 +1974,17 @@
      "visible": "built car, good street tyres, stripped interior, big exhaust"
     },
     {
-     "id": "mitsu380",
-     "trans": "auto",
-     "power": 252.59169044476,
-     "weight": 1625,
-     "grip": 0.7858418619784061,
+     "id": "rx8",
+     "trans": "manual",
+     "power": 246.7206908439398,
+     "weight": 1318.6385850864463,
+     "grip": 0.8487311260518617,
      "label": "local car",
      "driver": "Nadia",
-     "mods": [],
-     "visible": "street tyres"
+     "mods": [
+      "Light interior strip"
+     ],
+     "visible": "street tyres, looks stripped"
     },
     {
      "id": "audirs4b7",
@@ -2006,7 +1993,7 @@
      "weight": 1650,
      "grip": 0.962921364204958,
      "label": "local car",
-     "driver": "Robbo",
+     "driver": "Benno",
      "mods": [],
      "visible": "serious tyres"
     },
@@ -2050,7 +2037,7 @@
      "weight": 1235,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Benno",
+     "driver": "Tommo",
      "mods": [
       "K&N Filter",
       "Cat-back Exhaust",
@@ -2118,10 +2105,10 @@
      "visible": "built car, good street tyres, stripped interior, big exhaust"
     },
     {
-     "id": "golfrmk6",
+     "id": "f6typhoon",
      "trans": "manual",
-     "power": 311.9789248072784,
-     "weight": 1461,
+     "power": 441.15769836029216,
+     "weight": 1745,
      "grip": 1.12,
      "label": "built car",
      "driver": "Sarah",
@@ -2166,7 +2153,7 @@
      "weight": 1300,
      "grip": 1.07,
      "label": "built car",
-     "driver": "Rhea",
+     "driver": "Reza",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
@@ -2186,15 +2173,15 @@
      "visible": "built car, good street tyres, stripped interior, big exhaust"
     },
     {
-     "id": "g6eturbo",
+     "id": "300csrt",
      "trans": "auto",
-     "power": 461.54523702648464,
-     "weight": 1789,
-     "grip": 0.9039584446710068,
+     "power": 541.8694081112044,
+     "weight": 1995,
+     "grip": 0.8739584446710069,
      "label": "serious local",
      "driver": "Quang",
      "mods": [],
-     "visible": "good street tyres, non-factory exhaust, possible intercooler"
+     "visible": "good street tyres, non-factory exhaust"
     },
     {
      "id": "meganers250",
@@ -2203,7 +2190,7 @@
      "weight": 1359.9566573475022,
      "grip": 0.9874009164096788,
      "label": "serious local",
-     "driver": "Tommo",
+     "driver": "Gazza",
      "mods": [
       "Light interior strip"
      ],
@@ -2221,13 +2208,13 @@
      "visible": "serious tyres, non-factory exhaust"
     },
     {
-     "id": "lc80",
+     "id": "roversd1",
      "trans": "manual",
-     "power": 293.827332035442,
-     "weight": 2160,
+     "power": 211.11597790129937,
+     "weight": 1312,
      "grip": 1.12,
      "label": "built car",
-     "driver": "Gazza",
+     "driver": "Hammo",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
@@ -2241,8 +2228,8 @@
       "Mini Spool",
       "Full Spool",
       "Piggyback ECU",
-      "Interceptor ECU",
-      "Wire-in Haltech ECU",
+      "Flash Tune",
+      "Haltech Standalone ECU",
       "HD Clutch",
       "Performance Clutch",
       "Twin Plate Clutch",
@@ -2258,7 +2245,7 @@
      "weight": 1214.329261553241,
      "grip": 0.8314783215301577,
      "label": "serious local",
-     "driver": "Hammo",
+     "driver": "Rahul",
      "mods": [
       "Light interior strip"
      ],
@@ -2293,7 +2280,7 @@
      "weight": 1575,
      "grip": 1.1,
      "label": "built car",
-     "driver": "Sione",
+     "driver": "Simran",
      "mods": [
       "K&N Filter",
       "Cold Air Intake",
@@ -2357,28 +2344,28 @@
      "visible": "good street tyres"
     },
     {
-     "id": "f6typhoon",
+     "id": "r34gtt",
      "trans": "manual",
-     "power": 429.0464858118165,
-     "weight": 1773.4608190425206,
-     "grip": 0.8524092858063522,
+     "power": 327.1183151493408,
+     "weight": 1378.4608190425206,
+     "grip": 0.8724092858063522,
      "label": "quick regular",
-     "driver": "Mele",
+     "driver": "Miguel",
      "mods": [
       "Light interior strip"
      ],
-     "visible": "street tyres, non-factory exhaust, possible intercooler, looks stripped"
+     "visible": "good street tyres, non-factory exhaust, possible intercooler, looks stripped"
     },
     {
-     "id": "r34gtt",
+     "id": "monaro",
      "trans": "manual",
-     "power": 315.68370864065366,
-     "weight": 1410,
-     "grip": 0.8579762946208939,
+     "power": 398.0359804599546,
+     "weight": 1692,
+     "grip": 0.8279762946208938,
      "label": "quick regular",
-     "driver": "Ananya",
+     "driver": "Angelo",
      "mods": [],
-     "visible": "street tyres, non-factory exhaust, possible intercooler"
+     "visible": "street tyres, non-factory exhaust"
     },
     {
      "id": "mitsu380",
@@ -2387,7 +2374,7 @@
      "weight": 1625,
      "grip": 0.8877873615536374,
      "label": "quick regular",
-     "driver": "Luke",
+     "driver": "Makur",
      "mods": [],
      "visible": "good street tyres, non-factory exhaust"
     },
@@ -2436,7 +2423,7 @@
      "weight": 1559.1086948814336,
      "grip": 0.8664819552330301,
      "label": "quick regular",
-     "driver": "Achol",
+     "driver": "Abdullahi",
      "mods": [
       "Light interior strip"
      ],
