@@ -1112,18 +1112,25 @@ const ISSUES=[
 // launchGain: share of the quarter mile time a part saves on an average car (tractionNeed in index.html scales it). shiftBenefit: share saved by quicker shifts, the same on any car.
 // grip and launchBonus still decide wheelspin, forgiveness on a rough launch, and You Yangs runs.
 // forCar: a car that answers to this part differently from every other.
+// forCarby: what a car in CARBY_CARS gets instead, with its own names from there; efi is the name once the carby is gone.
 const UPGRADE_PATHS={
-  intake:{label:'Intake',stages:[
-    {name:'Stock Intake'},
-    {name:'K&N Filter',cost:300,day:0,desc:'Drop-in filter. Small, safe airflow improvement with decent resale appeal.',hpMult:1.008,forCar:{fpvgtp:{hpMult:1.01}},scene:0.2,resale:.45},
-    {name:'Cold Air Intake',cost:700,day:0,desc:'Better intake path. Tune-sensitive: can help, or run slightly unevenly until dyno tuned.',hpMult:1.018,forCar:{fpvgtp:{hpMult:1.025}},tuneSensitive:true,variance:.018,scene:0.35,resale:.45},
-    {name:'EGR Delete',cost:850,day:1,desc:'Deletes EGR hardware. Tune-sensitive and a little unpredictable until dyno tuned.',hpMult:1.012,tuneSensitive:true,unstable:true,variance:.035,scene:0.25,resale:.25,tag:'EGR delete'}
+  intake:{label:'Intake',forCarby:'Carby',stages:[
+    {name:'Stock Intake',forCarby:{key:'stock',name:'Stock Carby',efi:'Stock Manifold'}},
+    {name:'K&N Filter',cost:300,day:0,desc:'Drop-in filter. Small, safe airflow improvement with decent resale appeal.',hpMult:1.008,forCar:{fpvgtp:{hpMult:1.01}},scene:0.2,resale:.45,
+      forCarby:{key:'jets',name:'Rejet and Filter',cost:250,desc:'Fresh jets and a filter that breathes.',hpMult:1.01,tuneSensitive:true,efi:'Open Filter'}},
+    {name:'Cold Air Intake',cost:700,day:0,desc:'Better intake path. Tune-sensitive: can help, or run slightly unevenly until dyno tuned.',hpMult:1.018,forCar:{fpvgtp:{hpMult:1.025}},tuneSensitive:true,variance:.018,scene:0.35,resale:.45,
+      forCarby:{key:'carby',cost:1100,desc:'More air and more fuel.',hpMult:1.035,efi:'Bigger Throttle Body'}},
+    {name:'EGR Delete',cost:850,day:1,desc:'Deletes EGR hardware. Tune-sensitive and a little unpredictable until dyno tuned.',hpMult:1.012,tuneSensitive:true,unstable:true,variance:.035,scene:0.25,resale:.25,tag:'EGR delete',
+      forCarby:{key:'manifold',cost:1900,desc:'The stock manifold was the next thing holding it back.',hpMult:1.04,scene:.7,resale:.5,tag:'Big carbies',efi:'Ported Manifold'}}
   ]},
   exhaust:{label:'Exhaust',stages:[
     {name:'Stock Exhaust'},
-    {name:'Cat-back Exhaust',cost:750,day:0,desc:'Better sound and a small flow gain.',hpMult:1.025,forCar:{fpvgtp:{hpMult:1.03}},scene:0.4,resale:.5,tag:'Cat-back'},
-    {name:'High-flow Exhaust',cost:1200,day:1,desc:'More flow. Tune-sensitive on many cars, especially with intake or ECU work.',hpMult:1.035,forCar:{fpvgtp:{hpMult:1.045}},tuneSensitive:true,variance:.018,scene:0.55,resale:.55,tag:'High-flow exhaust'},
-    {name:'Full Exhaust System',cost:2100,day:1,desc:'Full system with stronger gains. Needs a dyno tune to get the best from it.',hpMult:1.05,forCar:{fpvgtp:{hpMult:1.06}},tuneSensitive:true,variance:.025,scene:0.75,resale:.5,tag:'Full exhaust'}
+    {name:'Cat-back Exhaust',cost:750,day:0,desc:'Better sound and a small flow gain.',hpMult:1.025,forCar:{fpvgtp:{hpMult:1.03}},scene:0.4,resale:.5,tag:'Cat-back',
+      forCarby:{key:'muffler',name:'Sports Muffler',desc:'Better sound and a small flow gain.',tag:'Sports muffler'}},
+    {name:'High-flow Exhaust',cost:1200,day:1,desc:'More flow. Tune-sensitive on many cars, especially with intake or ECU work.',hpMult:1.035,forCar:{fpvgtp:{hpMult:1.045}},tuneSensitive:true,variance:.018,scene:0.55,resale:.55,tag:'High-flow exhaust',
+      forCarby:{key:'extractors',name:'Extractors',desc:'Out with the cast iron.',tag:'Extractors'}},
+    {name:'Full Exhaust System',cost:2100,day:1,desc:'Full system with stronger gains. Needs a dyno tune to get the best from it.',hpMult:1.05,forCar:{fpvgtp:{hpMult:1.06}},tuneSensitive:true,variance:.025,scene:0.75,resale:.5,tag:'Full exhaust',
+      forCarby:{key:'system',name:'Big-bore System',desc:'Bigger pipe, front to back.'}}
   ]},
   tyres:{label:'Tyres',stages:[
     {name:'Basic Street Tyres'},
@@ -1138,13 +1145,16 @@ const UPGRADE_PATHS={
     {name:'Mini Spool',cost:950,day:1,desc:'Cheap, drag-focused lock-up. Stronger launches, harsher driveline behaviour.',launchGain:.005,grip:.07,launchBonus:.05,reliability:-2.5,scene:0.75,resale:.35,tag:'Mini spool'},
     {name:'Full Spool',cost:1850,day:2,desc:'Maximum consistency for launches. Great at the strip, rough on street manners.',launchGain:.006,grip:.09,launchBonus:.075,reliability:-4,scene:1.05,resale:.45,tag:'Spool'}
   ]},
-  ecu:{label:'ECU / Control',stages:[
-    {name:'Stock ECU'},
-    {name:'Piggyback ECU',cost:950,day:1,desc:'Adds control without replacing the factory ECU. Tune-sensitive until dyno tuned.',hpMult:1.025,forCar:{fpvgtp:{hpMult:1.08}},tuneSensitive:true,variance:.025,scene:0.45,resale:.45,tag:'Piggyback ECU'},
+  ecu:{label:'ECU / Control',forCarby:'Ignition and Cam',stages:[
+    {name:'Stock ECU',forCarby:{key:'spark',name:'Points'}},
+    {name:'Piggyback ECU',cost:950,day:1,desc:'Adds control without replacing the factory ECU. Tune-sensitive until dyno tuned.',hpMult:1.025,forCar:{fpvgtp:{hpMult:1.08}},tuneSensitive:true,variance:.025,scene:0.45,resale:.45,tag:'Piggyback ECU',
+      forCarby:{key:'electronic',name:'Electronic Ignition',cost:450,day:0,desc:'No more points to file.',hpMult:1.01,tuneSensitive:false,reliability:1.5,scene:.2,tag:'Electronic ignition'}},
     {name:'Flash Tune',cost:1300,day:1,desc:'Factory ECU reflash.',hpMult:1.045,forCar:{fpvgtp:{hpMult:1.28,desc:'Factory ECU reflash. The supercharger has been waiting for this.'}},tuneSensitive:true,variance:.018,scene:0.6,resale:.55,tag:'Flash tune',
-      forLockedEcu:{name:'Interceptor ECU',cost:1700,desc:'More control than a piggyback.',hpMult:1.035,resale:.5,tag:'Interceptor ECU'}},
+      forLockedEcu:{name:'Interceptor ECU',cost:1700,desc:'More control than a piggyback.',hpMult:1.035,resale:.5,tag:'Interceptor ECU'},
+      forCarby:{key:'dizzy',name:'Recurved Dizzy',cost:700,desc:'Spark timing to suit the parts around it.',hpMult:1.02,scene:.3,tag:'Recurved dizzy'}},
     {name:'Haltech Standalone ECU',cost:3200,day:2,desc:'Serious standalone ECU. Powerful, but very tune-sensitive until dyno tuned.',hpMult:1.065,tuneSensitive:true,unstable:true,variance:.045,scene:1.15,resale:.6,tag:'Haltech standalone',
-      forLockedEcu:{name:'Wire-in Haltech ECU',cost:3600,day:3,desc:'Serious standalone ECU.'}}
+      forLockedEcu:{name:'Wire-in Haltech ECU',cost:3600,day:3,desc:'Serious standalone ECU.'},
+      forCarby:{key:'cam',name:'Performance Cam',cost:2400,desc:'Lumpy at the lights. Worth it everywhere else.',hpMult:1.06,unstable:false,reliability:-1.5,scene:1,resale:.5,tag:'Big cam'}}
   ]},
   transmission:{label:'Transmission',stages:[
     {name:'Stock Transmission'},
@@ -1162,5 +1172,25 @@ const UPGRADE_PATHS={
     {name:'Full Interior Strip',cost:1600,day:1,desc:'Drag-minded weight reduction. Faster, louder, and less daily-friendly.',weight:-60,scene:0.8,resale:.08,tag:'Stripped interior'}
   ]}
 };
+// Cars built with a carburettor, and what their parts are called (keys from forCarby above). A value can also be an object, to change more than the name.
+// kit: which fuel injection conversion fits. Sources: docs/CAR_SPECS.md.
+const V8_CARBY={kit:'sniper',carby:'Holley 4-barrel',manifold:'High-rise Manifold',system:'Twin System'},SIDEDRAFT={kit:'bodies',carby:'Bigger Weber',manifold:'Twin Sidedraft Webers'};
+const TRIPLES={kit:'bodies',carby:{name:'Bigger Chokes',cost:600,desc:'It already has the carbies.',hpMult:1.015},manifold:{name:'Ported Manifold',cost:1500,desc:'Matched to the head.',hpMult:1.02,tag:undefined}};
+const CARBY_CARS={
+  toranaslr5000:{...V8_CARBY,stock:'Quadrajet'},toranaa9x:{...V8_CARBY,stock:'Quadrajet'},xyfalcongt:{...V8_CARBY,stock:'Autolite 4-barrel'},interceptor:V8_CARBY,jensenff:V8_CARBY,
+  roversd1:{...V8_CARBY,stock:'Twin Strombergs',carby:'Bigger SUs',manifold:'Holley and Manifold'},
+  cortinatd:{kit:'sniper',carby:'Holley 2-barrel',manifold:'4-barrel and Manifold'},
+  datsun1600:SIDEDRAFT,mazda929:SIDEDRAFT,tr7:{...SIDEDRAFT,carby:'Bigger SUs'},tr7sprint:{...SIDEDRAFT,carby:'Bigger SUs'},
+  mgb:{...SIDEDRAFT,stock:'Twin SUs',carby:'Bigger SUs',manifold:'Weber Sidedraft'},
+  beetle1600:{kit:'bodies',carby:'Bigger Weber',manifold:'Twin Webers',system:'Stinger Exhaust'},
+  chargere49:{...TRIPLES,stock:'Triple Webers'},toyota2000gt:{...TRIPLES,stock:'Triple Solexes'},
+  rx4coupe:{kit:'sniper',carby:'Holley 4-barrel',manifold:'Big Holley and Manifold',cam:{name:'Street Port',desc:'No cam to change, so the ports get bigger.',tag:'Ported rotary'}}
+};
+// Fuel injection for a carby car: no power of its own. It tunes itself, but never as well as a good dyno session (selfTune is the dyno quality it holds).
+const EFI_KITS={
+  sniper:{name:'Sniper EFI',cost:3900,day:2,desc:'Bolts on where the carby was. No extra power, but it tunes itself.',reliability:3,scene:.5,resale:.5},
+  bodies:{name:'Throttle Bodies',cost:4600,day:3,desc:'Fuel injection that looks like Webers. No extra power, but it tunes itself.',reliability:3,scene:.7,resale:.5}
+};
+const EFI_SELF_TUNE=.8;
 const DYNO_TUNE={id:'dyno',name:'Dyno Tune',cost:1200,day:1,desc:'A full-day dynomometer tune. It resolves tune-sensitive randomness, activates build synergy, and makes the car more consistent.'};
 const TOYOTA_LEXUS_IDS=['corolla','suprana','soarer','is200','lc80','lc100','starletgt','mr2sw20','mr2sw20t','chaserjzx100','camrysxv20','hilux2wd','gt86','supraturbo','toyota2000gt','soarermanual','is200tte'];

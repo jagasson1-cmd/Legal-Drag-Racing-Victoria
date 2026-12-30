@@ -79,7 +79,7 @@ for (const [how, trans, cost, days] of [['diy', 'manual', 18000, 10], ['shop', '
   assert.deepEqual([can('diy'), can('shop')], ['', '$15,000 short']);
   assert.equal(g.evaluate(`startSwap(car.uid,'shop')`), false); assert.equal(g.evaluate(`startSwap(car.uid,'free')`), false);
   assert.match(g.evaluate('swapHtml(car)'), /nothing else to drive/); assert.doesNotMatch(g.evaluate('swapHtml(car)'), /Goes with the old engine/);
-  assert.match(g.evaluate(`fit(car,{ecu:1});put('m5','auto');swapHtml(car)`), /Goes with the old engine<\/dt><dd>ECU/); assert.doesNotMatch(g.evaluate('swapHtml(car)'), /nothing else to drive/);
+  assert.match(g.evaluate(`fit(car,{ecu:1});put('m5','auto');swapHtml(car)`), /Goes with the old engine<\/dt><dd>Ignition and Cam/); assert.doesNotMatch(g.evaluate('swapHtml(car)'), /nothing else to drive/);
   g.evaluate(`state.workshopJob={vehicleId:'x',upgradeName:'x',completeDay:99}`); assert.equal(can('diy'), 'Workshop busy'); assert.equal(can('shop'), '$15,000 short');
 }
 // ---------- Never on the parts list: the tuner calls you over ----------

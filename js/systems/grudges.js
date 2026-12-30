@@ -18,6 +18,7 @@ function grudgeCar(copy){let base=copy&&carById(copy.id);if(!base)return null;
   for(const [path,p] of Object.entries(UPGRADE_PATHS))c.upgradeStages[path]=Math.floor(num((copy.upgradeStages||{})[path],0,p.stages.length-1,0));
   for(const [k,stock,spread] of [['basePower',base.power,.2],['baseWeight',base.weight,.2],['baseGrip',base.baseGrip,.2],['basePeak',base.peak||5500,.2]])c[k]=num(copy[k],stock*(1-spread),stock*(1+spread),stock);
   c.baseReliability=num(copy.baseReliability,25,100,base.reliability||88);c.issueNames=(Array.isArray(copy.issueNames)?copy.issueNames:[]).filter(n=>ISSUES.some(i=>i.name===n));
+  if(copy.efi===true&&efiKit(c))c.efi=true;
   for(const [path,p] of Object.entries(UPGRADE_PATHS))for(let i=1;i<=c.upgradeStages[path];i++){let part=partFor(p.stages[i],c);if(part)c.mods.push(part.name)}
   c.tuneVariance=num(copy.tuneVariance,-.1,.1,0);c.dynoQuality=num(copy.dynoQuality,0,1.18,0);c.tuneFresh=copy.tuneFresh===true;c.tuneSignature=c.tuneFresh&&copy.tuneSignature===buildSignature(c)?copy.tuneSignature:'';
   calculateBuildEffects(c);return c}
