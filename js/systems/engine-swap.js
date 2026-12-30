@@ -1,0 +1,25 @@
+// Engine swaps: ENGINE_SWAPS (js/data/vehicles.js) says which cars can have one. Doing it yourself ties up your workshop; a specialist takes the car away. Classic script: loads after breakdowns.js, before buying.js.
+// The finished car keeps its uid, history and records but takes the ID of its BUILT_CARS entry, so gearing, speed, value and repairs all follow.
+// Optional saved fields: workshopJob.swap (yourself) and car.mechanic.swap (the specialist). Both are true while the job is under way.
+function swapFor(c){return c&&Object.hasOwn(ENGINE_SWAPS,c.id)?ENGINE_SWAPS[c.id]:null}
+function swapBlock(c,how){let s=swapFor(c);if(!s)return 'Not for this car';if(repairsShut()||carSaleBlocked(c)&&!carListingBlocked(c))return 'At an event';if(carListingBlocked(c))return 'Already in pieces';if(state.pendingSale&&state.pendingSale.vehicleId===c.uid)return 'Already sold';if(how==='diy'&&state.workshopJob)return 'Workshop busy';return state.money<s[how].cost?`${fmt(s[how].cost-state.money)} short`:''}
+function swapRow(c){let s=swapFor(c);return s?`<button type="button" class="slimRow${swapBlock(c,'diy')?' slimWait':''}" onclick="openSwap('${c.uid}')" aria-haspopup="dialog"><span class="slimHead"><b>Engine</b><span class="slimPrice ${state.money<s.diy.cost?'expensive':'price'}">${fmt(s.diy.cost)}</span></span><span class="slimLine">${esc(c.engine)} → <span class="slimNext">${esc(s.name)}</span></span></button>`:''}
+function swapLoses(c){return swapFor(c).loses.filter(p=>(c.upgradeStages||{})[p]>0).map(p=>UPGRADE_PATHS[p].label)}
+function swapHtml(c){let s=swapFor(c),to=carById(s.to),lost=swapLoses(c),others=(state.owned||[]).some(x=>x.uid!==c.uid&&!x.broken&&!carListingBlocked(x));
+  let btn=(how,text,when,cls)=>{let block=swapBlock(c,how);return `<button class="btn${cls}" onclick="startSwap('${c.uid}','${how}')" ${block?'disabled':''}>${text} ${fmt(s[how].cost)}<span>${block||when}</span></button>`};
+  return `<div class="settingsHead"><h2 id="carSheetTitle">${esc(s.name)}</h2><button class="gearBtn" type="button" onclick="closeCarSheet()" aria-label="Close" autofocus>×</button></div><p class="adLine"><span class="muted">${esc(c.name)}</span><b class="price">${fmt(state.money)}</b></p><p>${esc(s.desc)}</p><dl class="carSpecs"><div><dt>Engine</dt><dd>${Math.round(to.power)} hp turbo six</dd></div>${lost.length?`<div class="adFault"><dt>Goes with the old engine</dt><dd>${esc(lost.join(', '))}</dd></div>`:''}</dl>${others?'':'<p class="warning">You\'ll have nothing else to drive.</p>'}<div class="repairJob repairSwap"><div class="repairPick">${btn('diy','Yourself',`Off the road ${days(s.diy.days)}`,' secondary')}${btn('shop','Specialist',`Away ${days(s.shop.days)}`,'')}</div></div>`}
+function openSwap(uid){let c=findOwnedCar(uid);if(swapFor(c))openSheet(swapHtml(c))}
+function startSwap(uid,how){let c=findOwnedCar(uid),s=swapFor(c);if(!s||!['diy','shop'].includes(how)||swapBlock(c,how))return false;let before=snapshot(),{cost,days:n}=s[how],ready=state.day+n;state.money-=cost;
+  // Nobody can buy a car in pieces, and offers on the old one no longer mean anything.
+  c.listedForSale=false;c.saleMode=null;state.marketOffers=(state.marketOffers||[]).filter(o=>o.vehicleId!==c.uid);c.unavailableUntilDay=ready;
+  if(how==='diy'){c.inWorkshop=true;state.workshopJob={vehicleId:c.uid,swap:true,upgradeName:s.name,startDay:state.day,completeDay:ready,cost}}else c.mechanic={faults:[],swap:true,ready};
+  logChange(`${s.name} started on ${c.name}.`,before,'money',[how==='diy'?'In your workshop':'At the specialist',`Done Day ${ready}`]);driveAnother(c);closeCarSheet();shedBay=c.uid;state.screen='garage';render();return true}
+// The new running gear puts right every engine, gearbox and diff fault. Anything else wrong with the car is still wrong with it.
+const SWAP_CURES=['Rough idle','Poor service history','Tired clutch','Old auto fluid','Whining diff','Cheap previous mods'];
+function fitSwap(c){let s=swapFor(c);if(!s)return false;let to=clone(carById(s.to)),lost=s.loses.flatMap(p=>UPGRADE_PATHS[p].stages.slice(1).flatMap(d=>[d.name,...(d.forLockedEcu?[d.forLockedEcu.name]:[])]));normaliseBuild(c);
+  for(const n of SWAP_CURES){cureFault(c,n);if(c.wear)delete c.wear[n]}delete c.broken;delete c.risk;
+  Object.assign(c,to);c.basePower=to.power;c.baseWeight=to.weight;c.baseGrip=to.baseGrip;c.basePeak=to.peak;c.baseReliability=to.reliability;
+  // What makeOwned does for a car bought with a fault, for the faults that remain.
+  for(const n of c.issueNames||[]){let e=(ISSUES.find(x=>x.name===n)||{}).effect||{};if(e.grip)c.baseGrip+=e.grip;if(e.power)c.basePower*=1+e.power;if(e.reliability)c.baseReliability+=e.reliability}
+  for(const p of s.loses)c.upgradeStages[p]=0;c.installed=(c.installed||[]).filter(id=>!s.loses.includes(String(id).split(':')[0]));c.mods=(c.mods||[]).filter(n=>!lost.includes(n)&&n!=='Dyno tune').concat(s.name);
+  c.tuneFresh=false;c.tuneSignature='';c.tuneVariance=0;c.dynoQuality=0;c.dynoCurve=null;c.performanceModified=true;calculateBuildEffects(c);checkRelevantBadges('power_changed',badgeCarContext(c,{car:c}));return true}

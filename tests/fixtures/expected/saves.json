@@ -11,36 +11,18 @@
   "garageCapacity": 1,
   "listings": [
    {
-    "id": "volvos60t5_7bd6558a",
+    "id": "volvos60t5_b47fd182",
     "carId": "volvos60t5",
     "trans": "manual",
-    "issues": [
-     {
-      "name": "Cheap previous mods",
-      "discount": 500,
-      "effect": {
-       "power": 0.02,
-       "reliability": -4
-      },
-      "note": "A tiny gain with a reliability question."
-     }
-    ],
-    "price": 8618,
+    "issues": [],
+    "price": 8704,
     "inspected": false
    },
    {
-    "id": "camrysxv20_b8b3e604",
+    "id": "camrysxv20_d85edcef",
     "carId": "camrysxv20",
-    "trans": "auto",
+    "trans": "manual",
     "issues": [
-     {
-      "name": "Old auto fluid",
-      "discount": 450,
-      "effect": {},
-      "time": 1.007,
-      "autoOnly": true,
-      "note": "Auto shifts feel a little lazy."
-     },
      {
       "name": "Rough idle",
       "discount": 500,
@@ -50,84 +32,29 @@
       "note": "Slight power consistency issue."
      }
     ],
-    "price": 3861,
+    "price": 3463,
     "inspected": false
    },
    {
-    "id": "magnatj_5ed29859",
+    "id": "magnatj_45d6eb57",
     "carId": "magnatj",
-    "trans": "manual",
-    "issues": [],
-    "price": 6500,
-    "inspected": false
-   },
-   {
-    "id": "beetle1600_45d6eb57",
-    "carId": "beetle1600",
-    "trans": "manual",
-    "issues": [],
-    "price": 5190,
-    "inspected": false
-   },
-   {
-    "id": "is200_ddb45674",
-    "carId": "is200",
-    "trans": "manual",
-    "issues": [
-     {
-      "name": "Minor body damage",
-      "discount": 350,
-      "effect": {},
-      "note": "Mostly cosmetic."
-     }
-    ],
-    "price": 8146,
-    "inspected": false
-   },
-   {
-    "id": "rx8_a33a0f53",
-    "carId": "rx8",
-    "trans": "auto",
-    "issues": [],
-    "price": 10682,
-    "inspected": false
-   },
-   {
-    "id": "bmw335i_53cf641e",
-    "carId": "bmw335i",
     "trans": "auto",
     "issues": [
      {
-      "name": "Rough idle",
-      "discount": 500,
+      "name": "Worn tyres",
+      "discount": 450,
       "effect": {
-       "power": -0.02
+       "grip": -0.08
       },
-      "note": "Slight power consistency issue."
+      "note": "Immediate traction penalty."
      }
     ],
-    "price": 16168,
+    "price": 6240,
     "inspected": false
    },
    {
-    "id": "golfgti_acd7f9d",
-    "carId": "golfgti",
-    "trans": "manual",
-    "issues": [],
-    "price": 12834,
-    "inspected": false
-   },
-   {
-    "id": "focusxr5_3dd968a8",
-    "carId": "focusxr5",
-    "trans": "manual",
-    "issues": [],
-    "price": 12714,
-    "inspected": false
-   },
-   {
-    "id": "vtcommodoresho_1fe8f879",
-    "carId": "vtcommodoresho",
+    "id": "beetle1600_d2d84bf8",
+    "carId": "beetle1600",
     "trans": "manual",
     "issues": [
      {
@@ -139,21 +66,79 @@
       "note": "Reliability uncertainty."
      }
     ],
-    "price": 13349,
+    "price": 5379,
     "inspected": false
    },
    {
-    "id": "wrx_a08435b2",
-    "carId": "wrx",
+    "id": "is200_dd612c36",
+    "carId": "is200",
     "trans": "auto",
     "issues": [],
-    "price": 14120,
+    "price": 8324,
     "inspected": false
    },
    {
-    "id": "c63_8307f37",
-    "carId": "c63",
+    "id": "rx8_4f04758b",
+    "carId": "rx8",
     "trans": "auto",
+    "issues": [],
+    "price": 10413,
+    "inspected": false
+   },
+   {
+    "id": "bmw335i_99247f0a",
+    "carId": "bmw335i",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 16408,
+    "inspected": false
+   },
+   {
+    "id": "golfgti_3dd968a8",
+    "carId": "golfgti",
+    "trans": "manual",
+    "issues": [],
+    "price": 13114,
+    "inspected": false
+   },
+   {
+    "id": "focusxr5_70ade0d7",
+    "carId": "focusxr5",
+    "trans": "manual",
+    "issues": [],
+    "price": 12403,
+    "inspected": false
+   },
+   {
+    "id": "vtcommodoresho_a8d48ac9",
+    "carId": "vtcommodoresho",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Old auto fluid",
+      "discount": 450,
+      "effect": {},
+      "time": 1.007,
+      "autoOnly": true,
+      "note": "Auto shifts feel a little lazy."
+     }
+    ],
+    "price": 13614,
+    "inspected": false
+   },
+   {
+    "id": "wrx_8307f37",
+    "carId": "wrx",
+    "trans": "manual",
     "issues": [
      {
       "name": "Cheap previous mods",
@@ -165,48 +150,110 @@
       "note": "A tiny gain with a reliability question."
      }
     ],
-    "price": 32326,
+    "price": 14126,
     "inspected": false
    },
    {
-    "id": "fpvf6_1020f3de",
+    "id": "c63_72529a51",
+    "carId": "c63",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Cheap previous mods",
+      "discount": 500,
+      "effect": {
+       "power": 0.02,
+       "reliability": -4
+      },
+      "note": "A tiny gain with a reliability question."
+     },
+     {
+      "name": "Old auto fluid",
+      "discount": 450,
+      "effect": {},
+      "time": 1.007,
+      "autoOnly": true,
+      "note": "Auto shifts feel a little lazy."
+     }
+    ],
+    "price": 31152,
+    "inspected": false
+   },
+   {
+    "id": "fpvf6_88d9a81f",
     "carId": "fpvf6",
-    "trans": "manual",
-    "issues": [],
-    "price": 42236,
-    "inspected": false
-   },
-   {
-    "id": "toyota2000gt_39b6537e",
-    "carId": "toyota2000gt",
     "trans": "manual",
     "issues": [
      {
-      "name": "Tired clutch",
-      "discount": 850,
-      "effect": {},
-      "time": 1.012,
-      "manualOnly": true,
-      "note": "Manual launches are less consistent."
+      "name": "Cheap previous mods",
+      "discount": 500,
+      "effect": {
+       "power": 0.02,
+       "reliability": -4
+      },
+      "note": "A tiny gain with a reliability question."
      }
     ],
-    "price": 276919,
+    "price": 41450,
     "inspected": false
    },
    {
-    "id": "xyfalcongt_f1dbb659",
-    "carId": "xyfalcongt",
+    "id": "interceptor_b3926f71",
+    "carId": "interceptor",
     "trans": "auto",
-    "issues": [],
-    "price": 104700,
+    "issues": [
+     {
+      "name": "Rough idle",
+      "discount": 500,
+      "effect": {
+       "power": -0.02
+      },
+      "note": "Slight power consistency issue."
+     },
+     {
+      "name": "Worn tyres",
+      "discount": 450,
+      "effect": {
+       "grip": -0.08
+      },
+      "note": "Immediate traction penalty."
+     }
+    ],
+    "price": 67936,
     "inspected": false
    },
    {
-    "id": "s2000_2c89837d",
-    "carId": "s2000",
+    "id": "xyfalcongt_4fdd05a5",
+    "carId": "xyfalcongt",
     "trans": "manual",
-    "issues": [],
-    "price": 31588,
+    "issues": [
+     {
+      "name": "Poor service history",
+      "discount": 650,
+      "effect": {
+       "reliability": -6
+      },
+      "note": "Reliability uncertainty."
+     }
+    ],
+    "price": 103132,
+    "inspected": false
+   },
+   {
+    "id": "malooute_4cd08899",
+    "carId": "malooute",
+    "trans": "auto",
+    "issues": [
+     {
+      "name": "Old auto fluid",
+      "discount": 450,
+      "effect": {},
+      "time": 1.007,
+      "autoOnly": true,
+      "note": "Auto shifts feel a little lazy."
+     }
+    ],
+    "price": 31894,
     "inspected": false
    }
   ],

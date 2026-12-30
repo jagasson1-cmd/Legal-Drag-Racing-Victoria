@@ -15,6 +15,7 @@ const cars = {
   g6eturbo: { price: 18000, auto: 6, et: [13.3, 14.2] },
   f6typhoon: { price: 30000, manual: 6, auto: 6, et: [13.6, 14.4] },
   fpvf6: { price: 42000, manual: 6, auto: 6, et: [13.0, 13.8], collector: true },
+  fpvgtp: { price: 50000, manual: 6, auto: 6, et: [12.8, 13.6], collector: true },
   malooute: { price: 33000, manual: 6, auto: 6, et: [13.3, 14.0] },
   cortinatd: { price: 22000, manual: 4, auto: 3, et: [16.2, 17.5] },
   s2000: { price: 32000, manual: 6, et: [13.9, 14.7] },

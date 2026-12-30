@@ -15,7 +15,7 @@ function setup() {
 
 { // Every car has a shape that exists and a valid colour, and nothing is listed for a car that does not exist.
   const ctx = makeGameContext({ seed: 1 });
-  const ids = json(ctx, 'CARS.map(c=>c.id)'), profiles = json(ctx, 'CAR_PROFILES'), shapes = json(ctx, 'Object.keys(CAR_SHAPES)');
+  const ids = json(ctx, '[...CARS,...BUILT_CARS].map(c=>c.id)'), profiles = json(ctx, 'CAR_PROFILES'), shapes = json(ctx, 'Object.keys(CAR_SHAPES)');
   assert.deepEqual(Object.keys(profiles).sort(), [...ids].sort());
   for (const [id, [shape, paint]] of Object.entries(profiles)) { assert.ok(shapes.includes(shape), id); assert.match(paint, /^#[0-9a-f]{6}$/, id); assert.match(ctx.evaluate(`carArt('${id}')+carThumb('${id}')`), new RegExp(paint)); }
   for (const id of ids) assert.doesNotMatch(ctx.evaluate(`carArt('${id}')+carThumb('${id}')`), /undefined|NaN/, id);

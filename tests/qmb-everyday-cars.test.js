@@ -24,7 +24,8 @@ for (const id of ids) {
     assert.ok(runs.every(x => x > 14.5 && x < 23), `${id} ${trans}: ${Math.min(...runs)} to ${Math.max(...runs)}`);
   }
 }
-assert.ok(Object.keys(profiles).length === cars.length && cars.every(c => profiles[c.id]), 'every car has a drawing');
+const drawn = [...cars, ...json('BUILT_CARS')];
+assert.ok(Object.keys(profiles).length === drawn.length && drawn.every(c => profiles[c.id]), 'every car has a drawing');
 const turnout = json('CAR_TURNOUT');
 for (const [id, v] of Object.entries(turnout)) assert.ok(cars.some(c => c.id === id) && v > 0 && v <= 3, id);
 // A busy local night: few 4WDs, plenty of everyday cars, nothing from the collector end.
