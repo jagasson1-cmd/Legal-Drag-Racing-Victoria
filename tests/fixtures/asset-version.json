@@ -1,5 +1,5 @@
 {
- "version": "2026.12.30-57",
+ "version": "2026.12.30-58",
  "files": {
   "css/base.css": "f0b70978bd91e2a94b1817861e9715122db4e6b9c295a5dcdd5e16784cebf9c6",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
@@ -11,7 +11,7 @@
   "css/avalon.css": "13193e99508cbd98e385fc8cd3a9abb387c4a136be6920ae3647d27f4d394552",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
   "js/data/vehicles.js": "abd4ae76ff3076ae078ca73c0b3afce36d7dc59e470452e4d46f7f7133bcea6b",
-  "js/data/events.js": "1cc07065c100ed6f4816f478732c2e1fddda7c350cf0cf520aedb9a114704b03",
+  "js/data/events.js": "afb69e5cf21256d930aaefafc2ada270a6f77b4bc512dc58e3735b84693878a6",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
   "js/data/car-profiles.js": "7f3c679bd97a9a15ed015172e0894b6bd4f63f4fed2ed2d56dbbfbfba367c30e",
   "js/data/avalon-cars.js": "2dfe9a9b9a88571d2f885edea46d57b52becadd2d4a54f7dbcabe4d65df3b2df",
