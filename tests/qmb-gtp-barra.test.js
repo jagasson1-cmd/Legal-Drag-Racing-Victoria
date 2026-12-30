@@ -34,7 +34,10 @@ const wait = (g, days) => g.evaluate(`for(let i=0;i<${days};i++){advanceGameDays
   assert.equal(g.evaluate(`wearStrain(fit(put('m5','auto'),{ecu:3}),'Old auto fluid')`), 1);
   assert.deepEqual(json(g, 'shedNotes(car)'), ['Plenty left in this one']);
   assert.deepEqual(json(g, `shedNotes(fit(car,{ecu:2}))`), []);
-  assert.equal(g.evaluate(`makeOpponents(300,eventById('state_grudge')).concat(makeOpponents(300)).some(o=>o.id==='fpvgtp')`), false);
+  assert.equal(g.evaluate(`makeOpponents(300).some(o=>o.id==='fpvgtp')`), false, 'not at an ordinary meet');
+  assert.equal(g.evaluate(`makeOpponents(600,eventById('state_grudge')).some(o=>o.id==='fpvgtp')`), true, 'but it is at Victorian Grudge Night');
+  // Letting it in lets nothing else in.
+  assert.deepEqual(json(g, `CARS.filter(c=>c.price>=50000&&c.price<eventById('state_grudge').priceCap&&!c.rare).map(c=>c.id)`), ['fpvgtp']);
 }
 
 // ---------- The built Cortina is not for sale and never in a field ----------
