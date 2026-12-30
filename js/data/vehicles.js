@@ -888,9 +888,12 @@ const CARS=[
 ];
 // Cars that only exist because a player built one (ENGINE_SWAPS below). Kept apart from CARS, so they are never for sale new or in a field. carById finds both.
 // price is what the finished car is worth, always less than the donor and the swap cost.
+// Nothing other players can see says what was done: name and type give no hint of the engine.
 const BUILT_CARS=[
-  {"id":"cortinabarra","name":"Ford Cortina TD Barra","cat":"Australian Classics","type":"Barra-Swapped Six","price":36000,"weight":1250,"power":416,"torque":565,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5500,"band":[1950,5800],"asp":"turbo","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Barra 310T","disp":4.0}
+  {"id":"cortinabarra","name":"TD Cortina","cat":"Australian Classics","type":"Big Six Small Car","price":36000,"weight":1250,"power":416,"torque":565,"drive":"RWD","aero":0.45,"manual":true,"auto":true,"gears":6,"red":6000,"peak":5500,"band":[1950,5800],"asp":"turbo","baseGrip":0.72,"upgradeMult":1.3,"reliability":78,"engine":"Barra 310T","disp":4.0}
 ];
+// Earlier names, still in saves and online copies.
+const BUILT_CAR_WAS={cortinabarra:["Ford Cortina TD Barra"]};
 // Donor car ID -> what it can become. diy uses your own workshop; shop is a specialist who takes the car away. loses: upgrades that belonged to the old engine.
 const ENGINE_SWAPS={cortinatd:{to:'cortinabarra',name:'Barra swap',desc:'Out of an FPV F6. The six-speed comes with it, and he has a nine-inch diff to suit.',
   scene:{call:['The tuner sees the Cortina roll in and puts his coffee down.','Come have a look at this...'],corner:'Bundled in the corner of the workshop: a Barra turbo, its transmission and the wiring loom.',looks:['He looks at you.','Then the Cortina.','Then the Barra.'],says:'Hey... hey...',deal:'It nearly fits.',called:'The tuner still wants to show you something',waiting:"The Barra's still in the corner"},diy:{cost:18000,days:10},shop:{cost:35000,days:5},loses:['intake','exhaust','ecu']}};
