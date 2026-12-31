@@ -98,4 +98,6 @@ for (const f of ['v2-garage.json', 'race-night.json']) { const save = fs.readFil
   const e = box.evaluate("(()=>{const e=NatsDyno.newEngine(natsSpec(makeOwned(carById('vlturbo'),'manual','Manual')));e.psi=4;const p=NatsDyno.newPull(e);while(!p.done)NatsDyno.pullStep(e,p,true,1/60);return p.cut})()"); assert.equal(e, true, 'a standard computer cuts the fuel');
   const spin = (id, dir) => box.evaluate(`(()=>{const k=NatsBurnout.newRun(natsSpec(makeOwned(carById('${id}'),'manual','Manual')));k.x=0;NatsBurnout.shift(k,${dir});for(let i=0;i<360;i++)NatsBurnout.step(k,1,.9,1/120);return [Math.abs(k.yaw),k.backs]})()`); assert.ok(spin('starletgt', -1)[0] > spin('starletgt', 1)[0] * 2, 'front drive swings in reverse'); assert.ok(spin('toranaslr5000', 1)[0] > spin('toranaslr5000', -1)[0] * 2, 'rear drive swings in first'); assert.deepEqual([spin('starletgt', -1)[1], spin('toranaslr5000', -1)[1]], [0, 1], 'only rear drive pays for reversing');
 }
+// The car faces the way it is going, there and back: the road always runs right.
+assert.doesNotMatch(require('node:fs').readFileSync(require('node:path').join(__dirname, '../css/nats.css'), 'utf8'), /natsRoad[^}]*scaleX\(-1\)/, 'nobody reverses home from Canberra');
 console.log('Down Under Nationals: checks passed');

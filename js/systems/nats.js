@@ -48,7 +48,7 @@ let natsTrip=null;
 function natsDrive(){if(natsBusy())return;avSetOff('nats','natsOut',natsArrive,natsChoice())}
 function natsArrive(){avStopTrip();if(state.screen!=='natsOut')return;state.screen='nats';natsEnter()}
 function natsTurnBack(){avStopTrip();state.screen='nats';render()}
-function natsRoad(c,home=false){return c?`<div class="natsRoad${home?' natsRoadHome':''}">${carArt(c.id,travelClock?'caRoll':'',true)}</div>`:''}
+function natsRoad(c){return c?`<div class="natsRoad">${carArt(c.id,travelClock?'caRoll':'',true)}</div>`:''}
 function natsOut(){let c=natsChoice();if(natsBusy()||!c){state.screen='nats';return nats()}
   return tvJourneyHtml({id:'nats',profile:travelProfile('nats'),eyebrow:`Day ${state.day}`,title:NATS.name,venueLine:'Canberra · ACT',tag:'All weekend',dest:'Canberra',arrive:'natsArrive()',back:'natsTurnBack()',art:natsRoad(c),
     body:`<p class="tvStory">Up the Hume with the esky on the back seat. Every second car has a scoop.</p><div class="tvGrid"><div class="tvPanel tvNight"><h3 class="tvLabel">Your car</h3>${tvCarHtml(c,'')}<dl class="tvFacts"><div><dt>Entry on arrival</dt><dd>${fmt(NATS.entry)}</dd></div></dl></div></div>`})}
@@ -125,7 +125,7 @@ function natsTable(table){return `<ol class="natsTable">${table.map(([n,p])=>`<l
 function natsDriveHome(){if(!natsTrip){state.screen='garage';return render()}avSetOff('nats_home','natsBack',natsGetHome,natsTrip.towed?null:findOwnedCar(natsTrip.uid))}
 function natsGetHome(){avStopTrip();natsTrip=null;if(state.screen!=='natsBack')return;state.screen='garage';render()}
 function natsBack(){if(!natsTrip){state.screen='garage';return garage()}let t=natsTrip;
-  return tvJourneyHtml({id:'nats_home',profile:travelProfile('nats_home'),eyebrow:`Day ${state.day}`,title:'Home',venueLine:'Leaving Canberra',tag:'Homeward',from:'Canberra',dest:'Your shed',arrive:'natsGetHome()',arriveText:'Straight home',art:t.towed?'':natsRoad(t.carId?{id:t.carId}:null,true),
+  return tvJourneyHtml({id:'nats_home',profile:travelProfile('nats_home'),eyebrow:`Day ${state.day}`,title:'Home',venueLine:'Leaving Canberra',tag:'Homeward',from:'Canberra',dest:'Your shed',arrive:'natsGetHome()',arriveText:'Straight home',art:t.towed?'':natsRoad(t.carId?{id:t.carId}:null),
     body:`<p class="tvStory">${t.champion?'The trophy has its own seat belt.':t.towed?'The tow truck driver has a lot of opinions about timing.':t.all?'All four, and it still drives home.':'Everything in the car smells like tyres and chips.'}</p>`})}
 // On the Shed wall: bronze for finishing all four in a weekend, gold for winning one.
 function natsPlaque(){let n=NATS.enabled?natsState():null;if(!n||!(n.finished||n.titles))return '';let best=n.titles?'gold':'bronze';return `<div class="yyPlaque natsPlaque ${best}" role="img" aria-label="Down Under Nationals plaque, ${best}"><svg viewBox="0 0 72 22" aria-hidden="true"><path d="M27 2H45V7Q45 14 38 15V18H43V21H29V18H34V15Q27 14 27 7ZM26 4V8Q22 8 21 4ZM46 4V8Q50 8 51 4Z"/><circle cx="10" cy="16" r="5"/><circle cx="16" cy="12" r="4"/><circle cx="62" cy="16" r="5"/><circle cx="56" cy="12" r="4"/></svg><span>Nationals</span></div>`}
