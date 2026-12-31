@@ -1,7 +1,7 @@
 {
- "version": "2026.12.31-60",
+ "version": "2026.12.31-61",
  "files": {
-  "css/base.css": "9021885963e07b708f479da06bd0868f56e5a734d69ff9a53bdbe52628ca51b4",
+  "css/base.css": "907c567d602e66e40c333604e7172e2232d78b8042d77752d63189e08452f9e7",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
   "css/race-night.css": "456ce19f8a662094b09b47d365f0839aac2d9a0c282db848f27a4c7bc58c2654",
   "css/event-presentation.css": "68534ff4510064a2b57b85a97d0e98cb771752d16a71dd5064850938e80889ae",
