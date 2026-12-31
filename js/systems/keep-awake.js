@@ -1,12 +1,12 @@
 // Keeps the screen on while racing or watching, so it doesn't go dark mid-run. Classic script: loads after one-copy.js, before the inline game script.
-// Only at a race night, the You Yangs, Avalon or on a kart track. The choice is kept on this device, not in the save, and is on until it's switched off.
+// Only at a race night, the You Yangs, Avalon, on a kart track or in an event at the Nationals. The choice is kept on this device, not in the save, and is on until it's switched off.
 // Untouched for AWAKE_IDLE with no run going, or AWAKE_RUNNING with one, the phone may sleep as usual, so a forgotten game doesn't flatten the battery.
 const AWAKE_CHOICE='qmb_keep_awake',AWAKE_IDLE=10*60*1000,AWAKE_RUNNING=30*60*1000,AWAKE_RETRY=30*1000;
 let awakeLock=null,awakeAsking=false,awakeRefusedAt=-Infinity,awakeTouchedAt=Date.now();
 function awakeAble(){return !!(navigator.wakeLock&&navigator.wakeLock.request)}
 function awakeOn(){return localStorage.getItem(AWAKE_CHOICE)!=='off'}
 function awakeRunning(){return !!(liveRun&&!liveRun.finished||yyRun&&!yyRun.finished||watchRaceActive||watchAllMode)}
-function awakeAtRaces(){return !!document.querySelector('.kart')||hasEventSession()&&state.screen==='currentEvent'||state.screen==='youYangs'&&youYangsState().entered||state.screen==='avalon'&&!!avSession()}
+function awakeAtRaces(){return !!document.querySelector('.kart')||!!document.querySelector('.natsEvent')||hasEventSession()&&state.screen==='currentEvent'||state.screen==='youYangs'&&youYangsState().entered||state.screen==='avalon'&&!!avSession()}
 function awakeWanted(){return awakeAble()&&awakeOn()&&!document.hidden&&!copyStale()&&(awakeRunning()||awakeAtRaces())&&Date.now()-awakeTouchedAt<(awakeRunning()?AWAKE_RUNNING:AWAKE_IDLE)}
 // The browser lets go of the screen by itself whenever the game is hidden, and may refuse when the battery is low.
 async function awakeCheck(){let want=awakeWanted();if(!want){let held=awakeLock;awakeLock=null;if(held)await held.release().catch(()=>{});return}

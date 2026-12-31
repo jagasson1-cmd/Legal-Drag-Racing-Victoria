@@ -50,8 +50,8 @@ function avCalendarRow(){let a=AVALON.enabled?avState():null,i=a&&a.invite;if(!a
 // Noel runs the gate.
 const AV_NOEL={invite:'One car, five runs. Bring the good one.',back:'You again. Good.',gold:'They heard that one in Lara.',silver:'Tidy. Do that again.',bronze:'On the board.',none:'It got to the other end.',again:"You've been quicker.",home:'If Fox rings, pick up.',jaguar:'Fox will want to know what you did to that.',plaque:'All five. This is for your wall.',nothing:'Long way to come for a look at a runway.'};
 function avSession(){let a=AVALON.enabled?avState():null;return a&&a.session||null}
-// At a race night or at Avalon: no day can pass and no other trip can start.
-function awayNow(){return hasEventSession()||!!avSession()}
+// At a race night, at Avalon or at the Nationals: no day can pass and no other trip can start.
+function awayNow(){return hasEventSession()||!!avSession()||typeof natsSession==='function'&&!!natsSession()}
 function avTier(time){let m=Number.isFinite(time)&&AVALON.medals.find(([,max])=>time<=max);return m?m[0]:'unranked'}
 function avNext(best){let i=best?AVALON.medals.findIndex(([t])=>t===avTier(best.time)):-1,n=i===0?null:AVALON.medals[i<0?AVALON.medals.length-1:i-1];return n?`${n[0][0].toUpperCase()+n[0].slice(1)} ${n[1]} s`:'Gold'}
 function avTime(x){return x&&Number.isFinite(x.time)?`${x.time.toFixed(2)} s`:'–'}
