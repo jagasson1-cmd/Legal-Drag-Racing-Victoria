@@ -10,16 +10,17 @@
   <meta name="apple-mobile-web-app-title" content="Street to Strip">
   <meta name="theme-color" content="#111317">
   <!-- Stylesheets, in cascade order. When any extracted file changes, bump ?v= on every extracted asset (docs/MODULARISATION.md). -->
-  <link rel="stylesheet" href="css/base.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/you-yangs.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/race-night.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/event-presentation.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/sound-panel.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/garage-scene.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/shed.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/avalon.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/karts.css?v=2027.01.01-63">
-  <link rel="stylesheet" href="css/nats.css?v=2027.01.01-63">
+  <link rel="stylesheet" href="css/base.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/you-yangs.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/race-night.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/event-presentation.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/sound-panel.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/garage-scene.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/shed.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/avalon.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/karts.css?v=2027.01.01-64">
+  <link rel="stylesheet" href="css/nats.css?v=2027.01.01-64">
+<link rel="stylesheet" href="css/strip-view.css?v=2027.01.01-64">
 </head>
 <body>
 <header>
@@ -75,46 +76,47 @@
   <div class="splashShade"></div>
   <div class="splashContent"><h2>Street to Strip</h2><p>Buy cheap · Build smart · Race the quarter</p><button class="splashSkip" type="button" onclick="dismissSplash()">Enter the pits</button></div>
 </div>
-<script src="js/data/vehicles.js?v=2027.01.01-63"></script>
-<script src="js/data/events.js?v=2027.01.01-63"></script>
-<script src="js/data/names.js?v=2027.01.01-63"></script>
-<script src="js/data/car-profiles.js?v=2027.01.01-63"></script>
-<script src="js/data/avalon-cars.js?v=2027.01.01-63"></script>
-<script src="js/data/buyers.js?v=2027.01.01-63"></script>
-<script src="js/data/soundscapes.js?v=2027.01.01-63"></script>
-<script src="js/systems/opponent-generation.js?v=2027.01.01-63"></script>
-<script src="js/systems/car-art.js?v=2027.01.01-63"></script>
-<script src="js/systems/audio.js?v=2027.01.01-63"></script>
-<script src="js/systems/garage-scene.js?v=2027.01.01-63"></script>
-<script src="js/systems/avalon.js?v=2027.01.01-63"></script>
-<script src="js/systems/avalon-scene.js?v=2027.01.01-63"></script>
-<script src="js/systems/yangs-scene.js?v=2027.01.01-63"></script>
-<script src="js/systems/kart-race.js?v=2027.01.01-63"></script>
-<script src="js/systems/karts.js?v=2027.01.01-63"></script>
-<script src="js/systems/nats-kit.js?v=2027.01.01-63"></script>
-<script src="js/systems/nats-burnout.js?v=2027.01.01-63"></script>
-<script src="js/systems/nats-whoa.js?v=2027.01.01-63"></script>
-<script src="js/systems/nats-spud.js?v=2027.01.01-63"></script>
-<script src="js/systems/nats-dyno.js?v=2027.01.01-63"></script>
-<script src="js/systems/nev-notes.js?v=2027.01.01-63"></script>
-<script src="js/systems/nats.js?v=2027.01.01-63"></script>
-<script src="js/systems/paddock.js?v=2027.01.01-63"></script>
-<script src="js/systems/grudges.js?v=2027.01.01-63"></script>
-<script src="js/systems/stories.js?v=2027.01.01-63"></script>
-<script src="js/systems/car-club.js?v=2027.01.01-63"></script>
-<script src="js/systems/name-filter.js?v=2027.01.01-63"></script>
-<script src="js/systems/nickname.js?v=2027.01.01-63"></script>
-<script src="js/systems/one-copy.js?v=2027.01.01-63"></script>
-<script src="js/systems/keep-awake.js?v=2027.01.01-63"></script>
-<script src="js/systems/phone-messages.js?v=2027.01.01-63"></script>
-<script src="js/systems/special-cars.js?v=2027.01.01-63"></script>
-<script src="js/systems/rare-finds.js?v=2027.01.01-63"></script>
-<script src="js/systems/repairs.js?v=2027.01.01-63"></script>
-<script src="js/systems/wear.js?v=2027.01.01-63"></script>
-<script src="js/systems/breakdowns.js?v=2027.01.01-63"></script>
-<script src="js/systems/engine-swap.js?v=2027.01.01-63"></script>
-<script src="js/systems/buying.js?v=2027.01.01-63"></script>
-<script src="js/systems/drive-home.js?v=2027.01.01-63"></script>
+<script src="js/data/vehicles.js?v=2027.01.01-64"></script>
+<script src="js/data/events.js?v=2027.01.01-64"></script>
+<script src="js/data/names.js?v=2027.01.01-64"></script>
+<script src="js/data/car-profiles.js?v=2027.01.01-64"></script>
+<script src="js/data/avalon-cars.js?v=2027.01.01-64"></script>
+<script src="js/data/buyers.js?v=2027.01.01-64"></script>
+<script src="js/data/soundscapes.js?v=2027.01.01-64"></script>
+<script src="js/systems/opponent-generation.js?v=2027.01.01-64"></script>
+<script src="js/systems/car-art.js?v=2027.01.01-64"></script>
+<script src="js/systems/audio.js?v=2027.01.01-64"></script>
+<script src="js/systems/garage-scene.js?v=2027.01.01-64"></script>
+<script src="js/systems/avalon.js?v=2027.01.01-64"></script>
+<script src="js/systems/avalon-scene.js?v=2027.01.01-64"></script>
+<script src="js/systems/yangs-scene.js?v=2027.01.01-64"></script>
+<script src="js/systems/kart-race.js?v=2027.01.01-64"></script>
+<script src="js/systems/karts.js?v=2027.01.01-64"></script>
+<script src="js/systems/nats-kit.js?v=2027.01.01-64"></script>
+<script src="js/systems/nats-burnout.js?v=2027.01.01-64"></script>
+<script src="js/systems/nats-whoa.js?v=2027.01.01-64"></script>
+<script src="js/systems/nats-spud.js?v=2027.01.01-64"></script>
+<script src="js/systems/nats-dyno.js?v=2027.01.01-64"></script>
+<script src="js/systems/nev-notes.js?v=2027.01.01-64"></script>
+<script src="js/systems/nats.js?v=2027.01.01-64"></script>
+<script src="js/systems/strip-view.js?v=2027.01.01-64"></script>
+<script src="js/systems/paddock.js?v=2027.01.01-64"></script>
+<script src="js/systems/grudges.js?v=2027.01.01-64"></script>
+<script src="js/systems/stories.js?v=2027.01.01-64"></script>
+<script src="js/systems/car-club.js?v=2027.01.01-64"></script>
+<script src="js/systems/name-filter.js?v=2027.01.01-64"></script>
+<script src="js/systems/nickname.js?v=2027.01.01-64"></script>
+<script src="js/systems/one-copy.js?v=2027.01.01-64"></script>
+<script src="js/systems/keep-awake.js?v=2027.01.01-64"></script>
+<script src="js/systems/phone-messages.js?v=2027.01.01-64"></script>
+<script src="js/systems/special-cars.js?v=2027.01.01-64"></script>
+<script src="js/systems/rare-finds.js?v=2027.01.01-64"></script>
+<script src="js/systems/repairs.js?v=2027.01.01-64"></script>
+<script src="js/systems/wear.js?v=2027.01.01-64"></script>
+<script src="js/systems/breakdowns.js?v=2027.01.01-64"></script>
+<script src="js/systems/engine-swap.js?v=2027.01.01-64"></script>
+<script src="js/systems/buying.js?v=2027.01.01-64"></script>
+<script src="js/systems/drive-home.js?v=2027.01.01-64"></script>
 <script>
 const QMB_API_URL='https://elebvltrvcqqyyjwwydi.supabase.co/functions/v1/qmb-api-v2';
 const QMB_PUBLISHABLE_KEY='sb_publishable_wgUH3E8Nepy-6QC_dXpVtA_Uyszqkrm';
@@ -368,7 +370,7 @@ function autosaveNow(){if(autosaveBlocked())return false;let data=JSON.stringify
 const AUTOSAVE_NOTE='Saves automatically on this device.';
 // Started after the saved game has loaded, so nothing is written before then.
 function startAutosave(){autosaveLast=JSON.stringify(state);autosaveOn=true;copyWatch();awakeWatch();careerCars=careerCarKey()}
-function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span>${AVALON.trial||KARTS.trial||NATS.trial?'<span class="pill"><b>Test drive</b></span>':`<span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span>`}<span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
+function topStats(){scheduleAutosave();document.getElementById('topStats').innerHTML=`<span class="pill">Day <b>${state.day}</b></span>${AVALON.trial||KARTS.trial||NATS.trial||STRIP.trial?'<span class="pill"><b>Test drive</b></span>':`<span class="pill"><span class="onlineDot"></span>Online${onlineCount===null?'':` <b>${onlineCount}</b>`}</span>`}<span class="pill">Money <b>${fmt(state.money)}</b></span><span class="pill">Respect <b>${Math.round(state.respect*10)/10}</b></span>`}
 function unreadMarketOfferCount(){return (state.marketOffers||[]).filter(o=>!o.closed&&o.unread===true).length}
 function hasEventSession(){return !!(state.lastEvent && !state.lastEvent.dayAdvanced);}
 // Most used first, the same on every screen size. Race Night or the You Yangs leads while a session is on; otherwise the You Yangs lives in the Calendar.
@@ -764,7 +766,7 @@ function normaliseState(){
   migrateBadgeState();
   avCheckInvitation();
   kartCheck();
-  natsCheck();
+  natsCheck();stripTrialSetup();
 }
 function eventById(id){return EVENT_CALENDAR.find(e=>e.id===id)||EVENT_CALENDAR[0];}
 function daysUntil(ev){let r=(ev.offset-state.day)%ev.interval;if(r<0)r+=ev.interval;return r;}
@@ -1292,13 +1294,13 @@ const RN_BEAMS=[[18.288,'60 ft'],[100.584,'330 ft'],[201.168,'1/8'],[304.8,'1000
 let rnPaintRaf=null;
 function raceNightLane(kind,car,tag,meta){let you=kind==='you',beams=RN_BEAMS.map(([m,_l],i)=>`<i class="rnBeam${i===RN_BEAMS.length-1?' finish':''}" style="left:${(m/402*100).toFixed(2)}%"></i>`).join('');return `<div class="rnLane ${you?'rnLaneYou':'rnLaneOpp'}" id="${you?'rnLaneYou':'rnLaneOpp'}"><div class="rnLaneId"><span class="rnLaneTag">${tag}</span><b class="rnCarName" title="${esc(car.name)}">${esc(car.name)}</b>${meta?`<span class="rnLaneMeta">${meta}</span>`:''}<span class="rnRt" id="${you?'rnRtYou':'rnRtOpp'}">R/T —</span></div><div class="rnLaneDist" id="${you?'playerLaneText':'rivalLaneText'}">0 m</div><div class="laneBar rnTrack">${beams}<div id="${you?'playerLane':'rivalLane'}" class="laneFill${you?'':' rival'}"></div><div id="${you?'playerDot':'rivalDot'}" class="carDot rnCar" aria-hidden="true"></div></div></div>`}
 function raceNightMarkup(cfg,playerCanShift){let e=state.lastEvent||{},ev=e.eventDef||{},c=cfg.playerCar,o=cfg.rivalCar,trans=c.trans==='manual'?'Manual':c.shiftMode==='Manual'?'Auto · manual mode':'Auto · D',oppMeta=[o.driver,o.label].filter(Boolean).map(esc).join(' · ');
-  return `<section class="card rnStage" id="rnStage" data-phase="prestage" aria-label="Quarter-mile pass"><div class="rnHead"><div><p class="rnEyebrow">${esc(ev.venue||'Drag strip')} · ${esc(e.eventName||ev.name||'Race night')}</p><h2 class="rnTitle">Quarter-mile pass</h2></div><div class="rnPhaseBox"><div id="countdown" class="rnCountdown" aria-hidden="true">3</div><div class="rnPhase" id="rnPhase" role="status" aria-live="polite">PRE-STAGE</div></div></div>`
-  +`<div class="rnTower"><div class="rnTreeCol raceSide">${treeHtml()}</div><div class="rnLanes">${raceNightLane('you',c,'You',esc(trans))}${raceNightLane('opp',o,'Opponent',oppMeta)}<div class="rnBeamLabels" aria-hidden="true">${RN_BEAMS.map(([m,l])=>`<span style="left:${(m/402*100).toFixed(2)}%">${l}</span>`).join('')}</div><div class="rnGap" id="rnGap">Gap shows after the launch</div></div></div>`
+  return `<section class="card rnStage${stripTrack()?' stripStage':''}" id="rnStage" data-phase="prestage" aria-label="Quarter-mile pass"><div class="rnHead"><div><p class="rnEyebrow">${esc(ev.venue||'Drag strip')} · ${esc(e.eventName||ev.name||'Race night')}</p><h2 class="rnTitle">Quarter-mile pass</h2></div><div class="rnPhaseBox"><div id="countdown" class="rnCountdown" aria-hidden="true">3</div><div class="rnPhase" id="rnPhase" role="status" aria-live="polite">PRE-STAGE</div></div></div>`
+  +`<div class="rnTower">${stripTrack()?'<canvas id="stripView" role="img" aria-label="The strip from behind your car"></canvas>':''}<div class="rnTreeCol raceSide">${treeHtml()}</div><div class="rnLanes">${raceNightLane('you',c,'You',esc(trans))}${raceNightLane('opp',o,'Opponent',oppMeta)}<div class="rnBeamLabels" aria-hidden="true">${RN_BEAMS.map(([m,l])=>`<span style="left:${(m/402*100).toFixed(2)}%">${l}</span>`).join('')}</div><div class="rnGap" id="rnGap">Gap shows after the launch</div></div></div>`
   +`<div class="rnCluster"><div class="rnSpeed"><div class="rnSpeedNum" id="rnSpeedBig">0</div><small>km/h</small></div><div class="rnTachBox" id="rnTachBox">${yyTachSvg(c,0)}</div><div class="rnGearBox"><span class="rnLabel">Gear</span><b id="raceGear">1</b><span class="value shiftLight" id="shiftLight">WAIT</span></div></div>`
   +`<div class="rnStrip"><div class="rnCell"><div class="value" id="raceTime">0.00s</div><span>Elapsed</span></div><div class="rnCell"><div class="value" id="raceDistance">0 m</div><span>Distance</span></div><div class="rnCell rnDupSpeed"><div class="value" id="raceSpeed">0 km/h</div><span>Speed</span></div><div class="rnCell rnDupRpm"><div class="value" id="raceRpm">0</div><span>RPM</span></div></div>`
   +`${tachHtml(c)}${rtLaunchButtonHtml()}${playerCanShift?'<button class="btn touchShiftBtn mobileOnly hidden" id="touchShiftBtn" onclick="handleRaceInput(event.timeStamp)">TAP TO SHIFT</button>':'<div class="rnAutoBar hidden" id="rnAutoBar" aria-hidden="true">AUTO D · SHIFTS ITSELF</div>'}`
   +`<div class="rnFoot"><p class="raceNote" id="raceNote">${playerCanShift?'Press SPACE or tap SHIFT when the light comes on.':'Auto D will shift for you.'}</p><div class="spark rnSpark" id="liveSpark" title="Modelled acceleration trace" aria-hidden="true"></div></div></section>`}
-function raceNightStartPainter(){if(rnPaintRaf)cancelAnimationFrame(rnPaintRaf);let run=liveRun,step=()=>{if(liveRun!==run||!document.getElementById('rnStage')){rnPaintRaf=null;return}raceNightPaint(run);rnPaintRaf=requestAnimationFrame(step)};rnPaintRaf=requestAnimationFrame(step)}
+function raceNightStartPainter(){if(rnPaintRaf)cancelAnimationFrame(rnPaintRaf);let run=liveRun,step=now=>{if(liveRun!==run||!document.getElementById('rnStage')){rnPaintRaf=null;return}raceNightPaint(run);stripPaint(run,now);rnPaintRaf=requestAnimationFrame(step)};rnPaintRaf=requestAnimationFrame(step)}
 function raceNightPaint(run){let $=id=>document.getElementById(id),num=id=>{let el=$(id);return el?parseFloat(el.textContent)||0:0},stage=$('rnStage');if(!stage)return;
   let phase,label;
   if(run.noLaunch){phase='didnotleave';label='DID NOT LEAVE'}
@@ -1314,7 +1316,7 @@ function raceNightPaint(run){let $=id=>document.getElementById(id),num=id=>{let 
   let rpm=num('raceRpm'),box=$('rnTachBox'),c=run.playerCar;if(box&&box.offsetParent!==null){let max=Math.ceil((c.red+500)/1000)*1000,angle=150+(Math.min(max,rpm)/max)*240,g=box.querySelector('svg g'),b=box.querySelector('.yyTachReadout b');if(g)g.setAttribute('transform',`rotate(${angle.toFixed(1)} 160 130)`);if(b)b.textContent=Math.round(rpm).toLocaleString()+' RPM'}
   let pd=num('playerLaneText'),rd=num('rivalLaneText'),diff=Math.round(pd-rd),gap=$('rnGap'),you=$('rnLaneYou'),opp=$('rnLaneOpp');
   if(you)you.classList.toggle('leading',diff>=0);if(opp)opp.classList.toggle('leading',diff<=0);
-  if(gap){let txt=pd===0&&rd===0?'Gap shows after the launch':diff===0?'<b>Level</b> on the track':diff>0?`You lead by <b>${diff} m</b>`:`Opponent leads by <b>${-diff} m</b>`;if(run.playerFinish)txt=(rd<402?'<b>You crossed the stripe first</b>':'<b>Opponent crossed the stripe first</b>')+(run.foul?' · you red-lit':'');if(gap.innerHTML!==txt)gap.innerHTML=txt}}
+  if(gap){let txt=pd===0&&rd===0?'Gap shows after the launch':diff===0?'<b>Level</b> on the track':diff>0?`You lead by <b>${diff} m</b>`:`Opponent leads by <b>${-diff} m</b>`;if(run.playerFinish)txt=((stage.dataset.first=stage.dataset.first||(rd<402?'you':'opponent'))==='you'?'<b>You crossed the stripe first</b>':'<b>Opponent crossed the stripe first</b>')+(run.foul?' · you red-lit':'');if(gap.innerHTML!==txt)gap.innerHTML=txt}}
 function raceNightSlip(player,rival,win,report,summary){let e=state.lastEvent||{},ev=e.eventDef||{},o=liveRun&&liveRun.rivalCar||{},f=(v,d=2)=>v!==null&&v!==undefined&&Number.isFinite(Number(v))?Number(v).toFixed(d):'—',p=player||{},dh=report.result==='DEAD HEAT',noLaunch=report.decidedBy==='noLaunch',lamp=you=>dh?'<span class="rnWinLamp">DEAD HEAT</span>':(you?win:!win)?'<span class="rnWinLamp">WIN</span>':'',rtCell=(v,you)=>you&&noLaunch?'<span class="rnRedTxt">DID NOT LEAVE</span>':v===null||v===undefined?'<span class="rnNR">not recorded</span>':v<0?`<span class="rnRedTxt">✕ RED ${f(v,3)}</span>`:f(v,3);
   return `<div class="rnSlip" role="group" aria-label="Timing slip"><p class="sr-only" style="position:absolute;left:-9999px">${esc(summary)}</p><div class="rnSlipHead"><b>${esc(ev.venue||'Drag strip')}</b><span>${esc(e.eventName||ev.name||'')} · Day ${state.day}</span></div><table><thead><tr><th scope="col"><span style="position:absolute;left:-9999px">Measure</span></th><th scope="col">You${lamp(true)}</th><th scope="col">Opponent${lamp(false)}</th></tr></thead><tbody><tr><th scope="row">Car</th><td class="rnCarCell">${esc(state.car?state.car.name:'')}</td><td class="rnCarCell">${esc(report.opponent||o.name||'')}${o.driver?`<br>${esc(o.driver)}`:''}</td></tr><tr class="rnRtRow"><th scope="row">R/T</th><td>${rtCell(report.yourReaction,true)}</td><td>${rtCell(report.oppReaction,false)}</td></tr><tr><th scope="row">60 ft</th><td>${f(p.sixty)}</td><td>${f(rival.sixty)}</td></tr><tr><th scope="row">1/8 mile</th><td>${f(p.eighth)}</td><td>${f(rival.eighth)}</td></tr><tr class="rnEt"><th scope="row">ET</th><td>${f(p.et,3)}</td><td>${f(rival.et,3)}</td></tr><tr><th scope="row">Trap km/h</th><td>${f(p.trap,0)}</td><td>${f(rival.trap,0)}</td></tr><tr class="rnTotal"><th scope="row">From green</th><td>${f(report.yourTotal,3)}</td><td>${f(report.oppTotal,3)}</td></tr></tbody></table><p class="rnSlipFoot"><b>${rtMarginText(report)}</b></p></div>`}
 /* PLAYER REACTION TIME (feature/player-reaction-time).
@@ -1403,7 +1405,7 @@ function runLiveRace(cfg){
   topStats();currentPanel();setRaceFocus(true);revealScreen();
   startEngineAudio(cfg.playerCar,stageTarget);
   liveRun.raf=requestAnimationFrame(tickLiveRace);
-  if(RACE_NIGHT_PROTO)raceNightStartPainter();
+  if(RACE_NIGHT_PROTO){stripMount(cfg);raceNightStartPainter()}
   rtFocus('raceLaunchBtn');
 }
 // Wear for each second on the limiter.
@@ -1447,6 +1449,7 @@ function tickLiveRace(now){
   document.getElementById('liveSpark').textContent=liveSpark(liveRun.gVals);
   document.getElementById('playerLane').style.width=(roadForRun(pp)*100)+'%';document.getElementById('playerDot').style.left=(roadForRun(pp)*100)+'%';document.getElementById('playerLaneText').textContent=Math.round(distanceForRun(pp))+' m';
   document.getElementById('rivalLane').style.width=(roadForRun(rp)*100)+'%';document.getElementById('rivalDot').style.left=(roadForRun(rp)*100)+'%';document.getElementById('rivalLaneText').textContent=Math.round(distanceForRun(rp))+' m';
+  if((pp>=1||broke&&elapsed-liveRun.brokeAt>=2.5)&&rp>=1&&stripHold(liveRun,now)){liveRun.raf=requestAnimationFrame(tickLiveRace);return;}
   if(broke&&rp>=1&&elapsed-liveRun.brokeAt>=2.5){finishLiveRace(liveRun.brokeEt);return;}
   if(pp>=1&&rp>=1){finishLiveRace(liveRun.playerFinish?liveRun.playerFinish.pEt:pEt);return;}
   liveRun.raf=requestAnimationFrame(tickLiveRace);
