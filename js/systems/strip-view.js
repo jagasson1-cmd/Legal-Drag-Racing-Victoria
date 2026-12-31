@@ -287,7 +287,6 @@ function stripPaint(run,now){if(!stripLive)return;let lit=id=>/\bon(Pre|Stage|Am
 // Both cars are through: a moment for the clocks and the win light before the slip. The times are already fixed.
 function stripHold(run,now){if(!stripLive)return false;if(!run.stripDone)run.stripDone=now;return now-run.stripDone<STRIP.hold}
 // Test drive: ?strip=try. Every race night is open, with something to drive if the shed is bare.
-let stripTrialReady=false;
-function stripTrialSetup(){if(!STRIP.trial||stripTrialReady)return;stripTrialReady=true;if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);state.respect=Math.max(state.respect,100);
+function stripTrialSetup(){if(!STRIP.trial||!trialFirst('strip'))return;if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);state.respect=Math.max(state.respect,100);
   if(!state.car){let c=makeOwned(carById('toranaslr5000'),'manual','Manual');calculateBuildEffects(c);state.owned.push(c);state.activeCarId=c.uid;state.car=c}}
 avTrialStart('strip',STRIP);

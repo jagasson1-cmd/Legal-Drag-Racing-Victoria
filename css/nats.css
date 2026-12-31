@@ -16,6 +16,6 @@
 .natsTable{list-style:none;counter-reset:n;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .natsTable li{counter-increment:n;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;background:var(--panel2);font-size:12px}.natsTable li b{font-weight:600;white-space:nowrap}.natsTable li span{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
 .natsTable li.you{background:#2b2415;outline:1px solid var(--accent)}.natsTable li.you span{color:var(--accent)}
-.natsRoad{position:absolute;z-index:2;left:0;right:0;bottom:8px;display:flex;justify-content:center}.natsRoad .carArt{width:128px}.natsRoadHome .carArt{transform:scaleX(-1)}
+.natsRoad{position:absolute;z-index:2;left:0;right:0;bottom:8px;display:flex;justify-content:center}.natsRoad .carArt{width:128px}
 @media(min-width:900px){.natsHero{height:240px}}
 @media(max-height:700px){.natsHero{height:136px}}

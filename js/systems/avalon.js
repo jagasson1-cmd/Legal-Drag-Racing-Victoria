@@ -145,4 +145,6 @@ function avTrialStart(name='avalon',event=AVALON){try{if(new URLSearchParams(loc
 // Always ready to enter: qualified, nowhere else to be, a car and the fee.
 function avTrialSetup(){let p=state.specialEventPrestige,a=avState();if(!a)a=p.avalon={version:1,qualifiedDay:state.day,invites:0,invite:null,nextInviteDay:state.day,nightsAtLast:0,visits:0,session:null,best:null,carRecords:{},completed:0,mostWins:0};if(a.session)return;
   if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);if(!avReadyCars().length){let c=makeOwned(carById('m3'),'manual','Manual');state.owned.push(c);state.activeCarId=c.uid;state.car=c}}
+// True the first time only, for this copy of the game. Setting up again on a later screen or a reload would throw out the race night you are at.
+function trialFirst(name){let t=state.trialSet=state.trialSet||{};if(t[name])return false;return t[name]=true}
 avTrialStart();
