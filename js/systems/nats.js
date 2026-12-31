@@ -2,7 +2,9 @@
 // The events are js/systems/nats-burnout.js, nats-whoa.js, nats-spud.js and nats-dyno.js, over js/systems/nats-kit.js. Classic script: loads after them and before the inline game script, and uses its helpers when called.
 // enabled: the switch. With it off nothing is shown and nothing is written to a save; what players already have is kept. interval and offset work as they do in EVENT_CALENDAR. days: how long it takes.
 // second: entering another car. mods: how many a newer car needs to get in. prizes: cash and Respect for the weekend, first to third. win: for one event.
-const NATS={enabled:false,trial:false,id:'down_under_nationals',name:'Down Under Nationals',interval:28,offset:20,days:2,respect:30,entry:400,second:200,mods:4,tow:350,tyres:240,hose:80,
+const NATS={enabled:false,trial:false,id:'down_under_nationals',name:'Down Under Nationals',interval:46,offset:44,days:2,respect:30,entry:400,second:200,mods:4,tow:350,tyres:240,hose:80,
+  // A long go on Nev's dyno, this many runs or more, uses up the day: at most once in this many days, so it can never be a way to skip them.
+  bench:{runs:4,every:7},
   points:[25,18,12,6,3],prizes:[[2500,8],[1000,4],[500,2]],win:[250,1]};
 // The order they are listed in. IDs are permanent.
 const NATS_EVENTS=[
@@ -141,9 +143,16 @@ function nats(){if(!NATS.enabled){state.screen='event';return event()}let s=nats
   return `<section class="slim natsGate" aria-label="Down Under Nationals entry">${natsHero(c,`Canberra · ${natsToday()?'on now':natsWhen().toLowerCase()}`)}${ready.length>1?`<div class="shedBays natsCars" role="group" aria-label="Car to enter">${ready.map(x=>`<button type="button" onclick="natsPick('${x.uid}')" aria-pressed="${x===c}" aria-label="${esc(x.name)}">${carThumb(x.id)}</button>`).join('')}</div>`:''}<ul class="natsList">${NATS_EVENTS.map(e=>`<li><b>${e.name}</b><span>${n&&n.wins[e.id]?`Won ${n.wins[e.id]}`:e.line}</span></li>`).join('')}</ul>${others.length?`<div class="natsScrut"><h3>Scrutineering</h3><ul class="natsList">${others.map(x=>`<li><b>${esc(x.name)}</b><span class="natsNo">${esc(natsBlock(x))}</span></li>`).join('')}</ul></div>`:''}<button class="btn" onclick="natsDrive()" ${busy?'disabled':''}>${busy||`Drive to Canberra · ${fmt(NATS.entry)}`}</button><button class="btn secondary" onclick="show('event')">Calendar</button></section>`}
 
 // ---------- Nev's old engine: the dyno, in the Speed Shop, for nothing ----------
-// Somewhere to learn what pinging sounds like before it costs an engine. It never touches the save.
-function natsPracticeRow(){return NATS.enabled?`<button type="button" class="slimRow natsPractice" onclick="natsPractice()"><span class="slimHead"><b>Nev's old engine</b><span class="slimPrice price">Free</span></span><span class="slimLine">On the dyno out the back. Do your worst</span></button>`:''}
-function natsPractice(){if(!NATS.enabled||NatsKit.running())return false;return NatsDyno.open({practice:true,car:{...natsSpec(carById('toranaslr5000')),name:'Nev\'s old 308',line:'240 hp, last he heard'},field:[],begin:()=>true,result:r=>({title:r.blown?'That\'s that one':'Done',note:r.blown?'Nev isn\'t even cross.':''}),onClose:()=>render()})}
+// Somewhere to learn what pinging sounds like before it costs an engine. Free, and nothing done to it touches a car or the money.
+// The one thing it can cost is the afternoon. state.bench, made by the first run: the day, how many runs that day, and the last day it used up.
+function natsBench(){let b=state.bench;if(!b||typeof b!=='object'||Array.isArray(b))return null;for(let f of ['day','runs'])if(!Number.isFinite(b[f]))b[f]=0;if(!Number.isFinite(b.used))b.used=null;return b}
+// Never while you are away, or on the road, and not again for a while.
+function natsBenchCounts(){let b=natsBench();return !awayNow()&&!state.pendingArrival&&!(b&&b.used!==null&&state.day-b.used<NATS.bench.every)}
+// Returns what Nev says, if anything: the run before the one that makes it a day, he looks at the clock.
+function natsBenchRun(){let b=natsBench()||(state.bench={version:1,day:state.day,runs:0,used:null});if(b.day!==state.day){b.day=state.day;b.runs=0}b.runs++;natsSave();return natsBenchCounts()?b.runs===NATS.bench.runs-1?'Nev looks at the clock':b.runs===NATS.bench.runs?'It’s getting dark out':'':''}
+function natsBenchHome(){let b=natsBench();if(b&&b.day===state.day&&b.runs>=NATS.bench.runs&&natsBenchCounts()){b.used=state.day;b.runs=0;advanceGameDays(1);b.day=state.day;log('Spent the day on Nev\'s dyno.','event');processMarketDay();natsSave()}render()}
+function natsPracticeRow(){return NATS.enabled?`<button type="button" class="slimRow natsPractice" onclick="natsPractice()"><span class="slimHead"><b>Nev's Dyno</b><span class="slimPrice price">Free</span></span><span class="slimLine">An old 308, a gas analyser and his notes</span></button>`:''}
+function natsPractice(){if(!NATS.enabled||NatsKit.running())return false;return NatsDyno.open({practice:true,car:{...natsSpec(carById('toranaslr5000')),name:'Nev\'s old 308',line:'240 hp, last he heard'},field:[],begin:()=>true,pulled:natsBenchRun,result:r=>({title:r.blown?'That\'s that one':'Done',note:r.blown?'Nev isn\'t even cross.':''}),onClose:natsBenchHome})}
 
 // Test drive: ?nats=try. A copy of this device's game, as for ?avalon=try, with the Nationals on every day and something to drive if the shed is bare.
 function natsTrialSetup(){if(natsSession())return;if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);
