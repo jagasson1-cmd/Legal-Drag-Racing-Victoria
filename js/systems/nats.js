@@ -155,6 +155,6 @@ function natsPracticeRow(){return NATS.enabled?`<button type="button" class="sli
 function natsPractice(){if(!NATS.enabled||NatsKit.running())return false;return NatsDyno.open({practice:true,car:{...natsSpec(carById('toranaslr5000')),name:'Nev\'s old 308',line:'240 hp, last he heard'},field:[],begin:()=>true,pulled:natsBenchRun,result:r=>({title:r.blown?'That\'s that one':'Done',note:r.blown?'Nev isn\'t even cross.':''}),onClose:natsBenchHome})}
 
 // Test drive: ?nats=try. A copy of this device's game, as for ?avalon=try, with the Nationals on every day and something to drive if the shed is bare.
-function natsTrialSetup(){if(natsSession())return;if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);
+function natsTrialSetup(){if(natsSession()||!trialFirst('nats'))return;if(hasEventSession())state.lastEvent=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.money=Math.max(state.money,20000);
   if(!natsReady().length)for(let [id,stages] of [['toranaslr5000',{exhaust:1,tyres:1}],['starletgt',{exhaust:1,tyres:2,ecu:2}],['vlturbo',{exhaust:2,tyres:1,intake:1}]]){let c=makeOwned(carById(id),'manual','Manual');Object.assign(c.upgradeStages,stages);calculateBuildEffects(c);state.owned.push(c);if(!state.activeCarId||!state.car){state.activeCarId=c.uid;state.car=c}}}
 avTrialStart('nats',NATS);

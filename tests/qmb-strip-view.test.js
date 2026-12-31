@@ -67,4 +67,17 @@ for (const [seed, venue] of [[3, 'calder_test'], [11, 'calder_test'], [24, 'cald
   assert.ok(ctx.evaluate("(()=>{let a=-99;for(let s=-2;s<900;s++){const c=StripView.camera(s);if(c<a)return false;a=c}return Object.values(STRIP_TRACKS).every(t=>a<(t.bridge||t.clocks)-15)})()"));
   assert.ok(ctx.evaluate("[60,120,250].every(v=>{let a=-1;for(let t=0;t<15;t+=.1){const d=StripView.coast(v,t);if(d<a||!Number.isFinite(d))return false;a=d}return true})"));
 }
+// Both test drives at once: a race night you enter is still there after the screen redraws and after a reload, at every track.
+{
+  const start = "STRIP.enabled=STRIP.trial=NATS.enabled=NATS.trial=true;normaliseState();";
+  for (const id of json(makeGameContext(), 'EVENT_CALENDAR.map(e=>e.id)')) {
+    const ctx = makeGameContext({ seed: 9 });
+    ctx.evaluate(`${start}while(daysUntil(eventById('${id}')))state.day++;state.money=50000;travelToEvent('${id}');finishTravel();confirmArrival('race');for(let i=0;i<4;i++){normaliseState();render()}`);
+    assert.equal(ctx.evaluate('(state.lastEvent||{}).eventId'), id, `${id} survives a redraw`);
+    ctx.evaluate(`state=JSON.parse(JSON.stringify(state));normaliseState();render()`);
+    assert.equal(ctx.evaluate('(state.lastEvent||{}).eventId'), id, `${id} survives a reload`);
+    assert.equal(ctx.evaluate('natsBusy()'), 'Finish the current event first', 'one event at a time');
+  }
+  assert.equal(makeGameContext().evaluate("normaliseState();'trialSet' in state"), false, 'the normal game never carries the marker');
+}
 console.log('strip view tests passed');
