@@ -6,7 +6,7 @@ const { makeGameContext } = require('./helpers/game-context');
 const json = (ctx, code) => JSON.parse(ctx.evaluate(`JSON.stringify(${code})`));
 // A canvas that accepts any drawing call and refuses anything that isn't a number.
 const CANVAS = `(()=>{const pen=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))throw new Error('Bad number given to '+String(k));if(k==='createLinearGradient'||k==='createRadialGradient')return {addColorStop(){}}},set:(o,k,v)=>{o[k]=v;return true}});
-  const real=document.createElement;document.createElement=t=>t==='canvas'?{getContext:()=>pen,width:0,height:0}:real(t);const cv=document.getElementById('stripView');cv.getContext=()=>pen;cv.parentElement={clientWidth:412,clientHeight:375}})()`;
+  const real=document.createElement;document.createElement=t=>t==='canvas'?{getContext:()=>pen,width:0,height:0}:real(t);const cv=document.getElementById('stripView');cv.getContext=()=>pen;cv.clientWidth=412;cv.clientHeight=375})()`;
 function calder(seed, on) {
   const ctx = makeGameContext({ seed });
   if (on) { ctx.evaluate(CANVAS); ctx.evaluate("globalThis.devicePixelRatio=2;STRIP.enabled=true;if(typeof matchMedia==='undefined')globalThis.matchMedia=()=>({matches:false});NatsKit.scene=(cv,start)=>{const g=cv.getContext('2d'),cam={...start};let W=1;const proj=(x,y,z)=>{const q=Math.max(.5,cam.z-z);return [W/2+cam.f*(x-cam.x)/q,cam.mid-cam.f*(y-cam.y)/q,cam.f/q]};return {g,cam,still:false,size:w=>{W=w},proj,poly(p){for(const [x,y] of p)if(!Number.isFinite(x+y))throw new Error('Bad point')},drawCar(k){if(![k.x,k.z,k.h,k.rpm,k.spinA].every(Number.isFinite)||!k.car.shape)throw new Error('Bad car')}}};NatsKit.sprites=()=>({puff:[0,0,0],folk:Array(32).fill(0)})"); }

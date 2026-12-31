@@ -118,9 +118,9 @@ function create(cv,opts){
     g.setTransform(1,0,0,1,0,0)}
   function puffAt(k,front){let L=k.car.len;for(let t of front?[0]:[-.74,.74]){let l=1.3+rnd()*1.5;bits.push({x:k.lane*STRIP_LANE+t,y:front?.8:.2,s:k.s-(front?.4:(k.car.fwd?.2:.8)*L),vx:(rnd()-.5)*1.8+T.wind,vy:.4+rnd()*.8,vs:k.v*.35-1.2,r:.26,life:l,full:l,a:front?.6:.3,n:Math.floor(rnd()*3)})}}
   function smoke(f,dt){[f.you,f.him].forEach((k,i)=>{due[i]+=(k.spin?20*ease:k.broke?16:0)*dt;while(due[i]>1){due[i]--;if(bits.length<150)puffAt(k,!!k.broke)}});for(let p of bits){p.life-=dt;let q=Math.exp(-1.7*dt);p.vx=p.vx*q+T.wind*(1-q);p.vs*=q;p.x+=p.vx*dt;p.y+=p.vy*dt;p.s+=p.vs*dt;p.r+=.8*dt}bits=bits.filter(p=>p.life>0)}
-  function size(){let r=cv.parentElement;W=Math.max(1,r.clientWidth);H=Math.max(1,r.clientHeight);kit.size(W);let D=Math.min(2,devicePixelRatio||1)*ease;cv.width=W*D;cv.height=H*D}
+  function size(){W=Math.max(1,cv.clientWidth);H=Math.max(1,cv.clientHeight);kit.size(W);let D=Math.min(2,devicePixelRatio||1)*ease;cv.width=W*D;cv.height=H*D}
   // f: you and him, each {car,lane,s,v,rpm,spin,broke,brk,et,trap,done,won,red}, and lamps {you,him}.
-  function draw(f,now){if(cv.parentElement.clientWidth!==W||cv.parentElement.clientHeight!==H)size();let dt=clamp((now-then)/1000,0,.05);then=now;clock+=dt;slow+=(dt-slow)*.03;if(slow>.028&&ease>.5&&clock>1){ease-=.25;slow=.016;size()}
+  function draw(f,now){if(cv.clientWidth!==W||cv.clientHeight!==H)size();let dt=clamp((now-then)/1000,0,.05);then=now;clock+=dt;slow+=(dt-slow)*.03;if(slow>.028&&ease>.5&&clock>1){ease-=.25;slow=.016;size()}
     for(let k of[f.you,f.him]){k.spinA=(last[k.lane]||0)+(k.spin?34:Math.min(k.v*3,38))*dt;last[k.lane]=k.spinA;k.freeA=k.spinA}if(f.you.jolt)jolt=1;jolt=Math.max(0,jolt-dt*3.2);
     let lead=Math.max(f.you.s,f.him.s),close=clamp(1-Math.abs(f.you.s-f.him.s)/16),mood=f.you.done||f.him.done?1:lead<=0?.34:.4+.3*close+.25*clamp((lead-250)/150);love+=(mood-love)*Math.min(1,1.6*dt);
     cs=camera(f.you.s);smoke(f,dt);paint(f)}

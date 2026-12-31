@@ -1,24 +1,27 @@
 /* The strip view: the track from behind your car fills the race box, with the names, reaction times and distances laid over the sky. Presentation only; every selector is scoped to .stripStage. */
-.stripStage .rnTower{position:relative;display:block;padding:0;overflow:hidden;min-height:300px;height:clamp(300px,46vh,460px);background:#0b0e16}
-.stripStage #stripView{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stripStage .rnTower{position:relative;display:block;padding:0;--map:50px;overflow:hidden;min-height:300px;height:clamp(300px,46vh,460px);background:#0b0e16}
+.stripStage #stripView{position:absolute;inset:0;width:100%;height:calc(100% - var(--map));display:block}
 /* The lights are on the track now. The bulbs stay on the page because the race reads and sets them there. */
-.stripStage .rnTreeCol{position:absolute;left:0;right:0;bottom:8px;pointer-events:none}
+.stripStage .rnTreeCol{position:absolute;left:0;right:0;bottom:calc(var(--map) + 8px);pointer-events:none}
 .stripStage .tree{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);padding:0;border:0}
 .stripStage .launchLampWrap{display:flex;align-items:center;gap:8px;margin:0;padding:5px 11px;border-radius:9px;background:#0b0e16cc}
 .stripStage .launchLamp{width:22px!important;height:8px}.stripStage .launchLampLabel{max-width:none!important;font-size:12px!important;color:var(--text)!important;margin:0}
 .stripStage:not([data-phase="prestage"],[data-phase="staged"],[data-phase="ambers"]) .launchLampWrap{display:none}
 .stripStage#rnStage .rnLanes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;align-content:start;gap:0 20px;padding:9px 11px;pointer-events:none;background:linear-gradient(#0b0e16d9,#0b0e1699 64px,#0b0e1600 112px)}
 .stripStage .rnLaneOpp{order:1}.stripStage .rnLaneYou{order:2}
-.stripStage .rnLane{gap:2px 8px}.stripStage .rnLaneMeta,.stripStage .rnBeamLabels{display:none}
+.stripStage .rnLane{gap:2px 8px}.stripStage .rnLaneMeta{display:none}
 .stripStage .rnCarName{font-size:13px}.stripStage .rnLaneDist{font-size:15px;color:var(--text)!important}.stripStage .rnRt:not(.red){color:#c8d1da}
 .stripStage .rnRt.red{font-size:11px;letter-spacing:0;white-space:nowrap}
-.stripStage .rnTrack{height:8px;border-radius:4px;background:#0b0e16;border-color:#3a424e}
-.stripStage .rnTrack .rnCar{width:9px;height:9px;border-width:1px;border-radius:50%}
+/* The run from above, between the picture and the dash: one strip, two lanes, theirs on top as it is on the left. */
+.stripStage .rnTrack{position:absolute;grid-column:auto;left:12px;right:12px;height:13px;bottom:32px;border-radius:4px 4px 0 0;border:1px solid #3a424e;border-bottom:1px dashed #55606e;background:#14181f}
+.stripStage .rnLaneYou .rnTrack{bottom:19px;border-radius:0 0 4px 4px;border-top:0;border-bottom:1px solid #3a424e}
+.stripStage .rnTrack .rnCar{width:15px;height:9px;border-width:1px}
 .stripStage .rnTrack .rnBeam:not(.finish){background:rgba(232,237,242,.3)}
-.stripStage .rnGap{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:5px 11px;border-radius:9px;background:#0b0e16cc;color:#c8d1da;white-space:nowrap}
+.stripStage .rnBeamLabels{position:absolute;left:12px;right:12px;bottom:2px;height:14px;line-height:14px;font-size:11px;color:#aab5c0}
+.stripStage .rnGap{position:absolute;left:50%;bottom:calc(var(--map) + 8px);transform:translateX(-50%);padding:5px 11px;border-radius:9px;background:#0b0e16cc;color:#c8d1da;white-space:nowrap}
 .stripStage:is([data-phase="prestage"],[data-phase="staged"],[data-phase="ambers"],[data-phase="green"]) .rnGap{display:none}
 /* Once you are through, the clocks have the sky to themselves. */
-.stripStage .rnLanes>.rnLane{transition:opacity .3s}.stripStage[data-phase="finish"]#rnStage .rnLanes{background:none}.stripStage[data-phase="finish"] .rnLanes>.rnLane{opacity:0}
+.stripStage .rnLaneId,.stripStage .rnLaneDist{transition:opacity .3s}.stripStage[data-phase="finish"]#rnStage .rnLanes{background:none}.stripStage[data-phase="finish"] :is(.rnLaneId,.rnLaneDist){opacity:0}
 @media(max-width:860px) and (min-height:501px){
   .stripStage#rnStage{padding-top:0}
   .stripStage#rnStage .rnHead{position:absolute;z-index:1;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top,0px)) 12px 0;align-items:center}
