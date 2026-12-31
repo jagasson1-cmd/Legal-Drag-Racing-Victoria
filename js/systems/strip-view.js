@@ -6,8 +6,8 @@ const STRIP_QUARTER=402,STRIP_LANE=2.1,STRIP_WALL=5.2;
 
 // ---------- Tracks. s is metres from the start line, x is metres right of the centre line ----------
 const STRIP_TRACKS={
-  // Grandstand and pit lane down the left, concrete both sides, the entrance arch moved over the lanes, and a footbridge with the clocks past the stripe.
-  calder:{arch:50,bridge:419,stand:[-6,176],pad:60,lamps:34,
+  // Grandstand and pit lane down the left, concrete both sides, the yellow entrance arch moved over the lanes, the roadside sign with the black stock car on it, and a footbridge with the clocks past the stripe.
+  calder:{arch:46,sign:112,board:'TEST & TUNE',bridge:419,stand:[-6,176],pad:60,lamps:34,
     sky:['#090d1e','#1a2240','#6e4a4a','#d58a4d'],city:true,oval:true,ground:'#22261f',glow:'#ffb45e',haze:.1,stars:0,wind:.3,
     weather:{'Cool metro evening':{},'Breezy and mild':{wind:2.4,haze:.05},'Still crisp night':{sky:['#04060f','#0a1022','#1b2338','#4a4148'],stars:1,haze:.03,wind:0},'Warm suburban night':{sky:['#120d1c','#33213a','#8f4f45','#e79a55'],haze:.24}}}};
 
@@ -45,25 +45,37 @@ function create(cv,opts){
   // Pit lane, between the stand and the wall: gazebos and people leaning on the concrete.
   const TENTS=['#2f5d8c','#c23b2e','#e8e4d8','#3a7a52','#d6a02c'];for(let i=0;i<9;i++){let s=14+i*20+rnd()*6,c=TENTS[i%5],crew=[0,1,2].map(j=>person(-6.3-rnd()*.5,0,s-3+j*2.2+rnd(),rnd()));
     add(s,()=>{for(let [x,z] of [[-8.9,s+3],[-6.5,s+3],[-8.9,s],[-6.5,s]])if(z>near()+1)poly([P(x,0,z),P(x,2.2,z)],null,'#9aa1aa',Math.max(1,P(x,0,z)[2]*.06));if(s>near()+1){poly([P(-9.1,2.2,s+3.2),P(-6.3,2.2,s+3.2),P(-7.7,3.1,s+1.5)],mix(c,.55));poly([P(-6.3,2.2,s-.2),P(-6.3,2.2,s+3.2),P(-7.7,3.1,s+1.5)],mix(c,.7));poly([P(-9.1,2.2,s-.2),P(-6.3,2.2,s-.2),P(-7.7,3.1,s+1.5)],mix(c,.9))}people(crew)})}
-  // The bank on the right.
-  for(let s=0;s<250;s+=10){let mob=[];for(let i=0;i<(s<120?9:4);i++){let x=7.6+rnd()*5;mob.push(person(x,(x-6.2)*.32,s+rnd()*10,rnd()))}mob.sort((a,b)=>b.s-a.s);add(s+5,()=>people(mob))}
+  // The bank on the right. Nobody stands in front of the sign.
+  for(let s=0;s<250;s+=10){if(T.sign&&s>T.sign-55&&s<T.sign+8)continue;let mob=[];for(let i=0;i<(s<120?9:4);i++){let x=7.6+rnd()*5;mob.push(person(x,(x-6.2)*.32,s+rnd()*10,rnd()))}mob.sort((a,b)=>b.s-a.s);add(s+5,()=>people(mob))}
   // Past the stand: race transporters and vans backed up to the wall on the left, gum trees on the right.
   for(let i=0;i<8;i++){let s=194+i*25+rnd()*6,c=['#e8e4d8','#3f5f86','#c9402f','#b9bec4'][i%4],l=5+rnd()*8,h=2.4+rnd()*1.3;add(s,()=>{side(-7,.5,h,s,s+l,mix(c,.62));if(s>near()){face(-9.4,.5,-7,h,s,mix(c,.42));let q=P(-8.2,h+.3,s);shine(GLOW.lamp,q[0],q[1],q[2]*1.6,.35)}})}
-  for(let i=0;i<16;i++){let s=130+i*27+rnd()*16,x=9+rnd()*7,h=6+rnd()*5,tops=[0,1,2,3].map(()=>[(rnd()-.5)*3.4,(rnd()-.35)*2.4,1.3+rnd()*1.1]);add(s,()=>{if(s<near()+4)return;let k=P(0,0,s)[2];poly([P(x,.5,s),P(x+.5,h,s)],null,'#4a4740',Math.max(1,k*.3));for(let [a,b,z] of tops){let q=P(x+.4+a,h+b,s);g.fillStyle='#1c2620';g.beginPath();g.ellipse(q[0],q[1],z*k,z*k*.72,0,0,TAU);g.fill()}})}
+  for(let i=0;i<16;i++){let s=150+i*27+rnd()*16,x=9+rnd()*7,h=6+rnd()*5,tops=[0,1,2,3].map(()=>[(rnd()-.5)*3.4,(rnd()-.35)*2.4,1.3+rnd()*1.1]);add(s,()=>{if(s<near()+4)return;let k=P(0,0,s)[2];poly([P(x,.5,s),P(x+.5,h,s)],null,'#4a4740',Math.max(1,k*.3));for(let [a,b,z] of tops){let q=P(x+.4+a,h+b,s);g.fillStyle='#1c2620';g.beginPath();g.ellipse(q[0],q[1],z*k,z*k*.72,0,0,TAU);g.fill()}})}
   // Lights: each one throws its own pool on the track, so the poles count off your speed.
   for(let i=0,s=6;s<620;s+=T.lamps/2,i++){let sd=i%2?1:-1,x=sd*(i%2?6.1:5.9);add(s,()=>{if(s<near()+1)return;let a=P(x,0,s),b=P(x,8.4,s),c=P(x-sd*1.9,8.8,s);poly([a,b,c],null,'#4b525c',Math.max(1,a[2]*.12));shine(GLOW.lamp,c[0],c[1],c[2]*1.5,.95);shine(GLOW.white,c[0],c[1],c[2]*.42,1)})}
+  if(T.sign)add(T.sign,()=>sign(T.sign));
   scenery.sort((a,b)=>b.s-a.s);
 
   // ---------- Over the track ----------
   // The black stock car: long nose, laid-back glass, slab sides, a lip on the boot.
-  function stockCar(s,y){let k=1.18,at=(x,h)=>P((x-2.6)*k,y+h*k,s),B=[[.02,.2],[0,.62],[.25,.74],[1.55,.86],[2.25,1.3],[3.05,1.36],[3.5,1.28],[4.35,.92],[5.05,.93],[5.2,1.02],[5.2,.3],[5.1,.16]];
+  function stockCar(s,y,X,k){let at=(x,h)=>P(X+(2.6-x)*k,y+h*k,s),B=[[.02,.2],[0,.62],[.25,.74],[1.55,.86],[2.25,1.3],[3.05,1.36],[3.5,1.28],[4.35,.92],[5.05,.93],[5.2,1.02],[5.2,.3],[5.1,.16]];
     let hub=(x)=>{let p=at(x,.33),r=p[2]*.36*k;g.fillStyle='#050608';g.beginPath();g.arc(p[0],p[1],r,0,TAU);g.fill();g.strokeStyle='#e4c04a';g.lineWidth=Math.max(.6,r*.1);g.beginPath();g.arc(p[0],p[1],r*.78,0,TAU);g.stroke();g.fillStyle='#7d858f';g.beginPath();g.arc(p[0],p[1],r*.5,0,TAU);g.fill()};
-    poly(B.map(p=>at(...p)),'#0d0f13','#aeb9c6',Math.max(.9,P(0,0,s)[2]*.045));poly([[.05,.62],[.25,.74],[1.55,.86],[1.55,.8],[.25,.67]].map(p=>at(...p)),'#5d6874');poly([[1.72,.88],[2.3,1.24],[2.55,1.27],[2.5,.88]].map(p=>at(...p)),'#3f5468');poly([[2.62,.88],[2.66,1.28],[3.05,1.29],[3.42,1.22],[3.85,.92]].map(p=>at(...p)),'#2c3b4a');poly([[.06,.44],[5.18,.52],[5.18,.45],[.06,.37]].map(p=>at(...p)),'#c9402f');hub(.98);hub(4.18)}
-  function arch(s){let w=6.9,in_=5.9,spring=4.4,rise=3.1,top=9.35,N=18,arc=[],e=s+2.6;for(let i=0;i<=N;i++){let a=Math.PI*(1-i/N);arc.push([Math.cos(a)*in_,spring+Math.sin(a)*rise])}
-    for(let i=0;i<N;i++){let a=arc[i],b=arc[i+1];poly([P(...a,s),P(...b,s),P(...b,e),P(...a,e)],mix('#8f887a',.55+.25*Math.abs(i/N-.5)))}for(let sd of[-1,1])side(sd*in_,.8,spring,s,e,'#7b7568');
-    let l=g.createLinearGradient(0,P(0,top,s)[1],0,P(0,.8,s)[1]);l.addColorStop(0,'#f2eadb');l.addColorStop(1,'#a69c8a');poly([[-w,.8],[-w,top],[w,top],[w,.8],[in_,.8],...arc.slice().reverse(),[-in_,.8]].map(p=>P(...p,s)),l,'#5b5548',1);
-    let k=P(0,0,s)[2],m=P(0,8.42,s);g.fillStyle='#c9402f';let a=P(-w,top,s),b=P(w,top-.22,s);g.fillRect(a[0],a[1],b[0]-a[0],b[1]-a[1]);g.fillStyle='#16181d';g.font=`900 ${k*1.12}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('CALDER PARK',m[0],m[1],k*11.6);
-    for(let x of[-4.4,4.4]){let q=P(x,top+.1,s);shine(GLOW.white,q[0],q[1],k*2.6,.5)}stockCar(s+.9,top)}
+    poly(B.map(p=>at(...p)),'#0d0f13','#aeb9c6',Math.max(.9,P(0,0,s)[2]*.045));poly([[.05,.62],[.25,.74],[1.55,.86],[1.55,.8],[.25,.67]].map(p=>at(...p)),'#5d6874');poly([[1.72,.88],[2.3,1.24],[2.55,1.27],[2.5,.88]].map(p=>at(...p)),'#3f5468');poly([[2.62,.88],[2.66,1.28],[3.05,1.29],[3.42,1.22],[3.85,.92]].map(p=>at(...p)),'#2c3b4a');poly([[.06,.44],[5.18,.52],[5.18,.45],[.06,.37]].map(p=>at(...p)),'#c9402f');hub(.98);hub(4.18);let n=at(2.75,.62);g.fillStyle='#f3f1ea';g.font=`italic 900 ${n[2]*.52*k}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('27',n[0],n[1])}
+  // The entrance: a fat yellow arch, blue at the feet, standing on a gatehouse either side.
+  function arch(s){let e=s+1.6,N=26,foot=3.3,k=P(0,0,s)[2],ring=(w,h)=>{let o=[];for(let i=0;i<=N;i++){let a=Math.PI*(1-i/N);o.push([Math.cos(a)*w,foot+Math.sin(a)*h])}return o},out=ring(8.5,6.5),inn=ring(5.5,4.1),band=(i,j,c)=>poly([...out.slice(i,j+1),...inn.slice(i,j+1).reverse()].map(p=>P(...p,s)),c);
+    for(let sd of[-1,1]){let x0=sd<0?-8.9:5.45,x1=x0+3.45;side(sd*5.45,0,2.9,s,s+4,'#8f7220');face(x0,0,x1,2.9,s,'#e9b92c');face(x0+1.1,.95,x1-1.1,2.2,s,'#fff0c0');face(x0-.2,2.7,x1+.2,3.35,s,'#2a55a4')}
+    for(let i=0;i<N;i++)poly([P(...inn[i],s),P(...inn[i+1],s),P(...inn[i+1],e),P(...inn[i],e)],mix('#e3b024',.42+.3*Math.abs(i/N-.5)));
+    let l=g.createLinearGradient(0,P(0,9.8,s)[1],0,P(0,foot,s)[1]);l.addColorStop(0,'#ffd94a');l.addColorStop(1,'#dba61f');band(0,N,l);band(0,4,'#223f86');band(N-4,N,'#223f86');band(0,1,'#ffcf3a');band(N-1,N,'#ffcf3a');poly([...out].map(p=>P(...p,s)),null,'#fff0b0',Math.max(.8,k*.05));
+    // The name follows the curve.
+    let t='CALDER PARK',L=t.length;g.fillStyle='#1d2f63';g.font=`900 ${k*1.75}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';for(let i=0;i<L;i++){let a=Math.PI*(.5-(i-(L-1)/2)*.0565),q=P(Math.cos(a)*7,foot+Math.sin(a)*5.3,s);g.save();g.translate(q[0],q[1]);g.rotate(Math.atan2(Math.cos(a)*5.3,Math.sin(a)*7));g.fillText(t[i],0,0);g.restore()}
+    for(let x of[-6.6,6.6]){let q=P(x,2.9,s);shine(GLOW.white,q[0],q[1],k*2.2,.35)}}
+  // The big sign out on the highway: the car parked on top of the board, a yellow header over it and the name up the side.
+  function sign(s){if(s<near()+1)return;let k=P(0,0,s)[2],x=7,w=9.4,t=(v,X,Y,h,c,wide,al='center')=>{let q=P(X,Y,s);g.fillStyle=c;g.font=`900 ${k*h}px system-ui,sans-serif`;g.textAlign=al;g.textBaseline='middle';g.fillText(v,q[0],q[1],k*wide)};
+    side(x,.4,6,s,s+1.4,'#0a0b0e');face(x,.4,x+w,6,s,'#14161b');face(x+.2,3.3,x+w-.2,5.8,s,'#1d2027');face(x+.2,.6,x+w-.2,3.1,s,'#1d2027');t('TONIGHT',x+w/2,4.55,1.5,'#ffb52e',w-1);t(T.board,x+w/2,1.85,1.15,'#f3f1ea',w-1);
+    for(let a of[.7,1.5])poly([P(x+a,6,s),P(x+a*.9,10.4,s)],null,'#4b525c',Math.max(1,k*.12));stockCar(s,6,x+4.9,1.32);
+    side(x-.2,10.2,12.8,s,s+1.4,'#8a6a14');face(x-.2,10.2,x+w,12.8,s,'#f2c230');t('DRAGS · DRIFT · SPEEDWAY',x+w/2-.1,11.5,1,'#1d2f63',w-.9);
+    face(x+w,.4,x+w+2.2,12.8,s,'#101216');for(let i=0;i<4;i++)for(let j=0;j<3;j++)if((i+j)%2)face(x+w+i*.55,11.15+j*.55,x+w+(i+1)*.55,11.7+j*.55,s,'#f3f1ea');
+    let q=P(x+w+1.1,5.8,s);g.save();g.translate(q[0],q[1]);g.rotate(-Math.PI/2);g.fillStyle='#f3f1ea';g.font=`900 ${k*1.3}px system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('CALDER PARK',0,0,k*9.6);g.restore();
+    let c=P(x+4.9,7,s);shine(GLOW.white,c[0],c[1],k*4,.3)}
   function digits(x,y,w,h,t,on){g.fillStyle='#07080a';g.fillRect(x,y,w,h);g.fillStyle=on?'#ffb52e':'#8a6420';g.font=`800 ${h*.86}px ui-monospace,Consolas,monospace`;g.textAlign='center';g.textBaseline='middle';g.fillText(t,x+w/2,y+h*.54,w*.92)}
   function bridge(s,f){for(let sd of[-1,1])poly([P(sd*6.2,0,s),P(sd*6.2,8.9,s)],null,'#4d5560',Math.max(1.5,P(0,0,s)[2]*.5));side(6.2,5.1,8.9,s,s+3,'#2a2f37');deck(-6.2,5.1,6.2,5.1,s,s+3,'#1c2027');face(-6.6,5.1,6.6,9.1,s,'#2d333c');let k=P(0,0,s)[2];
     [[-1,f.him],[1,f.you]].forEach(([sd,c])=>{let a=P(sd*3.2-2.85,8.75,s),w=k*5.7;digits(a[0],a[1],w,k*2,c.et===null?'--.--':c.et.toFixed(2),c.done);digits(a[0]+w*.17,a[1]+k*2.15,w*.66,k*1.2,c.done?Math.round(c.trap)+'':'---',c.done);
