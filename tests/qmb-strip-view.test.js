@@ -10,7 +10,7 @@ const CANVAS = `(()=>{const pen=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{fo
 function calder(seed, on, venue = 'calder_test') {
   const ctx = makeGameContext({ seed });
   if (on) { ctx.evaluate(CANVAS); ctx.evaluate("globalThis.devicePixelRatio=2;STRIP.enabled=true;if(typeof matchMedia==='undefined')globalThis.matchMedia=()=>({matches:false});NatsKit.scene=(cv,start)=>{const g=cv.getContext('2d'),cam={...start};let W=1;const proj=(x,y,z)=>{const q=Math.max(.5,cam.z-z);return [W/2+cam.f*(x-cam.x)/q,cam.mid-cam.f*(y-cam.y)/q,cam.f/q]};return {g,cam,still:false,size:w=>{W=w},proj,poly(p){for(const [x,y] of p)if(!Number.isFinite(x+y))throw new Error('Bad point')},drawCar(k){if(![k.x,k.z,k.h,k.rpm,k.spinA].every(Number.isFinite)||!k.car.shape)throw new Error('Bad car')}}};NatsKit.sprites=()=>({puff:[0,0,0],folk:Array(32).fill(0)})"); }
-  ctx.evaluate(`refreshListings();render();(()=>{let c=makeOwned(CARS.find(x=>x.id==='commodorev6'),'manual','Manual');state.owned.push(c);state.activeCarId=c.uid;state.car=c;normaliseState();state.respect=10;state.money=5000;while(daysUntil(eventById('${venue}')))state.day++;
+  ctx.evaluate(`refreshListings();render();(()=>{let c=makeOwned(CARS.find(x=>x.id==='commodorev6'),'manual','Manual');state.owned.push(c);state.activeCarId=c.uid;state.car=c;normaliseState();state.respect=200;state.money=50000;while(daysUntil(eventById('${venue}')))state.day++;
     travelToEvent('${venue}');finishTravel();confirmArrival('race');chooseRoundOpponent(state.lastEvent.raceSlots[0]);const e=state.lastEvent;e.queueIndex=e.lineup.findIndex(x=>x.type==='player');goToMyRace();startLiveRace(currentLineupEntry().opponentIndex)})()`);
   return ctx;
 }
@@ -36,7 +36,7 @@ function drive(ctx, on, react = 200) {
   assert.doesNotMatch(ctx.element('screen').innerHTML, /stripView|stripStage/, 'no canvas and no new styles');
 }
 // On: the same race, the same slip, the same money, a moment later.
-for (const [seed, venue] of [[3, 'calder_test'], [11, 'calder_test'], [24, 'calder_test'], [5, 'mildura_regional'], [16, 'mildura_regional'], [40, 'mildura_regional']]) {
+for (const [seed, venue] of [[3, 'calder_test'], [11, 'calder_test'], [24, 'calder_test'], [5, 'mildura_regional'], [16, 'mildura_regional'], [40, 'mildura_regional'], [6, 'heathcote_legal'], [21, 'heathcote_legal'], [7, 'state_grudge'], [22, 'state_grudge'], [8, 'bend_open'], [23, 'bend_open'], [9, 'sydney_challenge'], [25, 'sydney_challenge'], [10, 'willowbank_shootout'], [26, 'willowbank_shootout']]) {
   const off = drive(calder(seed, false, venue), false), ctx = calder(seed, true, venue);
   assert.match(ctx.element('screen').innerHTML, /stripStage/); assert.match(ctx.element('screen').innerHTML, /id="stripView"/);
   for (const id of ['treeGreen', 'treeRed', 'launchReadyLamp', 'playerLane', 'rivalLane', 'raceTime', 'raceNote', 'rnGap', 'rnRtYou', 'rnRtOpp']) assert.ok(ctx.element('screen').innerHTML.includes(`id="${id}"`), `${id} is still there for the race to write to`);
@@ -49,7 +49,8 @@ for (const [seed, venue] of [[3, 'calder_test'], [11, 'calder_test'], [24, 'cald
 // A venue with no drawing keeps the lane bars.
 {
   const ctx = calder(3, true);
-  assert.equal(ctx.evaluate("state.lastEvent.eventId='heathcote_legal';stripTrack()"), null);
+  assert.equal(ctx.evaluate("state.lastEvent.eventId='somewhere_new';stripTrack()"), null);
+  assert.deepEqual(json(ctx, 'Object.keys(STRIP.venues).sort()'), json(ctx, 'EVENT_CALENDAR.map(e=>e.id).sort()'), 'every ordinary race night has a track');
   assert.ok(ctx.evaluate("Object.keys(STRIP.venues).every(id=>eventById(id).id===id&&STRIP_TRACKS[STRIP.venues[id]])"), 'every venue listed is real and drawn');
   for (const [id, track] of Object.entries(json(ctx, 'STRIP.venues'))) assert.deepEqual(json(ctx, `Object.keys(STRIP_TRACKS.${track}.weather)`).sort(), json(ctx, `EVENT_STORIES.${id}.weather.map(w=>w.label)`).sort(), `every kind of night at ${id} has its own sky`);
   assert.ok(ctx.evaluate("CARS.every(c=>{const k=stripCar(c);return CAR_SHAPES[k.shape]&&k.len>3&&k.limit>0})"), 'every car can be drawn');

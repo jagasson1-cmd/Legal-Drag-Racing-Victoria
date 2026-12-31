@@ -1,5 +1,5 @@
 {
- "version": "2027.01.01-66",
+ "version": "2027.01.01-67",
  "files": {
   "css/base.css": "907c567d602e66e40c333604e7172e2232d78b8042d77752d63189e08452f9e7",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
@@ -11,7 +11,7 @@
   "css/avalon.css": "13193e99508cbd98e385fc8cd3a9abb387c4a136be6920ae3647d27f4d394552",
   "css/karts.css": "d30867bb102d887fea1c9a319a510e81dd8cc68315fedd970fa958f388016caa",
   "css/nats.css": "87934fcb04e36b86c0caf1a443edbc1dfe5aa439795f300f6e516719894b9d2c",
-  "css/strip-view.css": "96b01fef6579b7d1ef893b5f98cd9c94f14f6fd7ca50bb5bdcb910d83e7495e8",
+  "css/strip-view.css": "7eb3c785bebf720c0fa28cd7d7db3c2cd40b7cca99d2605cc449212f287672e2",
   "js/data/vehicles.js": "0c3f27f71c5544c05bfa3590d011dd606e1b3b78395d06af62e84b32eaa01160",
   "js/data/events.js": "afb69e5cf21256d930aaefafc2ada270a6f77b4bc512dc58e3735b84693878a6",
   "js/data/names.js": "4fbd45b99d89c789d9712448f4b25c8dab288ce4068ccaefa722eb4428944ef7",
@@ -35,7 +35,7 @@
   "js/systems/nats-dyno.js": "17aedd09a86028b003e590ccd4d1111b79d9637d45d3956c6567bfe6dfad33a5",
   "js/systems/nev-notes.js": "0fdad48931fb82a4bca925b60fdaab9bce3516669e6a5075b11da9f2bdd6650f",
   "js/systems/nats.js": "63012a7e12607d9660c15f9119c982d32ccf26760fd69a9a0da4ddd67d002f66",
-  "js/systems/strip-view.js": "8de5cc4e30b33a42fd18654bd3348aa77ae0acfab7700a76e64371a7d2f948d9",
+  "js/systems/strip-view.js": "f0ebcc8dd014814ed648d742a40192ed740c56bb8def0ccbc48d7f5badd0c581",
   "js/systems/paddock.js": "7c267496a5081d1879cf38a1cbf26338b76efb0aa437018d7c229009d5ead615",
   "js/systems/grudges.js": "c7803efdc954afebb23b8bfbf079fe0391b4509882b2d25a2272e3c86ad30170",
   "js/systems/stories.js": "280a47b70364b1b4092f9c49a10d04f5b9b635b7715d57461555d7915fb09f8b",

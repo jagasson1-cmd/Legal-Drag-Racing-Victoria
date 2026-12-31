@@ -21,7 +21,7 @@
 .stripStage .rnGap{position:absolute;left:50%;bottom:calc(var(--map) + 8px);transform:translateX(-50%);padding:5px 11px;border-radius:9px;background:#0b0e16cc;color:#c8d1da;white-space:nowrap}
 .stripStage:is([data-phase="prestage"],[data-phase="staged"],[data-phase="ambers"],[data-phase="green"]) .rnGap{display:none}
 /* Once you are through, the clocks have the sky to themselves. */
-.stripStage .rnLaneId,.stripStage .rnLaneDist{transition:opacity .3s}.stripStage[data-phase="finish"]#rnStage .rnLanes{background:none}.stripStage[data-phase="finish"] :is(.rnLaneId,.rnLaneDist){opacity:0}
+.stripStage .rnLaneId,.stripStage .rnLaneDist{transition:opacity .3s}.stripStage[data-phase="finish"]#rnStage .rnLanes{background:linear-gradient(#0b0e16b0,#0b0e1600 60px)}.stripStage[data-phase="finish"] :is(.rnLaneId,.rnLaneDist){opacity:0}
 @media(max-width:860px) and (min-height:501px){
   .stripStage#rnStage{padding-top:0}
   .stripStage#rnStage .rnHead{position:absolute;z-index:1;left:0;right:0;top:0;padding:max(8px,env(safe-area-inset-top,0px)) 12px 0;align-items:center}
