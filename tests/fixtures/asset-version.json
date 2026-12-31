@@ -1,5 +1,5 @@
 {
- "version": "2027.01.01-67",
+ "version": "2027.01.01-68",
  "files": {
   "css/base.css": "907c567d602e66e40c333604e7172e2232d78b8042d77752d63189e08452f9e7",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
@@ -35,7 +35,7 @@
   "js/systems/nats-dyno.js": "17aedd09a86028b003e590ccd4d1111b79d9637d45d3956c6567bfe6dfad33a5",
   "js/systems/nev-notes.js": "0fdad48931fb82a4bca925b60fdaab9bce3516669e6a5075b11da9f2bdd6650f",
   "js/systems/nats.js": "63012a7e12607d9660c15f9119c982d32ccf26760fd69a9a0da4ddd67d002f66",
-  "js/systems/strip-view.js": "f0ebcc8dd014814ed648d742a40192ed740c56bb8def0ccbc48d7f5badd0c581",
+  "js/systems/strip-view.js": "3095ca2ec74699863287c99534d3936f868827f0ee0e0a7ef4a6c245dad8625b",
   "js/systems/paddock.js": "7c267496a5081d1879cf38a1cbf26338b76efb0aa437018d7c229009d5ead615",
   "js/systems/grudges.js": "c7803efdc954afebb23b8bfbf079fe0391b4509882b2d25a2272e3c86ad30170",
   "js/systems/stories.js": "280a47b70364b1b4092f9c49a10d04f5b9b635b7715d57461555d7915fb09f8b",

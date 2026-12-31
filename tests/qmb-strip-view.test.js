@@ -46,6 +46,15 @@ for (const [seed, venue] of [[3, 'calder_test'], [11, 'calder_test'], [24, 'cald
   assert.deepEqual(on.save, off.save, 'nothing new in the save');
   assert.equal(off.held, 0); assert.ok(on.held >= 1600 && on.held <= 1750, `the clocks are held for a moment (${on.held})`);
 }
+// Humpty keeps his seat on a clean start, and has his great fall when you red-light. The race itself doesn't notice.
+{
+  const clean = calder(5, true, 'mildura_regional'); drive(clean, true);
+  assert.equal(clean.evaluate('stripLive.view.fallen()'), false, 'a fair start leaves him alone');
+  const off = drive(calder(5, false, 'mildura_regional'), false, -200), ctx = calder(5, true, 'mildura_regional'), on = drive(ctx, true, -200);
+  assert.equal(on.report.foul, 'you', 'that was a red light');
+  assert.equal(ctx.evaluate('stripLive.view.fallen()'), true, 'and down he goes');
+  assert.deepEqual(on.report, off.report); assert.equal(on.money, off.money);
+}
 // A venue with no drawing keeps the lane bars.
 {
   const ctx = calder(3, true);
