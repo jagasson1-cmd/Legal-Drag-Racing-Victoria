@@ -1,0 +1,21 @@
+@charset "UTF-8";
+/* Down Under Nationals: the calendar row, the gate, the pits and the plaque (added by feature/down-under-nationals). The events themselves style their own page inside js/systems/nats-kit.js. */
+.natsOpen{overflow:hidden}
+.natsRow{border-left:4px solid #d8362f}.natsRow.natsOn .slimPrice{color:var(--accent)}
+.natsHero{position:relative;height:164px;border-radius:16px;overflow:hidden;border:1px solid var(--line);flex:none}
+.natsHero>svg:first-child{position:absolute;inset:0;width:100%;height:100%}
+.natsHero .carArt{position:absolute;left:50%;bottom:-2px;width:min(60%,280px);transform:translateX(-50%);filter:drop-shadow(0 4px 5px rgba(0,0,0,.45))}
+.natsTitle{position:absolute;inset:0 0 auto;padding:10px 14px 22px;background:linear-gradient(rgba(12,16,24,.78),rgba(12,16,24,0));color:#fff}
+.natsTitle h2{margin:0;font-size:22px;line-height:1.1}.natsTitle p{margin:3px 0 0;font-size:14px;color:#eef2f5}
+.natsPits,.natsGate{display:flex;flex-direction:column;gap:8px}
+.natsCars{justify-content:flex-start}.natsDead{opacity:.35}.natsAdd{font-weight:700;font-size:13px}
+.natsEventRow:disabled{opacity:.62}.natsEventRow.natsDone:disabled{opacity:1;background:#191d24}.natsWon .slimPrice{color:var(--accent)}
+.natsFix{display:flex;gap:8px}.natsFix .btn{flex:1}
+.natsList{list-style:none;margin:0;padding:0}.natsList li{display:flex;justify-content:space-between;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line);font-size:14px}.natsList li:last-child{border:0}.natsList span{color:var(--muted);text-align:right}.natsList .natsNo{color:var(--warn)}
+.natsScrut h3{margin:6px 0 2px;font-size:14px;color:var(--muted);font-weight:600}
+.natsTable{list-style:none;counter-reset:n;margin:2px 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.natsTable li{counter-increment:n;display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;border-radius:10px;background:var(--panel2);font-size:12px}.natsTable li b{font-weight:600;white-space:nowrap}.natsTable li span{font-size:18px;font-weight:800;font-variant-numeric:tabular-nums}
+.natsTable li.you{background:#2b2415;outline:1px solid var(--accent)}.natsTable li.you span{color:var(--accent)}
+.natsRoad{position:absolute;z-index:2;left:0;right:0;bottom:8px;display:flex;justify-content:center}.natsRoad .carArt{width:128px}.natsRoadHome .carArt{transform:scaleX(-1)}
+@media(min-width:900px){.natsHero{height:240px}}
+@media(max-height:700px){.natsHero{height:136px}}
