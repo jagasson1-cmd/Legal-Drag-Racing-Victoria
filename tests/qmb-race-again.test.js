@@ -6,7 +6,7 @@ const { makeGameContext } = require('./helpers/game-context');
 const json = (ctx, code) => JSON.parse(ctx.evaluate(`JSON.stringify(${code})`));
 function atEvent(seed, runs = 3) {
   const ctx = makeGameContext({ seed });
-  ctx.evaluate(`refreshListings();render();(()=>{let c=makeOwned(CARS.find(x=>x.id==='commodorev6'),'auto','D');state.owned.push(c);state.activeCarId=c.uid;state.car=c;normaliseState();
+  ctx.evaluate(`REMATCH.chance=0;refreshListings();render();(()=>{let c=makeOwned(CARS.find(x=>x.id==='commodorev6'),'auto','D');state.owned.push(c);state.activeCarId=c.uid;state.car=c;normaliseState();
     travelToEvent('heathcote_legal');finishTravel();confirmArrival('race');state.lastEvent.runsLeft=${runs}})()`);
   return ctx;
 }
