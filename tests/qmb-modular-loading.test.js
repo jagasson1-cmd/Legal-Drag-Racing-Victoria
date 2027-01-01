@@ -160,7 +160,7 @@ for (const f of natsFiles.slice(0, 6)) assert.doesNotMatch(f, /localStorage|\bst
 const natsOnly = createSandbox({ seed: 3 });
 for (const f of [avalonSource, ...natsFiles]) vm.runInContext(f, natsOnly.context);
 assert.equal(natsOnly.evaluate('Math.calls'), 0, 'the Nationals files draw no random numbers when they load');
-assert.equal(natsOnly.evaluate('NatsKit.running()+String(NATS.enabled)+NATS.trial'), 'falsefalsefalse');
+assert.equal(natsOnly.evaluate('NatsKit.running()+String(NATS.enabled)+NATS.trial'), 'falsetruefalse');
 
 // ---------- Soundscape data is plain data ----------
 const scapeSource = src.scripts.find(s => s.name === 'js/data/soundscapes.js').source;

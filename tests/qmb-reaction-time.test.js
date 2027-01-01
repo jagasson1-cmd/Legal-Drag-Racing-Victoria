@@ -42,7 +42,7 @@ function makeContext(seed = 1) {
     hidden: false,
     addEventListener: (type, fn) => { (docListeners[type] ||= []).push(fn); },
     getElementById: id => id === 'driverProfileOverlay' ? null : element(id),
-    querySelectorAll: () => []
+    querySelectorAll: () => [], createElement: () => ({})
   };
   const context = vm.createContext({
     console, Math: seededMath(seed), Date, JSON, URL, URLSearchParams,
