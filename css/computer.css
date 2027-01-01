@@ -1,0 +1,75 @@
+@charset "UTF-8";
+/* Computer windows: the layout follows the window as it is resized. Presentation only. Linked last, so it wins ties.
+   Phones are untouched: every rule needs a window wider than 860px, and a phone on its side (short, no mouse) is left out.
+   --z is the big-window scale, set by js/systems/window-fit.js; without it everything stays at 1. */
+@media(min-width:861px){
+  header,main,.settings{zoom:var(--z,1)}
+  .settings{max-height:calc(100dvh/var(--z,1) - 24px)}
+  .settings{width:min(420px,calc(100vw/var(--z,1) - 24px))}
+  main{max-width:1440px;box-sizing:border-box}
+  .rnSlip{max-width:none}
+}
+@media(min-width:1101px){
+  .sidebar{position:sticky;top:92px;align-self:start}
+  .oppList{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+  /* The race report reads in two columns: the slip and what to do next on the left, the detail on the right. */
+  .rnReport{columns:2;column-gap:28px}
+  .rnReport>h2{column-span:all}
+  .rnReport>:is(.rnSlip,.rnNext,.raceHud,.listing,.arrivalBanner,.spark,.rnBadges,.rematchAsk,.grudgeSlip){break-inside:avoid}
+  .rnReport>h3{break-after:avoid}
+}
+/* Short laptop windows: a tighter frame, so more of each screen shows. */
+@media(min-width:861px) and (max-height:760px) and (min-height:501px),(min-width:861px) and (max-height:760px) and (hover:hover){
+  header{padding:8px 20px}.tagline{display:none}
+  main{padding:12px 22px;gap:14px}.sidebar{top:70px;gap:10px}
+  .menuCard{padding:12px 14px}.menuCard>h3{display:none}.nav button{padding:9px 13px}
+  .card{padding:14px 16px}.card h2,.card h3{margin-bottom:8px}
+}
+/* Half of a desktop screen: the menu goes across the top and the screen gets the full width. */
+@media(min-width:861px) and (max-width:1100px) and (min-height:501px),(min-width:861px) and (max-width:1100px) and (hover:hover){
+  main{display:flex;flex-direction:column;padding:12px 16px;gap:12px}
+  .sidebar{display:contents}.carCard,.menuCard>h3{display:none}.menuCard{padding:8px 10px}
+  .nav{display:flex;flex-wrap:wrap;gap:5px}.nav button{flex:0 0 auto;width:auto;padding:8px;font-size:13px;text-align:center;white-space:nowrap;border-radius:10px}
+}
+/* The race fills the window: the strip across the top, the dash under it, and launch or shift always in view. */
+@media(min-width:861px) and (min-height:501px),(min-width:861px) and (hover:hover){
+  body:has(#rnStage){overflow:hidden}
+  main:has(#rnStage){zoom:1}
+  #rnStage{--side:max(16px,calc(50vw - 88vh));position:fixed;inset:0;z-index:60;box-sizing:border-box;width:100%;height:100vh;height:100dvh;margin:0;border:0;border-radius:0;box-shadow:none;overflow:hidden;
+    display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,3fr) minmax(150px,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto;gap:clamp(6px,1.3vh,18px) 16px;padding:12px var(--side) 14px;user-select:none;-webkit-user-select:none}
+  #rnStage>*{margin:0;min-width:0}
+  #rnStage .rnHead{grid-area:1/1/2/-1}
+  #rnStage .rnTower{grid-area:2/1/3/-1;min-height:0}
+  #rnStage .rnStrip{grid-area:3/1;grid-template-columns:minmax(0,1fr);align-content:center}
+  #rnStage .rnCluster{grid-area:3/2;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  #rnStage .rnFoot{grid-area:3/3;grid-template-columns:minmax(0,1fr);text-align:center}
+  #rnStage .rnSpark{display:none}
+  #rnStage .raceNote{font-size:clamp(13px,1.9vh,22px);line-height:1.35}
+  #rnStage .tachWrap{grid-area:4/1/5/-1}
+  #rnStage .tach{height:clamp(10px,1.5vh,18px)}
+  #rnStage :is(.rnLaunchBtn,.touchShiftBtn,.rnAutoBar){grid-area:5/1/6/-1;width:100%;min-height:0;height:clamp(54px,9vh,110px);font-size:clamp(20px,3vh,36px)}
+  #rnStage .rnAutoBar{font-size:clamp(14px,2vh,24px)}
+  #rnStage .touchShiftBtn.hidden{display:none}
+  #rnStage .rnSpeedNum{font-size:clamp(60px,14vh,210px)}
+  #rnStage .rnGearBox #raceGear{font-size:clamp(46px,9.5vh,140px)}
+  #rnStage .shiftLight{font-size:clamp(13px,1.8vh,24px)}
+  #rnStage .rnTachBox .yyTachWrap{width:clamp(160px,27vh,440px);max-width:none}
+  #rnStage .rnTachBox .yyTachReadout b{font-size:clamp(14px,2.2vh,32px)}
+  #rnStage .rnCell .value{font-size:clamp(18px,2.6vh,36px)}
+  #rnStage :is(.rnSpeed small,.rnLabel,.rnCell span){font-size:clamp(11px,1.4vh,18px)}
+  /* With the strip view, the heading sits over the sky as it does on a phone. */
+  .stripStage#rnStage{padding-top:0}
+  .stripStage#rnStage .rnHead{grid-area:auto;position:absolute;z-index:1;left:0;right:0;top:0;padding:10px 18px 0;align-items:center}
+  .stripStage#rnStage .rnTitle{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .stripStage#rnStage .rnEyebrow{margin:0;color:#dfe4e9;font-size:clamp(11px,1.5vh,18px)}.stripStage#rnStage .rnPhase{padding:7px 9px;font-size:clamp(13px,1.7vh,22px)}
+  .stripStage#rnStage .rnTower{margin:0 calc(-1*var(--side));border:0;border-bottom:1px solid var(--line);border-radius:0;height:auto}
+  .stripStage#rnStage .rnLanes{padding:calc(20px + clamp(26px,3.4vh,44px)) 18px 0;background:linear-gradient(#0b0e16e6,#0b0e1699 84px,#0b0e1600 150px)}
+  .stripStage#rnStage .rnCarName{font-size:clamp(14px,2vh,26px)}.stripStage#rnStage .rnLaneDist{font-size:clamp(15px,2.2vh,28px)}
+  .stripStage#rnStage :is(.rnLaneTag,.rnRt){font-size:clamp(11px,1.5vh,18px)}
+}
+@media(min-width:861px) and (max-width:1100px) and (min-height:501px),(min-width:861px) and (max-width:1100px) and (hover:hover){
+  #rnStage{--side:16px;grid-template-columns:minmax(130px,1fr) minmax(0,3.4fr) minmax(130px,1fr)}
+}
+@media(min-width:861px) and (min-height:1000px){
+  .stripStage#rnStage .rnBeamLabels{font-size:13px}.stripStage#rnStage .launchLampLabel{font-size:18px!important}.stripStage#rnStage .rnGap{font-size:18px}
+}
