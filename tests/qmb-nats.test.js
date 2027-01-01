@@ -13,7 +13,7 @@ const page = box => box.evaluate('nats()');
 
 // Ships switched off: nothing shown, nothing saved, no trophies, no practice engine.
 {
-  const box = load(null, false); assert.equal(makeGameContext().evaluate('NATS.enabled||NATS.trial'), false, 'ships switched off'); box.evaluate('state.day=44;state.respect=99');
+  const box = load(null, false); assert.equal(makeGameContext().evaluate('NATS.enabled+" "+NATS.trial'), 'true false', 'on for everyone, with no test drive'); box.evaluate('state.day=44;state.respect=99');
   assert.doesNotMatch(box.evaluate('event()'), /Nationals/); assert.equal(box.evaluate('natsPlaque()+natsPracticeRow()+natsCalendarRow()'), ''); assert.equal(box.evaluate("'nats' in state"), false); assert.equal(box.evaluate('natsDrive();state.screen'), 'home'); assert.doesNotMatch(box.evaluate('badges()'), /Down Under/); assert.equal(box.evaluate("natsPractice()"), false);
 }
 // Opening an older save with it on changes nothing in the save until somebody enters.

@@ -1,7 +1,7 @@
 // The strip from behind your car: the picture in the top half of a live race. Each track is drawn from its own entry in STRIP_TRACKS; a venue without one keeps the lane bars.
 // Presentation only. It reads the run and the timing lights already on the page, and never writes to the run, the save or the result. Classic script: loads after nats-kit.js, whose camera, cars and crowd it borrows.
 // Switched off. Test drive: ?strip=try, on a copy of this device's game.
-const STRIP={enabled:false,trial:false,venues:{heathcote_legal:'heathcote',calder_test:'calder',mildura_regional:'mildura',state_grudge:'grudge',bend_open:'bend',sydney_challenge:'sydney',willowbank_shootout:'willowbank'},hold:1700};
+const STRIP={enabled:true,trial:false,venues:{heathcote_legal:'heathcote',calder_test:'calder',mildura_regional:'mildura',state_grudge:'grudge',bend_open:'bend',sydney_challenge:'sydney',willowbank_shootout:'willowbank'},hold:1700};
 
 const STRIP_QUARTER=402,STRIP_LANE=2.1,STRIP_WALL=5.2;
 // ---------- Tracks. s is metres from the start line, x is metres right of the centre line ----------

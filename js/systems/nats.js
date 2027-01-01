@@ -2,7 +2,7 @@
 // The events are js/systems/nats-burnout.js, nats-whoa.js, nats-spud.js and nats-dyno.js, over js/systems/nats-kit.js. Classic script: loads after them and before the inline game script, and uses its helpers when called.
 // enabled: the switch. With it off nothing is shown and nothing is written to a save; what players already have is kept. interval and offset work as they do in EVENT_CALENDAR. days: how long it takes.
 // second: entering another car. mods: how many a newer car needs to get in. prizes: cash and Respect for the weekend, first to third. win: for one event.
-const NATS={enabled:false,trial:false,id:'down_under_nationals',name:'Down Under Nationals',interval:46,offset:44,days:2,respect:30,entry:400,second:200,mods:4,tow:350,tyres:240,hose:80,
+const NATS={enabled:true,trial:false,id:'down_under_nationals',name:'Down Under Nationals',interval:46,offset:44,days:2,respect:30,entry:400,second:200,mods:4,tow:350,tyres:240,hose:80,
   // A long go on Nev's dyno, this many runs or more, uses up the day: at most once in this many days, so it can never be a way to skip them.
   bench:{runs:4,every:7},
   points:[25,18,12,6,3],prizes:[[2500,8],[1000,4],[500,2]],win:[250,1]};

@@ -5,14 +5,16 @@ const { makeGameContext } = require('./helpers/game-context');
 // parts pay more where the car needs them. Times are for the best launch with the random parts of a run held still.
 const box = makeGameContext({ seed: 1 });
 box.evaluate(`refreshListings();loadGame(false);
+globalThis.styles=['slip','dump'];
 globalThis.still=f=>{let r=Math.random;Math.random=()=>.4;try{return f()}finally{Math.random=r}};
 globalThis.build=(id,t,st={})=>still(()=>{let c=makeOwned(carById(id),t);Object.assign(c.upgradeStages,st);c.tuneFresh=true;c.tuneSignature=buildSignature(c);calculateBuildEffects(c);return c});
-globalThis.bestTime=c=>still(()=>{let e=99;if(c.trans==='manual')for(let l=1400;l<=c.red*.8;l+=50)e=Math.min(e,simulate(c,{launch:l,style:'slip',noShift:true}).et);else{e=simulate(c,{launch:idleRpm(c),style:'normal',noShift:true}).et;for(let l=idleRpm(c);l<=converterStall(c);l+=25)e=Math.min(e,simulate(c,{launch:l,style:'brake stall',noShift:true}).et)}return e})`);
+globalThis.bestTime=c=>still(()=>{let e=99;if(c.trans==='manual')for(let l=1400;l<=c.red*.8;l+=50)for(let s of styles)e=Math.min(e,simulate(c,{launch:l,style:s,noShift:true}).et);else{e=simulate(c,{launch:idleRpm(c),style:'normal',noShift:true}).et;for(let l=idleRpm(c);l<=converterStall(c);l+=25)e=Math.min(e,simulate(c,{launch:l,style:'brake stall',noShift:true}).et)}return e})`);
 const json = e => JSON.parse(box.evaluate(`JSON.stringify(${e})`));
 const time = (id, t, st = {}) => box.evaluate(`bestTime(build('${id}','${t}',${JSON.stringify(st)}))`);
 
 const cars = json('CARS.map(c=>({id:c.id,manual:c.manual,auto:c.auto}))'), steps = json('Object.fromEntries(Object.keys(UPGRADE_PATHS).map(k=>[k,UPGRADE_PATHS[k].stages.length-1]))');
-for (const c of cars) for (const t of ['manual', 'auto']) if (c[t]) for (const base of [{}, { tyres: 2, diff: 1 }]) for (const path of ['tyres', 'diff', 'transmission', 'weight']) {
+// True for the best launch either way, and for someone who only ever slips the clutch.
+for (const style of [['slip', 'dump'], ['slip']]) { box.evaluate(`styles=${JSON.stringify(style)}`); for (const c of cars) for (const t of style.length > 1 ? ['manual', 'auto'] : ['manual']) if (c[t]) for (const base of [{}, { tyres: 2, diff: 1 }]) for (const path of ['tyres', 'diff', 'transmission', 'weight']) {
   let prev = time(c.id, t, { ...base, [path]: base[path] || 0 });
   for (let i = (base[path] || 0) + 1; i <= steps[path]; i++) {
     const now = time(c.id, t, { ...base, [path]: i }), gain = prev - now, where = `${c.id} ${t} ${path} ${i}${base.tyres ? ' with tyres' : ''}`;
@@ -21,7 +23,8 @@ for (const c of cars) for (const t of ['manual', 'auto']) if (c[t]) for (const b
     assert.ok(gain / prev <= .025, `${where}: jumps by ${gain.toFixed(2)} s`);
     prev = now;
   }
-}
+} }
+box.evaluate("styles=['slip','dump']");
 // The right part for the car: a strong rear-drive car gains more from tyres than a small hatch or an all-wheel-drive one.
 const share = (id, t, st) => 1 - time(id, t, st) / time(id, t);
 assert.ok(share('c63', 'auto', { tyres: 4 }) > 1.5 * share('corolla', 'auto', { tyres: 4 }));

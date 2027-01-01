@@ -2,13 +2,14 @@
 const assert = require('node:assert/strict');
 const { makeGameContext } = require('./helpers/game-context');
 
-// The strip view is a picture of the race. It must never change one, and it ships switched off.
+// The strip view is a picture of the race. It must never change one, and it can be switched off.
 const json = (ctx, code) => JSON.parse(ctx.evaluate(`JSON.stringify(${code})`));
 // A canvas that accepts any drawing call and refuses anything that isn't a number.
 const CANVAS = `(()=>{const pen=new Proxy({},{get:(o,k)=>k in o?o[k]:(...a)=>{for(const v of a)if(typeof v==='number'&&!Number.isFinite(v))throw new Error('Bad number given to '+String(k));if(k==='createLinearGradient'||k==='createRadialGradient')return {addColorStop(){}}},set:(o,k,v)=>{o[k]=v;return true}});
   const real=document.createElement;document.createElement=t=>t==='canvas'?{getContext:()=>pen,width:0,height:0}:real(t);const cv=document.getElementById('stripView');cv.getContext=()=>pen;cv.clientWidth=412;cv.clientHeight=375})()`;
 function calder(seed, on, venue = 'calder_test') {
   const ctx = makeGameContext({ seed });
+  if (!on) ctx.evaluate('STRIP.enabled=false');
   if (on) { ctx.evaluate(CANVAS); ctx.evaluate("globalThis.devicePixelRatio=2;STRIP.enabled=true;if(typeof matchMedia==='undefined')globalThis.matchMedia=()=>({matches:false});NatsKit.scene=(cv,start)=>{const g=cv.getContext('2d'),cam={...start};let W=1;const proj=(x,y,z)=>{const q=Math.max(.5,cam.z-z);return [W/2+cam.f*(x-cam.x)/q,cam.mid-cam.f*(y-cam.y)/q,cam.f/q]};return {g,cam,still:false,size:w=>{W=w},proj,poly(p){for(const [x,y] of p)if(!Number.isFinite(x+y))throw new Error('Bad point')},drawCar(k){if(![k.x,k.z,k.h,k.rpm,k.spinA].every(Number.isFinite)||!k.car.shape)throw new Error('Bad car')}}};NatsKit.sprites=()=>({puff:[0,0,0],folk:Array(32).fill(0)})"); }
   ctx.evaluate(`refreshListings();render();(()=>{let c=makeOwned(CARS.find(x=>x.id==='commodorev6'),'manual','Manual');state.owned.push(c);state.activeCarId=c.uid;state.car=c;normaliseState();state.respect=200;state.money=50000;while(daysUntil(eventById('${venue}')))state.day++;
     travelToEvent('${venue}');finishTravel();confirmArrival('race');chooseRoundOpponent(state.lastEvent.raceSlots[0]);const e=state.lastEvent;e.queueIndex=e.lineup.findIndex(x=>x.type==='player');goToMyRace();startLiveRace(currentLineupEntry().opponentIndex)})()`);
@@ -28,10 +29,10 @@ function drive(ctx, on, react = 200) {
   return { held, report: json(ctx, 'state.lastRace.report'), money: ctx.evaluate('state.money'), respect: ctx.evaluate('state.respect'), rel: ctx.evaluate('state.car.reliability'), save: json(ctx, 'Object.keys(state).sort()') };
 }
 
-// Off: the page is the one players have now.
+// On for everyone. Switched off: the lane bars, as before.
 {
   const ctx = calder(3, false);
-  assert.equal(ctx.evaluate('STRIP.enabled'), false, 'the view ships switched off');
+  assert.equal(makeGameContext().evaluate('STRIP.enabled+" "+STRIP.trial'), 'true false', 'on for everyone, with no test drive');
   assert.equal(ctx.evaluate('stripTrack()'), null);
   assert.doesNotMatch(ctx.element('screen').innerHTML, /stripView|stripStage/, 'no canvas and no new styles');
 }

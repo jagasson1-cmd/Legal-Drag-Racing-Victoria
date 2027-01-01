@@ -31,7 +31,7 @@ const gearbox = ctx => json(ctx, "currentUpgradeOptions(state.car).find(u=>u.pat
 }
 { // One row per part; the opened part fits it and says why when it can't.
   const ctx = setup('manual'), html = ctx.evaluate('upgrades()');
-  assert.equal((html.match(/slimRow/g) || []).length, 7); assert.doesNotMatch(html, /undefined|NaN/);
+  assert.equal((html.match(/class="slimRow[ "]/g) || []).length, 8, 'seven parts and Nev\'s Dyno'); assert.match(html, /Nev's Dyno/); assert.doesNotMatch(html, /undefined|NaN/);
   const part = path => ctx.evaluate(`partHtml(currentUpgradeOptions(state.car).find(u=>u.path==='${path}'),state.car)`);
   assert.match(part('diff'), /Car in the workshop for 1 day[\s\S]*>Install</); assert.match(part('ecu'), /Result can vary until tuned/);
   ctx.evaluate("fitPart(currentUpgradeOptions(state.car).find(u=>u.path==='tyres').id)"); assert.equal(ctx.evaluate('state.car.upgradeStages.tyres'), 1);

@@ -2,14 +2,15 @@
 const assert = require('node:assert/strict');
 const { makeGameContext } = require('./helpers/game-context');
 
-// Clutch and wheelspin for the player's manual cars. Ships switched off, and leaves rivals and automatics alone.
+// Clutch and wheelspin for the player's manual cars. Live, with a switch, and leaves rivals and automatics alone.
 const json = (ctx, code) => JSON.parse(ctx.evaluate(`JSON.stringify(${code})`));
 const CAR = "const mk=(id,t='manual')=>makeOwned(carById(id),t,t==='manual'?'Manual':'D');";
 
-// Off: the long-standing rules, to the digit.
+// Switched off: the long-standing rules, to the digit.
 {
   const ctx = makeGameContext({ seed: 2 });
-  assert.equal(ctx.evaluate('LAUNCH.enabled'), false, 'ships switched off');
+  assert.equal(ctx.evaluate('LAUNCH.enabled+" "+LAUNCH.trial'), 'true false', 'on for everyone, with no test drive');
+  ctx.evaluate('LAUNCH.enabled=false');
   const p = json(ctx, `(()=>{${CAR}return launchPhysics(mk('falconv8'),{launch:6000,style:'dump'})})()`);
   assert.ok(Math.abs(p.launchMod - (1 + 3400 / 3000 * .08 + .1)) < 1e-9); assert.equal(p.profile.spin, undefined);
 }
