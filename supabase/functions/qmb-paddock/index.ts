@@ -242,6 +242,12 @@ Deno.serve(async (request) => {
       return json({ ladder: data ?? [] });
     }
 
+    if (payload.action === "boards") {
+      const { data, error } = await db.rpc("qmb_paddock_boards", { p_account: id });
+      if (error) throw error;
+      return json({ boards: data ?? [] });
+    }
+
     if (payload.action === "callOut") {
       const rivalId = String(payload.rivalId ?? "");
       if (!uuid.test(rivalId) || rivalId === id) return json({ error: "Pick another driver." }, 400);

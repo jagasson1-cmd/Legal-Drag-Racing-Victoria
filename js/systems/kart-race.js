@@ -1,5 +1,5 @@
 // Take a Sickie: the hire kart racing. KartRace.open(game) lays it over the page and close() takes it all away again; nothing here reads or changes the save.
-// game: fee (shown), bests and wins ('track tyre': value), pay() at the first start, onBest(key, seconds), onFinal(result) returning a line for the sheet, onClose().
+// game: fee (shown), bests and wins ('track tyre': value), pay() at the first start, onBest(key, seconds), onFinal(result) returning a line for the sheet, board(track, tyre) to show everyone's laps, onClose().
 // Classic script: loads before the inline game script and uses gameAudio when opened. Styles: css/karts.css. The calendar, fee and records are in js/systems/karts.js.
 const KartRace=(()=>{
 let running=false,play=null;const picked={track:'club',feel:'grip'};
@@ -70,7 +70,7 @@ const MARKUP=`<div id="kr_view">
   <div id="kr_menu"><section id="kr_card" data-at="start" aria-labelledby="kr_title"><h1 id="kr_title">Hire karts</h1><p id="kr_tip"></p><ol id="kr_result" hidden></ol>
     <fieldset class="pick" id="kr_track"><legend>Track</legend></fieldset>
     <fieldset class="pick two" id="kr_feel"><legend id="kr_tyreNote">Tyres</legend><button type="button" data-v="grip">Grip</button><button type="button" data-v="drift">Drift</button></fieldset>
-    <button id="kr_go" type="button">Drive</button><div id="kr_row"><button id="kr_again" type="button" >Not today</button><button id="kr_sound" type="button" aria-pressed="true">Sound on</button></div></section></div>
+    <button id="kr_go" type="button">Drive</button><button id="kr_times" type="button" hidden>Lap times</button><div id="kr_row"><button id="kr_again" type="button" >Not today</button><button id="kr_sound" type="button" aria-pressed="true">Sound on</button></div></section></div>
 </div>
 <div id="kr_deck"><div id="kr_pad" role="application" aria-label="Steering pad. Arrow keys also work: up to go, left and right to steer.">
   <svg viewBox="-100 -100 200 106" aria-hidden="true"><path d="M-98 0A98 98 0 0 1 98 0Q98 5 92 5H-92Q-98 5 -98 0Z" fill="#1d2129" stroke="#4a5361" stroke-width="2"/><path d="M-70 0A70 70 0 0 1 70 0" fill="none" stroke="#2f3641" stroke-width="2"/><path d="M0 -84L8 -72H-8ZM-86 -8L-74 -16V0ZM86 -8L74 -16V0Z" fill="#7b8593"/><g id="kr_knob"><circle r="25" fill="#0b0d11" opacity=".5" cy="3"/><circle r="24" fill="#ffb02e"/><circle r="24" fill="none" stroke="#ffe0a3" stroke-width="1.5"/><circle r="13" fill="#e2951a"/></g></svg></div></div>`;
@@ -167,7 +167,7 @@ function thump(v){let t=performance.now();if(t-(thump.at||0)<160)return;thump.at
 
 // ---------- Menu ----------
 let at='start',back='drive';
-function card(where,title,tip,go){at=where;$('card').dataset.at=where;$('title').textContent=title;$('tip').textContent=tip;$('tip').hidden=!tip;$('go').textContent=go;$('again').hidden=where==='end';$('again').textContent=where==='start'?'Not today':'Leave';$('result').hidden=where!=='between'&&where!=='end';$('menu').hidden=false;if(frames)$('go').focus({preventScroll:true})}
+function card(where,title,tip,go){at=where;$('card').dataset.at=where;$('title').textContent=title;$('tip').textContent=tip;$('tip').hidden=!tip;$('go').textContent=go;$('again').hidden=where==='end';$('times').hidden=!game.board||where!=='start'&&where!=='end';$('again').textContent=where==='start'?'Not today':'Leave';$('result').hidden=where!=='between'&&where!=='end';$('menu').hidden=false;if(frames)$('go').focus({preventScroll:true})}
 function home(){mode='menu';meet=null;on={feel,track};rest();hum(true);lineUp();race=0;lap={n:1,time:0};best=null;$('posBox').style.display=$('order').style.display='none';card('start','Take a Sickie','Push up to go. Slide round the curve to steer. Let go to slow down.',`Go karting, ${game.fee}`);showPicks();paint()}
 // The fee is paid, and the day used, the first time the lights are asked for. pay() says no if it can't be.
 function go(){then=performance.now();if(at==='end')return close();if(at==='start'){if(!game.pay())return close();picked.feel=feel;picked.track=track;on={feel,track};meet={round:0,grid:[0,1,2,3].sort(()=>Math.random()-.5),points:{},time:{}}}
@@ -179,7 +179,7 @@ $('track').insertAdjacentHTML('beforeend',Object.entries(TRACKS).map(([id,d])=>{
 function showPicks(){for(let [id,v] of[['track',track],['feel',feel]])$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));$('track').querySelectorAll('button').forEach(b=>b.querySelector('span').textContent=TRACKS[b.dataset.v].name+(game.wins[b.dataset.v+' '+feel]?' · won':''));let b=game.bests[track+' '+feel];$('tyreNote').textContent=(feel==='grip'?'Tyres: faster, sticks':'Tyres: slower, slides')+(b?`. Your best ${b.toFixed(2)}`:'');$('sound').textContent=sound?'Sound on':'Sound off';$('sound').setAttribute('aria-pressed',sound)}
 const pick=(id,set)=>$(id).onclick=e=>{let b=e.target.closest('button');if(b){set(b.dataset.v);on={feel,track};lineUp();showPicks();paint()}};
 pick('track',v=>{if(v!==track)useTrack(v)});pick('feel',v=>feel=v);
-$('go').onclick=go;$('again').onclick=close;$('pause').onclick=pause;$('sound').onclick=()=>{gameAudio.toggleMute();sound=gameAudio.soundOn();showPicks();if(sound)wake()};
+$('go').onclick=go;$('times').onclick=()=>game.board(track,feel);$('again').onclick=close;$('pause').onclick=pause;$('sound').onclick=()=>{gameAudio.toggleMute();sound=gameAudio.soundOn();showPicks();if(sound)wake()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()},{signal});
 useTrack(track);home();const ro=new ResizeObserver(size);ro.observe(view);size();requestAnimationFrame(frame);
 play={state:()=>({mode,at,meet,track,feel,kart,karts,lap,race,best,frames}),stick:setStick,close};

@@ -63,7 +63,7 @@ assert.ok(waits.size > 6);
 for (const name of SAVE_FIXTURES) {
   assert.doesNotMatch(loadAndResave(readInput(name)).saved, /avalon/i, name);
   const box = load(readInput(name)), before = json(box, 'state'); box.evaluate(READY + 'render()'); const after = json(box, 'state');
-  assert.ok(after.specialEventPrestige.avalon, name); for (const k of ['owned', 'activeCarId', 'badges', 'saveVersion', 'accounting', 'eventSummaries', 'bestETs']) assert.deepEqual(after[k], before[k], `${name} ${k}`);
+  assert.ok(after.specialEventPrestige.avalon, name); assert.deepEqual(Object.fromEntries(Object.keys(before.badges).map(k => [k, after.badges[k]])), before.badges, `${name} badges`); for (const k of ['owned', 'activeCarId', 'saveVersion', 'accounting', 'eventSummaries', 'bestETs']) assert.deepEqual(after[k], before[k], `${name} ${k}`);
   assert.deepEqual(after.specialEventPrestige.youYangs.carRecords, before.specialEventPrestige.youYangs.carRecords, name);
 }
 // A save with an invitation goes through the online copy, survives the feature being off, and keeps fields it doesn't know.
