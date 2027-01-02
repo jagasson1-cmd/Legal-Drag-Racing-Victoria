@@ -1,0 +1,109 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const { makeGameContext } = require('./helpers/game-context');
+
+// Fox's showcase: who is asked, what a night costs and pays, that his car stays his, and what getting caught betting does.
+const read = f => fs.readFileSync(path.join(__dirname, 'fixtures/saves', f + '.json'), 'utf8');
+const load = (save = read('v2-garage'), on = true, seed = 5) => { const c = makeGameContext({ seed, storage: save ? { qmb_mvp_save: save } : {} }); c.evaluate(`SPONSOR.enabled=${on};refreshListings();loadGame(false);render()`); return c; };
+const json = (c, x) => JSON.parse(c.evaluate(`JSON.stringify(${x})`) || 'null');
+const fox = c => json(c, 'foxState()');
+const SHED = '[state.owned,state.activeCarId,state.saleVehicleId,state.garageCapacity,state.badges,state.lastRace||null,state.lastEvent]';
+const qualify = (c, respect = 400) => c.evaluate(`state.respect=${respect};for(let k of Object.keys(youYangsState().tiers))youYangsState().tiers[k]='silver';render()`);
+const until = (c, code, max = 80) => { for (let i = 0; i < max && !c.evaluate(code); i++) c.evaluate('state.day++;render()'); assert.ok(c.evaluate(code), code); };
+const invited = (c = load()) => { qualify(c); until(c, '!!foxJob()'); return c; };
+const atCalder = (c = invited()) => { c.evaluate("show('sponsor');foxAnswer(true)"); until(c, 'foxNight()', 4); c.evaluate('foxDrive();foxArrive()'); assert.equal(c.evaluate('foxJob().state'), 'loan'); return c; };
+// One whole pass on the real race screens. et sets the time; red leaves early; launch false never leaves.
+function pass(c, { et = null, red = false, launch = true } = {}) {
+  c.evaluate('foxStage();startLiveRace(null)'); if (et !== null) c.evaluate(`liveRun.playerBase.et=${et}`);
+  let left = false;
+  for (let i = 0; i < 4000 && c.evaluate('!!liveRun&&!liveRun.finished'); i++) {
+    c.clock.t += 16;
+    if (launch && !left && (red ? c.clock.t > c.evaluate('liveRun.countStart') + 900 : c.evaluate('liveRun.greenAt!==null'))) { c.evaluate(`rtLaunch(${red ? c.clock.t : 'liveRun.greenAt+200'})`); left = true; }
+    if (left && c.evaluate("!liveRun.playerFinish&&/\\bon\\b/.test(document.getElementById('shiftLight').className)")) c.evaluate(`handleRaceInput(${c.clock.t})`);
+    c.evaluate(`tickLiveRace(${c.clock.t})`);
+  }
+  assert.ok(c.evaluate('liveRun.finished'));
+}
+
+// ---------- Switched off: nothing shown, nothing saved. Switched on: an older save is untouched until the player qualifies ----------
+{
+  const c = load(undefined, false); qualify(c); for (let i = 0; i < 20; i++) c.evaluate('state.day++;render()');
+  assert.equal(c.evaluate("'sponsors' in state.specialEventPrestige"), false); assert.doesNotMatch(c.evaluate('event()'), /Fox's showcase/); assert.equal(c.evaluate("show('sponsor');state.screen"), 'event'); assert.equal(c.evaluate('sponsorCaught()+foxPhoto()+sponsorCalendarRow()'), '');
+  for (const f of ['v1-pre-garage', 'v2-garage', 'race-night', 'you-yangs-session', 'you-yangs-journey']) assert.deepEqual(json(load(read(f)), 'state'), json(load(read(f), false), 'state'), f);
+}
+// ---------- Who is asked ----------
+{
+  const c = load(); c.evaluate('state.respect=900;render()'); assert.equal(fox(c), null, 'Avalon comes first');
+  const d = load(); qualify(d, 399); assert.equal(fox(d), null); assert.ok(d.evaluate('!!avState()'));
+  d.evaluate('state.respect=400;render()'); const when = fox(d).nextInviteDay; d.evaluate('render();render()'); assert.equal(fox(d).nextInviteDay, when, 'the wait is rolled once');
+  until(d, '!!foxJob()'); assert.ok(json(d, "state.notifications.filter(n=>n.event==='sponsor'&&!n.dismissed).length") === 1); assert.match(d.evaluate('event()'), /He rang/);
+  d.evaluate('openPendingNotification()'); if (d.evaluate('state.screen') !== 'sponsor') d.evaluate("show('sponsor')");
+  assert.match(d.evaluate('sponsor()'), /HSV GTSR W1/); assert.match(d.evaluate('sponsor()'), /No betting/, 'told before saying yes'); assert.equal(d.evaluate('foxInvite()'), null, 'seen');
+}
+// ---------- Saying no, ignoring it, pulling out and turning back cost nothing ----------
+for (const [what, act] of [['no', 'foxAnswer(false)'], ['ignored', 'state.day=foxJob().lastDay+1;render()'], ['pulled out', 'foxAnswer(true);foxCancel(false)'], ['missed', 'foxAnswer(true);state.day=foxJob().lastDay+1;render()']]) {
+  const c = invited(), before = json(c, '[state.respect,state.money]'); c.evaluate(act); assert.equal(fox(c).contract, null, what); assert.deepEqual(json(c, '[state.respect,state.money]'), before, what);
+  const gap = fox(c).nextInviteDay - c.evaluate('state.day'); assert.ok(gap >= 30 && gap <= 45, what); until(c, '!!foxJob()'); assert.equal(fox(c).contract.trust, false, 'he rings again');
+}
+{
+  const c = invited(); c.evaluate('foxAnswer(true)'); until(c, '!foxNight()', 3); c.evaluate('foxDrive()'); assert.notEqual(c.evaluate('state.screen'), 'foxOut', 'only on a Calder night');
+  until(c, 'foxNight()', 4); c.evaluate('foxDrive()'); assert.equal(c.evaluate('state.screen'), 'foxOut'); c.evaluate('foxTurnBack()'); assert.equal(c.evaluate('foxJob().state'), 'accepted');
+  c.evaluate("foxDrive();show('garage');foxArrive()"); assert.equal(c.evaluate('foxJob().state'), 'accepted', 'a trip you left never arrives');
+}
+// ---------- A whole night, in every kind of Shed ----------
+for (const [what, setup] of [['ordinary', ''], ['full', "while(state.owned.length<state.garageCapacity)state.owned.push(makeOwned(carById('mx5')));"], ['no car', 'state.owned=[];state.car=null;state.activeCarId=null;'], ['for sale', 'state.owned[1].listedForSale=true;'], ['all in the workshop', 'for(let x of state.owned){x.inWorkshop=true;x.unavailableUntilDay=state.day+60}']]) {
+  const c = invited(); c.evaluate(`${setup}render()`); atCalder(c);
+  const shed = c.evaluate(`JSON.stringify(${SHED})`), before = json(c, '[state.money,state.respect,state.day]');
+  assert.equal(c.evaluate('awayNow()&&workshopBlockedByEvent()&&!yyCanEnter()'), true); c.evaluate('skipCalendarDay(true)'); assert.equal(c.evaluate('state.day'), before[2], 'no day passes');
+  if (c.evaluate('state.owned.length>1')) assert.equal(c.evaluate('setActiveCar(state.owned.find(x=>x.uid!==state.activeCarId).uid)'), false);
+  c.evaluate('foxStage()'); assert.match(c.element('screen').innerHTML, /Fox’s car/); pass(c, { et: 10.5 });
+  const slip = c.element('screen').innerHTML; assert.match(slip, /Calder Park Raceway/); assert.match(slip, /HSV GTSR W1/); assert.match(slip, /The crowd loved it/); assert.match(slip, /You by /); assert.doesNotMatch(slip, /undefined|NaN/);
+  assert.equal(c.evaluate(`JSON.stringify(${SHED})`), shed, `${what}: the Shed is untouched`); assert.deepEqual(json(c, '[state.money,state.respect]'), before.slice(0, 2), 'paid on the way home, not before');
+  c.evaluate('state.owned.forEach(x=>x.listedForSale=false);foxLeave()');
+  assert.deepEqual(json(c, '[state.money,state.respect,state.day]'), [before[0] + 1500, before[1] + 2, before[2] + 1], what); assert.equal(fox(c).contract, null); assert.equal(fox(c).showcases, 1); assert.match(c.evaluate('garage()'), /foxPhoto/);
+  c.evaluate('foxLeave();foxDriveHome();foxGetHome()'); assert.equal(c.evaluate('state.money'), before[0] + 1500, 'paid once'); assert.equal(c.evaluate('state.screen'), 'garage');
+  assert.ok(!/loan_fox|av_w1/.test(c.evaluate('JSON.stringify(state.owned)')));
+}
+// ---------- Runs that don't come off ----------
+{
+  const c = atCalder(), before = json(c, '[state.money,state.respect]');
+  pass(c, { et: 10.4, red: true }); assert.equal(fox(c).contract.results[0].clean, false, 'a red light never counts'); assert.match(c.element('screen').innerHTML, /Red light/);
+  pass(c, { et: 11.5 }); assert.match(c.element('screen').innerHTML, /Missed it by/); assert.equal(fox(c).contract.runsLeft, 0);
+  c.evaluate('foxStage()'); assert.equal(c.evaluate('raceLoan'), null, 'no third run'); c.evaluate('foxLeave()');
+  assert.deepEqual(json(c, '[state.money,state.respect]'), before, 'no pay, and no Respect lost'); assert.equal(fox(c).access, 'in'); assert.equal(c.evaluate('foxPhoto()'), ''); until(c, '!!foxJob()');
+  const d = atCalder(); pass(d, { launch: false }); assert.equal(fox(d).contract.runsLeft, 1); assert.equal(fox(d).contract.results[0].et, null); assert.match(d.element('screen').innerHTML, /DID NOT LEAVE/);
+  const e = atCalder(); e.evaluate('foxLeave(false)'); assert.equal(fox(e).contract, null); assert.equal(fox(e).access, 'in', 'leaving early is only an unpaid night');
+}
+// ---------- Closing the game ----------
+{
+  const again = c => load(c.storage.get('qmb_mvp_save'));
+  const c = invited(); c.evaluate('foxAnswer(true);saveGame()'); assert.equal(fox(again(c)).contract.state, 'accepted');
+  atCalderFrom(c); function atCalderFrom(x) { until(x, 'foxNight()', 4); x.evaluate('foxDrive();foxArrive()'); }
+  c.evaluate('foxStage();startLiveRace(null)'); assert.equal(fox(again(c)).contract.runsLeft, 2, 'before the car leaves, the run is still there');
+  c.clock.t += 900; c.evaluate(`rtLaunch(${c.clock.t})`); const back = again(c); assert.equal(fox(back).contract.runsLeft, 1, 'once it has gone, it is used'); assert.equal(fox(back).contract.results.length, 1); assert.equal(back.evaluate('awayNow()'), true); assert.match(back.evaluate('sponsor()'), /No time/);
+  pass(back, { et: 10.6 }); const paid = back.evaluate('state.money'); back.evaluate('foxLeave()'); const home = again(back); assert.equal(home.evaluate('state.money'), paid + 1500); assert.equal(fox(home).contract, null); assert.equal(fox(home).best.et > 10, true);
+  // Damaged or unknown records close quietly.
+  for (const bad of ["{state:'loan',lastDay:99,carId:'av_gone'}", "{state:'odd'}", '7', "{state:'accepted',carId:'av_w1'}"]) { const x = invited(); x.evaluate(`state.specialEventPrestige.sponsors.fox.contract=${bad};render()`); assert.equal(x.evaluate('!!sponsorSession()'), false); assert.doesNotThrow(() => x.evaluate("sponsor();event();show('sponsor')")); }
+}
+// ---------- Betting: caught once, out on the spot. Twice, for good ----------
+const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=eventById('heathcote_legal');while(daysUntil(e)!==0)state.day++;state.money=9000;let was=bettingRisk;bettingRisk=()=>2;travelToEvent(e.id);finishTravel();confirmArrival('spectate');document.getElementById('betApproach').value='obvious';document.getElementById('betStake').value='20';placeLineupBet();bettingRisk=was;return document.getElementById('screen').innerHTML})()`);
+{
+  const c = invited(); caught(c); assert.equal(fox(c).access, 'new'); assert.equal(fox(c).caught, 0, 'nobody had told you yet');
+  const d = invited(); d.evaluate("show('sponsor');foxAnswer(true);state.respect=900"); const cars = d.evaluate('JSON.stringify(state.owned.map(x=>x.uid))');
+  assert.match(caught(d), /carrying my name/); assert.deepEqual([fox(d).access, fox(d).caught, fox(d).contract], ['out', 1, null], 'no warning, whatever your Respect'); assert.equal(d.evaluate('JSON.stringify(state.owned.map(x=>x.uid))'), cars); assert.ok(d.evaluate('!!avState()'), 'Avalon stays');
+  const day = fox(d).caughtDay; assert.match(d.evaluate('event()'), /Not calling/); d.evaluate("show('sponsor')"); assert.match(d.evaluate('sponsor()'), /of 28/);
+  d.evaluate('state.day+=10;render()'); caught(d); assert.ok(fox(d).caughtDay > day, 'the 28 days start again'); assert.equal(fox(d).caught, 1, 'not carrying his name, so not a second strike');
+  const from = fox(d).caughtDay; d.evaluate('state.respect=399'); d.evaluate(`state.day=${from}+60;render()`); assert.equal(d.evaluate('foxJob()'), null, 'not under 400'); d.evaluate('state.respect=400;render()'); assert.equal(fox(d).contract.trust, true);
+  // The way back is unpaid.
+  atCalder(d); pass(d, { et: 10.6 }); const m = json(d, '[state.money,state.respect]'); d.evaluate('foxLeave()'); assert.deepEqual(json(d, '[state.money,state.respect]'), m); assert.equal(fox(d).access, 'in');
+  assert.match(caught(d), /twice/); assert.equal(fox(d).caught, 2); d.evaluate('state.respect=2000;state.day+=400;render()'); assert.equal(d.evaluate('foxJob()'), null, 'final'); assert.match(d.evaluate("show('sponsor');sponsor()"), /twice/);
+  // A failed way back leaves the door open. Somebody with no Fox sees the old page.
+  const e = invited(); e.evaluate("show('sponsor');foxAnswer(true)"); caught(e); e.evaluate("state.respect=450"); until(e, '!!foxJob()', 90); atCalder(e); pass(e, { et: 12 }); e.evaluate('foxLeave(false)'); assert.equal(fox(e).access, 'out'); until(e, '!!foxJob()', 90);
+  const n = load(); n.evaluate('state.respect=50'); assert.doesNotMatch(caught(n), /yySays/);
+}
+// ---------- Later jobs bring a different rival, and every one of them is a real car ----------
+{
+  const c = load(); assert.ok(c.evaluate('SPONSOR.rivals.every(([n,id])=>n&&carById(id))')); assert.ok(c.evaluate('!!avRivalCar(SPONSOR.car)'));
+}
+console.log('Quarter Mile Builder Fox showcase checks passed.');

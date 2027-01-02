@@ -6,7 +6,7 @@ let awakeLock=null,awakeAsking=false,awakeRefusedAt=-Infinity,awakeTouchedAt=Dat
 function awakeAble(){return !!(navigator.wakeLock&&navigator.wakeLock.request)}
 function awakeOn(){return localStorage.getItem(AWAKE_CHOICE)!=='off'}
 function awakeRunning(){return !!(liveRun&&!liveRun.finished||yyRun&&!yyRun.finished||watchRaceActive||watchAllMode)}
-function awakeAtRaces(){return !!document.querySelector('.kart')||!!document.querySelector('.natsEvent')||hasEventSession()&&state.screen==='currentEvent'||state.screen==='youYangs'&&youYangsState().entered||state.screen==='avalon'&&!!avSession()}
+function awakeAtRaces(){return !!document.querySelector('.kart')||!!document.querySelector('.natsEvent')||hasEventSession()&&state.screen==='currentEvent'||state.screen==='youYangs'&&youYangsState().entered||state.screen==='avalon'&&!!avSession()||state.screen==='sponsor'&&!!sponsorSession()}
 function awakeWanted(){return awakeAble()&&awakeOn()&&!document.hidden&&!copyStale()&&(awakeRunning()||awakeAtRaces())&&Date.now()-awakeTouchedAt<(awakeRunning()?AWAKE_RUNNING:AWAKE_IDLE)}
 // The browser lets go of the screen by itself whenever the game is hidden, and may refuse when the battery is low.
 async function awakeCheck(){let want=awakeWanted();if(!want){let held=awakeLock;awakeLock=null;if(held)await held.release().catch(()=>{});return}
