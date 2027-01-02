@@ -241,7 +241,7 @@ assert.equal(evaluate(`hasBadge('word_gets_around')`), true);
 evaluate(`state=freshState();ensureBadgeState();(()=>{let a={id:'a',entryId:'a_1'},b={id:'b',entryId:'b_1'};checkRelevantBadges('watched_run',{cars:[a],results:[{et:12}]});checkRelevantBadges('bet_settled',{won:true,informed:observedBeforeBet(a)&&observedBeforeBet(b)})})()`);
 assert.equal(evaluate(`hasBadge('read_the_form')`), false);
 evaluate(`(()=>{let b={id:'b',entryId:'b_1'};checkRelevantBadges('watched_run',{cars:[b],results:[{et:13}]});let a={id:'a',entryId:'a_1'};checkRelevantBadges('bet_settled',{won:true,informed:observedBeforeBet(a)&&observedBeforeBet(b)})})()`);
-assert.equal(evaluate(`hasBadge('read_the_form')`), true);
+assert.equal(evaluate(`hasBadge('read_the_form')`), false, 'retired: winning a bet no longer earns a trophy');
 
 evaluate(`state=freshState();ensureBadgeState();checkRelevantBadges('event_completed',{bettingProfit:25,wagerAfterProfit:false,disqualified:false,totalEventIncome:-500})`);
 assert.equal(evaluate(`hasBadge('walk_away')`), true);
