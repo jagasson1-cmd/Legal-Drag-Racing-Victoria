@@ -32,6 +32,10 @@ for (const name of Object.keys(expected)) {
     assert.deepEqual(got[field], value, `${name}.${field}: safe default for an old save`);
     delete got[field];
   }
+  // Respect badges added later are given to anyone already past them, and nothing else about their badges or messages changes.
+  const LATER = ['first_name_basis', 'save_me_a_spot', 'ask_them_theyd_know', 'part_of_the_furniture'];
+  got.badges = Object.fromEntries(Object.entries(got.badges).filter(([id]) => !LATER.includes(id)));
+  got.notifications = got.notifications.filter(n => !(n.badgeIds && n.badgeIds.every(id => LATER.includes(id))));
   assert.deepEqual(Object.keys(got).sort(), Object.keys(expected[name]).sort(), `${name}: same top-level save fields`);
   for (const key of Object.keys(expected[name])) assert.deepEqual(got[key], expected[name][key], `${name}: state.${key} changed`);
 }

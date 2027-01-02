@@ -16,9 +16,14 @@ for (const respect of [0, 20, 60, 90]) { const g = make(respect), all = everythi
   for (const [where, html] of Object.entries(all)) { assert.doesNotMatch(visible(html), YANGS, `${where} at ${respect} Respect`); assert.doesNotMatch(visible(html), AVALON, `${where} at ${respect} Respect`); } }
 { // Invited to one: that one is named, the other still isn't.
   const g = make(60); g.evaluate("youYangsState().invited=true"); const all = everything(g); assert.match(visible(all['daily race']), YANGS); assert.match(visible(all.badges), /during a You Yangs challenge/); for (const [where, html] of Object.entries(all)) assert.doesNotMatch(visible(html), AVALON, where);
-  assert.equal((visible(all.badges).match(/haven’t been invited to yet/g) || []).length, 4); g.evaluate('state.specialEventPrestige.avalon={version:1,qualifiedDay:1,invites:1,visits:0,nextInviteDay:9}'); const b = visible(g.evaluate('badges()')); assert.match(b, /Spend a day at Avalon/); assert.doesNotMatch(b, /invited to yet/);
+  assert.equal((all.badges.match(/🔒/g) || []).length, 9, 'four at Avalon and five stories'); assert.doesNotMatch(visible(all.badges), /Cleared for Take-off|Put the Cat Out/); g.evaluate('state.specialEventPrestige.avalon={version:1,qualifiedDay:1,invites:1,visits:0,nextInviteDay:9}'); const b = visible(g.evaluate('badges()')); assert.match(b, /Spend a day at Avalon/); assert.equal((b.match(/🔒/g) || []).length, 5);
 }
 { // A trophy already won says what it was for.
   const g = make(0); g.evaluate(`state.badges.avalon_guest={gameDay:3}`); assert.match(g.evaluate("badgeCard('avalon_guest')"), /Your name was there/);
+}
+{ // A secret badge is a padlock and nothing more until it is won: no name, hint, icon or place.
+  const g = make(60), all = everything(g), defs = JSON.parse(g.evaluate("JSON.stringify(Object.entries(BADGE_DEFINITIONS).filter(([id,d])=>badgeSecret(id)).map(([id,d])=>[d.name,d.hint,d.description]))")); assert.equal(defs.length, 14); assert.equal((all.badges.match(/🔒/g) || []).length, 14);
+  for (const d of defs) for (const words of d) assert.ok(!all.badges.includes(words), words); assert.doesNotMatch(visible(all.badges), /Fox|Barra/);
+  g.evaluate("state.badges.barra_swap={gameDay:3}"); const won = g.evaluate('badges()'); assert.match(won, /Hey\.\.\. Hey\.\.\./); assert.equal((won.match(/🔒/g) || []).length, 13);
 }
 console.log('Spoiler checks passed.');

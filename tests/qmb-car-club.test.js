@@ -20,6 +20,13 @@ const names = html => [...html.matchAll(/<span><b>([^<]*)<\/b>/g)].map(m => m[1]
     const grudges = g.tab('grudges'); assert.deepEqual([names(grudges), figures(grudges)], [['Bo', 'Me', 'Cy'], ['2–0', '2–1', '0–1']]);
     assert.deepEqual(names(g.tab('worth')).slice(0, 2), ['Bo', 'Ann']);
   }
+  { // Power: the most powerful car each driver owns. An engine swap is never given away, only skipped or shown as a question mark, and nobody without a car is listed.
+    const car = (id, more = {}) => ({ id, trans: 'manual', upgradeStages: {}, issueNames: [], ...more });
+    const g = make([row('me', 'Me', 12, { you: true }), row('a', 'Ann', 9.5, { garage: [car('cortinabarra'), car('civic')] }), row('b', 'Bo', 11, { garage: [car('civic'), car('m5')] }), row('c', 'Cy', 9.9, { garage: [car('cortinabarra')] }), row('d', 'Di', 13)]); await g.open(); const html = g.tab('power');
+    const hp = id => Math.round(g.evaluate(`carById('${id}').power`)) + ' hp', order = names(html); assert.equal(order[0], 'Bo'); assert.equal(order.at(-1), 'Cy'); assert.equal(order.length, 4); assert.ok(!order.includes('Di'));
+    assert.equal(figures(html)[0], hp('m5')); assert.equal(figures(html).at(-1), '? hp'); assert.ok(!html.includes(hp('cortinabarra'))); assert.doesNotMatch(html, /barra/i); assert.ok(figures(html).includes(hp('civic')));
+    g.evaluate(`globalThis.sheet='';openSheet=h=>{sheet=h};clubDriver('a')`); assert.match(g.evaluate('sheet'), /Most power/); assert.ok(!g.evaluate('sheet').includes(hp('cortinabarra')));
+  }
   { // Net worth is cash plus what the Sell page calls private value, for cars rebuilt from the online save. Rubbish is worth nothing, not a crash.
     const g = make([]); const both = JSON.parse(g.evaluate(`(()=>{let c=makeOwned(carById('silvia'),'manual','Manual');normaliseBuild(c);c.upgradeStages.exhaust=3;c.upgradeStages.ecu=2;c.issueNames=[];c.bestET=11.9;c.sceneValueBase=4;calculateBuildEffects(c);let copy={};for(const k of ['id','trans','upgradeStages','issueNames','basePower','baseWeight','baseGrip','basePeak','baseReliability','sceneValueBase','tuneFresh','tuneSignature','tuneVariance','dynoQuality','bestET'])copy[k]=c[k];return JSON.stringify([estimateCarValue(c).privateValue,JSON.parse(JSON.stringify(copy))])})()`));
     const stock = g.evaluate(`estimateCarValue(makeOwned(carById('silvia'),'manual','Manual')).privateValue`); assert.ok(both[0] > stock);
