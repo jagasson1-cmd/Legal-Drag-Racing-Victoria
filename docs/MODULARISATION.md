@@ -278,3 +278,6 @@ The shared test loader (`tests/helpers/game-source.js`) reads every file with LF
 
 - **Release `2027.01.02-76` (`feature/fox-collection`):**
   - **Fox's collection:** still behind `SPONSOR.enabled`. `SPONSOR.cars` lists the W1, the 959 and the XJ220, each with its own target. A showcase that comes off earns the next one; after the last he goes round again. The Fox record keeps `cars {carId: {nights, best}}` in place of its single `best`, which no player's save ever held. Test drives: `?sponsor=try&fox=porsche` and `&fox=jaguar`.
+
+- **Release `2027.01.02-77` (`feature/fox-commodore`):**
+  - **Fox's VL:** still behind `SPONSOR.enabled`. The fourth entry in `SPONSOR.cars` has `builds`: four test nights and a showcase, each fitting a part for good. `foxCar()` lays a build's `spec` and Speed Shop `stages` over Avalon's `av_walkinshaw`, for his car only. The Fox record adds `steps`, the quickest in each build. `raceNight().quiet` empties the track of people, and a car with `blower` gets a supercharger whine in the inline engine sound. Test drives: `?sponsor=try&fox=commodore` and `&fox=eights`.

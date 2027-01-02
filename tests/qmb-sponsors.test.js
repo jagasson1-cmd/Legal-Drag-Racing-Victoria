@@ -131,7 +131,7 @@ const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=even
 }
 // ---------- Later jobs bring a different rival, and every one of them is a real car ----------
 {
-  const c = load(); assert.ok(c.evaluate('SPONSOR.rivals.every(([n,id])=>n&&carById(id))')); assert.ok(c.evaluate('SPONSOR.cars.every(x=>avRivalCar(x.id)&&!carById(x.id)&&x.target>0)'), 'all from Avalon, none of them for sale');
+  const c = load(); assert.ok(c.evaluate('SPONSOR.rivals.every(([n,id])=>n&&carById(id))')); assert.ok(c.evaluate('SPONSOR.cars.every(x=>avRivalCar(x.id)&&!carById(x.id)&&(x.builds||[x]).every(b=>b.target>0&&b.ring&&b.says))'), 'all from Avalon, none of them for sale');
 }
 // ---------- His collection: each car is earned by the one before ----------
 {
@@ -142,10 +142,33 @@ const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=even
     [id, html] = night(T[i] - .05); assert.equal(id, W[i], 'the same car again after a miss'); assert.match(html, /The crowd loved it/); assert.equal(fox(c).cars[id].nights, 1); assert.match(c.evaluate("show('sponsor');sponsor()"), new RegExp(c.evaluate(`avRivalCar('${id}').name`)));
   }
   assert.equal(fox(c).showcases, 3); const page = c.evaluate('sponsor()'); for (const n of ['HSV GTSR W1', 'Porsche 959', 'Jaguar XJ220']) assert.ok(page.includes(n), n); assert.match(c.evaluate('foxPhoto()'), /carThumb/);
-  assert.deepEqual([night(10.5)[0], night(10.5)[0], night(10.5)[0]], W, 'then round again'); assert.equal(fox(c).cars.av_w1.best.et < 11, true);
+  // Then the one he is building: a part a night, in secret, and only the last one is for the crowd.
+  const V = 'av_walkinshaw', B = [12.2, 11.3, 10.3, 9.3, 8.99], shed = c.evaluate('JSON.stringify(state.owned)'), photo = c.evaluate('foxPhoto()');
+  for (let i = 0; i < 5; i++) {
+    let [id, html] = night(B[i] + .3); assert.equal(id, V); assert.match(html, /Missed it by/); assert.equal(c.evaluate(`foxNights(foxState(),'${V}')`), i, 'nothing new is fitted after a miss');
+    if (i && i < 4) assert.match(html, new RegExp(`Last build ${fox(c).cars[V].steps[i - 1].toFixed(2)} s`), 'what the part did'); else assert.doesNotMatch(html, /Last build/);
+    [id, html] = night(B[i] - .05); assert.equal(id, V); assert.match(html, i < 4 ? /It works/ : /The crowd loved it/); assert.match(html, i < 4 ? /test night/ : /showcase/); assert.equal(fox(c).cars[V].nights, i + 1);
+    if (i < 4) assert.equal(c.evaluate('foxPhoto()'), photo, 'no photos yet');
+  }
+  assert.notEqual(c.evaluate('foxPhoto()'), photo); assert.equal(fox(c).cars[V].best.et < 9, true); assert.equal(c.evaluate('JSON.stringify(state.owned)'), shed);
+  assert.deepEqual([night(8.9)[0], night(8.9)[0], night(8.9)[0], night(8.9)[0], night(8.9)[0]], [...W, V, W[0]], 'then round again'); assert.equal(c.evaluate(`foxLent(foxState(),'${V}').part`), 'Everything', 'finished is finished');
   const back = load(c.evaluate('JSON.stringify(state)')); assert.deepEqual(fox(back).cars, fox(c).cars, 'kept through a reload');
   // No showing the next car early, and a damaged list is put right.
   const d = invited(); d.evaluate("show('sponsor')"); assert.doesNotMatch(d.evaluate('sponsor()+event()'), /959|XJ220/); d.evaluate("state.specialEventPrestige.sponsors.fox.cars={av_w1:null,av_959:{nights:'x',best:{}}};render()"); assert.deepEqual(fox(d).cars, { av_959: { nights: 0, best: null } });
+}
+// ---------- The Commodore: what each part does, and that it stays his ----------
+{
+  const c = load(); c.evaluate("state.specialEventPrestige.sponsors={version:1,fox:{access:'in',nextInviteDay:0}}");
+  const at = (n, off = 0) => c.evaluate(`(()=>{foxState().cars={av_walkinshaw:{nights:${n},best:null}};let L=foxCar({carId:'av_walkinshaw'});return Array.from({length:300},()=>simulate(L,{launch:idealLaunch(L)+${off},style:'slip',noShift:true}).et).sort((a,b)=>a-b)[149]})()`);
+  const t = [0, 1, 2, 3, 4].map(n => at(n)); for (let i = 1; i < 4; i++) assert.ok(t[i] < t[i - 1] - .5, `part ${i}: ${t[i - 1]} to ${t[i]}`);
+  assert.ok(t[3] > 8.6 && t[3] < 8.95, `finished in the high eights: ${t[3]}`); assert.ok(Math.abs(t[4] - t[3]) < .05); assert.ok(at(4, 1500) > 8.99, 'not with a clumsy launch');
+  for (const [i, T] of [12.2, 11.3, 10.3, 9.3, 8.99].entries()) assert.ok(t[i] + (i < 4 ? .15 : .08) < T, `build ${i} can make its time: ${t[i]}`); // The last night is meant to be tight.
+  // Nothing you can own does it on an ordinary good pass.
+  const own = c.evaluate(`Math.min(...CARS.concat(BUILT_CARS).filter(b=>b.power>150).flatMap(b=>['manual','auto'].filter(t=>b[t]).map(tr=>{let k=makeOwned(b,tr,tr==='auto'?'D':'Manual');for(const p of Object.keys(UPGRADE_PATHS))k.upgradeStages[p]=UPGRADE_PATHS[p].stages.length-1;k.tuneFresh=true;k.tuneSignature=buildSignature(k);k.dynoQuality=1.18;calculateBuildEffects(k);return Array.from({length:60},()=>simulate(k,{launch:tr==='auto'?autoDriverTarget(k):idealLaunch(k),style:tr==='auto'?'brake stall':'slip',noShift:true}).et).sort((a,b)=>a-b)[30]})))`); assert.ok(own > 8.95, `quickest you can build: ${own}`); assert.ok(t[3] < own);
+  // Avalon's own Group A is untouched, and it can't be bought, met or owned.
+  assert.equal(c.evaluate("avRivalCar('av_walkinshaw').power"), 241); assert.equal(c.evaluate("carById('av_walkinshaw')"), undefined); assert.equal(c.evaluate("avRivalCar('av_walkinshaw').name"), 'Holden VL SS Group A SV'); assert.ok(c.evaluate("AVALON_CARS.every(x=>!x.blower&&!x.upgradeStages)"));
+  // Fox drives the other car himself, and the gate is shut until the last night.
+  c.evaluate("foxState().cars={av_w1:{nights:1},av_959:{nights:1},av_xj220:{nights:1}};state.respect=400;render()"); until(c, '!!foxJob()'); assert.match(c.evaluate('event()'), /test night/); atCalder(c); c.evaluate('foxStage()'); assert.match(c.element('screen').innerHTML, /HSV GTSR W1/); assert.match(c.element('screen').innerHTML, /Fox's VL/); assert.equal(c.evaluate('raceNight().quiet'), true); assert.doesNotMatch(c.element('screen').innerHTML + c.element('currentCarPanel').innerHTML, /undefined|NaN/);
 }
 // ---------- Every car can do its job: the suggested launch with two bad shifts gets there, four doesn't ----------
 {
