@@ -82,7 +82,7 @@ for (const [what, setup] of [['ordinary', ''], ['full', "while(state.owned.lengt
   atCalderFrom(c); function atCalderFrom(x) { until(x, 'foxNight()', 4); x.evaluate('foxDrive();foxArrive()'); }
   c.evaluate('foxStage();startLiveRace(null)'); assert.equal(fox(again(c)).contract.runsLeft, 2, 'before the car leaves, the run is still there');
   c.clock.t += 900; c.evaluate(`rtLaunch(${c.clock.t})`); const back = again(c); assert.equal(fox(back).contract.runsLeft, 1, 'once it has gone, it is used'); assert.equal(fox(back).contract.results.length, 1); assert.equal(back.evaluate('awayNow()'), true); assert.match(back.evaluate('sponsor()'), /No time/);
-  pass(back, { et: 10.6 }); const paid = back.evaluate('state.money'); back.evaluate('foxLeave()'); const home = again(back); assert.equal(home.evaluate('state.money'), paid + 1500); assert.equal(fox(home).contract, null); assert.equal(fox(home).best.et > 10, true);
+  pass(back, { et: 10.6 }); const paid = back.evaluate('state.money'); back.evaluate('foxLeave()'); const home = again(back); assert.equal(home.evaluate('state.money'), paid + 1500); assert.equal(fox(home).contract, null); assert.equal(fox(home).cars.av_w1.best.et > 10, true);
   // Damaged or unknown records close quietly.
   for (const bad of ["{state:'loan',lastDay:99,carId:'av_gone'}", "{state:'odd'}", '7', "{state:'accepted',carId:'av_w1'}"]) { const x = invited(); x.evaluate(`state.specialEventPrestige.sponsors.fox.contract=${bad};render()`); assert.equal(x.evaluate('!!sponsorSession()'), false); assert.doesNotThrow(() => x.evaluate("sponsor();event();show('sponsor')")); }
 }
@@ -131,6 +131,25 @@ const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=even
 }
 // ---------- Later jobs bring a different rival, and every one of them is a real car ----------
 {
-  const c = load(); assert.ok(c.evaluate('SPONSOR.rivals.every(([n,id])=>n&&carById(id))')); assert.ok(c.evaluate('!!avRivalCar(SPONSOR.car)'));
+  const c = load(); assert.ok(c.evaluate('SPONSOR.rivals.every(([n,id])=>n&&carById(id))')); assert.ok(c.evaluate('SPONSOR.cars.every(x=>avRivalCar(x.id)&&!carById(x.id)&&x.target>0)'), 'all from Avalon, none of them for sale');
+}
+// ---------- His collection: each car is earned by the one before ----------
+{
+  const c = invited(), W = ['av_w1', 'av_959', 'av_xj220'], T = [11.2, 11.5, 10.95];
+  const night = et => { c.evaluate('state.respect=400'); until(c, '!!foxJob()'); const id = fox(c).contract.carId; atCalder(c); pass(c, { et }); const html = c.element('screen').innerHTML; assert.doesNotMatch(html, /undefined|NaN/); c.evaluate('foxLeave(false)'); return [id, html]; };
+  for (let i = 0; i < 3; i++) {
+    let [id, html] = night(T[i] + .05); assert.equal(id, W[i]); assert.match(html, /Missed it by/, `${id} has its own target`); assert.equal(fox(c).cars[id], undefined);
+    [id, html] = night(T[i] - .05); assert.equal(id, W[i], 'the same car again after a miss'); assert.match(html, /The crowd loved it/); assert.equal(fox(c).cars[id].nights, 1); assert.match(c.evaluate("show('sponsor');sponsor()"), new RegExp(c.evaluate(`avRivalCar('${id}').name`)));
+  }
+  assert.equal(fox(c).showcases, 3); const page = c.evaluate('sponsor()'); for (const n of ['HSV GTSR W1', 'Porsche 959', 'Jaguar XJ220']) assert.ok(page.includes(n), n); assert.match(c.evaluate('foxPhoto()'), /carThumb/);
+  assert.deepEqual([night(10.5)[0], night(10.5)[0], night(10.5)[0]], W, 'then round again'); assert.equal(fox(c).cars.av_w1.best.et < 11, true);
+  const back = load(c.evaluate('JSON.stringify(state)')); assert.deepEqual(fox(back).cars, fox(c).cars, 'kept through a reload');
+  // No showing the next car early, and a damaged list is put right.
+  const d = invited(); d.evaluate("show('sponsor')"); assert.doesNotMatch(d.evaluate('sponsor()+event()'), /959|XJ220/); d.evaluate("state.specialEventPrestige.sponsors.fox.cars={av_w1:null,av_959:{nights:'x',best:{}}};render()"); assert.deepEqual(fox(d).cars, { av_959: { nights: 0, best: null } });
+}
+// ---------- Every car can do its job: the suggested launch with two bad shifts gets there, four doesn't ----------
+{
+  const c = load();
+  for (const [i, T] of [11.2, 11.5, 10.95].entries()) { const et = json(c, `(()=>{let L=foxCar({carId:SPONSOR.cars[${i}].id});return Array.from({length:300},()=>simulate(L,{launch:idealLaunch(L),style:'slip',noShift:true}).et).sort((a,b)=>a-b)})()`); assert.ok(et[149] + .4 < T && et[149] + .8 > T, `${i}: ${et[149]}`); }
 }
 console.log('Quarter Mile Builder Fox showcase checks passed.');

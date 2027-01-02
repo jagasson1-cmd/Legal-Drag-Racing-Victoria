@@ -275,3 +275,6 @@ The shared test loader (`tests/helpers/game-source.js`) reads every file with LF
 
 - **Release `2027.01.02-75` (`feature/fox-standing`):**
   - **Fox and Respect:** still behind `SPONSOR.enabled`. `foxStanding()` warns a driver who falls under 360 Respect, and ends the deal if they are under 320 at least 14 days later. It runs only at home and never cuts an accepted job short. New optional fields on the Fox record: `warnedDay` and `slipped`. Test drive: `?sponsor=try&fox=notice`.
+
+- **Release `2027.01.02-76` (`feature/fox-collection`):**
+  - **Fox's collection:** still behind `SPONSOR.enabled`. `SPONSOR.cars` lists the W1, the 959 and the XJ220, each with its own target. A showcase that comes off earns the next one; after the last he goes round again. The Fox record keeps `cars {carId: {nights, best}}` in place of its single `best`, which no player's save ever held. Test drives: `?sponsor=try&fox=porsche` and `&fox=jaguar`.
