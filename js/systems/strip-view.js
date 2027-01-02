@@ -272,9 +272,9 @@ return {create,coast,camera}})();
 
 // ---------- The live race, in the view's terms ----------
 let stripLive=null;
-const stripTrack=()=>STRIP.enabled&&typeof document.createElement('canvas').getContext==='function'?STRIP_TRACKS[STRIP.venues[(state.lastEvent||{}).eventId]]||null:null;
+const stripTrack=()=>STRIP.enabled&&typeof document.createElement('canvas').getContext==='function'?STRIP_TRACKS[STRIP.venues[raceNight().eventId]]||null:null;
 function stripCar(c){let look=carProfile(c.id);return {shape:look.shape,paint:look.paint,len:NATS_LENGTH[look.shape]||4.6,limit:Number(c.red)||6500,fwd:c.drive==='FWD'}}
-function stripMount(cfg){let cv=document.getElementById('stripView'),track=stripTrack();stripLive=null;if(!cv||!track)return;stripLive={view:StripView.create(cv,{track,weather:((state.lastEvent||{}).weather||{}).label}),you:stripCar(cfg.playerCar),him:stripCar(cfg.rivalCar),rolled:null}}
+function stripMount(cfg){let cv=document.getElementById('stripView'),track=stripTrack();stripLive=null;if(!cv||!track)return;stripLive={view:StripView.create(cv,{track,weather:(raceNight().weather||{}).label}),you:stripCar(cfg.playerCar),him:stripCar(cfg.rivalCar),rolled:null}}
 // Reads what the race has already worked out for this frame. now is the frame's own time, so the tree turns green here in the same frame it does for the reaction clock.
 function stripPaint(run,now){if(!stripLive)return;let lit=id=>/\bon(Pre|Stage|Amber|Green|Red)\b/.test((document.getElementById(id)||{}).className||''),t=run.start?Math.max(0,(now-run.start)/1000):0,rt=Math.max(0,(now-run.rivalLaunchAt)/1000),speed=(parseFloat((document.getElementById('raceSpeed')||{}).textContent)||0)/3.6,rpm=parseFloat((document.getElementById('raceRpm')||{}).textContent)||900,gone=now>=run.rivalLaunchAt&&run.greenAt!==null;
   if(stripLive.rolled===null)stripLive.rolled=now;let roll=-1.1*(1-Math.min(1,(now-stripLive.rolled)/700)),fin=run.playerFinish,p=!run.start?0:fin?1:run.broke?brokeProgress(run,t):runProgress(run,t),rp=gone?progressForRun(rt,run.rival.et):0,over=rp>=1?rt-run.rival.et:0,spin=/Wheelspin|overpowered/i.test(run.playerBase.feedback||'');

@@ -1,5 +1,5 @@
 {
- "version": "2027.01.01-72",
+ "version": "2027.01.02-73",
  "files": {
   "css/base.css": "907c567d602e66e40c333604e7172e2232d78b8042d77752d63189e08452f9e7",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
@@ -36,7 +36,7 @@
   "js/systems/nats-dyno.js": "17aedd09a86028b003e590ccd4d1111b79d9637d45d3956c6567bfe6dfad33a5",
   "js/systems/nev-notes.js": "0fdad48931fb82a4bca925b60fdaab9bce3516669e6a5075b11da9f2bdd6650f",
   "js/systems/nats.js": "7a2970db1b034cd5e9a7c6f589e25f9885ec0f0114923d148266cdbe72539d0b",
-  "js/systems/strip-view.js": "ccbb9958d6b2e0463af048c47c16e62d47e2ecd123d93414c84a0d4108dd8e4b",
+  "js/systems/strip-view.js": "70972e3b0699d7eaf5f31d84107ca83cfe693ba7b56a7c461e68e292ecd5af39",
   "js/systems/launch.js": "71ac9174a7bf9c03bd25cd714129405173b14fddc8b51b9094facc616492bdec",
   "js/systems/paddock.js": "7c267496a5081d1879cf38a1cbf26338b76efb0aa437018d7c229009d5ead615",
   "js/systems/grudges.js": "c7803efdc954afebb23b8bfbf079fe0391b4509882b2d25a2272e3c86ad30170",
@@ -51,7 +51,7 @@
   "js/systems/rare-finds.js": "faba0b1ca0e1014d9b2fd4d8f41cceec86bf5b62224173063114d4fcf6d09c0a",
   "js/systems/repairs.js": "2ada03d164780317a7c90bcb7c276cbf2a847fa06b94b2bc23914b25dabfd6ea",
   "js/systems/wear.js": "575202f6b54d72600e94690ade7aa24cd39bb69bd13ab155b2dde9621e6b7569",
-  "js/systems/breakdowns.js": "660abb63d44c0f5537bb1f02bf8dc6829ea1d63ad534a68ce33b1f60deb47516",
+  "js/systems/breakdowns.js": "038c72ea76ad8e175e22a09c46272f80bdcc6375c311aeb7b9f9987e13c1295c",
   "js/systems/engine-swap.js": "9e7a5a588cf602e1210c88a28cc51059344dbd2e77f5f00fb81faabe83222184",
   "js/systems/buying.js": "8323f67f58fcdfcab37386ba7272fe1833607a498fe7afa2e48349d3618d7f44",
   "js/systems/drive-home.js": "b27d38497dee6663bacf25ccfea9873ecf891f2d03f72d9fc9f315ac44ddaabe",
