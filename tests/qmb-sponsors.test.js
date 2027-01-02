@@ -100,7 +100,7 @@ const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=even
   assert.match(caught(d), /twice/); assert.equal(fox(d).caught, 2); d.evaluate('state.respect=2000;state.day+=400;render()'); assert.equal(d.evaluate('foxJob()'), null, 'final'); assert.match(d.evaluate("show('sponsor');sponsor()"), /twice/);
   // A failed way back leaves the door open. Somebody with no Fox sees the old page.
   const e = invited(); e.evaluate("show('sponsor');foxAnswer(true)"); caught(e); e.evaluate("state.respect=450"); until(e, '!!foxJob()', 90); atCalder(e); pass(e, { et: 12 }); e.evaluate('foxLeave(false)'); assert.equal(fox(e).access, 'out'); until(e, '!!foxJob()', 90);
-  const n = load(); n.evaluate('state.respect=50'); const page = caught(n); assert.match(page, /Caught betting/); assert.doesNotMatch(page, /yySays/); assert.doesNotMatch(page, /lower risk/, 'no tips on getting away with it');
+  const n = load(); n.evaluate('state.respect=50'); const page = caught(n); assert.match(page, /Caught betting/); assert.doesNotMatch(page, /yySays/); assert.match(page, /Stake lost/); assert.match(page, /Respect penalty/); assert.doesNotMatch(page, /lower risk|Caught risk|Approach/, 'no tips on getting away with it');
 }
 // ---------- Later jobs bring a different rival, and every one of them is a real car ----------
 {
