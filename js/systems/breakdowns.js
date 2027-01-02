@@ -16,7 +16,7 @@ function breakCause(c,part){let b=BREAKS[part],faults=carFaults(c);return Object
 function breakChance(c,part,run){let cause=breakCause(c,part);if(!cause||!((c.risk||{})[part]>0))return 0;return BREAK_ODDS.chance*BREAKS[part].causes[cause]*(1+BREAK_ODDS.stress*Math.max(0,Number(run.stress)||0))+(part==='engine'?BREAK_ODDS.limiter*Math.max(0,Number(run.limiter)||0):0)}
 function breakPart(c,run){return Object.keys(BREAKS).find(p=>hashRoll(`${c.uid}|${p}|${c.raceCount||0}`)<breakChance(c,p,run))||null}
 // Called every frame until the car reaches its point on the strip, then settled once for this pass.
-function breakCheck(run,progress,elapsed){if(run.breakDone||!state.car)return;let c=state.car,at=BREAK_ODDS.from+(BREAK_ODDS.to-BREAK_ODDS.from)*hashRoll(`${c.uid}|where|${c.raceCount||0}`),road=roadForRun(progress);if(road<at)return;run.breakDone=true;if(progress>=1)return;
+function breakCheck(run,progress,elapsed){if(run.breakDone||run.loan||!state.car)return;let c=state.car,at=BREAK_ODDS.from+(BREAK_ODDS.to-BREAK_ODDS.from)*hashRoll(`${c.uid}|where|${c.raceCount||0}`),road=roadForRun(progress);if(road<at)return;run.breakDone=true;if(progress>=1)return;
   let part=breakPart(c,{stress:run.playerBase.stress,limiter:run.limiterTime});if(!part)return;let speed=speedForRun(run.playerBase.trap,runCurve(run,elapsed));
   run.broke=part;run.brokeAt=elapsed;run.brokeRoad=road;run.brokeSpeed=speed;run.brokeRpm=runRpm(run,elapsed);run.brokeEt=elapsed+402*(1-road)/(speed/3.6*.45);run.brokeTrap=Math.round(speed*.3);run.note=`Bang. ${BREAKS[part].gone}`;playSfx('error');if(part==='engine')stopEngineAudio()}
 function brokeSpeedAt(run,elapsed){return Math.max(run.brokeTrap,run.brokeSpeed*Math.exp(-(elapsed-run.brokeAt)*.16))}
