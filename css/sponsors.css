@@ -1,0 +1,10 @@
+@charset "UTF-8";
+/* Fox's showcase (js/systems/sponsors.js). Uses the You Yangs page parts; only what differs is here. */
+.foxHero{height:clamp(110px,calc(100dvh - 590px),300px);background:linear-gradient(180deg,#0f1530,#3b3356 46%,#b26a4a 63%,#2b2f37 63.5%,#1c1f25)}
+.foxHero::before{content:"";position:absolute;inset:44% 0 37%;background:radial-gradient(circle at 50% 50%,#ffe9b0 0 2px,transparent 3px) 0 0/46px 100%}
+.foxHero::after{content:"";position:absolute;inset:82% 0 auto;height:3px;background:repeating-linear-gradient(90deg,#d8d4c4 0 46px,transparent 46px 96px);opacity:.5}
+.foxHero .carArt{z-index:1}
+.foxKeys{display:grid;place-items:center;padding:14px 10px 4px;border-radius:12px;background:linear-gradient(180deg,#232a3d,#1a1d24)}.foxKeys .carArt{width:min(100%,300px)}
+.foxTarget{margin:0 4px 6px;font-weight:700}
+.yyPlaque.foxPhoto{padding:3px 3px 4px;background:#ece6d6;filter:none;transform:rotate(-2deg)}.yyPlaque.foxPhoto::before{left:calc(50% - 1.5px);top:1px;background:#b8322c}.yyPlaque.foxPhoto::after{display:none}.yyPlaque.foxPhoto svg{opacity:1;background:linear-gradient(180deg,#26304f,#b26a4a 70%,#2b2f37 71%)}
+@media(max-width:640px){.calFox .slimRow,.calFox.calAv .slimRow{min-height:max(44px,min(92px,calc((100dvh - 280px)/9)))}}

@@ -269,3 +269,6 @@ The shared test loader (`tests/helpers/game-source.js`) reads every file with LF
 
 - **Release `2027.01.02-73` (`feature/car-neutral-race`):**
   - **Borrowed cars:** `raceLoan` in the inline script, in memory only. The launch and race screens read `raceCar()` and `raceNight()`, which are `state.car` and `state.lastEvent` unless a car is on loan. A borrowed car must never become `state.car`: `normaliseGarageState` would add it to the Shed. Start one with `renderLoanSetup({car, rival, night, back, done})`. The result goes to `done`, and nothing is paid, recorded, worn or broken. `done` must build any timing slip before it calls `render()` or `log()`, because a render ends the loan. Nothing uses it yet.
+
+- **Release `2027.01.02-74` (`feature/fox-showcase`):**
+  - **Fox's showcase:** `js/systems/sponsors.js` and `css/sponsors.css`. Ships with `SPONSOR.enabled` false, so nothing shows and nothing is saved. Test drive: `?sponsor=try`. Optional saved record: `specialEventPrestige.sponsors.fox`, described in the file and made only once the player has Avalon and 400 Respect. It holds the car's ID, never a car. `raceLoan` gained `label` and `left()`, which uses up and saves the run as the car leaves. Being caught betting calls `sponsorCaught()` from `placeLineupBet()`. Low Respect doesn't end the deal yet: that is stage 5.
