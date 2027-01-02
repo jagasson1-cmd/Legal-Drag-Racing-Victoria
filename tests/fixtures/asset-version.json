@@ -1,5 +1,5 @@
 {
- "version": "2027.01.02-74",
+ "version": "2027.01.02-75",
  "files": {
   "css/base.css": "907c567d602e66e40c333604e7172e2232d78b8042d77752d63189e08452f9e7",
   "css/you-yangs.css": "6b9aecb6d5695b9b6a4c61715e6df5bc686eac0934a3fc36bc703595a9330614",
@@ -57,7 +57,7 @@
   "js/systems/buying.js": "8323f67f58fcdfcab37386ba7272fe1833607a498fe7afa2e48349d3618d7f44",
   "js/systems/drive-home.js": "b27d38497dee6663bacf25ccfea9873ecf891f2d03f72d9fc9f315ac44ddaabe",
   "js/systems/rematch.js": "9370a2799fc45308941b905d4d4b2e166f99426076e720253dadbdf2e627c5ba",
-  "js/systems/sponsors.js": "58fd0bb8ed719cc7d82c0a22a5113fa03334d250d6fb5a75584f96162737af4c",
+  "js/systems/sponsors.js": "a2caee102350c18fa1414948cdd277f92ed83d8d21bb79e38c18663e2ac16c3d",
   "js/systems/window-fit.js": "b8d2bd7841256758704ec722ac58efd539cd9bb2f72a991b2d5660d07bd3d9c3"
  }
 }

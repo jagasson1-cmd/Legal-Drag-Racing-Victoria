@@ -102,6 +102,33 @@ const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=even
   const e = invited(); e.evaluate("show('sponsor');foxAnswer(true)"); caught(e); e.evaluate("state.respect=450"); until(e, '!!foxJob()', 90); atCalder(e); pass(e, { et: 12 }); e.evaluate('foxLeave(false)'); assert.equal(fox(e).access, 'out'); until(e, '!!foxJob()', 90);
   const n = load(); n.evaluate('state.respect=50'); const page = caught(n); assert.match(page, /Caught betting/); assert.doesNotMatch(page, /yySays/); assert.doesNotMatch(page, /lower risk/, 'no tips on getting away with it');
 }
+// ---------- Respect: a warning, time to fix it, then he stops calling ----------
+{
+  const driver = respect => { const c = invited(); c.evaluate("show('sponsor');foxAnswer(true);foxCancel(false)"); c.evaluate(`foxState().nextInviteDay=99999;state.respect=${respect};render()`); return c; };
+  const told = c => json(c, "state.notifications.filter(n=>/^fox_(notice|slipped)_/.test(n.id)&&!n.dismissed).map(n=>n.id.split('_')[1])");
+  const c = driver(360); assert.equal(fox(c).warnedDay, null, '360 is fine'); c.evaluate('state.respect=359.9;render();render()');
+  const day = c.evaluate('state.day'); assert.equal(fox(c).warnedDay, day); assert.deepEqual(told(c), ['notice'], 'told once'); assert.match(c.evaluate('event()'), /On notice/); assert.match(c.evaluate("show('sponsor');sponsor()"), /gone quiet/);
+  c.evaluate('state.respect=0;state.day+=13;render()'); assert.equal(fox(c).access, 'in', '13 days is not 14, however far it falls');
+  c.evaluate('state.respect=320;state.day+=40;render()'); assert.equal(fox(c).access, 'in', '320 is enough to stay on notice'); c.evaluate('state.respect=360;render()'); assert.equal(fox(c).warnedDay, null); assert.deepEqual(told(c), []);
+  c.evaluate('state.respect=300;render()'); assert.equal(fox(c).access, 'in', 'a new drop is a new warning'); const shed = c.evaluate(`JSON.stringify(${SHED})`), money = c.evaluate('state.money'); c.evaluate('state.day+=14;render()');
+  assert.deepEqual([fox(c).access, fox(c).slipped, fox(c).caught], ['out', true, 0]); assert.deepEqual(told(c), ['slipped']); assert.equal(c.evaluate(`JSON.stringify(${SHED})`), shed); assert.equal(c.evaluate('state.money'), money); assert.ok(c.evaluate('!!avState()'), 'Avalon stays'); assert.equal(c.evaluate('state.garageCapacity'), 5);
+  const page = c.evaluate("show('sponsor');sponsor()"); assert.match(page, /300 of 400/); assert.doesNotMatch(page, /betting|once/);
+  // Not by itself: 400 again, then one unpaid run.
+  c.evaluate('foxState().nextInviteDay=state.day;state.respect=399;render()'); assert.equal(c.evaluate('foxJob()'), null); c.evaluate('state.respect=400;render()'); assert.equal(fox(c).contract.trust, true, 'no 28 days: he was never caught'); atCalder(c); pass(c, { et: 10.6 }); const m = json(c, '[state.money,state.respect]'); c.evaluate('foxLeave()'); assert.deepEqual(json(c, '[state.money,state.respect]'), m); assert.deepEqual([fox(c).access, fox(c).slipped], ['in', false]);
+  // Somebody already driving for him is asked under 400 too, and an offer on notice still stands.
+  const d = driver(380); d.evaluate('foxState().nextInviteDay=state.day;render()'); assert.equal(fox(d).contract.trust, false); d.evaluate('state.respect=340;render()'); assert.equal(fox(d).contract.state, 'offered');
+  // An accepted job outlasts the notice, and a night out is never cut short.
+  d.evaluate('foxAnswer(true);foxJob().lastDay=state.day+30;state.respect=100;state.day+=15;render()'); assert.deepEqual([fox(d).access, fox(d).contract.state], ['in', 'accepted']); atCalder2(d); function atCalder2(x) { until(x, 'foxNight()', 4); x.evaluate('foxDrive();foxArrive()'); }
+  d.evaluate('render()'); assert.equal(d.evaluate('!!sponsorSession()'), true); pass(d, { et: 10.6 }); const before = d.evaluate('state.money'); d.evaluate('foxLeave()'); assert.equal(d.evaluate('state.money'), before + 1500, 'paid first'); assert.equal(fox(d).access, 'out');
+  const n = driver(350); n.evaluate("(()=>{let e=eventById('heathcote_legal');while(daysUntil(e)!==0)state.day++;travelToEvent(e.id);finishTravel();confirmArrival('spectate');state.respect=10;state.day+=20;render()})()"); assert.equal(fox(n).access, 'in', 'not at an event');
+  // Slipped, then caught betting on your own time: the 28 days apply as well, but it isn't a strike.
+  const b = driver(300); b.evaluate('state.day+=14;render()'); caught(b); assert.deepEqual([fox(b).access, fox(b).slipped, fox(b).caught], ['out', true, 0]); b.evaluate('foxState().nextInviteDay=state.day;state.respect=450;render()'); assert.equal(b.evaluate('foxJob()'), null); b.evaluate('state.day+=28;render()'); assert.equal(b.evaluate('foxJob().trust'), true);
+  // On notice and caught: betting wins.
+  const g = driver(340); caught(g); assert.deepEqual([fox(g).access, fox(g).slipped, fox(g).caught, fox(g).warnedDay], ['out', false, 1, null]);
+  // Nobody who hasn't worked for him hears about it, and a reload changes nothing.
+  const o = invited(); o.evaluate('state.respect=10;state.day+=1;render()'); assert.equal(fox(o).warnedDay, null);
+  const r = driver(350); r.evaluate('saveGame()'); assert.equal(fox(load(r.storage.get('qmb_mvp_save'))).warnedDay, fox(r).warnedDay);
+}
 // ---------- Later jobs bring a different rival, and every one of them is a real car ----------
 {
   const c = load(); assert.ok(c.evaluate('SPONSOR.rivals.every(([n,id])=>n&&carById(id))')); assert.ok(c.evaluate('!!avRivalCar(SPONSOR.car)'));

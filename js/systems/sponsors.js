@@ -1,39 +1,49 @@
 // Fox's showcase: a well-known driver is asked to run one of his cars at Calder for the crowd. Classic script: loads after rematch.js and before the inline game script, and uses its helpers when called.
 // enabled: the switch. With it off nothing is shown and nothing is written to a save; what players already have is kept.
 // The car is only ever borrowed (raceLoan in the inline script). It is built from AVALON_CARS for each pass and never saved, so it can't reach the Shed.
-// Days are game days, [least, most]. respect: to be invited, once Avalon has been earned. target: seconds, for one clean pass. cleanDays: after being caught betting, before he may ring again.
-const SPONSOR={enabled:false,trial:false,respect:400,car:'av_w1',venue:'calder_test',windowDays:14,runs:2,target:11.2,pay:[1500,2],firstDelay:[3,8],returnDelay:[30,45],cleanDays:28,
+// Days are game days, [least, most]. respect: to be invited, once Avalon has been earned. notice: under this, somebody driving for him gets one warning. lose: still under this, and noticeDays after the warning, he stops calling. target: seconds, for one clean pass. cleanDays: after being caught betting, before he may ring again.
+const SPONSOR={enabled:false,trial:false,respect:400,notice:360,lose:320,noticeDays:14,car:'av_w1',venue:'calder_test',windowDays:14,runs:2,target:11.2,pay:[1500,2],firstDelay:[3,8],returnDelay:[30,45],cleanDays:28,
   rivals:[['Macca','m5'],['Deb','audirs4b7'],['Davo','hsvgtsr'],['Con','c63']]};
 const FOX_SAYS={
   invite:'Calder wants a crowd. I have a car. You drive it, I get it back.',trust:'One run for nothing. Then we\'ll see.',rule:'One rule. No betting. Get caught and we\'re finished.',
   ready:'It\'s warm. Give them something to film.',clean:'That\'s what they came for.',quick:'Right. Who else saw that?',slow:'They\'ve seen quicker at the lights.',red:'The green one means go.',stuck:'It does move, you know.',
   paid:'They\'ll be talking about that one. So will I.',trusted:'Alright. We\'re good.',unpaid:'Not your night. Leave the keys.',nothing:'You came all this way to look at it?',
-  caught:'You were carrying my name. We\'re done.',final:'That\'s twice. Don\'t wait for a call.'};
+  caught:'You were carrying my name. We\'re done.',final:'That\'s twice. Don\'t wait for a call.',
+  notice:'Your name\'s gone quiet. I need people who turn heads.',slipped:'I\'ve got someone else for now. Get out there and remind me.'};
 
 // ---------- What is saved ----------
 // state.specialEventPrestige.sponsors.fox, made when the player first qualifies.
-// access: new, in (has taken a job, so the betting rule applies) or out (caught betting). caught: times caught while representing him; the second is final. caughtDay: the last time, and it restarts while out.
+// access: new, in (has taken a job, so the betting rule applies) or out. slipped: out because Respect fell, not for betting. warnedDay: when he said so, or null while Respect is fine. caught: times caught while representing him; the second is final. caughtDay: the last time, and it restarts while out.
 // contract: {id, carId, state: offered, accepted or loan, lastDay, trust: unpaid, to earn the way back, seen, runsLeft, rival, results}, or null. Where the car is follows from state: it is with the player only on loan.
 function foxState(){let p=state.specialEventPrestige,f=p&&p.sponsors&&p.sponsors.fox;if(!f||typeof f!=='object'||Array.isArray(f))return null;
   for(let [k,d] of [['invites',0],['visits',0],['showcases',0],['caught',0],['nextInviteDay',state.day]])if(!Number.isFinite(f[k]))f[k]=d;
-  if(!['new','in','out'].includes(f.access))f.access='new';if(!Number.isFinite(f.caughtDay))f.caughtDay=null;if(!f.best||!Number.isFinite(f.best.et))f.best=null;
+  if(!['new','in','out'].includes(f.access))f.access='new';for(let k of ['caughtDay','warnedDay'])if(!Number.isFinite(f[k]))f[k]=null;if(!f.best||!Number.isFinite(f.best.et))f.best=null;
   let c=f.contract;if(c&&(typeof c!=='object'||!['offered','accepted','loan'].includes(c.state)||!Number.isFinite(c.lastDay)||!avRivalCar(c.carId)))f.contract=null;
   else if(c){if(!Number.isFinite(c.runsLeft))c.runsLeft=0;if(!Array.isArray(c.results))c.results=[];if(!SPONSOR.rivals[c.rival])c.rival=0}return f}
 function foxJob(){let f=SPONSOR.enabled?foxState():null;return f&&f.contract||null}
 function sponsorSession(){let c=foxJob();return c&&c.state==='loan'?c:null}
+// Days since being caught betting, while that still counts against you.
+function foxClean(f){return f.access!=='out'||f.caughtDay===null?SPONSOR.cleanDays:Math.min(SPONSOR.cleanDays,Math.max(0,state.day-f.caughtDay))}
 function foxFinal(f){return f.access==='out'&&f.caught>1}
-// Runs on every refresh. The wait is rolled once and saved, so reloading never changes it.
-function sponsorCheck(){if(!SPONSOR.enabled)return;if(SPONSOR.trial)sponsorTrialSetup();let f=foxState(),c=f&&f.contract,ready=Number(state.respect)>=SPONSOR.respect;
-  if(!f){if(!ready||!SPONSOR.trial&&!avState())return;let p=state.specialEventPrestige;p.sponsors={version:1,...p.sponsors,fox:{access:'new',invites:0,visits:0,showcases:0,caught:0,caughtDay:null,nextInviteDay:state.day+(SPONSOR.trial?0:avRoll(SPONSOR.firstDelay)),best:null,contract:null}};if(!SPONSOR.trial)return;f=foxState()}
+// Respect is his reason to call. Looked at only at home, so a night out is never cut short, and a job already accepted stands until its last day.
+// Between notice and lose you stay on notice for as long as it takes. Never costs a car, a part, cash or Avalon.
+function foxStanding(f){if(f.access!=='in'||awayNow()||state.pendingArrival)return;let r=Number(state.respect)||0,tell=(id,message)=>state.notifications.push({id,type:'special',event:'sponsor',title:'FOX',message,icon:'✉',createdDay:state.day,dismissed:false}),quiet=()=>{for(let n of state.notifications||[])if(n&&/^fox_notice_/.test(n.id))n.dismissed=true};
+  if(r>=SPONSOR.notice){if(f.warnedDay!==null){f.warnedDay=null;quiet()}return}
+  if(f.warnedDay===null){f.warnedDay=state.day;tell('fox_notice_'+state.day,FOX_SAYS.notice);return}
+  if(r>=SPONSOR.lose||state.day<f.warnedDay+SPONSOR.noticeDays||f.contract&&f.contract.state!=='offered')return;
+  quiet();if(f.contract)foxSeen(f.contract);f.contract=null;f.access='out';f.slipped=true;f.warnedDay=null;tell('fox_slipped_'+state.day,FOX_SAYS.slipped)}
+// Runs on every refresh. The wait is rolled once and saved, so reloading never changes it. Somebody already driving for him is asked whatever their Respect, until he stops calling.
+function sponsorCheck(){if(!SPONSOR.enabled)return;if(SPONSOR.trial)sponsorTrialSetup();let f=foxState();if(f)foxStanding(f);let c=f&&f.contract,ready=Number(state.respect)>=SPONSOR.respect||!!f&&f.access==='in';
+  if(!f){if(!ready||!SPONSOR.trial&&!avState())return;let p=state.specialEventPrestige;p.sponsors={version:1,...p.sponsors,fox:{access:'new',invites:0,visits:0,showcases:0,caught:0,caughtDay:null,warnedDay:null,nextInviteDay:state.day+(SPONSOR.trial?0:avRoll(SPONSOR.firstDelay)),best:null,contract:null}};if(!SPONSOR.trial)return;f=foxState()}
   if(c){if(c.state==='loan')return;if(state.day>c.lastDay)foxClose(f);else if(state.screen==='sponsor')foxSeen(c);return}
-  if(!ready||state.day<f.nextInviteDay||foxFinal(f)||f.access==='out'&&state.day<f.caughtDay+SPONSOR.cleanDays)return;
+  if(!ready||state.day<f.nextInviteDay||foxFinal(f)||foxClean(f)<SPONSOR.cleanDays)return;
   f.invites++;let id='fox_showcase_'+f.invites;f.contract={id,carId:SPONSOR.car,state:'offered',lastDay:state.day+SPONSOR.windowDays,trust:f.access==='out',seen:false,runsLeft:SPONSOR.runs,rival:(f.invites-1)%SPONSOR.rivals.length,results:[]};
   state.notifications.push({id,type:'special',event:'sponsor',title:'FOX',message:'Calder wants a crowd. Are you free?',icon:'✉',createdDay:state.day,dismissed:false})}
 function foxSeen(c){c.seen=true;for(let n of state.notifications||[])if(n&&n.id===c.id)n.dismissed=true}
 function foxClose(f){if(f.contract)foxSeen(f.contract);f.contract=null;f.nextInviteDay=state.day+(SPONSOR.trial?0:avRoll(SPONSOR.returnDelay))}
 // Caught betting. Called from the one place that happens. Returns what he says, or ''. Before the first job nobody has been told the rule, so it doesn't count.
 function sponsorCaught(){let f=SPONSOR.enabled?foxState():null;if(!f||f.access==='new')return '';let job=f.contract,carrying=f.access==='in'||!!job&&job.state!=='offered';f.caughtDay=state.day;if(job)foxClose(f);if(!carrying)return '';
-  f.access='out';f.caught++;return foxFinal(f)?FOX_SAYS.final:FOX_SAYS.caught}
+  f.access='out';f.slipped=false;f.warnedDay=null;f.caught++;return foxFinal(f)?FOX_SAYS.final:FOX_SAYS.caught}
 // What he said tonight, for the caught-betting page. In memory only.
 let foxSaid='';
 function foxSays(line){return yySays(line,'Fox')}
@@ -83,20 +93,21 @@ function foxResult(x){return x.red?'Red light.':x.et===null?'No time.':x.clean?`
 // Going home settles everything at once: the pay, the day and the keys.
 function foxLeave(ask=true){let f=foxState(),c=sponsorSession();if(!c||liveRun&&!liveRun.finished)return;let clean=c.results.some(foxPassed);
   if(ask&&c.runsLeft&&!clean)return openSheet(yySheetHead('Hand back the keys?')+`<p>${c.runsLeft} run${c.runsLeft===1?'':'s'} left.</p><div class="adDo"><button class="btn secondary" onclick="closeCarSheet()">Stay</button><button class="btn" onclick="closeCarSheet();foxLeave(false)">Hand them back</button></div>`);
-  let before=snapshot(),paid=clean&&!c.trust,name=avRivalCar(c.carId).name;if(paid){state.money+=SPONSOR.pay[0];state.respect+=SPONSOR.pay[1]}if(clean){f.showcases++;f.access='in'}foxTrip={clean};
+  let before=snapshot(),paid=clean&&!c.trust,name=avRivalCar(c.carId).name;if(paid){state.money+=SPONSOR.pay[0];state.respect+=SPONSOR.pay[1]}if(clean){f.showcases++;f.access='in';f.slipped=false}foxTrip={clean};
   foxClose(f);state.screen='garage';logChange(clean?`Fox's ${name} did its job at Calder.`:`Handed Fox's ${name} back at Calder.`,before,'event',paid?[`Showcase ${fmt(SPONSOR.pay[0])}`]:[]);advanceGameDays(1);processMarketDay();avSave();
   openSheet(yySheetHead('Keys back to Fox')+`<div class="foxKeys">${carArt(c.carId)}</div>${paid?`<p class="yyTitle">${fmt(SPONSOR.pay[0])} and ${SPONSOR.pay[1]} Respect</p>`:''}${foxSays(FOX_SAYS[clean?c.trust?'trusted':'paid':c.results.length?'unpaid':'nothing'])}<div class="adDo adOne"><button class="btn" onclick="closeCarSheet();foxDriveHome()">Drive home</button></div>`)}
 
 // ---------- The pages ----------
-function sponsorCalendarRow(){let f=SPONSOR.enabled?foxState():null,c=f&&f.contract;if(!f||!(c||f.visits||f.access==='out'))return '';
-  let when=!c?f.access==='out'?'Not calling':'':c.state==='loan'?'You\'re there':c.state==='offered'?'He rang':foxWhen(),line=c?c.state==='accepted'?`Calder, by Day ${c.lastDay}`:'One of his cars, one night':f.best?`Best ${f.best.et.toFixed(2)} s`:'By invitation';
+function sponsorCalendarRow(){let f=SPONSOR.enabled?foxState():null,c=f&&f.contract;if(!f||!(c||f.visits||f.access==='out'||f.warnedDay!==null))return '';
+  let when=!c?f.access==='out'?'Not calling':f.warnedDay!==null?'On notice':'':c.state==='loan'?'You\'re there':c.state==='offered'?'He rang':foxWhen(),line=c?c.state==='accepted'?`Calder, by Day ${c.lastDay}`:'One of his cars, one night':f.best?`Best ${f.best.et.toFixed(2)} s`:'By invitation';
   return `<button type="button" class="slimRow yyRow foxRow" onclick="show('sponsor')"><span class="slimHead"><b>Fox's showcase</b><span class="slimPrice ${c?'price':'muted'}">${when}</span></span><span class="slimLine">${line}</span></button>`}
 function foxHero(id,sub,tag=''){return `<div class="yyHero yyView foxHero"><div class="yySign"><div><h2>Fox's showcase</h2><p>${sub}</p></div>${tag?`<span class="yyTag">${tag}</span>`:''}</div>${id?carArt(id):''}</div>`}
 function foxList(rows){return `<ul class="yyList">${rows.map(([k,v])=>`<li><b>${k}</b><span>${v}</span></li>`).join('')}</ul>`}
-function sponsor(){let f=SPONSOR.enabled?foxState():null,c=f&&f.contract;if(!f||!(c||f.visits||f.access==='out')){state.screen='event';return event()}
+function sponsor(){let f=SPONSOR.enabled?foxState():null,c=f&&f.contract;if(!f||!(c||f.visits||f.access==='out'||f.warnedDay!==null)){state.screen='event';return event()}
   let calendar='<button class="btn secondary" onclick="show(\'event\')">Calendar</button>',tag=SPONSOR.trial?'Test drive':f.best?`${f.best.et.toFixed(2)} s`:'',page=(label,body)=>`<section class="yy foxPage" aria-label="${label}">${body}</section>`;
-  if(!c){if(f.access!=='out')return page('Fox',foxHero(SPONSOR.car,'By invitation',tag)+foxList([['Showcases',f.showcases],['Best',f.best?`${f.best.et.toFixed(2)} s`:'–']])+calendar);
-    let clean=Math.min(SPONSOR.cleanDays,Math.max(0,state.day-f.caughtDay));return page('Fox',foxHero('','Not calling',tag)+foxSays(foxFinal(f)?FOX_SAYS.final:FOX_SAYS.caught)+(foxFinal(f)?'':`<p>He might ring again, once.</p>${foxList([['Days without being caught betting',`${clean} of ${SPONSOR.cleanDays}`],['Respect',`${Math.floor(Number(state.respect)||0)} of ${SPONSOR.respect}`]])}`)+calendar)}
+  let respect=Math.floor(Number(state.respect)||0),notice=f.warnedDay===null?'':foxSays(FOX_SAYS.notice)+foxList([['Respect',`${respect} of ${SPONSOR.notice}`],[`Under ${SPONSOR.lose} from Day ${f.warnedDay+SPONSOR.noticeDays}`,'He stops calling']]);
+  if(!c){if(f.access!=='out')return page('Fox',foxHero(SPONSOR.car,notice?'On notice':'By invitation',tag)+(notice||foxList([['Showcases',f.showcases],['Best',f.best?`${f.best.et.toFixed(2)} s`:'–']]))+calendar);
+    let clean=foxClean(f);return page('Fox',foxHero('','Not calling',tag)+foxSays(foxFinal(f)?FOX_SAYS.final:f.slipped?FOX_SAYS.slipped:FOX_SAYS.caught)+(foxFinal(f)?'':`${f.slipped?'':'<p>He might ring again, once.</p>'}${foxList([...(f.caughtDay===null||f.slipped&&clean>=SPONSOR.cleanDays?[]:[['Days without being caught betting',`${clean} of ${SPONSOR.cleanDays}`]]),['Respect',`${respect} of ${SPONSOR.respect}`]])}`)+calendar)}
   let car=avRivalCar(c.carId),pay=c.trust?'Nothing. You owe him one':`${fmt(SPONSOR.pay[0])} and ${SPONSOR.pay[1]} Respect`;
   if(c.state==='loan'){let clean=c.results.some(foxPassed),left=c.runsLeft;
     return page('Fox\'s showcase at Calder',foxHero(c.carId,esc(car.name),tag)+`<button type="button" class="yyBoardRow" onclick="foxStage()" ${left>0?'':'disabled'}><span class="yyMedal${clean?' gold':''}"></span><span class="yyWhat"><b>${left>0?'Take it to the line':'All done'}</b><span>v ${esc(SPONSOR.rivals[c.rival][0])}, ${esc(carById(SPONSOR.rivals[c.rival][1]).name)}</span></span><span class="yyBest"><b>${SPONSOR.target.toFixed(2)} s</b><span>to beat</span></span><span class="yyPips" aria-label="${left} run${left===1?'':'s'} left">${Array.from({length:SPONSOR.runs},(_,i)=>`<i class="${i<left?'on':''}"></i>`).join('')}</span></button>${c.results.length?foxList(c.results.map((x,i)=>[`Run ${i+1}`,x.et===null?'No time':`${x.et.toFixed(2)} s${x.red?', red light':x.clean?', done':''}`])):''}${foxSays(clean?FOX_SAYS.clean:FOX_SAYS.ready)}<button class="btn${clean||!left?'':' secondary'}" onclick="foxLeave()">Hand back the keys</button>`)}
@@ -107,6 +118,6 @@ function sponsor(){let f=SPONSOR.enabled?foxState():null,c=f&&f.contract;if(!f||
 function foxPhoto(){let f=SPONSOR.enabled?foxState():null;if(!f||!f.showcases)return '';return `<div class="yyPlaque foxPhoto" role="img" aria-label="Photo of Fox's car at Calder">${carThumb(f.best?f.best.carId:SPONSOR.car)}<span>Calder</span></div>`}
 
 // ---------- Test drive: ?sponsor=try ----------
-// On this device's copy for the tab only, as for ?avalon=try. Fox has always just rung, and Calder is always on.
-function sponsorTrialSetup(){if(!trialFirst('sponsor'))return;if(hasEventSession())state.lastEvent=null;state.pendingArrival=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.respect=Math.max(Number(state.respect)||0,SPONSOR.respect);state.money=Math.max(state.money,2000);let p=state.specialEventPrestige;if(p.sponsors)delete p.sponsors.fox;for(let n of state.notifications||[])if(n)n.dismissed=true}
+// On this device's copy for the tab only, as for ?avalon=try. Fox has always just rung, and Calder is always on. With &fox=notice you already drive for him and are about to be warned, at 350 Respect.
+function sponsorTrialSetup(){let quiet=new URLSearchParams(location.search).get('fox')==='notice';if(!trialFirst(quiet?'sponsorNotice':'sponsor'))return;if(hasEventSession())state.lastEvent=null;state.pendingArrival=null;youYangsState().entered=false;state.guidance.onboardingDismissed=true;state.respect=Math.max(Number(state.respect)||0,SPONSOR.respect);state.money=Math.max(state.money,2000);let p=state.specialEventPrestige;if(p.sponsors)delete p.sponsors.fox;for(let n of state.notifications||[])if(n)n.dismissed=true;if(quiet){state.respect=350;state.skipStreak=0;p.sponsors={version:1,...p.sponsors,fox:{access:'in',visits:1,nextInviteDay:state.day+60}}}}
 avTrialStart('sponsor',SPONSOR);
