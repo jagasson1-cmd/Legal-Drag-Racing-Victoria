@@ -71,6 +71,7 @@ for (const [what, setup] of [
   const setupPage = c.element('screen').innerHTML;
   assert.match(setupPage, /HSV GTSR W1/, `${what}: Fox's car is staged`); assert.match(setupPage, /show\('event'\)/, 'Back out goes where the loan says');
   assert.match(c.element('currentCarPanel').innerHTML, /HSV GTSR W1/);
+  assert.doesNotMatch(setupPage + c.element('currentCarPanel').innerHTML, /undefined|NaN/, 'Avalon cars have no type');
   c.element('launchRpm').value = '3100'; c.evaluate("setClutchStyle('dump');setShiftMode('D')");
   assert.match(c.element('manualLaunchReadout').textContent, /3100/);
   assert.equal(c.evaluate('testLoan.car.shiftMode'), 'Manual', 'a manual has no Drive');
