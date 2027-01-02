@@ -162,10 +162,10 @@ for (const f of [avalonSource, ...natsFiles]) vm.runInContext(f, natsOnly.contex
 assert.equal(natsOnly.evaluate('Math.calls'), 0, 'the Nationals files draw no random numbers when they load');
 assert.equal(natsOnly.evaluate('NatsKit.running()+String(NATS.enabled)+NATS.trial'), 'falsetruefalse');
 
-// ---------- Fox's showcase: switched off, and nothing happens at load ----------
+// ---------- Fox's showcase: switched on, and nothing happens at load ----------
 const sponsorOnly = createSandbox({ seed: 3 });
 for (const f of [avalonSource, src.scripts.find(s => s.name === 'js/systems/sponsors.js').source]) vm.runInContext(f, sponsorOnly.context);
-assert.equal(sponsorOnly.evaluate('Math.calls+String(SPONSOR.enabled)+SPONSOR.trial'), '0falsefalse');
+assert.equal(sponsorOnly.evaluate('Math.calls+String(SPONSOR.enabled)+SPONSOR.trial'), '0truefalse');
 
 // ---------- Soundscape data is plain data ----------
 const scapeSource = src.scripts.find(s => s.name === 'js/data/soundscapes.js').source;

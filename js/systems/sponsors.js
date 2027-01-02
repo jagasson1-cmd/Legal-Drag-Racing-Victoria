@@ -3,7 +3,7 @@
 // The car is only ever borrowed (raceLoan in the inline script). It is built from AVALON_CARS for each pass and never saved, so it can't reach the Shed.
 // Days are game days, [least, most]. respect: to be invited, once Avalon has been earned. notice: under this, somebody driving for him gets one warning. lose: still under this, and noticeDays after the warning, he stops calling. cars: in the order he lends them, each after a showcase that came off in the one before, with IDs from AVALON_CARS and target the seconds for one clean pass.
 // builds: a car he is still building. Each night that comes off fits the next part for good, so its nights say how far along it is. spec goes over the Avalon car's own figures and stages are ordinary Speed Shop steps, both on his car only. quiet: nobody else there. cleanDays: after being caught betting, before he may ring again.
-const SPONSOR={enabled:false,trial:false,respect:400,notice:360,lose:320,noticeDays:14,venue:'calder_test',windowDays:14,runs:2,pay:[1500,2],firstDelay:[3,8],returnDelay:[30,45],cleanDays:28,
+const SPONSOR={enabled:true,trial:false,respect:400,notice:360,lose:320,noticeDays:14,venue:'calder_test',windowDays:14,runs:2,pay:[1500,2],firstDelay:[3,8],returnDelay:[30,45],cleanDays:28,
   cars:[{id:'av_w1',target:11.2,ring:'Calder wants a crowd. Are you free?',says:'Calder wants a crowd. I have a car. You drive it, I get it back.'},
     {id:'av_959',target:11.5,ring:'The Porsche wants a run.',says:'The Porsche. All four wheels drive. Don\'t be shy with it.'},
     {id:'av_xj220',target:10.95,ring:'Ever driven a Jaguar?',says:'The Jaguar. Long gears. Don\'t rush it, and don\'t scratch it.'},

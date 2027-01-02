@@ -175,4 +175,20 @@ const caught = c => c.evaluate(`(()=>{if(hasEventSession())endEvent();let e=even
   const c = load();
   for (const [i, T] of [11.2, 11.5, 10.95].entries()) { const et = json(c, `(()=>{let L=foxCar({carId:SPONSOR.cars[${i}].id});return Array.from({length:300},()=>simulate(L,{launch:idealLaunch(L),style:'slip',noShift:true}).et).sort((a,b)=>a-b)})()`); assert.ok(et[149] + .4 < T && et[149] + .8 > T, `${i}: ${et[149]}`); }
 }
+// ---------- Live, start to finish: every night on its own month, and the story survives a reload and an online save at every step ----------
+{
+  const KEY = 'qmb_mvp_save', fresh = (save, seed) => { const c = makeGameContext({ seed, storage: save ? { [KEY]: save } : {} }); c.evaluate('refreshListings();loadGame(false);render()'); return c; };
+  // Off one device, up to the server and down to another, over whatever that one had.
+  const moved = (c, seed) => { const saved = c.evaluate('JSON.stringify(state)'), local = fresh(saved, seed); assert.deepEqual(fox(local), fox(c), 'reload'); const other = fresh(read('v2-garage'), seed + 50); other.evaluate(`renderSocialPanel=()=>{};socialData={save:{state:JSON.parse(${JSON.stringify(saved)})}};applyCloudCareer(true)`); assert.deepEqual(fox(other), fox(c), 'online save'); return other; };
+  for (const seed of [11, 12, 13]) {
+    let c = fresh(read('v2-garage'), seed), rang = [], drove = []; assert.equal(c.evaluate('SPONSOR.enabled&&!SPONSOR.trial'), true); qualify(c); const start = c.evaluate('state.day');
+    for (let n = 0; n < 8; n++) {
+      until(c, '!!foxJob()'); rang.push(c.evaluate('state.day')); c = moved(c, seed + n); atCalder(c); drove.push(c.evaluate('state.day')); c = moved(c, seed + n + 20); pass(c, { et: 8.6 }); c.evaluate('foxLeave()'); c = moved(c, seed + n + 30);
+    }
+    assert.ok(rang[0] - start >= 3, 'he does not ring the day you qualify');
+    for (let n = 1; n < 8; n++) { assert.ok(rang[n] - drove[n - 1] >= 21, `three weeks at least before he rings again: ${rang[n] - drove[n - 1]}`); assert.ok(drove[n] - drove[n - 1] >= 21); }
+    assert.deepEqual(json(c, 'SPONSOR.cars.map(x=>foxNights(foxState(),x.id))'), [1, 1, 1, 5]); assert.equal(c.evaluate("state.owned.some(x=>/^av_|fox/.test(x.id+x.uid))"), false);
+    console.log(`seed ${seed}: days between Fox's nights ${drove.slice(1).map((d, i) => d - drove[i]).join(', ')}; whole story ${drove[7] - start} days`);
+  }
+}
 console.log('Quarter Mile Builder Fox showcase checks passed.');
